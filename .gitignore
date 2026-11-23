@@ -7,3 +7,7 @@ dist/
 **/.flutter-plugins
 **/.flutter-plugins-dependencies
 **/.packages
+
+# Claude Code session handoffs and security reports (local, never published)
+.claude/session-logs/
+.claude/security-reports/
