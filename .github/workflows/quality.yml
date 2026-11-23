@@ -27,6 +27,9 @@ jobs:
           chmod +x scripts/ci-check-js.sh
           scripts/ci-check-js.sh
 
+      - name: Design tokens up to date
+        run: python3 scripts/generate-design-tokens.py --check
+
   pages-smoke:
     name: Pages smoke
     runs-on: ubuntu-latest

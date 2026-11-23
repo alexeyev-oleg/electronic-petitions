@@ -1,0 +1,143 @@
+/*
+ * GENERATED FILE - DO NOT EDIT BY HAND.
+ * Source: shared/design/tokens.json. Generator: scripts/generate-design-tokens.py.
+ * Change a value in the source, then run the generator.
+ * Prefix --g-* does not overlap the legacy --color-* tokens.
+ */
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/rubik/Rubik-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/rubik/Rubik-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/rubik/Rubik-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/rubik/Rubik-Bold.woff2") format("woff2");
+}
+
+:root {
+  /* Colours */
+  --g-color-text: #2b2b2b;
+  --g-color-text-secondary: #5e5954;
+  --g-color-bg: #f4f2ef;
+  --g-color-surface: #ffffff;
+  --g-color-border: #e4e0da;
+  --g-color-border-strong: #8a847d;
+  --g-color-focus: #2b2b2b;
+  --g-color-error: #b3261e;
+  --g-color-inverse: #2b2b2b;
+  --g-color-on-inverse: #ffffff;
+  --g-color-brand-on-inverse: #e7a27f;
+  --g-color-on-inverse-muted: #c9c5c0;
+  --g-color-error-on-inverse: #ffb4a8;
+  --g-color-brand: #c6643c;
+  --g-color-action: #ae5834;
+  --g-color-action-pressed: #9a4b2b;
+  --g-color-on-action: #ffffff;
+  --g-color-link: #9a4b2b;
+  --g-color-brand-tint: #f8e6dc;
+  --g-color-on-inverse-line: rgba(255, 255, 255, 0.12);
+  --g-color-scrim: rgba(43, 43, 43, 0.45);
+
+  /* Statuses: fg / bg / dot */
+  --g-status-neutral-fg: #4a4641;
+  --g-status-neutral-bg: #ece9e4;
+  --g-status-neutral-dot: #8a847d;
+  --g-status-review-fg: #7a4b00;
+  --g-status-review-bg: #fbeed3;
+  --g-status-review-dot: #d9900f;
+  --g-status-active-fg: #8f4022;
+  --g-status-active-bg: #f8e6dc;
+  --g-status-active-dot: #c6643c;
+  --g-status-success-fg: #1e6a41;
+  --g-status-success-bg: #e2f1e7;
+  --g-status-success-dot: #2f8f5b;
+  --g-status-danger-fg: #a3261d;
+  --g-status-danger-bg: #fbe5e2;
+  --g-status-danger-dot: #c8382c;
+
+  /* Typography */
+  --g-font-sans: "Rubik", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --g-line-arabic: 1.7;
+  --g-font-size-min: 12px;
+  --g-type-display-size: clamp(32px, 5vw, 48px);
+  --g-type-display-line: 1.15;
+  --g-type-display-weight: 600;
+  --g-type-title-size: 28px;
+  --g-type-title-line: 36px;
+  --g-type-title-weight: 600;
+  --g-type-section-size: 22px;
+  --g-type-section-line: 30px;
+  --g-type-section-weight: 600;
+  --g-type-card-title-size: 18px;
+  --g-type-card-title-line: 26px;
+  --g-type-card-title-weight: 600;
+  --g-type-body-size: 16px;
+  --g-type-body-line: 24px;
+  --g-type-body-weight: 400;
+  --g-type-body-small-size: 14px;
+  --g-type-body-small-line: 20px;
+  --g-type-body-small-weight: 400;
+  --g-type-label-size: 14px;
+  --g-type-label-line: 20px;
+  --g-type-label-weight: 500;
+  --g-type-button-size: 16px;
+  --g-type-button-line: 20px;
+  --g-type-button-weight: 500;
+  --g-type-caption-size: 12px;
+  --g-type-caption-line: 16px;
+  --g-type-caption-weight: 500;
+  --g-type-caption-tracking-upper: 0.06em;
+
+  /* Spacing */
+  --g-space-xxs: 4px;
+  --g-space-xs: 8px;
+  --g-space-sm: 12px;
+  --g-space-md: 16px;
+  --g-space-lg: 24px;
+  --g-space-xl: 32px;
+  --g-space-2xl: 48px;
+
+  /* Radius */
+  --g-radius-sm: 8px;
+  --g-radius-md: 12px;
+  --g-radius-lg: 16px;
+  --g-radius-pill: 999px;
+
+  /* Shadow */
+  --g-shadow-sm: 0px 2px 8px rgba(43, 43, 43, .06);
+  --g-shadow-md: 0px 8px 24px rgba(43, 43, 43, .08);
+
+  /* Sizes */
+  --g-size-touch-web: 44px;
+  --g-size-touch-app: 48px;
+  --g-size-control-height: 48px;
+  --g-size-control-height-small: 44px;
+  --g-size-border-width: 1px;
+  --g-size-error-border-width: 2px;
+  --g-size-focus-ring-width: 2px;
+  --g-size-focus-ring-offset: 2px;
+  --g-size-progress-height: 8px;
+}
