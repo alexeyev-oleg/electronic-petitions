@@ -2,6 +2,10 @@
 
 Unified brand identity for resident and inspector Flutter apps, aligned with the public web platform.
 
+> **23.11.2026:** the target colours and font (Rubik) are in
+> [`docs/design/style.md`](../design/style.md). The colour table below is the current app code
+> until stage 3.4; the teal `#00897B`, `#F4F7FB` and `#64748B` are retired there.
+
 ## Brand Name
 **G.E.S.H.E.R.** — displayed on splash screens, auth headers, and home-screen labels.
 

@@ -1,5 +1,9 @@
 # Resident App Design System
 
+> **23.11.2026:** a unified style for all four clients was approved — see
+> [`docs/design/style.md`](../design/style.md). The colours, status colours and typography
+> below describe the current app code until stage 3.4 moves the apps to the new style.
+
 ## Purpose
 This document defines the first UI/UX baseline for the resident mobile app.
 It is intended for beta builds without backend dependency and can later be aligned with municipality branding.
