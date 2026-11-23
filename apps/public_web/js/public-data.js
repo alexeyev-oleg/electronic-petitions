@@ -57,15 +57,21 @@ function getPublicInitiatives(petitions) {
     );
 }
 
+// Label keys of the statuses shown on the public site. The colour comes from
+// the meaning in status-map.js (generated from shared/design/tokens.json).
 const STATUS_CHIPS = {
-  published: { key: 'statusPublished', className: 'chip--success' },
-  implemented: { key: 'statusImplemented', className: 'chip--implemented' },
-  rejected: { key: 'statusRejected', className: 'chip--rejected' },
+  published: { key: 'statusPublished' },
+  implemented: { key: 'statusImplemented' },
+  rejected: { key: 'statusRejected' },
 };
 
 function statusChip(status) {
   const chip = STATUS_CHIPS[status];
-  return chip ? `<span class="chip ${chip.className}">${t(chip.key)}</span>` : '';
+  if (!chip) {
+    return '';
+  }
+  const meaning = gesherStatusMeaning(status);
+  return `<span class="chip chip--${meaning}"><span class="chip__dot" aria-hidden="true"></span>${t(chip.key)}</span>`;
 }
 
 /** "128 of 500 signatures" in the UI language (Latin digits). */

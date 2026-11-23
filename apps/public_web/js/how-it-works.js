@@ -25,9 +25,9 @@ function renderHowItWorksPage() {
         )
         .join('')}
     </div>
-    <div class="cta-band" style="margin-top:var(--space-xl);">
+    <div class="cta-band mt-xl">
       <div>
-        <h2 style="margin:0 0 8px;">${t('ctaBandTitle')}</h2>
+        <h2>${t('ctaBandTitle')}</h2>
         <p>${t('ctaBandText')}</p>
       </div>
       <a class="btn btn--primary" href="${window.GESHER_PUBLIC_CONFIG.mockAppLinks.android}">${t('ctaDownload')}</a>

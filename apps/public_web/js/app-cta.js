@@ -64,7 +64,7 @@ function renderShareActions(pageUrl, title) {
       <div class="initiative-qr-wrap" id="initiative-qr-panel" hidden>
         ${renderQrForUrl(pageUrl, t('initiativeQrLabel'), t('initiativeQrHint'))}
       </div>
-      <button type="button" class="btn btn--primary" id="toggle-initiative-qr" style="margin-top:var(--space-md);">
+      <button type="button" class="btn btn--primary mt-md share-qr-toggle" id="toggle-initiative-qr">
         ${t('showInitiativeQr')}
       </button>
     </section>`;

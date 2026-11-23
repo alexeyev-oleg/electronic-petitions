@@ -75,7 +75,7 @@ ${
 async function refreshInitiativeDetailPage() {
   const backLink = document.getElementById('back-to-list');
   if (backLink) {
-    backLink.textContent = t('backToList');
+    backLink.querySelector('.back-link__text').textContent = t('backToList');
     backLink.href = pagePath('/initiatives.html');
   }
 

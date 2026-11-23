@@ -55,11 +55,11 @@ function renderCtaBand() {
 
   host.innerHTML = `
     <div>
-      <h2 style="margin:0 0 8px;">${t('ctaBandTitle')}</h2>
+      <h2>${t('ctaBandTitle')}</h2>
       <p>${t('ctaBandText')}</p>
       <p class="info-note">${t('appOnlyRegistrationText')}</p>
     </div>
-    <div class="hero__actions" style="margin:0;">
+    <div class="hero__actions">
       <a class="btn btn--primary" id="cta-band-download" href="${pagePath('/download.html')}">${t('ctaDownload')}</a>
       ${renderComingSoonStoreButtons()}
     </div>
