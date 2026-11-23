@@ -17,10 +17,10 @@ function renderPetitionDetail(container, petition) {
         <span class="${statusChipClass(petition.status)}">${formatStatus(petition.status)}</span>
         <span class="chip" style="margin-left:8px;">${categoryLabel(petition.category)}</span>
       </div>
-      <span style="color:var(--color-text-muted);font-size:0.875rem;">${petition.submittedAtLabel}</span>
+      <span style="color:var(--color-text-muted);font-size:0.875rem;">${formatDate(petition.submittedAt)}</span>
     </div>
 
-    <p style="margin:var(--space-md) 0;">${petition.summary}</p>
+    <p style="margin:var(--space-md) 0;">${loc(petition.summary)}</p>
 
     <div>
       <bdi dir="ltr"><strong>${petition.signatureCount}</strong> / ${petition.signatureGoal}</bdi> подписей (<bdi dir="ltr">${percent}%</bdi>)
@@ -28,9 +28,10 @@ function renderPetitionDetail(container, petition) {
     </div>
 
     <dl class="meta-grid">
-      <div><dt>ID</dt><dd>${petition.id}</dd></div>
-      ${petition.moderationNote ? `<div><dt>Замечание модерации</dt><dd>${petition.moderationNote}</dd></div>` : ''}
-      ${petition.officialResponse ? `<div><dt>Официальный ответ мэрии</dt><dd>${petition.officialResponse}</dd></div>` : ''}
+      <div><dt>Номер</dt><dd>${petition.id}</dd></div>
+      ${loc(petition.moderationNote) ? `<div><dt>Замечание модерации</dt><dd>${loc(petition.moderationNote)}</dd></div>` : ''}
+      ${loc(petition.rejectionReason) ? `<div><dt>Причина отклонения</dt><dd>${loc(petition.rejectionReason)}</dd></div>` : ''}
+      ${loc(petition.officialResponse) ? `<div><dt>Официальный ответ мэрии</dt><dd>${loc(petition.officialResponse)}</dd></div>` : ''}
     </dl>
   `;
 }
@@ -134,9 +135,9 @@ async function handlePetitionAction(action, petitionId, session) {
   }
 
   messageEl.style.color = 'var(--color-success)';
-  messageEl.textContent = 'Действие записано в mock-режиме.';
+  messageEl.textContent = 'Действие сохранено.';
 
-  document.getElementById('petition-title').textContent = result.petition.title;
+  document.getElementById('petition-title').textContent = loc(result.petition.title);
   renderPetitionDetail(document.getElementById('petition-detail'), result.petition);
   renderPetitionActions(document.getElementById('petition-actions'), result.petition, session);
 }
@@ -162,8 +163,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderLogo(document.getElementById('sidebar-logo'), true);
   document.getElementById('user-name').textContent = session.displayName;
   document.getElementById('role-chip').textContent = roleLabel(session.role);
-  document.getElementById('petition-title').textContent = petition.title;
-  document.getElementById('petition-subtitle').textContent = `ID ${petition.id}`;
+  document.getElementById('petition-title').textContent = loc(petition.title);
+  document.getElementById('petition-subtitle').textContent = `№ ${petition.id}`;
 
   document.getElementById('back-dashboard').href = pagePath('/dashboard.html');
   document.getElementById('sign-out-btn').addEventListener('click', signOutStaff);

@@ -122,7 +122,7 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
                 itemBuilder: (context, index) {
                   final petition = petitions[index];
                   return AppListItemCard(
-                    title: petition.title,
+                    title: petition.title.of(context),
                     subtitle:
                         '${l10n.signatureCountLabel}: ${petition.signatureCount}',
                     status: petition.status,

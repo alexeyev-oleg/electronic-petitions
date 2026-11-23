@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   banner.innerHTML = `
     <strong>Добро пожаловать, ${_session.displayName}</strong>
     <p style="margin:8px 0 0;">
-      Badge ${_session.badgeId}. Портал G.E.S.H.E.R. в mock-режиме — данные общие с mobile seed (W3).
+      Демонстрационная версия: данные вымышлены и общие с приложениями жителя и инспектора.
     </p>
   `;
 
@@ -202,7 +202,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     GesherMockStore.getQueueKpis(),
     _session.role,
   );
-  renderStats(document.getElementById('stats-panel'), GesherMockStore.getStats());
 
   _modules = modulesForRole(_session.role);
   if (_modules.length === 0) {
@@ -212,11 +211,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   showModule(_modules[0].id);
-
-  const demoSyncLink = document.getElementById('demo-sync-link');
-  if (demoSyncLink) {
-    demoSyncLink.href = publicSitePath('/demo-sync.html');
-  }
 
   document.getElementById('sign-out-btn').addEventListener('click', signOutStaff);
 });

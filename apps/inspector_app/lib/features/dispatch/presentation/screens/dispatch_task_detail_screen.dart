@@ -11,6 +11,7 @@ import '../../../triage/application/inspector_triage_action.dart';
 import '../../../triage/application/triage_controller.dart';
 import '../../application/dispatch_controller.dart';
 import '../../../../core/utils/bidi.dart';
+import '../../../../core/utils/date_format.dart';
 
 class DispatchTaskDetailScreen extends ConsumerStatefulWidget {
   const DispatchTaskDetailScreen({
@@ -51,27 +52,27 @@ class _DispatchTaskDetailScreenState extends ConsumerState<DispatchTaskDetailScr
         padding: const EdgeInsets.all(AppSpacing.md),
         children: [
           Text(
-            report.title,
+            report.title.of(context),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: AppSpacing.sm),
           AppStatusChip(status: report.status),
           const SizedBox(height: AppSpacing.md),
-          Text(report.description),
+          Text(report.description.of(context)),
           const SizedBox(height: AppSpacing.md),
-          Text('${l10n.locationLabel}: ${report.locationLabel}'),
+          Text('${l10n.locationLabel}: ${report.locationLabel.of(context)}'),
           const SizedBox(height: AppSpacing.sm),
-          Text('${l10n.trustLevelLabel}: ${report.trustLabel}'),
+          Text('${l10n.trustLevelLabel}: ${l10n.trustValue(report.trustLabel)}'),
           const SizedBox(height: AppSpacing.sm),
-          Text('${l10n.submittedAtLabel}: ${report.submittedAtLabel}'),
+          Text('${l10n.submittedAtLabel}: ${formatShortDate(report.submittedAt, Localizations.localeOf(context).languageCode)}'),
           if (report.actionNote != null && report.actionNote!.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm),
-            Text('${l10n.actionNoteLabel}: ${report.actionNote}'),
+            Text('${l10n.actionNoteLabel}: ${report.actionNote!.of(context)}'),
           ],
           if (report.oversightNote != null &&
               report.oversightNote!.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm),
-            Text('${l10n.oversightNoteLabel}: ${report.oversightNote}'),
+            Text('${l10n.oversightNoteLabel}: ${report.oversightNote!.of(context)}'),
           ],
           if (report.latitude != null && report.longitude != null) ...[
             const SizedBox(height: AppSpacing.sm),

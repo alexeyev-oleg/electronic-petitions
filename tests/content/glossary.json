@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "source": "docs/content/glossary.md — section 'Never in the interface'. Edit the doc first, then this file.",
+  "matching": {
+    "latin": "case-insensitive, whole word; 'MOD-' and 'W1'/'W2'/'W3' match as prefix of a token",
+    "cyrillic": "case-insensitive, prefix at word start (заглушк matches заглушка/заглушки)",
+    "hebrew_arabic": "substring (prefix letters ה/ו/ב/ל/ال attach to words)"
+  },
+  "terms": {
+    "all": [
+      "mock",
+      "seed",
+      "beta",
+      "backend",
+      "KYC",
+      "OTP",
+      "snapshot",
+      "scaffold",
+      "stub",
+      "JSON",
+      "FCM",
+      "deeplink",
+      "deep link",
+      "sensitive",
+      "secure",
+      "triage",
+      "dispatch",
+      "enforcement",
+      "SLA",
+      "APK",
+      "W1",
+      "W2",
+      "W3"
+    ],
+    "ru": [
+      "мок",
+      "бета",
+      "бэкенд",
+      "сид",
+      "снимок",
+      "снимка",
+      "стаб",
+      "заглушк",
+      "сесси",
+      "триаж"
+    ],
+    "he": [
+      "בטא",
+      "מוק",
+      "סשן",
+      "טריאז",
+      "דיספאץ",
+      "בקאנד",
+      "סנאפשוט"
+    ],
+    "ar": [
+      "بيتا",
+      "موك",
+      "باكند",
+      "باك إند"
+    ],
+    "en": []
+  },
+  "latinInNonEnglish": {
+    "locales": [
+      "ru",
+      "he",
+      "ar"
+    ],
+    "rule": "any Latin-letter token is a finding unless it is in allow (case-sensitive) or inside an isolated number/ID",
+    "allow": [
+      "G.E.S.H.E.R.",
+      "G.E.S.H.E.R",
+      "G",
+      "Google",
+      "Play",
+      "App",
+      "Store",
+      "Android",
+      "iOS",
+      "WhatsApp",
+      "Telegram",
+      "Email",
+      "E-mail",
+      "email",
+      "QR",
+      "GPS",
+      "FAQ",
+      "English",
+      "PDF",
+      "Word",
+      "Excel"
+    ]
+  },
+  "scriptCheck": {
+    "he": "no Cyrillic",
+    "ar": "no Cyrillic",
+    "en": "no Cyrillic, no Hebrew, no Arabic",
+    "ru": "no Hebrew, no Arabic",
+    "allowProperNouns": [
+      "English",
+      "Русский",
+      "עברית",
+      "العربية"
+    ],
+    "note": "user-created content typed in another language is out of scope; the demo seed must have all four languages"
+  },
+  "allow": {
+    "webSelectors": [
+      {
+        "selector": "#locale-select",
+        "reason": "Language switcher shows language codes RU/EN/HE/AR, identical in every locale. Approved by lead 2026-11-18."
+      },
+      {
+        "selector": ".logo .logo__letter",
+        "reason": "Wordmark is drawn letter by letter (separate spans); its accessible name 'G.E.S.H.E.R.' is still checked via aria-label. Approved by lead 2026-11-18."
+      },
+      {
+        "selector": "kbd",
+        "reason": "Названия клавиш клавиатуры, не слова интерфейса. Approved by lead 2026-11-18."
+      }
+    ],
+    "pages": [],
+    "portalSelectors": [],
+    "flutterKeys": {
+      "resident": [],
+      "inspector": []
+    },
+    "note": "Empty on purpose: demo sections are written in plain words too (see glossary 'Demo'). Add an entry only with the lead's approval and a reason."
+  }
+}

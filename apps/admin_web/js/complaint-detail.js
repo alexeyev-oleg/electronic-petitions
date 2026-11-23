@@ -14,18 +14,18 @@ function renderComplaintDetail(container, complaint) {
         <span class="${statusChipClass(complaint.status)}">${formatStatus(complaint.status)}</span>
         <span class="chip" style="margin-left:8px;">${departmentLabel(complaint.department)}</span>
       </div>
-      <span style="color:var(--color-text-muted);font-size:0.875rem;">${complaint.submittedAtLabel}</span>
+      <span style="color:var(--color-text-muted);font-size:0.875rem;">${formatDate(complaint.submittedAt)}</span>
     </div>
 
-    <p style="margin:var(--space-md) 0;">${complaint.description}</p>
+    <p style="margin:var(--space-md) 0;">${loc(complaint.description)}</p>
 
     <dl class="meta-grid">
-      <div><dt>ID</dt><dd>${complaint.id}</dd></div>
-      <div><dt>Локация</dt><dd>${complaint.locationLabel}</dd></div>
+      <div><dt>Номер</dt><dd>${complaint.id}</dd></div>
+      <div><dt>Адрес</dt><dd>${loc(complaint.locationLabel)}</dd></div>
       <div><dt>Координаты</dt><dd>${coords}</dd></div>
-      ${complaint.assignedOperatorLabel ? `<div><dt>Оператор</dt><dd>${complaint.assignedOperatorLabel}</dd></div>` : ''}
-      ${complaint.operatorNote ? `<div><dt>Заметка оператора</dt><dd>${complaint.operatorNote}</dd></div>` : ''}
-      ${complaint.resolutionNote ? `<div><dt>Решение</dt><dd>${complaint.resolutionNote}</dd></div>` : ''}
+      ${loc(complaint.assignedOperatorLabel) ? `<div><dt>Оператор</dt><dd>${loc(complaint.assignedOperatorLabel)}</dd></div>` : ''}
+      ${loc(complaint.operatorNote) ? `<div><dt>Заметка оператора</dt><dd>${loc(complaint.operatorNote)}</dd></div>` : ''}
+      ${loc(complaint.resolutionNote) ? `<div><dt>Решение</dt><dd>${loc(complaint.resolutionNote)}</dd></div>` : ''}
     </dl>
   `;
 }
@@ -89,7 +89,7 @@ function renderComplaintActions(container, complaint, session) {
           <textarea id="reopen-note" rows="2" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);"></textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn--secondary" type="button" data-action="return_to_triage">Вернуть на триаж</button>
+          <button class="btn btn--secondary" type="button" data-action="return_to_triage">Вернуть на проверку</button>
         </div>
       </div>
     `);
@@ -137,7 +137,7 @@ async function handleComplaintAction(action, complaintId, session) {
   const actionLabels = {
     assign_department: 'назначить жалобу в отдел и взять в работу',
     resolve: 'отметить жалобу решённой',
-    return_to_triage: 'вернуть жалобу на триаж',
+    return_to_triage: 'вернуть жалобу на проверку',
   };
 
   const confirmed = await confirmStaffOtp(`Подтвердите действие: ${actionLabels[action]}.`);
@@ -160,9 +160,9 @@ async function handleComplaintAction(action, complaintId, session) {
   }
 
   messageEl.style.color = 'var(--color-success)';
-  messageEl.textContent = 'Действие записано в mock-режиме.';
+  messageEl.textContent = 'Действие сохранено.';
 
-  document.getElementById('complaint-title').textContent = result.complaint.title;
+  document.getElementById('complaint-title').textContent = loc(result.complaint.title);
   renderComplaintDetail(document.getElementById('complaint-detail'), result.complaint);
   renderComplaintActions(document.getElementById('complaint-actions'), result.complaint, session);
 }
@@ -188,8 +188,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderLogo(document.getElementById('sidebar-logo'), true);
   document.getElementById('user-name').textContent = session.displayName;
   document.getElementById('role-chip').textContent = roleLabel(session.role);
-  document.getElementById('complaint-title').textContent = complaint.title;
-  document.getElementById('complaint-subtitle').textContent = `ID ${complaint.id}`;
+  document.getElementById('complaint-title').textContent = loc(complaint.title);
+  document.getElementById('complaint-subtitle').textContent = `№ ${complaint.id}`;
 
   document.getElementById('back-dashboard').href = pagePath('/dashboard.html');
   document.getElementById('sign-out-btn').addEventListener('click', signOutStaff);

@@ -10,6 +10,7 @@ import '../../../../shared/repositories/secure_storage_auth_repository.dart';
 import '../../application/auth_controller.dart';
 import '../../application/auth_validators.dart';
 import '../../../../core/utils/bidi.dart';
+import '../../../../app/environment/app_environment.dart';
 
 class PhoneVerificationScreen extends ConsumerStatefulWidget {
   const PhoneVerificationScreen({super.key});
@@ -49,10 +50,11 @@ class _PhoneVerificationScreenState
         children: [
           AppInfoBanner(message: l10n.phoneVerificationHelp),
           const SizedBox(height: AppSpacing.sm),
-          AppInfoBanner(
-            message: l10n.mockOtpHint(SecureStorageAuthRepository.mockOtpCode),
-            icon: Icons.sms_outlined,
-          ),
+          if (ref.watch(demoHintsVisibleProvider))
+            AppInfoBanner(
+              message: l10n.mockOtpHint(SecureStorageAuthRepository.mockOtpCode),
+              icon: Icons.sms_outlined,
+            ),
           if (user?.phoneVerified == true) ...[
             const SizedBox(height: AppSpacing.sm),
             AppSectionCard(

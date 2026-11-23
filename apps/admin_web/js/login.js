@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (error) {
     console.error(error);
     errorEl.textContent =
-      'Не удалось загрузить mock-данные. Откройте staff через /electronic-petitions/staff/ или локальный serve-local.';
+      'Не удалось загрузить демо-данные. Обновите страницу.';
     return;
   }
 
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const result = await signInStaff(email, password);
 
       if (!result.ok) {
-        errorEl.textContent = 'Неверные учётные данные staff.';
+        errorEl.textContent = 'Неверный email или пароль.';
         return;
       }
 
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (error) {
       console.error(error);
       errorEl.textContent =
-        'Ошибка входа: mock-данные недоступны. Проверьте URL и перезагрузите страницу.';
+        'Не удалось войти: демо-данные недоступны. Обновите страницу.';
     }
   });
 });

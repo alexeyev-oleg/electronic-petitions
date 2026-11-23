@@ -145,7 +145,7 @@ class _AttachmentPreview extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            attachment.displayName,
+            attachment.displayName.of(context),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,

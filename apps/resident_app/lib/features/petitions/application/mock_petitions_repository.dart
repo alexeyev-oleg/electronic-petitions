@@ -5,6 +5,7 @@ import '../../../core/mock/mock_local_store.dart';
 import '../../../core/models/petition_attachment.dart';
 import 'petition.dart';
 import 'petitions_repository.dart';
+import '../../../core/models/localized_text.dart';
 
 class MockPetitionsRepository implements PetitionsRepository {
   MockPetitionsRepository(this._store);
@@ -22,13 +23,14 @@ class MockPetitionsRepository implements PetitionsRepository {
     final items = await _store.readPetitions();
     final created = Petition(
       id: MockIdHelper.nextId('p', items.map((item) => item.id)),
-      title: title.trim(),
-      summary: summary.trim(),
+      title: LocalizedText.user(title.trim()),
+      summary: LocalizedText.user(summary.trim()),
       status: 'draft',
       signatureCount: 0,
       signatureGoal: 500,
       isOwnedByCurrentUser: true,
       attachments: List<PetitionAttachment>.from(attachments),
+      submittedAt: DateTime.now().toUtc(),
     );
     final updated = [created, ...items];
     await _store.savePetitions(updated);
@@ -59,6 +61,7 @@ class MockPetitionsRepository implements PetitionsRepository {
       isOwnedByCurrentUser: petition.isOwnedByCurrentUser,
       signedByCurrentUser: true,
       attachments: petition.attachments,
+      submittedAt: petition.submittedAt,
     );
     final updated = [...items];
     updated[index] = updatedPetition;

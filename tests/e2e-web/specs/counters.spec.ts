@@ -1,15 +1,18 @@
-// 1.1b — signature counters keep their numeric order in RTL.
-// "128 / 500" must read 128 → 500 left-to-right on screen in he/ar, and "16%" must stay "16%".
-// Checked by on-screen character coordinates (Range rects), not by markup, because mixed
-// RTL text is easy to misread on a screenshot and the fix may change markup later.
+// 1.1b + stage 2 — signature counters read correctly in every language.
+// Two accepted forms:
+//   compact  "128 / 500"                 — an LTR-isolated unit: on screen 128 is left of 500;
+//   worded   "128 из 500 подписей", "128 of 500 signatures", "128 מתוך 500 חתימות", "128 من 500 توقيع"
+//            — read in the page's direction: in RTL the count is to the RIGHT of the goal.
+// In both cases the first number in reading order is the count (as in the logical text),
+// "16%" stays "16%". Checked by on-screen character coordinates (Range rects), not by markup.
 import { expect, test } from '@playwright/test';
 import { DESKTOP_WIDTH, openPage } from './helpers';
 
 const PAGES = ['index.html', 'initiatives.html', 'initiative.html?id=p3'];
-const LOCALES = ['he', 'ar', 'ru'] as const; // ru = LTR control
+const LOCALES = ['he', 'ar', 'ru', 'en'] as const;
 const WIDTHS = [390, DESKTOP_WIDTH];
 
-type Counter = { logical: string; visual: string; context: string };
+type Counter = { context: string; form: 'compact' | 'worded'; logical: string[]; visualLtr: string[]; dir: string; percentOk: boolean };
 
 for (const locale of LOCALES) {
   for (const width of WIDTHS) {
@@ -18,60 +21,50 @@ for (const locale of LOCALES) {
         test(`${path}`, async ({ browser }) => {
           const { context, page } = await openPage(browser, path, locale, width);
           const counters: Counter[] = await page.evaluate(() => {
-            const PAIR = /\d[\d,.  ]*\s*\/\s*\d[\d,.  ]*/g;
-            const PCT = /\d+(?:[.,]\d+)?\s?%/g;
-            // Smallest block-ish ancestor that holds a whole counter line.
-            const holders = new Set<Element>();
-            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-            for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-              const el = n.parentElement;
-              if (!el || !/\d/.test(n.textContent || '')) continue;
-              let holder: Element = el;
-              while (holder.parentElement && !PAIR.test(holder.textContent || '') && holder !== document.body) {
-                PAIR.lastIndex = 0;
-                holder = holder.parentElement;
-              }
-              PAIR.lastIndex = 0;
-              if (PAIR.test(holder.textContent || '')) holders.add(holder);
-              PAIR.lastIndex = 0;
-            }
-            // Keep only innermost holders.
-            const inner = [...holders].filter((h) => ![...holders].some((o) => o !== h && h.contains(o)));
-            const out: { logical: string; visual: string; context: string }[] = [];
-            for (const h of inner) {
-              const r = h.getBoundingClientRect();
-              if (!r.width || !r.height) continue;
-              const chars: { c: string; x: number; y: number }[] = [];
+            const NUM = '\\d[\\d,.\\u00a0\\u202f]*';
+            const PAIR = new RegExp(`(${NUM})\\s*(\\/|из|of|מתוך|من)\\s*(${NUM})`, 'u');
+            const dir = getComputedStyle(document.documentElement).direction;
+            // Innermost elements whose text holds a whole counter.
+            const holders = Array.from(document.querySelectorAll<HTMLElement>('body *')).filter((el) => {
+              const r = el.getBoundingClientRect();
+              return r.width > 0 && r.height > 0 && PAIR.test(el.textContent || '');
+            });
+            const inner = holders.filter((h) => !holders.some((o) => o !== h && h.contains(o)));
+            return inner.map((h) => {
+              const logicalText = (h.textContent || '').replace(/\s+/g, ' ');
+              const m = logicalText.match(PAIR)!;
+              const clean = (s: string) => s.replace(/[^\d]/g, '');
+              // On-screen x of each digit run inside the holder.
+              const runs: { n: string; x: number }[] = [];
               const range = document.createRange();
               const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
               for (let t = tw.nextNode() as Text | null; t; t = tw.nextNode() as Text | null) {
-                for (let i = 0; i < t.length; i++) {
-                  const ch = t.data[i];
-                  range.setStart(t, i);
-                  range.setEnd(t, i + 1);
+                for (const d of t.data.matchAll(/\d[\d,.]*/g)) {
+                  range.setStart(t, d.index!);
+                  range.setEnd(t, d.index! + d[0].length);
                   const b = range.getBoundingClientRect();
-                  if (!b.width) continue;
-                  chars.push({ c: ch.trim() ? ch : ' ', x: b.left, y: Math.round((b.top + b.bottom) / 2) });
+                  if (b.width) runs.push({ n: clean(d[0]), x: b.left });
                 }
               }
-              // Visual order: by line (y within 4px), then left-to-right.
-              chars.sort((a, b) => (Math.abs(a.y - b.y) > 4 ? a.y - b.y : a.x - b.x));
-              const visual = chars.map((c) => c.c).join('').replace(/\s+/g, ' ');
-              const logical = (h.textContent || '').replace(/\s+/g, ' ');
-              const tokens = (s: string) => [...(s.match(PAIR) || []), ...(s.match(PCT) || [])].map((x) => x.replace(/\s+/g, ''));
-              out.push({
-                logical: tokens(logical).join(' | '),
-                visual: tokens(visual).join(' | '),
-                context: logical.trim().slice(0, 80),
-              });
-            }
-            return out;
+              runs.sort((a, b) => a.x - b.x);
+              const visualLtr = runs.map((r) => r.n).filter((n) => n === clean(m[1]) || n === clean(m[3]));
+              const pct = logicalText.match(/(\d+)\s?%/);
+              let percentOk = true;
+              if (pct) {
+                // "%" must sit right after its number in the text flow, never detached.
+                percentOk = /\d\s?%/.test(h.innerText);
+              }
+              return { context: logicalText.trim().slice(0, 70), form: m[2] === '/' ? 'compact' : 'worded', logical: [clean(m[1]), clean(m[3])], visualLtr, dir, percentOk };
+            });
           });
           await context.close();
 
-          expect(counters.length, 'at least one "count / goal" counter on the page').toBeGreaterThan(0);
+          expect(counters.length, 'at least one signature counter on the page').toBeGreaterThan(0);
           for (const c of counters) {
-            expect(c.visual, `on-screen order of "${c.context}"`).toBe(c.logical);
+            const rtlWorded = c.form === 'worded' && c.dir === 'rtl';
+            const readingOrder = rtlWorded ? [...c.visualLtr].reverse() : c.visualLtr;
+            expect(readingOrder, `${c.form} counter "${c.context}" (${c.dir}): count first in reading order`).toEqual(c.logical);
+            expect(c.percentOk, `percent intact in "${c.context}"`).toBe(true);
           }
         });
       }

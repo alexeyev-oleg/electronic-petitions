@@ -1,14 +1,14 @@
 const ENFORCEMENT_FILTERS = [
   { id: 'all', label: 'Все' },
-  { id: 'triage', label: 'Триаж' },
-  { id: 'review_required', label: 'Проверка гео' },
-  { id: 'dispatch_task', label: 'В поле' },
+  { id: 'triage', label: 'Принятые' },
+  { id: 'review_required', label: 'Нужна проверка' },
+  { id: 'dispatch_task', label: 'Назначен выезд' },
   { id: 'closed', label: 'Закрытые' },
 ];
 
 const TRUST_LABELS = {
-  standard: 'Стандартный',
-  low_geo_confidence: 'Низкая гео-точность',
+  standard: 'Обычная',
+  low_geo_confidence: 'Низкая: место не совпадает',
 };
 
 function trustLabel(key) {
@@ -58,7 +58,7 @@ function renderEnforcementFilters(container, activeFilter, onChange) {
 function renderEnforcementTable(container, reports, options = {}) {
   const { clickable = true } = options;
   if (reports.length === 0) {
-    container.innerHTML = '<p>Нет отчётов по выбранному фильтру.</p>';
+    container.innerHTML = '<p>Нет сообщений по выбранному фильтру.</p>';
     return;
   }
 
@@ -66,11 +66,11 @@ function renderEnforcementTable(container, reports, options = {}) {
     <table class="table">
       <thead>
         <tr>
-          <th>ID</th>
-          <th>Отчёт</th>
+          <th>№</th>
+          <th>Сообщение</th>
           <th>Статус</th>
-          <th>Trust</th>
-          <th>Локация</th>
+          <th>Надёжность</th>
+          <th>Адрес</th>
         </tr>
       </thead>
       <tbody>
@@ -84,12 +84,12 @@ function renderEnforcementTable(container, reports, options = {}) {
           <tr ${attrs}>
             <td>${item.id}</td>
             <td>
-              <strong>${item.title}</strong><br>
-              <span style="color:var(--color-text-muted);font-size:0.875rem;">${item.submittedAtLabel}</span>
+              <strong>${loc(item.title)}</strong><br>
+              <span style="color:var(--color-text-muted);font-size:0.875rem;">${formatDate(item.submittedAt)}</span>
             </td>
             <td><span class="${statusChipClass(item.status)}">${formatStatus(item.status)}</span></td>
             <td>${trustLabel(item.trustLabel)}</td>
-            <td>${item.locationLabel}</td>
+            <td>${loc(item.locationLabel)}</td>
           </tr>`;
           })
           .join('')}
@@ -130,7 +130,7 @@ function applyEnforcementAction({ reportId, session, action, note, mergedCaseId,
       }
       patch = {
         status: 'dispatch_task',
-        actionNote: note?.trim() || 'Супервайзер подтвердил отправку полевой бригады.',
+        actionNote: note?.trim() || 'Супервайзер назначил выезд.',
       };
       break;
     case 'resolve_geo':
@@ -144,13 +144,13 @@ function applyEnforcementAction({ reportId, session, action, note, mergedCaseId,
         status: 'triage',
         geoMismatch: false,
         locationLabel: manualAddress.trim(),
-        oversightNote: note?.trim() || 'Геолокация уточнена супервайзером.',
+        oversightNote: note?.trim() || 'Адрес уточнён супервайзером.',
       };
       break;
     case 'mark_invalid':
       patch = {
         status: 'invalid',
-        actionNote: note?.trim() || 'Отмечено как недействительное.',
+        actionNote: note?.trim() || 'Нарушение не подтвердилось.',
       };
       break;
     case 'merge_case':
@@ -182,7 +182,7 @@ function applyEnforcementAction({ reportId, session, action, note, mergedCaseId,
         status: 'triage',
         geoMismatch: false,
         actionNote: null,
-        oversightNote: note?.trim() || 'Возвращено на триаж администратором.',
+        oversightNote: note?.trim() || 'Возвращено на проверку администратором.',
         mergedCaseId: null,
       };
       break;

@@ -13,7 +13,8 @@ function ltrNumber(html) {
 }
 
 function formatNumber(value) {
-  return new Intl.NumberFormat(getLocale()).format(value);
+  // Latin digits in every language (ar included), like dates.
+  return new Intl.NumberFormat(DATE_LOCALES[getLocale()] || getLocale()).format(value);
 }
 
 function currentPageName() {
@@ -76,6 +77,29 @@ function renderSiteHeader() {
   renderLogo(document.getElementById('header-logo'));
   bindLocaleSelect(document.getElementById('locale-select'));
   bindNavToggle(header);
+  renderDemoNotice(header);
+}
+
+/**
+ * Single demo marker for the whole site: a thin line above the header that
+ * links to demo-sync.html. Kept outside #site-header (the header has no demo
+ * links; QA checks that).
+ */
+function renderDemoNotice(header) {
+  let notice = document.getElementById('demo-notice');
+  if (!notice) {
+    notice = document.createElement('div');
+    notice.id = 'demo-notice';
+    notice.className = 'demo-notice';
+    notice.setAttribute('role', 'note');
+    header.parentNode.insertBefore(notice, header);
+  }
+  notice.innerHTML = `
+    <div class="demo-notice__inner">
+      <span class="demo-notice__text">${t('demoNoticeText')}</span>
+      <a class="demo-notice__link" href="${pagePath('/demo-sync.html')}">${t('demoNoticeLink')}</a>
+    </div>
+  `;
 }
 
 /**
@@ -140,7 +164,6 @@ function renderSiteFooter() {
         <div>
           <div class="logo logo--inverse" id="footer-logo" aria-label="G.E.S.H.E.R."></div>
           <p style="margin:var(--space-sm) 0 0;">${t('heroTagline')}</p>
-          <span class="chip" style="margin-top:var(--space-sm);background:rgba(255,255,255,0.1);color:#fff;">${t('mockBadge')}</span>
         </div>
         <div>
           <h3>${t('footerCitizen')}</h3>
@@ -174,10 +197,94 @@ function renderSiteFooter() {
   renderLogo(document.getElementById('footer-logo'), true);
 }
 
+const BRAND_TEXT = 'G.E.S.H.E.R.';
+const LRI = '\u2066';
+const PDI = '\u2069';
+
+/** Plain-text contexts (<title>, meta): isolate the brand with LRI…PDI. */
+function isolateBrandText(text) {
+  if (!text || !isRtlLocale() || !text.includes(BRAND_TEXT) || text.includes(LRI)) {
+    return text;
+  }
+  return text.split(BRAND_TEXT).join(`${LRI}${BRAND_TEXT}${PDI}`);
+}
+
+/**
+ * In he/ar the brand inside a sentence must stay LTR, or its final dot (and
+ * a following "?") jumps to the wrong side (stage 2.5). One mechanism for all
+ * texts — i18n strings, seed content and FAQ — wraps the brand in
+ * <bdi dir="ltr"> in text nodes, including content rendered later.
+ */
+function isolateBrandIn(root) {
+  if (!isRtlLocale() || !root) {
+    return;
+  }
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue.includes(BRAND_TEXT)) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      const parent = node.parentElement;
+      if (!parent || parent.closest('bdi, .logo, script, style, title, code')) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  const nodes = [];
+  while (walker.nextNode()) {
+    nodes.push(walker.currentNode);
+  }
+  nodes.forEach((node) => {
+    const parts = node.nodeValue.split(BRAND_TEXT);
+    const fragment = document.createDocumentFragment();
+    parts.forEach((part, index) => {
+      if (part) {
+        fragment.appendChild(document.createTextNode(part));
+      }
+      if (index < parts.length - 1) {
+        const bdi = document.createElement('bdi');
+        bdi.dir = 'ltr';
+        bdi.className = 'brand-name';
+        bdi.textContent = BRAND_TEXT;
+        fragment.appendChild(bdi);
+      }
+    });
+    node.replaceWith(fragment);
+  });
+}
+
+function startBrandIsolation() {
+  isolateBrandIn(document.body);
+  document.title = isolateBrandText(document.title);
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      mutation.addedNodes.forEach((node) => {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          isolateBrandIn(node);
+        } else if (node.nodeType === Node.TEXT_NODE && node.parentNode) {
+          isolateBrandIn(node.parentNode);
+        }
+      });
+    });
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  const titleEl = document.querySelector('title');
+  if (titleEl) {
+    new MutationObserver(() => {
+      const isolated = isolateBrandText(document.title);
+      if (isolated !== document.title) {
+        document.title = isolated;
+      }
+    }).observe(titleEl, { childList: true, characterData: true, subtree: true });
+  }
+}
+
 function initPublicShell() {
   initLocale();
   renderSiteHeader();
   renderSiteFooter();
+  startBrandIsolation();
 
   window.addEventListener('gesher:localechange', () => {
     renderSiteHeader();

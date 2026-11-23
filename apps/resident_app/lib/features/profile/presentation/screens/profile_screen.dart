@@ -13,11 +13,9 @@ import '../../../../core/mock/mock_snapshot_exporter.dart';
 import '../../../../core/mock/mock_snapshot_importer.dart';
 import '../../../../core/services/push_notification_service.dart';
 import '../../../../core/widgets/app_feature_tile.dart';
-import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_section_card.dart';
 import '../../../../shared/models/kyc_status.dart';
 import '../../../../shared/models/notification_preferences.dart';
-import '../../../../shared/models/session_tier.dart';
 import '../../../auth/application/auth_controller.dart';
 import '../../../complaints/application/complaints_controller.dart';
 import '../../../enforcement/application/enforcement_controller.dart';
@@ -28,6 +26,8 @@ import '../../../petitions/application/petitions_controller.dart';
 import '../../application/preferences_controller.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../core/utils/bidi.dart';
+import '../../../../core/utils/language_names.dart';
+import '../../../../shared/repositories/secure_storage_auth_repository.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -114,10 +114,6 @@ class ProfileScreen extends ConsumerWidget {
               ],
             ),
           ),
-          if (environment.enablePushScaffold) ...[
-            const SizedBox(height: AppSpacing.sm),
-            const _PushScaffoldSection(),
-          ],
           if (user != null) ...[
             const SizedBox(height: AppSpacing.sm),
             AppSectionCard(
@@ -125,10 +121,6 @@ class ProfileScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    '${l10n.sessionTierLabel}: ${user.sessionTier == SessionTier.secure ? l10n.sessionTierSecure : l10n.sessionTierBeta}',
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
                   Text(
                     user.phoneVerified
                         ? '${l10n.phoneVerifiedLabel}: ${ltrIsolate(user.phoneNumber ?? '-')}'
@@ -152,9 +144,7 @@ class ProfileScreen extends ConsumerWidget {
           ],
           if (environment.usesMockApi) ...[
             const SizedBox(height: AppSpacing.sm),
-            AppInfoBanner(message: l10n.mockDataPersistNotice),
-            const SizedBox(height: AppSpacing.sm),
-            const _MockBetaSettingsCard(),
+            _DemoModeCard(showPushDemo: environment.enablePushScaffold),
           ],
           const SizedBox(height: AppSpacing.sm),
           AppFeatureTile(
@@ -177,18 +167,8 @@ class ProfileScreen extends ConsumerWidget {
         .updateNotificationPreferences(preferences);
   }
 
-  String _labelForLocale(String languageCode) {
-    switch (languageCode) {
-      case 'he':
-        return 'Hebrew';
-      case 'ru':
-        return 'Russian';
-      case 'ar':
-        return 'Arabic';
-      default:
-        return 'English';
-    }
-  }
+  String _labelForLocale(String languageCode) =>
+      nativeLanguageNames[languageCode] ?? languageCode;
 
   String _kycLabel(KycStatus status, AppLocalizations l10n) {
     switch (status) {
@@ -206,43 +186,22 @@ class ProfileScreen extends ConsumerWidget {
   }
 }
 
-class _PushScaffoldSection extends ConsumerWidget {
-  const _PushScaffoldSection();
+/// Demo only: shows a test notification as if it came from the server.
+class _SimulatePushButton extends ConsumerWidget {
+  const _SimulatePushButton();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final push = ref.watch(pushNotificationServiceProvider);
-    final preferences = ref.watch(preferencesControllerProvider);
-    final enabled = preferences.notificationPreferences.pushEnabled;
+    final enabled = ref
+        .watch(preferencesControllerProvider)
+        .notificationPreferences
+        .pushEnabled;
 
-    final statusText = !enabled
-        ? l10n.pushStatusDisabled
-        : push.deviceToken == null
-            ? l10n.pushStatusPending
-            : l10n.pushStatusRegistered;
-
-    return AppSectionCard(
-      title: l10n.pushScaffoldTitle,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l10n.pushScaffoldNotice),
-          const SizedBox(height: AppSpacing.sm),
-          Text(statusText),
-          if (push.deviceToken != null) ...[
-            const SizedBox(height: AppSpacing.sm),
-            Text('${l10n.pushDeviceTokenLabel}: ${push.deviceToken}'),
-          ],
-          const SizedBox(height: AppSpacing.md),
-          OutlinedButton(
-            onPressed: enabled
-                ? () => _simulatePush(context, ref, l10n)
-                : null,
-            child: Text(l10n.simulatePushAction),
-          ),
-        ],
-      ),
+    return OutlinedButton.icon(
+      onPressed: enabled ? () => _simulatePush(context, ref, l10n) : null,
+      icon: const Icon(Icons.notifications_active_outlined),
+      label: Text(l10n.simulatePushAction),
     );
   }
 
@@ -274,7 +233,7 @@ class _PushScaffoldSection extends ConsumerWidget {
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('${target.title}: ${target.body}'),
+        content: Text('${target.title.of(context)}: ${target.body.of(context)}'),
         action: SnackBarAction(
           label: l10n.openNotificationAction,
           onPressed: () => openNotificationDeepLink(context, target!),
@@ -284,15 +243,19 @@ class _PushScaffoldSection extends ConsumerWidget {
   }
 }
 
-class _MockBetaSettingsCard extends ConsumerStatefulWidget {
-  const _MockBetaSettingsCard();
+class _DemoModeCard extends ConsumerStatefulWidget {
+  const _DemoModeCard({required this.showPushDemo});
+
+  /// Key for QA: the only place in the app where demo tools live.
+  static const sectionKey = Key('demo-mode-section');
+
+  final bool showPushDemo;
 
   @override
-  ConsumerState<_MockBetaSettingsCard> createState() =>
-      _MockBetaSettingsCardState();
+  ConsumerState<_DemoModeCard> createState() => _DemoModeCardState();
 }
 
-class _MockBetaSettingsCardState extends ConsumerState<_MockBetaSettingsCard> {
+class _DemoModeCardState extends ConsumerState<_DemoModeCard> {
   bool _simulateLoadError = false;
   String? _importMessage;
   bool _importSuccess = false;
@@ -376,15 +339,32 @@ class _MockBetaSettingsCardState extends ConsumerState<_MockBetaSettingsCard> {
       return;
     }
 
+    final String jsonText;
+    try {
+      jsonText = utf8.decode(bytes);
+    } on FormatException {
+      setState(() {
+        _importSuccess = false;
+        _importMessage = l10n.importMockSnapshotFailed;
+      });
+      return;
+    }
+
     final importResult = await MockSnapshotImporter.importResidentSnapshot(
       store: ref.read(mockLocalStoreProvider),
-      jsonText: String.fromCharCodes(bytes),
+      jsonText: jsonText,
     );
 
     if (!importResult.ok) {
       setState(() {
         _importSuccess = false;
-        _importMessage = l10n.importMockSnapshotFailed;
+        _importMessage =
+            importResult.error == MockSnapshotImportError.versionMismatch
+                ? l10n.snapshotVersionMismatch(
+                    importResult.snapshotVersion ?? '?',
+                    importResult.currentVersion ?? '?',
+                  )
+                : l10n.importMockSnapshotFailed;
       });
       return;
     }
@@ -404,10 +384,15 @@ class _MockBetaSettingsCardState extends ConsumerState<_MockBetaSettingsCard> {
     final l10n = AppLocalizations.of(context);
 
     return AppSectionCard(
-      title: l10n.mockBetaSettings,
+      key: _DemoModeCard.sectionKey,
+      title: l10n.demoModeTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Text(l10n.demoModeIntro),
+          const SizedBox(height: AppSpacing.sm),
+          Text(l10n.mockOtpHint(SecureStorageAuthRepository.mockOtpCode)),
+          const SizedBox(height: AppSpacing.sm),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.simulateLoadError),
@@ -431,6 +416,10 @@ class _MockBetaSettingsCardState extends ConsumerState<_MockBetaSettingsCard> {
             icon: const Icon(Icons.download_outlined),
             label: Text(l10n.exportMockSnapshot),
           ),
+          if (widget.showPushDemo) ...[
+            const SizedBox(height: AppSpacing.sm),
+            const _SimulatePushButton(),
+          ],
           if (_importMessage != null) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(

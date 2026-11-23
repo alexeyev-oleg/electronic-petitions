@@ -1,7 +1,7 @@
 const ADMIN_SECTIONS = [
   { id: 'staff', label: 'Сотрудники' },
   { id: 'settings', label: 'Настройки' },
-  { id: 'audit', label: 'Audit log' },
+  { id: 'audit', label: 'Журнал действий' },
 ];
 
 const AUDIT_ENTITY_FILTERS = [
@@ -19,19 +19,19 @@ const AUDIT_ACTION_LABELS = {
   official_response: 'Официальный ответ',
   assign_department: 'Назначен отдел',
   resolve: 'Решено',
-  return_to_triage: 'Возврат на триаж',
-  dispatch_task: 'Полевая задача',
-  resolve_geo: 'Гео уточнено',
-  mark_invalid: 'Недействительно',
-  merge_case: 'Объединение дел',
+  return_to_triage: 'Возврат на проверку',
+  dispatch_task: 'Назначен выезд',
+  resolve_geo: 'Адрес уточнён',
+  mark_invalid: 'Нарушение не подтвердилось',
+  merge_case: 'Объединено с другим сообщением',
   validated_warning: 'Итог: предупреждение',
   validated_fine: 'Итог: штраф',
   validated_no_action: 'Итог: без мер',
-  reopen_to_triage: 'Повторный триаж',
+  reopen_to_triage: 'Повторная проверка',
   settings_update: 'Обновление настроек',
-  reset_mock_data: 'Сброс mock-данных',
-    import_snapshot: 'Импорт mock-снимка',
-    clear_audit_log: 'Очистка audit log',
+  reset_mock_data: 'Сброс демо-данных',
+    import_snapshot: 'Загрузка демо-данных из файла',
+    clear_audit_log: 'Очистка журнала действий',
 };
 
 const ENTITY_TYPE_LABELS = {
@@ -90,9 +90,9 @@ function renderAdminSectionNav(container, activeSection, onChange) {
 function renderStaffTable(container) {
   const users = GesherMockStore.getStaffUsers();
   container.innerHTML = `
-    <h2 style="margin-top:0;">Сотрудники портала (mock)</h2>
+    <h2 style="margin-top:0;">Сотрудники портала</h2>
     <p style="color:var(--color-text-muted);margin:0 0 var(--space-md);">
-      Управление учётными записями — в production через backend IAM. Здесь только просмотр seed-данных.
+      В демо-версии список сотрудников открыт только для просмотра.
     </p>
     <table class="table">
       <thead>
@@ -100,7 +100,7 @@ function renderStaffTable(container) {
           <th>Имя</th>
           <th>Email</th>
           <th>Роль</th>
-          <th>Badge</th>
+          <th>Табельный номер</th>
         </tr>
       </thead>
       <tbody>
@@ -136,34 +136,34 @@ function renderSettingsPanel(container, session) {
   const settings = GesherMockStore.getSettings();
 
   container.innerHTML = `
-    <h2 style="margin-top:0;">Настройки портала (mock)</h2>
+    <h2 style="margin-top:0;">Настройки портала</h2>
     <form id="settings-form" class="settings-form">
       ${settingsToggleRow(
         'setting-maintenance',
         'Режим обслуживания',
-        'Скрывает публичные действия для демо-обслуживания.',
+        'Временно скрывает действия жителей на время технических работ.',
         settings.maintenanceMode,
       )}
       ${settingsToggleRow(
         'setting-public-petitions',
         'Публичные инициативы',
-        'Разрешает отображение опубликованных инициатив на citizen site (W2).',
+        'Показывает опубликованные инициативы на сайте для жителей.',
         settings.publicPetitionsEnabled,
       )}
       ${settingsToggleRow(
         'setting-require-otp',
-        'OTP для действий сотрудников',
+        'Код подтверждения для действий сотрудников',
         'Требует код подтверждения для модерации, жалоб и нарушений.',
         settings.requireOtpForStaffActions,
       )}
       ${settingsToggleRow(
         'setting-otp-hint',
-        'Подсказка mock OTP',
+        'Подсказка демо-кода',
         'Показывает код 123456 в диалоге подтверждения.',
         settings.mockOtpHintVisible,
       )}
       <div class="field">
-        <label for="setting-locale">Локаль по умолчанию</label>
+        <label for="setting-locale">Язык по умолчанию</label>
         <select id="setting-locale" style="width:100%;max-width:240px;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);">
           <option value="ru" ${settings.defaultLocale === 'ru' ? 'selected' : ''}>Русский</option>
           <option value="he" ${settings.defaultLocale === 'he' ? 'selected' : ''}>עברית</option>
@@ -179,15 +179,16 @@ function renderSettingsPanel(container, session) {
 
     <hr style="border:none;border-top:1px solid var(--color-border);margin:var(--space-xl) 0;" />
 
-    <h2>Mock sync (W3.2)</h2>
+    <section id="demo-data" class="demo-data" aria-labelledby="demo-data-title">
+    <h2 id="demo-data-title">Демо-данные</h2>
     <p style="color:var(--color-text-muted);margin:0 0 var(--space-md);">
-      Экспорт / импорт снимка <code>gesher_mock_data</code> для демо между браузерами и мобильными приложениями.
-      Экспортированный JSON можно импортировать в Resident / Inspector (Профиль → Mock beta).
+      Чтобы перенести демо-данные в другой браузер или в приложение, сохраните их в файл и загрузите этот файл там.
+      В приложении жителя: Профиль → Демо-режим. В приложении инспектора: Помощь → Демо-режим.
     </p>
     <div class="action-bar">
-      <button class="btn btn--secondary" type="button" id="export-mock-btn">Экспорт JSON</button>
+      <button class="btn btn--secondary" type="button" id="export-mock-btn">Сохранить демо-данные в файл</button>
       <label class="btn btn--secondary" style="cursor:pointer;">
-        Импорт JSON
+        Загрузить демо-данные из файла
         <input id="import-mock-file" type="file" accept="application/json,.json" hidden />
       </label>
     </div>
@@ -195,16 +196,17 @@ function renderSettingsPanel(container, session) {
 
     <hr style="border:none;border-top:1px solid var(--color-border);margin:var(--space-xl) 0;" />
 
-    <h2>Опасная зона (mock)</h2>
+    <h2>Сброс демо-данных</h2>
     <p style="color:var(--color-text-muted);margin:0 0 var(--space-md);">
-      Сброс вернёт petitions, complaints, enforcement и audit log к seed v${GesherMockStore.readData().version || '1.4.0'}.
-      Сессия входа сохранится.
+      Сброс вернёт инициативы, жалобы, сообщения о нарушениях и журнал действий к исходным демо-данным.
+      Вы останетесь в системе.
     </p>
     <div class="action-bar">
-      <button class="btn btn--secondary" type="button" id="reset-mock-btn">Сбросить mock-данные</button>
-      <button class="btn btn--secondary" type="button" id="clear-audit-btn">Очистить audit log</button>
+      <button class="btn btn--secondary" type="button" id="reset-mock-btn">Сбросить демо-данные</button>
+      <button class="btn btn--secondary" type="button" id="clear-audit-btn">Очистить журнал действий</button>
     </div>
     <p id="danger-message" style="min-height:1.25rem;font-weight:600;"></p>
+    </section>
   `;
 
   container.querySelector('#settings-form').addEventListener('submit', (event) => {
@@ -242,7 +244,7 @@ function handleExportMock(root) {
   URL.revokeObjectURL(url);
 
   messageEl.style.color = 'var(--color-success)';
-  messageEl.textContent = 'Снимок mock-данных скачан.';
+  messageEl.textContent = 'Демо-данные сохранены в файл.';
 }
 
 async function handleImportMock(event, session, root) {
@@ -255,7 +257,7 @@ async function handleImportMock(event, session, root) {
     return;
   }
 
-  const confirmed = await confirmStaffOtp('Подтвердите импорт mock-снимка. Текущие данные будут заменены.');
+  const confirmed = await confirmStaffOtp('Подтвердите загрузку демо-данных из файла. Текущие данные будут заменены.');
   if (!confirmed) {
     input.value = '';
     return;
@@ -268,8 +270,8 @@ async function handleImportMock(event, session, root) {
       messageEl.style.color = 'var(--color-danger)';
       messageEl.textContent =
         result.error === 'version_mismatch'
-          ? 'Версия снимка не совпадает с текущим seed.'
-          : 'Не удалось импортировать снимок.';
+          ? `Файл сохранён в версии ${result.snapshotVersion}, текущая версия — ${result.currentVersion}. Сохраните демо-данные заново.`
+          : 'Не удалось загрузить демо-данные из файла.';
       input.value = '';
       return;
     }
@@ -285,10 +287,10 @@ async function handleImportMock(event, session, root) {
     });
 
     messageEl.style.color = 'var(--color-success)';
-    messageEl.textContent = 'Mock-снимок импортирован.';
+    messageEl.textContent = 'Демо-данные загружены из файла.';
   } catch {
     messageEl.style.color = 'var(--color-danger)';
-    messageEl.textContent = 'Ошибка чтения файла.';
+    messageEl.textContent = 'Не удалось прочитать файл.';
   }
 
   input.value = '';
@@ -324,16 +326,14 @@ async function handleSaveSettings(session, root) {
 
   messageEl.style.color = 'var(--color-success)';
   messageEl.textContent =
-    'Настройки сохранены. Статусы в очередях обновятся при следующем открытии раздела (язык: ' +
-    patch.defaultLocale +
-    ').';
+    'Настройки сохранены. Названия статусов обновятся при следующем открытии раздела.';
 }
 
 async function handleResetMockData(session, root) {
   const messageEl = root.querySelector('#danger-message');
   messageEl.textContent = '';
 
-  const confirmed = await confirmStaffOtp('Подтвердите полный сброс mock-данных к seed.');
+  const confirmed = await confirmStaffOtp('Подтвердите сброс демо-данных к исходным.');
   if (!confirmed) {
     return;
   }
@@ -346,18 +346,18 @@ async function handleResetMockData(session, root) {
     entityType: 'system',
     entityId: 'mock-store',
     action: 'reset_mock_data',
-    note: 'Данные восстановлены из seed.json',
+    note: 'Демо-данные сброшены к исходным',
   });
 
   messageEl.style.color = 'var(--color-success)';
-  messageEl.textContent = 'Mock-данные сброшены. Обновите другие модули при необходимости.';
+  messageEl.textContent = 'Демо-данные сброшены. Обновите открытые разделы, чтобы увидеть изменения.';
 }
 
 async function handleClearAuditLog(session, root) {
   const messageEl = root.querySelector('#danger-message');
   messageEl.textContent = '';
 
-  const confirmed = await confirmStaffOtp('Подтвердите очистку audit log.');
+  const confirmed = await confirmStaffOtp('Подтвердите очистку журнала действий.');
   if (!confirmed) {
     return;
   }
@@ -374,7 +374,7 @@ async function handleClearAuditLog(session, root) {
   });
 
   messageEl.style.color = 'var(--color-success)';
-  messageEl.textContent = 'Audit log очищен (осталась запись об очистке).';
+  messageEl.textContent = 'Журнал действий очищен. В нём осталась только запись об очистке.';
 
   const auditHost = root.closest('[data-admin-root]')?.querySelector('[data-admin-audit-host]');
   if (auditHost && auditHost._refreshAudit) {
@@ -397,7 +397,7 @@ function renderAuditFilters(container, activeFilter, onChange) {
 
 function renderAuditTable(container, entries) {
   if (entries.length === 0) {
-    container.innerHTML = '<p>Записей audit log пока нет. Выполните действия в модулях W1.1–W1.3.</p>';
+    container.innerHTML = '<p>В журнале пока нет записей. Они появятся после действий с инициативами, жалобами и сообщениями о нарушениях.</p>';
     return;
   }
 
@@ -444,9 +444,9 @@ function renderAuditPanel(container) {
   tableHost.setAttribute('data-admin-audit-host', '');
 
   container.innerHTML = `
-    <h2 style="margin-top:0;">Audit log</h2>
+    <h2 style="margin-top:0;">Журнал действий</h2>
     <p style="color:var(--color-text-muted);margin:0 0 var(--space-md);">
-      Журнал чувствительных действий сотрудников. Новые записи появляются после модерации, жалоб и нарушений.
+      Здесь записаны важные действия сотрудников: проверка инициатив, работа с жалобами и сообщениями о нарушениях.
     </p>
   `;
   container.appendChild(filtersHost);
@@ -467,7 +467,7 @@ function renderAuditPanel(container) {
 
 function renderAdminModule(container, session) {
   if (!canAdmin(session.role)) {
-    container.innerHTML = '<p>Модуль администрирования доступен только роли admin.</p>';
+    container.innerHTML = '<p>Раздел администрирования доступен только администратору.</p>';
     return;
   }
 

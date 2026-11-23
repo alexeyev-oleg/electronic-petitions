@@ -136,9 +136,40 @@
   }
 }
 
+.store-btn.is-disabled {
+  cursor: default;
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+  background: var(--color-surface-muted);
+}
+
 .chip--success {
   background: rgba(47, 143, 91, 0.12);
   color: var(--color-success);
+}
+
+/* Final statuses; status colours are reworked in stage 3 (tokens). */
+/* Implemented = success, like resolved/validated in the portal and apps. */
+.chip--implemented {
+  background: rgba(47, 143, 91, 0.12);
+  color: var(--color-success);
+}
+
+.chip--rejected {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.initiative-card__response {
+  padding: var(--space-sm) var(--space-md);
+  border-inline-start: 2px solid var(--color-terracotta);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.initiative-card__response p {
+  margin: 4px 0 0;
 }
 
 .filter-row {
@@ -355,6 +386,26 @@
   line-height: 1.2;
 }
 
+/* Rejected decision: neutral graphite marker with a cross — not green, and
+   not colour-only (the cross and the label carry the meaning). */
+.stepper__item--rejected .stepper__dot {
+  width: 18px;
+  height: 18px;
+  margin-top: -2px;
+  display: grid;
+  place-items: center;
+  background: var(--color-graphite);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stepper__item--rejected .stepper__label {
+  color: var(--color-graphite);
+  font-weight: 700;
+}
+
 .stepper__item--current .stepper__label {
   color: var(--color-graphite);
   font-weight: 700;
@@ -438,6 +489,7 @@
   font-size: 0.875rem;
 }
 
+/* Demo info panel — used only on demo-sync.html (the demo page). */
 .mock-beta-banner {
   margin-top: var(--space-md);
   margin-bottom: 0;

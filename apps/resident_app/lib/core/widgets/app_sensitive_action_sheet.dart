@@ -6,6 +6,7 @@ import '../../app/theme/app_spacing.dart';
 import '../../features/auth/application/auth_controller.dart';
 import '../../features/auth/application/auth_validators.dart';
 import '../../shared/repositories/secure_storage_auth_repository.dart';
+import '../../app/environment/app_environment.dart';
 
 class AppSensitiveActionSheet {
   static Future<bool> show(
@@ -15,6 +16,8 @@ class AppSensitiveActionSheet {
     required String message,
   }) async {
     final l10n = AppLocalizations.of(context);
+    final showDemoHint =
+        ProviderScope.containerOf(context).read(demoHintsVisibleProvider);
     final otpController = TextEditingController();
     final formKey = GlobalKey<FormState>();
     var isSubmitting = false;
@@ -44,13 +47,15 @@ class AppSensitiveActionSheet {
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(message),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
-                      l10n.mockOtpHint(
-                        SecureStorageAuthRepository.mockOtpCode,
+                    if (showDemoHint) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        l10n.mockOtpHint(
+                          SecureStorageAuthRepository.mockOtpCode,
+                        ),
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
+                    ],
                     const SizedBox(height: AppSpacing.md),
                     TextFormField(
                       controller: otpController,

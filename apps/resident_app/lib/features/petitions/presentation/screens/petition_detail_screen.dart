@@ -14,6 +14,7 @@ import '../../../../core/widgets/petition_share_sheet.dart';
 import '../../../auth/application/auth_controller.dart';
 import '../../application/petitions_controller.dart';
 import '../../../../core/utils/bidi.dart';
+import '../../../../core/utils/date_format.dart';
 
 class PetitionDetailScreen extends ConsumerWidget {
   const PetitionDetailScreen({
@@ -51,7 +52,7 @@ class PetitionDetailScreen extends ConsumerWidget {
             onPressed: () => PetitionShareSheet.show(
               context,
               petitionId: petition.id,
-              title: petition.title,
+              title: petition.title.of(context),
             ),
             icon: const Icon(Icons.share_outlined),
           ),
@@ -60,7 +61,7 @@ class PetitionDetailScreen extends ConsumerWidget {
             onPressed: () => PetitionQrSheet.show(
               context,
               petitionId: petition.id,
-              title: petition.title,
+              title: petition.title.of(context),
             ),
             icon: const Icon(Icons.qr_code_2_outlined),
           ),
@@ -70,11 +71,23 @@ class PetitionDetailScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(AppSpacing.md),
         children: [
           Text(
-            petition.title,
+            petition.title.of(context),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: AppSpacing.sm),
           AppStatusChip(status: petition.status),
+          if (petition.submittedAt != null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              l10n.submittedOn(
+                formatShortDate(
+                  petition.submittedAt!,
+                  Localizations.localeOf(context).languageCode,
+                ),
+              ),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ],
           if (petition.signedByCurrentUser) ...[
             const SizedBox(height: AppSpacing.sm),
             Chip(
@@ -83,7 +96,7 @@ class PetitionDetailScreen extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: AppSpacing.md),
-          Text(petition.summary),
+          Text(petition.summary.of(context)),
           if (petition.attachments.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
             AppPetitionAttachmentGallery(attachments: petition.attachments),
@@ -124,7 +137,7 @@ class PetitionDetailScreen extends ConsumerWidget {
                   onPressed: () => PetitionShareSheet.show(
                     context,
                     petitionId: petition.id,
-                    title: petition.title,
+                    title: petition.title.of(context),
                   ),
                   icon: const Icon(Icons.share_outlined),
                   label: Text(l10n.sharePetitionAction),
@@ -136,7 +149,7 @@ class PetitionDetailScreen extends ConsumerWidget {
                   onPressed: () => PetitionQrSheet.show(
                     context,
                     petitionId: petition.id,
-                    title: petition.title,
+                    title: petition.title.of(context),
                   ),
                   icon: const Icon(Icons.qr_code_2_outlined),
                   label: Text(l10n.showPetitionQrAction),

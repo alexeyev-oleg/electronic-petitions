@@ -19,7 +19,7 @@ function upsertMeta(attr, name, content) {
     element.setAttribute(attr, name);
     document.head.appendChild(element);
   }
-  element.content = content;
+  element.content = typeof isolateBrandText === 'function' ? isolateBrandText(content) : content;
 }
 
 function setPageMeta({

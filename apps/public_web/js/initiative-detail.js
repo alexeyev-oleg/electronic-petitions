@@ -15,49 +15,58 @@ function renderInitiativeDetail(petition) {
 
   host.innerHTML = `
     <div class="initiative-detail__meta">
-      <span class="chip chip--success">${t('statusPublished')}</span>
+      ${statusChip(petition.status)}
       <span class="chip">${categoryLabel(petition.category)}</span>
-      <span class="initiative-detail__date">${petition.submittedAtLabel}</span>
+      <span class="initiative-detail__date">${formatDate(petition.submittedAt)}</span>
     </div>
 
-    <h1 class="initiative-detail__title">${petition.title}</h1>
+    <h1 class="initiative-detail__title">${loc(petition.title)}</h1>
     ${petition.coverImage ? `<img class="initiative-card__cover" src="${mediaPath(petition.coverImage)}" alt="" />` : ''}
-    <p class="initiative-detail__summary">${petition.summary}</p>
+    <p class="initiative-detail__summary">${loc(petition.summary)}</p>
 
-    ${renderAppOnlyRegistrationBanner()}
+    ${petition.status === 'published' ? renderAppOnlyRegistrationBanner() : ''}
 
     <section class="detail-panel">
       <h2>${t('trackingTitle')}</h2>
       ${renderTrackingStepper(petition)}
     </section>
 
+    ${
+      petition.status === 'rejected'
+        ? ''
+        : `
     <section class="detail-panel">
       <h2>${t('stepSignatures')}</h2>
-      <p>${ltrNumber(`<strong>${petition.signatureCount}</strong> / ${petition.signatureGoal}`)} ${t('signaturesLabel')} (${ltrNumber(`${percent}%`)})</p>
+      <p>${signaturesText(petition)} (${ltrNumber(`${percent}%`)})</p>
       <div class="progress-track progress-track--lg"><div class="progress-fill" style="width:${percent}%"></div></div>
-    </section>
+    </section>`
+    }
 
     ${
-      petition.officialResponse
+      publicResponseText(petition)
         ? `
     <section class="detail-panel detail-panel--highlight">
       <h2>${t('officialResponseTitle')}</h2>
-      <p>${petition.officialResponse}</p>
+      <p>${publicResponseText(petition)}</p>
     </section>`
         : ''
     }
 
-    ${renderShareActions(pageUrl, petition.title)}
+    ${petition.status === 'rejected' ? '' : renderShareActions(pageUrl, loc(petition.title))}
 
+${
+      petition.status === 'published'
+        ? `
     <section class="detail-panel detail-panel--cta">
       <h2>${t('signInApp')}</h2>
       <p>${t('signInAppHint')}</p>
       <div class="store-buttons">
         <a class="btn btn--primary" href="${pagePath('/download.html')}">${t('ctaDownload')}</a>
-        <a class="btn btn--secondary" href="${storeLink('android')}">${t('storeGooglePlay')}</a>
-        <a class="btn btn--secondary" href="${storeLink('ios')}">${t('storeAppStore')}</a>
+        ${renderComingSoonStoreButtons()}
       </div>
-    </section>
+    </section>`
+        : ''
+    }
   `;
 
   bindInitiativeShareControls(pageUrl);
@@ -88,26 +97,26 @@ async function refreshInitiativeDetailPage() {
     }
 
     const petition = findInitiativeById(seed.petitions, id);
-    if (!petition || petition.status !== 'published') {
+    if (!isPublicInitiative(petition)) {
       host.innerHTML = `<p>${t('initiativeNotFound')}</p>`;
       document.title = `G.E.S.H.E.R. — ${t('initiativeNotFound')}`;
       return;
     }
 
-    document.title = `G.E.S.H.E.R. — ${petition.title}`;
+    document.title = `G.E.S.H.E.R. — ${loc(petition.title)}`;
     const imageUrl = petition.coverImage
       ? `${window.location.origin}${mediaPath(petition.coverImage)}`
       : defaultOgImageUrl();
     setPageMeta({
-      title: `G.E.S.H.E.R. — ${petition.title}`,
-      description: petition.summary,
+      title: `G.E.S.H.E.R. — ${loc(petition.title)}`,
+      description: loc(petition.summary),
       imageUrl,
       type: 'article',
       canonicalPath: `/initiative.html?id=${encodeURIComponent(petition.id)}`,
     });
     renderInitiativeDetail(petition);
   } catch {
-    host.innerHTML = '<p>Не удалось загрузить mock-данные.</p>';
+    host.innerHTML = `<p>${t('dataLoadError')}</p>`;
   }
 }
 

@@ -6,7 +6,7 @@ function confirmStaffOtp(message) {
       <form class="modal-card" id="otp-form">
         <h3>Подтверждение действия</h3>
         <p style="margin:0 0 var(--space-sm);color:var(--color-text-muted);">${message}</p>
-        <p style="margin:0 0 var(--space-md);font-size:0.85rem;">Mock OTP: <strong>${window.GESHER_CONFIG.mockOtp}</strong></p>
+        <p style="margin:0 0 var(--space-md);font-size:0.85rem;">Демо-код: <strong>${window.GESHER_CONFIG.mockOtp}</strong></p>
         <div class="field">
           <label for="otp-input">Код подтверждения</label>
           <input id="otp-input" inputmode="numeric" maxlength="6" required />

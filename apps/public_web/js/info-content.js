@@ -2,14 +2,14 @@ const HOW_IT_WORKS_CONTENT = {
   ru: {
     title: 'Как это работает',
     intro:
-      'G.E.S.H.E.R. объединяет три гражданских потока: инициативы, жалобы и сообщения о нарушениях. Публичный сайт показывает открытые инициативы; действия выполняются в мобильном приложении (mock beta).',
+      'G.E.S.H.E.R. объединяет три гражданских направления: инициативы, жалобы и сообщения о нарушениях. На сайте можно смотреть опубликованные инициативы, а действовать — в мобильном приложении.',
     flows: [
       {
         title: 'Инициативы',
         steps: [
           'Житель создаёт инициативу в приложении.',
-          'Модератор проверяет и публикует её.',
-          'Другие жители подписывают после верификации.',
+          'Сотрудник мэрии проверяет и публикует её.',
+          'Другие жители подписывают её после проверки личности.',
           'Мэрия публикует официальный ответ.',
         ],
       },
@@ -26,9 +26,9 @@ const HOW_IT_WORKS_CONTENT = {
         title: 'Нарушения',
         steps: [
           'Житель сообщает о возможном нарушении.',
-          'Инспектор проводит триаж и выезд.',
-          'Супервайзер контролирует итог.',
-          'Результат фиксируется в системе.',
+          'Инспектор проверяет сообщение и при необходимости выезжает на место.',
+          'Руководитель инспекторов проверяет итог.',
+          'Житель видит результат в приложении.',
         ],
       },
     ],
@@ -36,14 +36,14 @@ const HOW_IT_WORKS_CONTENT = {
   en: {
     title: 'How it works',
     intro:
-      'G.E.S.H.E.R. combines three civic flows: initiatives, complaints, and violation reports. The public site shows open initiatives; actions happen in the mobile app (mock beta).',
+      'G.E.S.H.E.R. brings together three civic services: initiatives, complaints and violation reports. You can browse published initiatives on the website and take action in the mobile app.',
     flows: [
       {
         title: 'Initiatives',
         steps: [
           'A resident creates an initiative in the app.',
-          'A moderator reviews and publishes it.',
-          'Other residents sign after verification.',
+          'A city staff member reviews and publishes it.',
+          'Other residents sign it after an identity check.',
           'The municipality publishes an official response.',
         ],
       },
@@ -60,29 +60,31 @@ const HOW_IT_WORKS_CONTENT = {
         title: 'Violations',
         steps: [
           'A resident reports a possible violation.',
-          'An inspector triages and dispatches field work.',
-          'A supervisor oversees the outcome.',
-          'The result is recorded in the system.',
+          'An inspector reviews the report and visits the site if needed.',
+          'A senior inspector checks the result.',
+          'The resident sees the result in the app.',
         ],
       },
     ],
   },
   he: {
     title: 'איך זה עובד',
-    intro: 'G.E.S.H.E.R. מאחד שלושה תהליכים אזרחיים: יוזמות, תלונות ודיווחי הפרות.',
+    intro:
+      'G.E.S.H.E.R. מאחדת שלושה שירותים אזרחיים: יוזמות, תלונות ודיווחים על הפרות. באתר אפשר לצפות ביוזמות שפורסמו, ולפעול — באפליקציה לנייד.',
     flows: [
-      { title: 'יוזמות', steps: ['יצירה באפליקציה', 'מודרציה ופרסום', 'חתימות תושבים', 'תגובת עירייה'] },
-      { title: 'תלונות', steps: ['שליחת תלונה עם מדיה', 'שיוך למחלקה', 'טיפול בשטח', 'עדכון סטטוס'] },
-      { title: 'הפרות', steps: ['דיווח על הפרה', 'טריאז\' אינספקטור', 'פיקוח סופרווייזר', 'תיעוד תוצאה'] },
+      { title: 'יוזמות', steps: ['יצירת יוזמה באפליקציה', 'בדיקה ופרסום על ידי העירייה', 'חתימות תושבים לאחר אימות זהות', 'תגובת העירייה'] },
+      { title: 'תלונות', steps: ['שליחת תלונה עם תמונה ומיקום', 'שיוך למחלקה', 'טיפול בשטח', 'עדכון סטטוס'] },
+      { title: 'הפרות', steps: ['דיווח על הפרה', 'בדיקת הדיווח וביקור פקח בשטח', 'בדיקת התוצאה על ידי אחראי הפקחים', 'הצגת התוצאה לתושב'] },
     ],
   },
   ar: {
     title: 'كيف يعمل',
-    intro: 'تجمع G.E.S.H.E.R. بين المبادرات والشكاوى وبلاغات المخالفات.',
+    intro:
+      'تجمع G.E.S.H.E.R. ثلاث خدمات مدنية: المبادرات والشكاوى وبلاغات المخالفات. يمكنك تصفح المبادرات المنشورة على الموقع، والقيام بالإجراءات في تطبيق الهاتف.',
     flows: [
-      { title: 'المبادرات', steps: ['إنشاء في التطبيق', 'مراجعة ونشر', 'توقيعات السكان', 'رد البلدية'] },
-      { title: 'الشكاوى', steps: ['إرسال مع صورة وموقع', 'تعيين قسم', 'معالجة ميدانية', 'تحديث الحالة'] },
-      { title: 'المخالفات', steps: ['بلاغ مخالفة', 'فرز المفتش', 'إشراف المشرف', 'تسجيل النتيجة'] },
+      { title: 'المبادرات', steps: ['إنشاء المبادرة في التطبيق', 'مراجعة ونشر من البلدية', 'توقيعات السكان بعد التحقق من الهوية', 'رد البلدية'] },
+      { title: 'الشكاوى', steps: ['إرسال شكوى مع صورة وموقع', 'تحديد القسم المسؤول', 'المعالجة الميدانية', 'تحديث الحالة'] },
+      { title: 'المخالفات', steps: ['الإبلاغ عن مخالفة', 'مراجعة البلاغ وزيارة المفتش للموقع', 'تدقيق النتيجة من مسؤول المفتشين', 'عرض النتيجة على الساكن'] },
     ],
   },
 };

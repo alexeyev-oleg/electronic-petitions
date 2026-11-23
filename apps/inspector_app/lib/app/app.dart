@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/widgets/demo_ribbon.dart';
 import 'environment/app_environment.dart';
 import 'localization/app_localizations.dart';
 import 'localization/locale_controller.dart';
@@ -32,15 +33,11 @@ class InspectorApp extends ConsumerWidget {
       ],
       builder: (context, child) {
         final content = child ?? const SizedBox.shrink();
-        if (!environment.isBetaLike) {
+        if (!environment.showsDemoRibbon) {
           return content;
         }
 
-        return Banner(
-          message: environment.displayName,
-          location: BannerLocation.topEnd,
-          child: content,
-        );
+        return DemoRibbon(child: content);
       },
     );
   }

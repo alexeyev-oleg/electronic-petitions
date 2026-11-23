@@ -51,8 +51,8 @@ class PetitionsController extends ChangeNotifier {
       for (final petition in _petitions)
         if (_matchesFilter(petition) &&
             (query.isEmpty ||
-                petition.title.toLowerCase().contains(query) ||
-                petition.summary.toLowerCase().contains(query)))
+                petition.title.contains(query) ||
+                petition.summary.contains(query)))
           petition,
     ];
   }

@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_status_chip.dart';
 import '../../application/inspector_triage_action.dart';
 import '../../application/triage_controller.dart';
 import '../../../../core/utils/bidi.dart';
+import '../../../../core/utils/date_format.dart';
 
 class TriageReportDetailScreen extends ConsumerStatefulWidget {
   const TriageReportDetailScreen({
@@ -49,22 +50,22 @@ class _TriageReportDetailScreenState
         padding: const EdgeInsets.all(AppSpacing.md),
         children: [
           Text(
-            report.title,
+            report.title.of(context),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: AppSpacing.sm),
           AppStatusChip(status: report.status),
           const SizedBox(height: AppSpacing.md),
-          Text(report.description),
+          Text(report.description.of(context)),
           const SizedBox(height: AppSpacing.md),
-          Text('${l10n.locationLabel}: ${report.locationLabel}'),
+          Text('${l10n.locationLabel}: ${report.locationLabel.of(context)}'),
           const SizedBox(height: AppSpacing.sm),
-          Text('${l10n.trustLevelLabel}: ${report.trustLabel}'),
+          Text('${l10n.trustLevelLabel}: ${l10n.trustValue(report.trustLabel)}'),
           const SizedBox(height: AppSpacing.sm),
-          Text('${l10n.submittedAtLabel}: ${report.submittedAtLabel}'),
+          Text('${l10n.submittedAtLabel}: ${formatShortDate(report.submittedAt, Localizations.localeOf(context).languageCode)}'),
           if (report.actionNote != null && report.actionNote!.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm),
-            Text('${l10n.actionNoteLabel}: ${report.actionNote}'),
+            Text('${l10n.actionNoteLabel}: ${report.actionNote!.of(context)}'),
           ],
           if (report.latitude != null && report.longitude != null) ...[
             const SizedBox(height: AppSpacing.sm),

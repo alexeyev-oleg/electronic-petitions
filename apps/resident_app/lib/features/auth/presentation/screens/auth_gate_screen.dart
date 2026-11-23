@@ -3,14 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_brand_header.dart';
-import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_section_card.dart';
 import '../../../home/presentation/screens/home_screen.dart';
 import '../../application/auth_controller.dart';
 import '../../application/auth_validators.dart';
+import '../../../../app/environment/app_environment.dart';
 
 class AuthGateScreen extends ConsumerStatefulWidget {
   const AuthGateScreen({super.key});
@@ -66,8 +65,6 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                   AppBrandHeader(
                     subtitle: l10n.brandTagline,
                   ),
-                  const SizedBox(height: AppSpacing.sm),
-                  AppInfoBanner(message: l10n.secureUpgradeNotice),
                   const SizedBox(height: AppSpacing.lg),
                   AppSectionCard(
                     child: Form(
@@ -75,19 +72,13 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: Chip(
-                              label: Text(l10n.betaBanner),
-                              backgroundColor: AppColors.statusPending
-                                  .withValues(alpha: 0.14),
-                              side: BorderSide.none,
-                              labelStyle: const TextStyle(
-                                color: AppColors.statusPending,
-                              ),
+                          if (ref.watch(demoHintsVisibleProvider)) ...[
+                            Text(
+                              l10n.loginDemoHint,
+                              style: Theme.of(context).textTheme.bodySmall,
                             ),
-                          ),
-                          const SizedBox(height: AppSpacing.md),
+                            const SizedBox(height: AppSpacing.md),
+                          ],
                           TextFormField(
                             controller: _emailController,
                             keyboardType: TextInputType.emailAddress,

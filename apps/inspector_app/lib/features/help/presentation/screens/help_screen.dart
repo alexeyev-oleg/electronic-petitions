@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/widgets/app_version_line.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
+import '../widgets/demo_mode_section.dart';
+import '../../../../app/environment/app_environment.dart';
 
-class HelpScreen extends StatelessWidget {
+class HelpScreen extends ConsumerWidget {
   const HelpScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
 
     final items = [
@@ -33,11 +37,10 @@ class HelpScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(
-            l10n.demoSyncHint,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: AppSpacing.md),
+          if (ref.watch(appEnvironmentProvider).usesMockApi) ...[
+            const DemoModeSection(),
+            const SizedBox(height: AppSpacing.md),
+          ],
           ...items.map((item) {
             return Card(
               margin: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -63,6 +66,8 @@ class HelpScreen extends StatelessWidget {
               ),
             );
           }),
+          const SizedBox(height: AppSpacing.md),
+          const AppVersionLine(),
         ],
       ),
     );

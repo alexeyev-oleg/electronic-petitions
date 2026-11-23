@@ -100,11 +100,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     labelText: l10n.passwordLabel,
                   ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  l10n.mockCredentialsHint,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
                 const SizedBox(height: AppSpacing.md),
                 FilledButton(
                   onPressed: auth.isLoading ? null : _submit,

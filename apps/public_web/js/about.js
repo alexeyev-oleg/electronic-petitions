@@ -54,7 +54,6 @@ function renderAboutPage() {
     <section class="detail-panel detail-panel--highlight">
       <h2>${t('aboutMockTitle')}</h2>
       <p>${t('aboutMockText')}</p>
-      <span class="chip">${t('mockBadge')}</span>
     </section>
   `;
 

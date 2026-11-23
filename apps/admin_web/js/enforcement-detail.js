@@ -11,8 +11,8 @@ function renderEnforcementDetail(container, report) {
   const geoBanner = report.geoMismatch
     ? `
       <div class="banner" style="margin-bottom:var(--space-md);border-color:var(--color-warning);">
-        <strong>Несовпадение геолокации</strong>
-        <p style="margin:8px 0 0;">Требуется ручная проверка адреса перед отправкой в поле.</p>
+        <strong>Место съёмки не совпадает с адресом</strong>
+        <p style="margin:8px 0 0;">Перед назначением выезда уточните адрес вручную.</p>
       </div>
     `
     : '';
@@ -24,22 +24,22 @@ function renderEnforcementDetail(container, report) {
         <span class="${statusChipClass(report.status)}">${formatStatus(report.status)}</span>
         <span class="chip" style="margin-left:8px;">${trustLabel(report.trustLabel)}</span>
       </div>
-      <span style="color:var(--color-text-muted);font-size:0.875rem;">${report.submittedAtLabel}</span>
+      <span style="color:var(--color-text-muted);font-size:0.875rem;">${formatDate(report.submittedAt)}</span>
     </div>
 
-    <p style="margin:var(--space-md) 0;">${report.description}</p>
+    <p style="margin:var(--space-md) 0;">${loc(report.description)}</p>
 
     <dl class="meta-grid">
-      <div><dt>ID</dt><dd>${report.id}</dd></div>
-      <div><dt>Локация</dt><dd>${report.locationLabel}</dd></div>
+      <div><dt>Номер</dt><dd>${report.id}</dd></div>
+      <div><dt>Адрес</dt><dd>${loc(report.locationLabel)}</dd></div>
       <div><dt>Координаты</dt><dd>${coords}</dd></div>
       ${report.mergedCaseId ? `<div><dt>Объединено с делом</dt><dd>${report.mergedCaseId}</dd></div>` : ''}
-      ${report.actionNote ? `<div><dt>Заметка по делу</dt><dd>${report.actionNote}</dd></div>` : ''}
-      ${report.oversightNote ? `<div><dt>Заметка супервайзера</dt><dd>${report.oversightNote}</dd></div>` : ''}
+      ${loc(report.actionNote) ? `<div><dt>Заметка по делу</dt><dd>${loc(report.actionNote)}</dd></div>` : ''}
+      ${loc(report.oversightNote) ? `<div><dt>Заметка супервайзера</dt><dd>${loc(report.oversightNote)}</dd></div>` : ''}
     </dl>
 
     <div class="banner banner--muted" style="margin-top:var(--space-md);">
-      Доказательства (фото/видео) доступны в Inspector App для того же ID отчёта.
+      Фото и видео по этому сообщению доступны в приложении инспектора.
     </div>
   `;
 }
@@ -60,7 +60,7 @@ function renderEnforcementActions(container, report, session) {
   if (!closed && ['triage', 'review_required'].includes(report.status)) {
     parts.push(`
       <div>
-        <h2 style="margin-top:0;">Триаж и отправка</h2>
+        <h2 style="margin-top:0;">Проверка и выезд</h2>
         ${
           report.status === 'review_required'
             ? `
@@ -69,7 +69,7 @@ function renderEnforcementActions(container, report, session) {
           <input id="manual-address" type="text" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);" placeholder="ул. Пример, 1" />
         </div>
         <div class="action-bar">
-          <button class="btn btn--secondary" type="button" data-action="resolve_geo">Уточнить гео и вернуть в триаж</button>
+          <button class="btn btn--secondary" type="button" data-action="resolve_geo">Уточнить адрес и вернуть на проверку</button>
         </div>
         <hr style="border:none;border-top:1px solid var(--color-border);margin:var(--space-lg) 0;" />
         `
@@ -80,11 +80,11 @@ function renderEnforcementActions(container, report, session) {
           <textarea id="dispatch-note" rows="2" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);"></textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn--primary" type="button" data-action="dispatch_task">Отправить полевую задачу</button>
-          <button class="btn btn--secondary" type="button" data-action="mark_invalid">Недействительный отчёт</button>
+          <button class="btn btn--primary" type="button" data-action="dispatch_task">Назначить выезд</button>
+          <button class="btn btn--secondary" type="button" data-action="mark_invalid">Нарушение не подтвердилось</button>
         </div>
         <div class="field" style="margin-top:var(--space-md);">
-          <label for="merge-case-id">ID существующего дела</label>
+          <label for="merge-case-id">Номер существующего дела</label>
           <input id="merge-case-id" type="text" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);" placeholder="CASE-2024-001" />
         </div>
         <div class="action-bar">
@@ -120,7 +120,7 @@ function renderEnforcementActions(container, report, session) {
           <textarea id="reopen-note" rows="2" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);"></textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn--secondary" type="button" data-action="reopen_to_triage">Вернуть на триаж</button>
+          <button class="btn btn--secondary" type="button" data-action="reopen_to_triage">Вернуть на проверку</button>
         </div>
       </div>
     `);
@@ -129,7 +129,7 @@ function renderEnforcementActions(container, report, session) {
   if (parts.length === 0) {
     container.innerHTML = `
       <div class="banner banner--muted">
-        Для текущего статуса отчёта действия недоступны.
+        Для текущего статуса сообщения действия недоступны.
       </div>
     `;
     return;
@@ -162,19 +162,19 @@ async function handleEnforcementAction(action, reportId, session) {
 
   if (action === 'merge_case' && !mergeCaseId.trim()) {
     messageEl.style.color = 'var(--color-danger)';
-    messageEl.textContent = 'Укажите ID существующего дела.';
+    messageEl.textContent = 'Укажите номер существующего дела.';
     return;
   }
 
   const actionLabels = {
-    dispatch_task: 'отправить полевую задачу',
-    resolve_geo: 'уточнить геолокацию и вернуть в триаж',
-    mark_invalid: 'отметить отчёт недействительным',
+    dispatch_task: 'назначить выезд',
+    resolve_geo: 'уточнить адрес и вернуть на проверку',
+    mark_invalid: 'отметить, что нарушение не подтвердилось',
     merge_case: 'объединить с существующим делом',
     validated_warning: 'зафиксировать итог: предупреждение',
     validated_fine: 'зафиксировать итог: штраф',
     validated_no_action: 'зафиксировать итог: без мер',
-    reopen_to_triage: 'вернуть отчёт на триаж',
+    reopen_to_triage: 'вернуть сообщение на проверку',
   };
 
   const confirmed = await confirmStaffOtp(`Подтвердите действие: ${actionLabels[action]}.`);
@@ -203,9 +203,9 @@ async function handleEnforcementAction(action, reportId, session) {
   }
 
   messageEl.style.color = 'var(--color-success)';
-  messageEl.textContent = 'Действие записано в mock-режиме.';
+  messageEl.textContent = 'Действие сохранено.';
 
-  document.getElementById('enforcement-title').textContent = result.report.title;
+  document.getElementById('enforcement-title').textContent = loc(result.report.title);
   renderEnforcementDetail(document.getElementById('enforcement-detail'), result.report);
   renderEnforcementActions(document.getElementById('enforcement-actions'), result.report, session);
 }
@@ -224,15 +224,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const report = GesherMockStore.findEnforcementById(reportId);
   if (!report) {
-    document.getElementById('enforcement-detail').innerHTML = '<p>Отчёт не найден.</p>';
+    document.getElementById('enforcement-detail').innerHTML = '<p>Сообщение не найдено.</p>';
     return;
   }
 
   renderLogo(document.getElementById('sidebar-logo'), true);
   document.getElementById('user-name').textContent = session.displayName;
   document.getElementById('role-chip').textContent = roleLabel(session.role);
-  document.getElementById('enforcement-title').textContent = report.title;
-  document.getElementById('enforcement-subtitle').textContent = `ID ${report.id}`;
+  document.getElementById('enforcement-title').textContent = loc(report.title);
+  document.getElementById('enforcement-subtitle').textContent = `№ ${report.id}`;
 
   document.getElementById('back-dashboard').href = pagePath('/dashboard.html');
   document.getElementById('sign-out-btn').addEventListener('click', signOutStaff);

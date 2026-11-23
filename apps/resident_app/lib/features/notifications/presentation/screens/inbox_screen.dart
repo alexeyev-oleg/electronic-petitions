@@ -6,6 +6,7 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_list_state_view.dart';
 import '../../application/notifications_controller.dart';
 import '../notification_navigation.dart';
+import '../../../../core/utils/date_format.dart';
 
 class InboxScreen extends ConsumerWidget {
   const InboxScreen({super.key});
@@ -35,12 +36,17 @@ class InboxScreen extends ConsumerWidget {
 
             return Semantics(
               button: hasDeepLink,
-              label: item.title,
-              hint: hasDeepLink ? l10n.openNotificationAction : item.body,
+              label: item.title.of(context),
+              hint: hasDeepLink
+                  ? l10n.openNotificationAction
+                  : item.body.of(context),
               child: Card(
                 child: ListTile(
-                  title: Text(item.title),
-                  subtitle: Text('${item.body}\n${item.createdAtLabel}'),
+                  title: Text(item.title.of(context)),
+                  subtitle: Text(
+                    '${item.body.of(context)}\n'
+                    '${formatShortDate(item.createdAt, Localizations.localeOf(context).languageCode)}',
+                  ),
                   isThreeLine: true,
                   trailing: item.isRead
                       ? (hasDeepLink

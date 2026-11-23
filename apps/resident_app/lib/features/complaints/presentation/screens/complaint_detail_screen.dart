@@ -37,16 +37,16 @@ class ComplaintDetailScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(AppSpacing.md),
         children: [
           Text(
-            complaint.title,
+            complaint.title.of(context),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: AppSpacing.sm),
           AppStatusChip(status: complaint.status),
           const SizedBox(height: AppSpacing.md),
-          Text(complaint.description),
+          Text(complaint.description.of(context)),
           const SizedBox(height: AppSpacing.md),
           AppLocationMapPreview(
-            locationLabel: complaint.locationLabel,
+            locationLabel: complaint.locationLabel.of(context),
             latitude: complaint.latitude,
             longitude: complaint.longitude,
             geoMismatch: complaint.geoMismatch,

@@ -1,4 +1,5 @@
 import '../../../core/models/media_attachment.dart';
+import '../../../core/models/localized_text.dart';
 
 class TriageReport {
   const TriageReport({
@@ -9,7 +10,7 @@ class TriageReport {
     required this.locationLabel,
     required this.geoMismatch,
     required this.trustLabel,
-    required this.submittedAtLabel,
+    required this.submittedAt,
     this.latitude,
     this.longitude,
     this.mediaAttachments = const [],
@@ -18,18 +19,18 @@ class TriageReport {
   });
 
   final String id;
-  final String title;
-  final String description;
+  final LocalizedText title;
+  final LocalizedText description;
   final String status;
-  final String locationLabel;
+  final LocalizedText locationLabel;
   final bool geoMismatch;
   final String trustLabel;
-  final String submittedAtLabel;
+  final DateTime submittedAt;
   final double? latitude;
   final double? longitude;
   final List<MediaAttachment> mediaAttachments;
-  final String? actionNote;
-  final String? oversightNote;
+  final LocalizedText? actionNote;
+  final LocalizedText? oversightNote;
 
   bool get hasMedia => mediaAttachments.isNotEmpty;
 
@@ -73,31 +74,35 @@ class TriageReport {
       locationLabel: locationLabel,
       geoMismatch: geoMismatch,
       trustLabel: trustLabel,
-      submittedAtLabel: submittedAtLabel,
+      submittedAt: submittedAt,
       latitude: latitude,
       longitude: longitude,
       mediaAttachments: mediaAttachments,
-      actionNote: actionNote ?? this.actionNote,
-      oversightNote: oversightNote ?? this.oversightNote,
+      // Notes typed by the inspector are stored as user text (one language).
+      actionNote:
+          actionNote != null ? LocalizedText.user(actionNote) : this.actionNote,
+      oversightNote: oversightNote != null
+          ? LocalizedText.user(oversightNote)
+          : this.oversightNote,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'title': title,
-      'description': description,
+      'title': title.toJson(),
+      'description': description.toJson(),
       'status': status,
-      'locationLabel': locationLabel,
+      'locationLabel': locationLabel.toJson(),
       'geoMismatch': geoMismatch,
       'trustLabel': trustLabel,
-      'submittedAtLabel': submittedAtLabel,
+      'submittedAt': submittedAt.toUtc().toIso8601String(),
       'latitude': latitude,
       'longitude': longitude,
       'mediaAttachments':
           mediaAttachments.map((item) => item.toJson()).toList(),
-      'actionNote': actionNote,
-      'oversightNote': oversightNote,
+      'actionNote': actionNote?.toJson(),
+      'oversightNote': oversightNote?.toJson(),
     };
   }
 
@@ -105,20 +110,25 @@ class TriageReport {
     final media = json['mediaAttachments'] as List<dynamic>? ?? const [];
     return TriageReport(
       id: json['id'] as String,
-      title: json['title'] as String,
-      description: json['description'] as String,
+      title: LocalizedText.fromJson(json['title']),
+      description: LocalizedText.fromJson(json['description']),
       status: json['status'] as String,
-      locationLabel: json['locationLabel'] as String,
+      locationLabel: LocalizedText.fromJson(json['locationLabel']),
       geoMismatch: json['geoMismatch'] as bool? ?? false,
       trustLabel: json['trustLabel'] as String,
-      submittedAtLabel: json['submittedAtLabel'] as String? ?? '',
+      submittedAt: parseSeedDate(json['submittedAt']),
       latitude: (json['latitude'] as num?)?.toDouble(),
       longitude: (json['longitude'] as num?)?.toDouble(),
       mediaAttachments: media
           .map((item) => MediaAttachment.fromJson(item as Map<String, dynamic>))
           .toList(),
-      actionNote: json['actionNote'] as String?,
-      oversightNote: json['oversightNote'] as String?,
+      actionNote: LocalizedText.fromJsonOrNull(json['actionNote']),
+      oversightNote: LocalizedText.fromJsonOrNull(json['oversightNote']),
     );
   }
 }
+
+/// ISO 8601 from seed >= 1.7.0; legacy records (relative labels) get epoch 0.
+DateTime parseSeedDate(Object? value) =>
+    DateTime.tryParse(value as String? ?? '') ??
+    DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);

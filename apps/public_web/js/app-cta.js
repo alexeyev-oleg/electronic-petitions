@@ -2,10 +2,14 @@
  * Shared CTA helpers: app-only registration banner, store stubs, share + QR.
  */
 
-function storeLink(platform) {
-  const links = window.GESHER_PUBLIC_CONFIG.mockAppLinks || {};
-  const path = platform === 'ios' ? links.ios : links.android;
-  return pagePath(path || '/download.html');
+/**
+ * Store buttons are honest placeholders until the app is published: not
+ * links, not focusable, announced as unavailable (stage 2.6).
+ */
+function renderComingSoonStoreButtons() {
+  return `
+    <span class="btn btn--secondary store-btn is-disabled" role="link" aria-disabled="true">${t('storeComingSoonGooglePlay')}</span>
+    <span class="btn btn--secondary store-btn is-disabled" role="link" aria-disabled="true">${t('storeComingSoonAppStore')}</span>`;
 }
 
 function renderAppOnlyRegistrationBanner() {
@@ -14,10 +18,8 @@ function renderAppOnlyRegistrationBanner() {
       <strong>${t('appOnlyRegistrationTitle')}</strong>
       <p>${t('appOnlyRegistrationText')}</p>
       <div class="store-buttons">
-        <a class="btn btn--primary store-btn" href="${storeLink('android')}">${t('storeGooglePlay')}</a>
-        <a class="btn btn--secondary store-btn" href="${storeLink('ios')}">${t('storeAppStore')}</a>
+        <a class="btn btn--primary store-btn" href="${pagePath('/download.html')}">${t('ctaDownload')}</a>
       </div>
-      <p class="info-note">${t('storeLinksStubNotice')}</p>
     </aside>`;
 }
 
@@ -27,8 +29,7 @@ function renderStoreButtonsPanel() {
       <h2>${t('storeLinksTitle')}</h2>
       <p>${t('storeLinksIntro')}</p>
       <div class="store-buttons">
-        <a class="btn btn--primary store-btn" href="${storeLink('android')}">${t('storeGooglePlay')}</a>
-        <a class="btn btn--secondary store-btn" href="${storeLink('ios')}">${t('storeAppStore')}</a>
+        ${renderComingSoonStoreButtons()}
       </div>
       <p class="info-note">${t('storeLinksStubNotice')}</p>
     </section>`;

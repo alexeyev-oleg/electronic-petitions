@@ -38,16 +38,16 @@ class EnforcementReportDetailScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(AppSpacing.md),
         children: [
           Text(
-            report.title,
+            report.title.of(context),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: AppSpacing.sm),
           AppStatusChip(status: report.status),
           const SizedBox(height: AppSpacing.md),
-          Text(report.description),
+          Text(report.description.of(context)),
           const SizedBox(height: AppSpacing.md),
           AppLocationMapPreview(
-            locationLabel: report.locationLabel,
+            locationLabel: report.locationLabel.of(context),
             latitude: report.latitude,
             longitude: report.longitude,
             geoMismatch: report.geoMismatch,

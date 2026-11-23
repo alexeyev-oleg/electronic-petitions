@@ -42,8 +42,8 @@ class EnforcementReportsListScreen extends ConsumerWidget {
           itemBuilder: (context, index) {
             final report = controller.reports[index];
             return AppListItemCard(
-              title: report.title,
-              subtitle: report.locationLabel,
+              title: report.title.of(context),
+              subtitle: report.locationLabel.of(context),
               status: report.status,
               onTap: () => context.push('/enforcement/${report.id}'),
             );

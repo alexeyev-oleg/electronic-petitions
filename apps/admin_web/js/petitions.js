@@ -1,8 +1,9 @@
 const PETITION_FILTERS = [
   { id: 'all', label: 'Все' },
   { id: 'draft', label: 'Черновики' },
-  { id: 'moderation_review', label: 'На модерации' },
+  { id: 'moderation_review', label: 'На проверке' },
   { id: 'published', label: 'Опубликованные' },
+  { id: 'implemented', label: 'Реализованные' },
   { id: 'rejected', label: 'Отклонённые' },
 ];
 
@@ -59,7 +60,7 @@ function renderPetitionsTable(container, petitions, options = {}) {
     <table class="table" data-keyboard-table="petitions">
       <thead>
         <tr>
-          <th>ID</th>
+          <th>№</th>
           <th>Инициатива</th>
           <th>Категория</th>
           <th>Статус</th>
@@ -82,8 +83,8 @@ function renderPetitionsTable(container, petitions, options = {}) {
           <tr ${attrs}>
             <td>${item.id}</td>
             <td>
-              <strong>${item.title}</strong><br>
-              <span style="color:var(--color-text-muted);font-size:0.875rem;">${item.summary}</span>
+              <strong>${loc(item.title)}</strong><br>
+              <span style="color:var(--color-text-muted);font-size:0.875rem;">${loc(item.summary)}</span>
             </td>
             <td>${categoryLabel(item.category)}</td>
             <td><span class="${statusChipClass(item.status)}">${formatStatus(item.status)}</span></td>
@@ -126,7 +127,7 @@ function applyPetitionAction({ petitionId, session, action, note }) {
       if (!canModerate(session.role)) {
         return { ok: false, error: 'forbidden' };
       }
-      patch = { status: 'rejected', moderationNote: note || 'Отклонено модератором.' };
+      patch = { status: 'rejected', rejectionReason: note || 'Отклонено модератором.' };
       break;
     case 'request_changes':
       if (!canModerate(session.role)) {

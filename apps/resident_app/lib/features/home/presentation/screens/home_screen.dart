@@ -7,7 +7,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_feature_tile.dart';
 import '../../../../core/widgets/app_info_banner.dart';
-import '../../../../shared/models/session_tier.dart';
+import '../../../../shared/models/app_user.dart';
 import '../../../auth/application/auth_controller.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -39,39 +39,13 @@ class HomeScreen extends ConsumerWidget {
               user.email,
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              '${l10n.sessionTierLabel}: ${user.sessionTier == SessionTier.secure ? l10n.sessionTierSecure : l10n.sessionTierBeta}',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
             const SizedBox(height: AppSpacing.sm),
           ],
-          AppInfoBanner(message: l10n.mockModeNotice),
-          if (user != null && !user.emailVerified) ...[
+          // At most one verification banner, in plain words, for the next
+          // step only: e-mail → phone → identity (stage 2.1).
+          if (_verificationBanner(user, l10n) case final banner?) ...[
             const SizedBox(height: AppSpacing.sm),
-            AppInfoBanner(
-              message: l10n.emailVerificationPending,
-              icon: Icons.mark_email_unread_outlined,
-            ),
-          ],
-          if (user != null && user.needsPhoneVerification) ...[
-            const SizedBox(height: AppSpacing.sm),
-            AppInfoBanner(
-              message: l10n.phoneVerificationBanner,
-              icon: Icons.phone_android_outlined,
-            ),
-          ],
-          if (user != null && user.needsKycVerification) ...[
-            const SizedBox(height: AppSpacing.sm),
-            AppInfoBanner(
-              message: l10n.kycRequiredBanner,
-              icon: Icons.verified_user_outlined,
-            ),
-          ],
-          if (user != null &&
-              (user.needsPhoneVerification || user.needsKycVerification)) ...[
-            const SizedBox(height: AppSpacing.sm),
-            AppInfoBanner(message: l10n.secureUpgradeNotice),
+            banner,
           ],
           const SizedBox(height: AppSpacing.lg),
           AppFeatureTile(
@@ -112,4 +86,29 @@ class HomeScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+Widget? _verificationBanner(AppUser? user, AppLocalizations l10n) {
+  if (user == null) {
+    return null;
+  }
+  if (!user.emailVerified) {
+    return AppInfoBanner(
+      message: l10n.emailVerificationPending,
+      icon: Icons.mark_email_unread_outlined,
+    );
+  }
+  if (user.needsPhoneVerification) {
+    return AppInfoBanner(
+      message: l10n.phoneVerificationBanner,
+      icon: Icons.phone_android_outlined,
+    );
+  }
+  if (user.needsKycVerification) {
+    return AppInfoBanner(
+      message: l10n.kycRequiredBanner,
+      icon: Icons.verified_user_outlined,
+    );
+  }
+  return null;
 }

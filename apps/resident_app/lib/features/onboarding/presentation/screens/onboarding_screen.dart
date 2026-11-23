@@ -10,6 +10,7 @@ import '../../../../core/constants/app_links.dart';
 import '../../../../core/widgets/app_section_card.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
 import '../../../profile/application/preferences_controller.dart';
+import '../../../../core/utils/language_names.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -259,18 +260,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     );
   }
 
-  String _labelForLocale(String languageCode) {
-    switch (languageCode) {
-      case 'he':
-        return 'Hebrew';
-      case 'ru':
-        return 'Russian';
-      case 'ar':
-        return 'Arabic';
-      default:
-        return 'English';
-    }
-  }
+  String _labelForLocale(String languageCode) =>
+      nativeLanguageNames[languageCode] ?? languageCode;
 }
 
 class _OnboardingSlideData {

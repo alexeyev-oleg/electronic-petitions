@@ -114,7 +114,7 @@ class _PhotoTile extends StatelessWidget {
           const Icon(Icons.image_outlined, size: 32),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            attachment.displayName,
+            attachment.displayName.of(context),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
@@ -137,7 +137,7 @@ class _DocumentTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: ListTile(
         leading: Icon(_iconForKind(attachment.kind)),
-        title: Text(attachment.displayName),
+        title: Text(attachment.displayName.of(context)),
         subtitle: Text(_labelForKind(context, attachment.kind)),
       ),
     );

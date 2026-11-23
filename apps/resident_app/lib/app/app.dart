@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/widgets/demo_ribbon.dart';
 import '../features/profile/application/preferences_controller.dart';
 import 'environment/app_environment.dart';
 import 'localization/app_localizations.dart';
@@ -32,7 +33,7 @@ class ResidentApp extends ConsumerWidget {
       ],
       builder: (context, child) {
         final content = child ?? const SizedBox.shrink();
-        if (!environment.isBetaLike) {
+        if (!environment.showsDemoRibbon) {
           return content;
         }
 
@@ -44,11 +45,7 @@ class ResidentApp extends ConsumerWidget {
 
         return Directionality(
           textDirection: textDirection,
-          child: Banner(
-            message: environment.displayName,
-            location: BannerLocation.topEnd,
-            child: content,
-          ),
+          child: DemoRibbon(child: content),
         );
       },
     );

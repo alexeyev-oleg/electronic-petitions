@@ -110,10 +110,6 @@
     return updateEntity('enforcement', id, patch);
   }
 
-  function getStats() {
-    return readData().stats;
-  }
-
   function getQueueKpis() {
     const data = readData();
     const petitions = data.petitions || [];
@@ -187,13 +183,24 @@
       return { ok: false, error: 'invalid_format' };
     }
 
-    if (payload.seedVersion !== _seed.version) {
-      return { ok: false, error: 'version_mismatch' };
+    if (!isCompatibleVersion(payload.seedVersion, _seed.version)) {
+      return {
+        ok: false,
+        error: 'version_mismatch',
+        snapshotVersion: payload.seedVersion || '?',
+        currentVersion: _seed.version,
+      };
     }
 
     _data = payload.data;
     persistData();
     return { ok: true };
+  }
+
+  /** Snapshots are compatible within the same major.minor (1.7.x). */
+  function isCompatibleVersion(snapshotVersion, currentVersion) {
+    const majorMinor = (v) => String(v || '').split('.').slice(0, 2).join('.');
+    return Boolean(snapshotVersion) && majorMinor(snapshotVersion) === majorMinor(currentVersion);
   }
 
   function getStaffUsers() {
@@ -226,13 +233,41 @@
     localStorage.removeItem(STORAGE_SESSION_KEY);
   }
 
+  // Seed >= 1.7.0 keeps residents' content as {ru, en, he, ar}. The staff
+  // portal is Russian-only (until stage 6), so plain strings written here
+  // are stored as {ru: text}.
+  const LOCALIZED_FIELDS = new Set([
+    'title',
+    'summary',
+    'description',
+    'body',
+    'locationLabel',
+    'officialResponse',
+    'moderationNote',
+    'rejectionReason',
+    'operatorNote',
+    'resolutionNote',
+    'assignedOperatorLabel',
+    'actionNote',
+    'oversightNote',
+  ]);
+
+  function localizePatch(patch) {
+    const out = {};
+    for (const [key, value] of Object.entries(patch)) {
+      out[key] =
+        LOCALIZED_FIELDS.has(key) && typeof value === 'string' ? { ru: value } : value;
+    }
+    return out;
+  }
+
   function updateEntity(collection, id, patch) {
     const list = readData()[collection];
     const index = list.findIndex((item) => item.id === id);
     if (index === -1) {
       return null;
     }
-    list[index] = { ...list[index], ...patch };
+    list[index] = { ...list[index], ...localizePatch(patch) };
     persistData();
     return list[index];
   }
@@ -253,7 +288,6 @@
     getEnforcement,
     findEnforcementById,
     updateEnforcement,
-    getStats,
     getQueueKpis,
     getSettings,
     updateSettings,

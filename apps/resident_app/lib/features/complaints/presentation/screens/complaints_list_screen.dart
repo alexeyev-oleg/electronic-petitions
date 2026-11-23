@@ -42,8 +42,8 @@ class ComplaintsListScreen extends ConsumerWidget {
           itemBuilder: (context, index) {
             final complaint = controller.complaints[index];
             return AppListItemCard(
-              title: complaint.title,
-              subtitle: complaint.locationLabel,
+              title: complaint.title.of(context),
+              subtitle: complaint.locationLabel.of(context),
               status: complaint.status,
               onTap: () => context.push('/complaints/${complaint.id}'),
             );

@@ -1,4 +1,5 @@
 import '../../../core/models/petition_attachment.dart';
+import '../../../core/models/localized_text.dart';
 
 class Petition {
   const Petition({
@@ -11,17 +12,21 @@ class Petition {
     required this.isOwnedByCurrentUser,
     this.signedByCurrentUser = false,
     this.attachments = const [],
+    this.submittedAt,
   });
 
   final String id;
-  final String title;
-  final String summary;
+  final LocalizedText title;
+  final LocalizedText summary;
   final String status;
   final int signatureCount;
   final int signatureGoal;
   final bool isOwnedByCurrentUser;
   final bool signedByCurrentUser;
   final List<PetitionAttachment> attachments;
+
+  /// From seed >= 1.7.0; null for legacy records.
+  final DateTime? submittedAt;
 
   double get signatureProgress {
     if (signatureGoal <= 0) {
@@ -33,14 +38,16 @@ class Petition {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'title': title,
-      'summary': summary,
+      'title': title.toJson(),
+      'summary': summary.toJson(),
       'status': status,
       'signatureCount': signatureCount,
       'signatureGoal': signatureGoal,
       'isOwnedByCurrentUser': isOwnedByCurrentUser,
       'signedByCurrentUser': signedByCurrentUser,
       'attachments': attachments.map((item) => item.toJson()).toList(),
+      if (submittedAt != null)
+        'submittedAt': submittedAt!.toUtc().toIso8601String(),
     };
   }
 
@@ -48,13 +55,14 @@ class Petition {
     final rawAttachments = json['attachments'] as List<dynamic>?;
     return Petition(
       id: json['id'] as String,
-      title: json['title'] as String,
-      summary: json['summary'] as String,
+      title: LocalizedText.fromJson(json['title']),
+      summary: LocalizedText.fromJson(json['summary']),
       status: json['status'] as String,
       signatureCount: json['signatureCount'] as int? ?? 0,
       signatureGoal: json['signatureGoal'] as int? ?? 500,
       isOwnedByCurrentUser: json['isOwnedByCurrentUser'] as bool? ?? false,
       signedByCurrentUser: json['signedByCurrentUser'] as bool? ?? false,
+      submittedAt: DateTime.tryParse(json['submittedAt'] as String? ?? ''),
       attachments: rawAttachments == null
           ? const []
           : rawAttachments

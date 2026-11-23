@@ -27,8 +27,7 @@ async function renderFaqPage() {
     return;
   }
 
-  const title =
-    getLocale() === 'ru' ? 'Частые вопросы' : getLocale() === 'en' ? 'FAQ' : t('navFaq');
+  const title = t('faqTitle');
   document.title = `G.E.S.H.E.R. — ${title}`;
 
   host.innerHTML = `<p>${t('heroTagline')}</p>`;
@@ -51,13 +50,6 @@ async function renderFaqPage() {
         )
         .join('')}
     </div>
-    <p class="info-note">
-      ${getLocale() === 'ru' ? 'Источник: ' : 'Source: '}
-      <code>shared/content/faq.json</code>
-      ·
-      ${getLocale() === 'ru' ? 'Mobile-гайды: ' : 'Mobile guides: '}
-      <code>docs/mobile/user-guides/</code>
-    </p>
   `;
   } catch (error) {
     console.error(error);
@@ -65,7 +57,7 @@ async function renderFaqPage() {
       <div class="section-heading">
         <h1>${title}</h1>
       </div>
-      <p class="info-note">${getLocale() === 'ru' ? 'Не удалось загрузить FAQ.' : 'Could not load FAQ.'}</p>
+      <p class="info-note">${t('faqLoadError')}</p>
     `;
   }
 }

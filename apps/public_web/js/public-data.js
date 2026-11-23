@@ -13,8 +13,74 @@ function arePublicInitiativesEnabled(settings) {
   return settings.publicPetitionsEnabled !== false;
 }
 
+/**
+ * Public numbers are computed from the seed, never stored (stage 2.2):
+ * initiatives — everything except drafts; under review — moderation_review;
+ * implemented — implemented; votes — signatures on published + implemented.
+ */
+function computePublicStats(petitions) {
+  const items = petitions || [];
+  const count = (status) => items.filter((item) => item.status === status).length;
+  return {
+    initiativesSubmitted: items.filter((item) => item.status !== 'draft').length,
+    underReview: count('moderation_review'),
+    implemented: count('implemented'),
+    citizenVotes: items
+      .filter((item) => item.status === 'published' || item.status === 'implemented')
+      .reduce((sum, item) => sum + (Number(item.signatureCount) || 0), 0),
+  };
+}
+
 function getPublishedInitiatives(petitions) {
   return (petitions || []).filter((item) => item.status === 'published');
+}
+
+/**
+ * Statuses shown on the public site, in list order: collecting signatures,
+ * then implemented, then rejected (decision of the municipality). Drafts and
+ * moderation stay private.
+ */
+const PUBLIC_STATUS_ORDER = ['published', 'implemented', 'rejected'];
+
+function isPublicInitiative(petition) {
+  return Boolean(petition) && PUBLIC_STATUS_ORDER.includes(petition.status);
+}
+
+/** Public list: grouped by PUBLIC_STATUS_ORDER, newest first inside a group. */
+function getPublicInitiatives(petitions) {
+  return (petitions || [])
+    .filter(isPublicInitiative)
+    .sort(
+      (a, b) =>
+        PUBLIC_STATUS_ORDER.indexOf(a.status) - PUBLIC_STATUS_ORDER.indexOf(b.status) ||
+        String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')),
+    );
+}
+
+const STATUS_CHIPS = {
+  published: { key: 'statusPublished', className: 'chip--success' },
+  implemented: { key: 'statusImplemented', className: 'chip--implemented' },
+  rejected: { key: 'statusRejected', className: 'chip--rejected' },
+};
+
+function statusChip(status) {
+  const chip = STATUS_CHIPS[status];
+  return chip ? `<span class="chip ${chip.className}">${t(chip.key)}</span>` : '';
+}
+
+/** "128 of 500 signatures" in the UI language (Latin digits). */
+function signaturesText(petition) {
+  return t('signaturesOfGoal')
+    .replace('{count}', formatNumber(petition.signatureCount || 0))
+    .replace('{goal}', formatNumber(petition.signatureGoal || 0));
+}
+
+/** Municipality's answer: the reason for rejected, the response otherwise. */
+function publicResponseText(petition) {
+  if (petition.status === 'rejected') {
+    return loc(petition.rejectionReason);
+  }
+  return loc(petition.officialResponse);
 }
 
 function findInitiativeById(petitions, id) {

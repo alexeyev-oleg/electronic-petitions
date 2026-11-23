@@ -7,6 +7,7 @@ import '../../features/enforcement/application/enforcement_report.dart';
 import '../../features/notifications/application/app_notification.dart';
 import '../../features/petitions/application/petition.dart';
 import '../models/petition_attachment.dart';
+import '../models/localized_text.dart';
 
 /// Loads canonical demo entities from `assets/mock/seed.json` (W3.1).
 class SharedSeedBridge {
@@ -29,13 +30,14 @@ class SharedSeedBridge {
           final json = item as Map<String, dynamic>;
           return Petition(
             id: json['id'] as String,
-            title: json['title'] as String,
-            summary: json['summary'] as String,
+            title: LocalizedText.fromJson(json['title']),
+            summary: LocalizedText.fromJson(json['summary']),
             status: json['status'] as String,
             signatureCount: json['signatureCount'] as int? ?? 0,
             signatureGoal: json['signatureGoal'] as int? ?? 500,
             isOwnedByCurrentUser: json['isOwnedByCurrentUser'] as bool? ?? false,
             signedByCurrentUser: json['signedByCurrentUser'] as bool? ?? false,
+            submittedAt: DateTime.tryParse(json['submittedAt'] as String? ?? ''),
             attachments: _attachmentsFromJson(json['attachments'] as List<dynamic>?),
           );
         })
@@ -78,7 +80,7 @@ class SharedSeedBridge {
               (value) => value.name == json['kind'],
               orElse: () => PetitionAttachmentKind.photo,
             ),
-            displayName: json['displayName'] as String? ?? 'attachment',
+            displayName: LocalizedText.fromJson(json['displayName'] ?? 'attachment'),
           );
         })
         .toList();

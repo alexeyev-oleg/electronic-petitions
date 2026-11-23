@@ -51,7 +51,8 @@ class MockInspectorAuthRepository implements InspectorAuthRepository {
     final user = InspectorUser(
       id: 'inspector-mock-1',
       email: MockInspectorCredentials.email,
-      fullName: 'Municipal Inspector (Mock)',
+      // Shown as l10n.inspectorDefaultName (localized) when empty.
+      fullName: '',
       badgeId: 'INS-1042',
       role: 'inspector',
     );

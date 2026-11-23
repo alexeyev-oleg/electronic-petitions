@@ -14,16 +14,42 @@ class MockSnapshotImportResult {
   const MockSnapshotImportResult._({
     required this.ok,
     this.error,
+    this.snapshotVersion,
+    this.currentVersion,
   });
 
   final bool ok;
   final MockSnapshotImportError? error;
+
+  /// Set for [MockSnapshotImportError.versionMismatch].
+  final String? snapshotVersion;
+  final String? currentVersion;
 
   factory MockSnapshotImportResult.success() =>
       const MockSnapshotImportResult._(ok: true);
 
   factory MockSnapshotImportResult.failure(MockSnapshotImportError error) =>
       MockSnapshotImportResult._(ok: false, error: error);
+
+  factory MockSnapshotImportResult.versionMismatch({
+    required String snapshotVersion,
+    required String currentVersion,
+  }) =>
+      MockSnapshotImportResult._(
+        ok: false,
+        error: MockSnapshotImportError.versionMismatch,
+        snapshotVersion: snapshotVersion,
+        currentVersion: currentVersion,
+      );
+}
+
+/// Snapshots are compatible within the same major.minor seed version (1.7.x).
+bool isCompatibleSeedVersion(String? snapshotVersion, String currentVersion) {
+  if (snapshotVersion == null || snapshotVersion.isEmpty) {
+    return false;
+  }
+  String majorMinor(String version) => version.split('.').take(2).join('.');
+  return majorMinor(snapshotVersion) == majorMinor(currentVersion);
 }
 
 class MockSnapshotImporter {
@@ -45,9 +71,11 @@ class MockSnapshotImporter {
     }
 
     final assetVersion = await SharedSeedBridge.seedVersion();
-    if (root['seedVersion'] != assetVersion) {
-      return MockSnapshotImportResult.failure(
-        MockSnapshotImportError.versionMismatch,
+    final snapshotVersion = root['seedVersion'] as String?;
+    if (!isCompatibleSeedVersion(snapshotVersion, assetVersion)) {
+      return MockSnapshotImportResult.versionMismatch(
+        snapshotVersion: snapshotVersion ?? '?',
+        currentVersion: assetVersion,
       );
     }
 

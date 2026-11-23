@@ -1,29 +1,3 @@
-function renderMockBetaBanner(seed) {
-  const host = document.getElementById('mock-beta-banner');
-  if (!host) {
-    return;
-  }
-
-  const version = seed?.version || '—';
-  const staffUrl = pagePath(window.GESHER_PUBLIC_CONFIG.staffPortalPath);
-  const demoUrl = pagePath('/demo-sync.html');
-
-  host.hidden = false;
-  host.innerHTML = `
-    <div class="mock-beta-banner__inner">
-      <div class="mock-beta-banner__head">
-        <span class="chip">${t('mockBadge')}</span>
-        <span class="mock-beta-banner__version">${t('demoSeedVersion')}: <code>${version}</code></span>
-      </div>
-      <p class="mock-beta-banner__text">${t('demoBannerText')}</p>
-      <div class="hero__actions" style="margin:0;">
-        <a class="btn btn--secondary" href="${staffUrl}">${t('ctaStaff')}</a>
-        <a class="btn btn--secondary" href="${demoUrl}">${t('navDemoSync')}</a>
-      </div>
-    </div>
-  `;
-}
-
 function renderHeroCopy() {
   const heroTitle = document.getElementById('hero-title');
   const heroSubtitle = document.getElementById('hero-subtitle');
@@ -87,8 +61,7 @@ function renderCtaBand() {
     </div>
     <div class="hero__actions" style="margin:0;">
       <a class="btn btn--primary" id="cta-band-download" href="${pagePath('/download.html')}">${t('ctaDownload')}</a>
-      <a class="btn btn--secondary" href="${storeLink('android')}">${t('storeGooglePlay')}</a>
-      <a class="btn btn--secondary" href="${storeLink('ios')}">${t('storeAppStore')}</a>
+      ${renderComingSoonStoreButtons()}
     </div>
   `;
 }
@@ -99,13 +72,18 @@ function renderHeroMockCards(petitions) {
     return;
   }
 
+  const caption = document.getElementById('hero-card-caption');
+  if (caption) {
+    caption.textContent = t('heroCardCaption');
+  }
+
   const published = getPublishedInitiatives(petitions).slice(0, 2);
   host.innerHTML = published
     .map(
       (item) => `
       <a class="hero__mock-card" href="${initiativeDetailPath(item.id)}">
-        <strong>${item.title}</strong>
-        <span>${ltrNumber(`${item.signatureCount} / ${item.signatureGoal}`)}</span>
+        <strong>${loc(item.title)}</strong>
+        <span>${signaturesText(item)}</span>
       </a>`,
     )
     .join('');
@@ -122,13 +100,12 @@ async function renderHomePage() {
 
   try {
     const seed = await loadPublicSeed();
-    renderMockBetaBanner(seed);
-    renderStats(seed.stats);
+    renderStats(computePublicStats(seed.petitions));
     renderHeroMockCards(seed.petitions || []);
   } catch {
     const statsHost = document.getElementById('stats-panel');
     if (statsHost) {
-      statsHost.innerHTML = '<p>Не удалось загрузить mock-данные.</p>';
+      statsHost.innerHTML = `<p>${t('dataLoadError')}</p>`;
     }
   }
 }

@@ -5,6 +5,7 @@ import '../../../core/mock/mock_local_store.dart';
 import '../../../core/models/media_attachment.dart';
 import 'complaint.dart';
 import 'complaints_repository.dart';
+import '../../../core/models/localized_text.dart';
 
 class MockComplaintsRepository implements ComplaintsRepository {
   MockComplaintsRepository(this._store);
@@ -25,10 +26,10 @@ class MockComplaintsRepository implements ComplaintsRepository {
     final items = await _store.readComplaints();
     final created = Complaint(
       id: MockIdHelper.nextId('c', items.map((item) => item.id)),
-      title: title.trim(),
-      description: description.trim(),
+      title: LocalizedText.user(title.trim()),
+      description: LocalizedText.user(description.trim()),
       status: mediaAttachments.isNotEmpty ? 'submitted_with_media' : 'submitted',
-      locationLabel: locationLabel.trim(),
+      locationLabel: LocalizedText.user(locationLabel.trim()),
       latitude: latitude,
       longitude: longitude,
       geoMismatch: geoMismatch,

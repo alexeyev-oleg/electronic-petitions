@@ -17,12 +17,25 @@ const TRACKING_STEPS = [
 function getTrackingStepState(petition) {
   const states = TRACKING_STEPS.map((key) => ({ key, status: 'upcoming' }));
 
+  // Final decisions: every step is passed; a rejection ends on its own step.
+  if (petition.status === 'implemented' || petition.status === 'rejected') {
+    states.forEach((step) => {
+      step.status = 'done';
+    });
+    if (petition.status === 'rejected') {
+      // Neutral final step: a decision, not a success.
+      states[states.length - 1].key = 'stepRejected';
+      states[states.length - 1].status = 'rejected';
+    }
+    return states;
+  }
+
   states[0].status = 'done';
   states[1].status = 'done';
   states[2].status = 'done';
 
   const signaturesComplete = petition.signatureCount >= petition.signatureGoal;
-  const hasResponse = Boolean(petition.officialResponse);
+  const hasResponse = Boolean(publicResponseText(petition));
 
   if (hasResponse) {
     states[3].status = 'done';
@@ -46,7 +59,7 @@ function renderTrackingStepper(petition) {
         .map(
           (step) => `
         <div class="stepper__item stepper__item--${step.status}">
-          <div class="stepper__dot" aria-hidden="true"></div>
+          <div class="stepper__dot" aria-hidden="true">${step.status === 'rejected' ? '✕' : ''}</div>
           <span class="stepper__label">${t(step.key)}</span>
         </div>`,
         )
@@ -77,17 +90,29 @@ function renderInitiativeCard(item) {
     <article class="initiative-card">
       ${cover}
       <div class="initiative-card__meta">
-        <span class="chip chip--success">${t('statusPublished')}</span>
+        ${statusChip(item.status)}
         <span class="chip">${categoryLabel(item.category)}</span>
       </div>
-      <h2 class="initiative-card__title">${item.title}</h2>
-      <p class="initiative-card__summary">${item.summary}</p>
-      <div class="initiative-card__progress">
+      <h2 class="initiative-card__title">${loc(item.title)}</h2>
+      <p class="initiative-card__summary">${loc(item.summary)}</p>
+      ${
+        item.status === 'rejected'
+          ? ''
+          : `<div class="initiative-card__progress">
         <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
-        <span>${ltrNumber(`${item.signatureCount} / ${item.signatureGoal}`)} ${t('signaturesLabel')}</span>
-      </div>
+        <span>${signaturesText(item)}</span>
+      </div>`
+      }
+      ${
+        item.status !== 'published' && publicResponseText(item)
+          ? `<div class="initiative-card__response">
+        <strong>${t('officialResponseTitle')}</strong>
+        <p>${publicResponseText(item)}</p>
+      </div>`
+          : ''
+      }
       <div class="initiative-card__footer">
-        <span class="initiative-card__date">${item.submittedAtLabel}</span>
+        <span class="initiative-card__date">${formatDate(item.submittedAt)}</span>
         <a class="btn btn--secondary" href="${initiativeDetailPath(item.id)}">${t('viewDetails')}</a>
       </div>
     </article>
@@ -123,6 +148,7 @@ let _publishedInitiatives = [];
 
 async function refreshInitiativesPage() {
   renderInitiativesPageHeading();
+  document.title = `G.E.S.H.E.R. — ${t('initiativesTitle')}`;
 
   const filtersHost = document.getElementById('initiative-filters');
   const listHost = document.getElementById('initiative-list');
@@ -148,7 +174,7 @@ async function refreshInitiativesPage() {
       disabledHost.hidden = true;
     }
 
-    _publishedInitiatives = getPublishedInitiatives(seed.petitions);
+    _publishedInitiatives = getPublicInitiatives(seed.petitions);
     filtersHost.style.display = 'flex';
 
     function renderList() {
@@ -162,7 +188,7 @@ async function refreshInitiativesPage() {
 
     renderList();
   } catch {
-    listHost.innerHTML = '<p>Не удалось загрузить mock-данные.</p>';
+    listHost.innerHTML = `<p>${t('dataLoadError')}</p>`;
   }
 }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_colors.dart';
 
 class AppStatusChip extends StatelessWidget {
@@ -15,7 +16,7 @@ class AppStatusChip extends StatelessWidget {
     final color = AppColors.statusColor(status);
 
     return Chip(
-      label: Text(status.replaceAll('_', ' ')),
+      label: Text(AppLocalizations.of(context).localizedStatus(status)),
       labelStyle: TextStyle(color: color),
       backgroundColor: AppColors.statusBackground(status),
       padding: EdgeInsets.zero,

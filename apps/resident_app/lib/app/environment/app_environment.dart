@@ -26,7 +26,8 @@ class AppEnvironment {
   final bool enableCrashReporting;
   final bool enablePushScaffold;
 
-  bool get isBetaLike => flavor == AppFlavor.mock || flavor == AppFlavor.dev;
+  /// Corner "Demo" ribbon: demo builds only, never dev/staging/prod (D-10).
+  bool get showsDemoRibbon => flavor == AppFlavor.mock;
 }
 
 final appEnvironmentProvider = Provider<AppEnvironment>(
@@ -36,4 +37,10 @@ final appEnvironmentProvider = Provider<AppEnvironment>(
     apiBaseUrl: 'http://localhost.mock',
     usesMockApi: true,
   ),
+);
+
+/// One switch for every demo hint (login hint, confirmation code hint): shown
+/// only in builds that run on demo data.
+final demoHintsVisibleProvider = Provider<bool>(
+  (ref) => ref.watch(appEnvironmentProvider).usesMockApi,
 );

@@ -5,6 +5,7 @@ import '../../../core/mock/mock_local_store.dart';
 import '../../../core/models/media_attachment.dart';
 import 'enforcement_report.dart';
 import 'enforcement_repository.dart';
+import '../../../core/models/localized_text.dart';
 
 class MockEnforcementRepository implements EnforcementRepository {
   MockEnforcementRepository(this._store);
@@ -25,10 +26,10 @@ class MockEnforcementRepository implements EnforcementRepository {
     final items = await _store.readEnforcementReports();
     final created = EnforcementReport(
       id: MockIdHelper.nextId('e', items.map((item) => item.id)),
-      title: title.trim(),
-      description: description.trim(),
+      title: LocalizedText.user(title.trim()),
+      description: LocalizedText.user(description.trim()),
       status: geoMismatch ? 'review_required' : 'submitted',
-      locationLabel: locationLabel.trim(),
+      locationLabel: LocalizedText.user(locationLabel.trim()),
       latitude: latitude,
       longitude: longitude,
       geoMismatch: geoMismatch,

@@ -35,8 +35,8 @@ class MyPetitionsScreen extends ConsumerWidget {
           itemBuilder: (context, index) {
             final petition = controller.myPetitions[index];
             return AppListItemCard(
-              title: petition.title,
-              subtitle: petition.summary,
+              title: petition.title.of(context),
+              subtitle: petition.summary.of(context),
               status: petition.status,
               onTap: () => context.push('/petitions/${petition.id}'),
             );

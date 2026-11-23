@@ -14,7 +14,8 @@ function statusChipClass(status) {
   if (
     value.includes('published') ||
     value.includes('resolved') ||
-    value.includes('validated')
+    value.includes('validated') ||
+    value.includes('implemented')
   ) {
     return 'chip chip--success';
   }
@@ -36,59 +37,63 @@ function statusChipClass(status) {
 const STATUS_LABELS = {
   en: {
     published: 'Published',
-    moderation_review: 'Moderation review',
+    moderation_review: 'Under review',
     draft: 'Draft',
-    triage: 'Triage',
+    triage: 'Received',
     in_progress: 'In progress',
     resolved: 'Resolved',
-    review_required: 'Review required',
-    dispatch_task: 'Dispatch task',
+    review_required: 'Needs review',
+    dispatch_task: 'Field visit scheduled',
     rejected: 'Rejected',
-    field_in_progress: 'Field in progress',
-    validated: 'Validated',
-    merged: 'Merged',
+    field_in_progress: 'Inspector on site',
+    validated: 'Violation confirmed',
+    merged: 'Merged with another report',
+    implemented: 'Implemented',
   },
   ru: {
-    published: 'Опубликована',
-    moderation_review: 'На модерации',
+    published: 'Опубликовано',
+    moderation_review: 'На проверке',
     draft: 'Черновик',
-    triage: 'Сортировка',
+    triage: 'Принято',
     in_progress: 'В работе',
-    resolved: 'Решена',
-    review_required: 'Требует проверки',
-    dispatch_task: 'Выезд',
-    rejected: 'Отклонена',
-    field_in_progress: 'В поле',
-    validated: 'Подтверждена',
-    merged: 'Объединена',
+    resolved: 'Решено',
+    review_required: 'Нужна проверка',
+    dispatch_task: 'Назначен выезд',
+    rejected: 'Отклонено',
+    field_in_progress: 'Инспектор на месте',
+    validated: 'Нарушение подтверждено',
+    merged: 'Объединено с другим сообщением',
+    implemented: 'Реализовано',
   },
   he: {
     published: 'פורסם',
-    moderation_review: 'בבדיקת מודרציה',
+    moderation_review: 'בבדיקה',
     draft: 'טיוטה',
-    triage: 'מיון',
+    triage: 'התקבל',
     in_progress: 'בטיפול',
     resolved: 'טופל',
     review_required: 'דורש בדיקה',
-    dispatch_task: 'משימת שטח',
+    dispatch_task: 'נקבע ביקור בשטח',
     rejected: 'נדחה',
-    field_in_progress: 'בשטח',
-    validated: 'אומת',
-    merged: 'מוזג',
+    field_in_progress: 'פקח בשטח',
+    validated: 'ההפרה אושרה',
+    merged: 'אוחד עם דיווח אחר',
+    implemented: 'יושם',
   },
   ar: {
-    published: 'منشورة',
+    published: 'منشور',
     moderation_review: 'قيد المراجعة',
     draft: 'مسودة',
-    triage: 'فرز',
-    in_progress: 'قيد التنفيذ',
-    resolved: 'تم الحل',
+    triage: 'تم الاستلام',
+    in_progress: 'قيد المعالجة',
+    resolved: 'تمت المعالجة',
     review_required: 'يتطلب مراجعة',
-    dispatch_task: 'مهمة ميدانية',
-    rejected: 'مرفوضة',
-    field_in_progress: 'في الميدان',
-    validated: 'تم التحقق',
-    merged: 'مدمجة',
+    dispatch_task: 'تم تحديد زيارة ميدانية',
+    rejected: 'مرفوض',
+    field_in_progress: 'المفتش في الموقع',
+    validated: 'تم تأكيد المخالفة',
+    merged: 'دُمج مع بلاغ آخر',
+    implemented: 'تم التنفيذ',
   },
 };
 
@@ -116,15 +121,34 @@ function formatStatus(status) {
   return (status || '').replaceAll('_', ' ');
 }
 
-function renderStats(container, stats) {
-  container.innerHTML = `
-    <div class="stat-grid">
-      <div class="stat-card"><strong>${stats.initiativesSubmitted}</strong><span>Инициатив подано</span></div>
-      <div class="stat-card"><strong>${stats.underReview}</strong><span>На рассмотрении</span></div>
-      <div class="stat-card"><strong>${stats.implemented}</strong><span>Реализовано</span></div>
-      <div class="stat-card"><strong>${stats.citizenVotes}</strong><span>Голосов жителей</span></div>
-    </div>
-  `;
+/**
+ * Seed content is {ru, en, he, ar}; the portal UI is Russian, so resolve
+ * ru -> en -> any. Plain strings are returned as is.
+ */
+function loc(value) {
+  if (value == null) {
+    return '';
+  }
+  if (typeof value === 'string') {
+    return value;
+  }
+  return value.ru || value.en || Object.values(value).find(Boolean) || '';
+}
+
+/** ISO 8601 -> "12.05.2024". */
+function formatDate(iso) {
+  if (!iso) {
+    return '';
+  }
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+  return new Intl.DateTimeFormat('ru-RU', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(date);
 }
 
 function renderQueueKpis(container, kpis, role) {
@@ -132,24 +156,24 @@ function renderQueueKpis(container, kpis, role) {
 
   if (['moderator', 'admin', 'supervisor', 'municipality_staff'].includes(role)) {
     cards.push(
-      { value: kpis.petitionsModeration, label: 'Инициатив на модерации' },
+      { value: kpis.petitionsModeration, label: 'Инициатив на проверке' },
       { value: kpis.petitionsDraft, label: 'Черновиков' },
     );
   }
   if (['operator', 'admin', 'supervisor'].includes(role)) {
     cards.push(
-      { value: kpis.complaintsTriage, label: 'Жалоб в triage' },
+      { value: kpis.complaintsTriage, label: 'Новых жалоб' },
       { value: kpis.complaintsInProgress, label: 'Жалоб в работе' },
     );
   }
   if (['supervisor', 'admin'].includes(role)) {
     cards.push(
-      { value: kpis.enforcementTriage, label: 'Донесений в triage' },
-      { value: kpis.enforcementDispatch, label: 'Выездов / review' },
+      { value: kpis.enforcementTriage, label: 'Новых сообщений о нарушениях' },
+      { value: kpis.enforcementDispatch, label: 'Ждут выезда или проверки' },
     );
   }
 
-  cards.push({ value: kpis.slaAttention, label: 'Требуют внимания (mock SLA)' });
+  cards.push({ value: kpis.slaAttention, label: 'Требуют внимания' });
 
   container.innerHTML = `
     <div class="kpi-grid">
@@ -163,7 +187,7 @@ function renderQueueKpis(container, kpis, role) {
         )
         .join('')}
     </div>
-    <p class="kpi-meta">Seed <code>${kpis.seedVersion}</code> · очереди из текущего mock store</p>
+    <p class="kpi-meta">Демонстрационные данные</p>
   `;
 }
 

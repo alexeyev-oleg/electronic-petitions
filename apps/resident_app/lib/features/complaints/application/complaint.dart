@@ -1,4 +1,5 @@
 import '../../../core/models/media_attachment.dart';
+import '../../../core/models/localized_text.dart';
 
 class Complaint {
   const Complaint({
@@ -14,10 +15,10 @@ class Complaint {
   });
 
   final String id;
-  final String title;
-  final String description;
+  final LocalizedText title;
+  final LocalizedText description;
   final String status;
-  final String locationLabel;
+  final LocalizedText locationLabel;
   final double? latitude;
   final double? longitude;
   final bool geoMismatch;
@@ -28,10 +29,10 @@ class Complaint {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'title': title,
-      'description': description,
+      'title': title.toJson(),
+      'description': description.toJson(),
       'status': status,
-      'locationLabel': locationLabel,
+      'locationLabel': locationLabel.toJson(),
       'latitude': latitude,
       'longitude': longitude,
       'geoMismatch': geoMismatch,
@@ -44,10 +45,10 @@ class Complaint {
     final media = json['mediaAttachments'] as List<dynamic>? ?? const [];
     return Complaint(
       id: json['id'] as String,
-      title: json['title'] as String,
-      description: json['description'] as String,
+      title: LocalizedText.fromJson(json['title']),
+      description: LocalizedText.fromJson(json['description']),
       status: json['status'] as String,
-      locationLabel: json['locationLabel'] as String,
+      locationLabel: LocalizedText.fromJson(json['locationLabel']),
       latitude: (json['latitude'] as num?)?.toDouble(),
       longitude: (json['longitude'] as num?)?.toDouble(),
       geoMismatch: json['geoMismatch'] as bool? ?? false,

@@ -37,6 +37,7 @@ abstract final class AppColors {
     }
 
     if (normalized.contains('resolved') ||
+        normalized.contains('implemented') ||
         normalized.contains('approved') ||
         normalized.contains('closed_ok')) {
       return statusSuccess;

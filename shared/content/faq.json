@@ -7,19 +7,19 @@
       "text": {
         "en": {
           "question": "What is G.E.S.H.E.R.?",
-          "answer": "A civic platform for initiatives, complaints, and violation reports. Currently mock beta without backend."
+          "answer": "A city platform for resident initiatives, complaints and violation reports. This is currently a demo version."
         },
         "ru": {
           "question": "Что такое G.E.S.H.E.R.?",
-          "answer": "Гражданская платформа для инициатив, жалоб и сообщений о нарушениях. Сейчас работает в mock beta без backend."
+          "answer": "Городская платформа для инициатив жителей, жалоб и сообщений о нарушениях. Сейчас работает демонстрационная версия."
         },
         "he": {
           "question": "מה זה G.E.S.H.E.R.?",
-          "answer": "פלטפורמה אזרחית ליוזמות, תלונות ודיווחי הפרות. כרגע mock beta."
+          "answer": "פלטפורמה עירונית ליוזמות תושבים, לתלונות ולדיווחים על הפרות. כרגע פועלת גרסת הדגמה."
         },
         "ar": {
           "question": "ما هي G.E.S.H.E.R.؟",
-          "answer": "منصة مدنية للمبادرات والشكاوى وبلاغات المخالفات. حاليًا mock beta."
+          "answer": "منصة مدينة لمبادرات السكان والشكاوى وبلاغات المخالفات. تعمل حاليًا نسخة تجريبية."
         }
       }
     },
@@ -29,19 +29,19 @@
       "text": {
         "en": {
           "question": "Can I sign an initiative on the website?",
-          "answer": "No. Signing is available only in the mobile app after identity verification (simplified in mock)."
+          "answer": "No. You can sign only in the mobile app after an identity check. In the demo version the check is simplified."
         },
         "ru": {
           "question": "Можно ли подписать инициативу на сайте?",
-          "answer": "Нет. Подпись доступна только в мобильном приложении после верификации личности (в mock — упрощённый режим)."
+          "answer": "Нет. Подписать инициативу можно только в мобильном приложении после проверки личности. В демонстрационной версии проверка упрощена."
         },
         "he": {
           "question": "האם ניתן לחתום באתר?",
-          "answer": "לא. חתימה זמינה באפליקציית המובייל בלבד."
+          "answer": "לא. אפשר לחתום רק באפליקציה לנייד לאחר אימות זהות. בגרסת ההדגמה האימות מפושט."
         },
         "ar": {
           "question": "هل يمكن التوقيع على الموقع؟",
-          "answer": "لا. التوقيع متاح في تطبيق الهاتف فقط."
+          "answer": "لا. يمكن التوقيع فقط في تطبيق الهاتف بعد التحقق من الهوية. في النسخة التجريبية يكون التحقق مبسطًا."
         }
       }
     },
@@ -51,19 +51,19 @@
       "text": {
         "en": {
           "question": "Where can I browse published initiatives?",
-          "answer": "On the Initiatives page. Only published records from the shared mock seed are shown."
+          "answer": "On the Initiatives page of this website. To sign an initiative, use the mobile app."
         },
         "ru": {
           "question": "Где посмотреть опубликованные инициативы?",
-          "answer": "На странице «Инициативы» этого сайта. Показываются только опубликованные записи из shared mock seed."
+          "answer": "На странице «Инициативы» этого сайта. Подписать инициативу можно в мобильном приложении."
         },
         "he": {
           "question": "איפה רואים יוזמות?",
-          "answer": "בעמוד היוזמות באתר הציבורי."
+          "answer": "בעמוד „יוזמות“ באתר. כדי לחתום על יוזמה, השתמשו באפליקציה לנייד."
         },
         "ar": {
           "question": "أين أرى المبادرات؟",
-          "answer": "في صفحة المبادرات على الموقع العام."
+          "answer": "في صفحة «المبادرات» على هذا الموقع. للتوقيع على مبادرة استخدم تطبيق الهاتف."
         }
       }
     },
@@ -72,20 +72,20 @@
       "surfaces": ["web"],
       "text": {
         "en": {
-          "question": "Is this production?",
-          "answer": "No. This build is for UX demo and process alignment. Data is stored locally in mock mode."
+          "question": "Is this the live version?",
+          "answer": "No. This is a demo version that shows how the platform will work. All data is made up and is stored only in the browser or on the phone."
         },
         "ru": {
-          "question": "Это уже production?",
-          "answer": "Нет. Текущая версия для демонстрации UX и согласования процессов. Данные хранятся локально в mock-режиме."
+          "question": "Это уже рабочая версия?",
+          "answer": "Нет. Это демонстрационная версия: она показывает, как будет работать платформа. Все данные вымышлены и хранятся только в браузере или на телефоне."
         },
         "he": {
-          "question": "האם זה production?",
-          "answer": "לא. זו גרסת mock להדגמת UX."
+          "question": "האם זו כבר הגרסה המלאה?",
+          "answer": "לא. זוהי גרסת הדגמה שמראה איך הפלטפורמה תעבוד. כל הנתונים בדויים ונשמרים רק בדפדפן או בטלפון."
         },
         "ar": {
-          "question": "هل هذا إنتاج؟",
-          "answer": "لا. هذا إصدار mock لعرض تجربة المستخدم."
+          "question": "هل هذه هي النسخة الفعلية؟",
+          "answer": "لا. هذه نسخة تجريبية تُظهر كيف ستعمل المنصة. جميع البيانات وهمية وتُحفظ في المتصفح أو على الهاتف فقط."
         }
       }
     },
@@ -95,19 +95,19 @@
       "text": {
         "en": {
           "question": "Where is the staff portal?",
-          "answer": "Use the Staff portal link in the header or go to /staff/index.html"
+          "answer": "The Staff portal link is at the bottom of every page, under “For municipality”."
         },
         "ru": {
           "question": "Где портал для сотрудников мэрии?",
-          "answer": "Staff Portal доступен по ссылке «Портал сотрудников» в шапке сайта или напрямую: /staff/index.html"
+          "answer": "Ссылка «Портал сотрудников» есть внизу каждой страницы, в разделе «Для мэрии»."
         },
         "he": {
-          "question": "איפה פורטל הצוות?",
-          "answer": "בקישור פורטל צוות או ב-/staff/index.html"
+          "question": "איפה פורטל העובדים?",
+          "answer": "הקישור „פורטל עובדים“ נמצא בתחתית כל עמוד, בחלק „לעירייה“."
         },
         "ar": {
           "question": "أين بوابة الموظفين؟",
-          "answer": "عبر رابط بوابة الموظفين أو /staff/index.html"
+          "answer": "رابط «بوابة الموظفين» موجود أسفل كل صفحة، في قسم «للبلدية»."
         }
       }
     },
@@ -116,20 +116,20 @@
       "surfaces": ["mobile"],
       "text": {
         "en": {
-          "question": "Why does the app show beta or mock mode?",
-          "answer": "This build is for early testing. Data and authentication are simplified until design and functionality are approved."
+          "question": "Why does the app say “Demo mode”?",
+          "answer": "This is a demo version for presentations and testing. The data is made up, and sign-in and identity checks are simplified."
         },
         "ru": {
-          "question": "Почему приложение показывает beta или mock режим?",
-          "answer": "Эта сборка для раннего тестирования. Данные и авторизация упрощены до утверждения дизайна и функционала."
+          "question": "Почему в приложении написано «Демо-режим»?",
+          "answer": "Это демонстрационная версия для показа и проверки. Данные вымышлены, а вход и проверка личности упрощены."
         },
         "he": {
-          "question": "למה האפליקציה מציגה מצב בטא או דמה?",
-          "answer": "גרסה זו מיועדת לבדיקות מוקדמות. הנתונים והאימות פשוטים עד לאישור העיצוב והפונקציונליות."
+          "question": "למה כתוב באפליקציה „מצב הדגמה“?",
+          "answer": "זוהי גרסת הדגמה להצגה ולבדיקה. הנתונים בדויים, והכניסה ואימות הזהות מפושטים."
         },
         "ar": {
-          "question": "لماذا يظهر التطبيق وضع بيتا أو تجريبي؟",
-          "answer": "هذا الإصدار للاختبار المبكر. البيانات والمصادقة مبسطة حتى اعتماد التصميم والوظائف."
+          "question": "لماذا يظهر في التطبيق «الوضع التجريبي»؟",
+          "answer": "هذه نسخة تجريبية للعرض والاختبار. البيانات وهمية، وتسجيل الدخول والتحقق من الهوية مبسطان."
         }
       }
     },
@@ -143,7 +143,7 @@
         },
         "ru": {
           "question": "Как сменить язык?",
-          "answer": "Откройте Profile и выберите язык. Также можно выбрать при первом запуске."
+          "answer": "Откройте «Профиль» и выберите язык. Язык также можно выбрать при первом запуске."
         },
         "he": {
           "question": "איך משנים שפה?",
@@ -160,20 +160,20 @@
       "surfaces": ["mobile"],
       "text": {
         "en": {
-          "question": "When will secure registration be enabled?",
-          "answer": "Secure verification with document and identity checks will be added after beta UX approval."
+          "question": "When will the full identity check be available?",
+          "answer": "Document and identity checks will be added in the full version, after the pilot."
         },
         "ru": {
-          "question": "Когда будет включена secure-регистрация?",
-          "answer": "Secure-верификация с документом и проверкой личности добавится после утверждения beta UX."
+          "question": "Когда появится полная проверка личности?",
+          "answer": "Проверка документа и личности появится в рабочей версии, после пилота."
         },
         "he": {
-          "question": "מתי יופעל אימות מאובטח?",
-          "answer": "אימות מאובטח עם בדיקת זהות ומסמכים יתווסף לאחר אישור חוויית הבטא."
+          "question": "מתי יהיה זמין אימות זהות מלא?",
+          "answer": "אימות מסמך וזהות יתווסף בגרסה המלאה, אחרי הפיילוט."
         },
         "ar": {
-          "question": "متى سيتم تفعيل التسجيل الآمن؟",
-          "answer": "سيتم إضافة التحقق الآمن بالهوية والمستندات بعد اعتماد تجربة البيتا."
+          "question": "متى سيتوفر التحقق الكامل من الهوية؟",
+          "answer": "سيُضاف التحقق من المستند والهوية في النسخة الكاملة بعد التجربة."
         }
       }
     },
@@ -182,20 +182,20 @@
       "surfaces": ["mobile", "web"],
       "text": {
         "en": {
-          "question": "What code should I use for phone or sensitive actions?",
-          "answer": "In this beta build, use 123456 for mock OTP and sensitive-action confirmation."
+          "question": "Which verification code do I use in the demo version?",
+          "answer": "In the demo version the verification code is always 123456, both for your phone number and for signing."
         },
         "ru": {
-          "question": "Какой код для телефона и sensitive actions?",
-          "answer": "В этой beta-сборке используйте 123456 для mock OTP и подтверждения действий."
+          "question": "Какой код подтверждения вводить в демо-версии?",
+          "answer": "В демонстрационной версии код подтверждения всегда 123456 — и для телефона, и для подписи."
         },
         "he": {
-          "question": "איזה קוד להשתמש לטלפון או פעולות רגישות?",
-          "answer": "בגרסת בטא זו השתמשו ב-123456 ל-OTP mock ולאישור פעולות רגישות."
+          "question": "איזה קוד אימות מזינים בגרסת ההדגמה?",
+          "answer": "בגרסת ההדגמה קוד האימות הוא תמיד 123456 — גם לטלפון וגם לחתימה."
         },
         "ar": {
-          "question": "ما الرمز للهاتف أو الإجراءات الحساسة؟",
-          "answer": "في نسخة البيتا هذه استخدم 123456 لOTP mock وتأكيد الإجراءات."
+          "question": "ما رمز التحقق في النسخة التجريبية؟",
+          "answer": "في النسخة التجريبية رمز التحقق دائمًا 123456، لتأكيد الهاتف وللتوقيع."
         }
       }
     },
@@ -209,7 +209,7 @@
         },
         "ru": {
           "question": "Зачем приложению нужна геолокация?",
-          "answer": "Координаты помогают прикрепить место к жалобе или донесению. Адрес можно ввести вручную."
+          "answer": "Координаты помогают указать место в жалобе или сообщении о нарушении. Адрес можно ввести вручную."
         },
         "he": {
           "question": "למה האפליקציה מבקשת הרשאת מיקום?",
@@ -231,7 +231,7 @@
         },
         "ru": {
           "question": "Зачем нужны камера, галерея или микрофон?",
-          "answer": "Разрешения используются только когда вы прикрепляете фото или видео к жалобе или донесению."
+          "answer": "Разрешения используются только когда вы прикрепляете фото или видео к жалобе или сообщению о нарушении."
         },
         "he": {
           "question": "למה האפליקציה משתמשת במצלמה, בגלריה או במיקרופון?",
@@ -248,20 +248,20 @@
       "surfaces": ["mobile"],
       "text": {
         "en": {
-          "question": "Why does my case show pending or review?",
-          "answer": "In beta mock mode, statuses simulate municipal processing. Real status updates will come from the backend later."
+          "question": "Why is my request still “Under review”?",
+          "answer": "In the demo version, city staff change statuses in the portal during the presentation. In the full version you will get a notification about every change."
         },
         "ru": {
-          "question": "Почему статус pending или review?",
-          "answer": "В mock-режиме статусы симулируют обработку муниципалитетом. Реальные обновления придут с backend."
+          "question": "Почему обращение долго «На проверке»?",
+          "answer": "В демонстрационной версии статусы меняют сотрудники мэрии в портале во время показа. В рабочей версии вы получите уведомление при каждом изменении."
         },
         "he": {
-          "question": "למה הסטטוס מציג pending או review?",
-          "answer": "במצב mock, הסטטוס מדמה עיבוד עירוני. עדכונים אמיתיים יגיעו מה-backend."
+          "question": "למה הפנייה שלי עדיין „בבדיקה“?",
+          "answer": "בגרסת ההדגמה עובדי העירייה משנים את הסטטוסים בפורטל במהלך ההצגה. בגרסה המלאה תקבלו התראה על כל שינוי."
         },
         "ar": {
-          "question": "لماذا تظهر حالة pending أو review؟",
-          "answer": "في وضع mock، تحاكي الحالات معالجة البلدية. التحديثات الحقيقية ستأتي من الخلفية."
+          "question": "لماذا لا يزال طلبي «قيد المراجعة»؟",
+          "answer": "في النسخة التجريبية يغيّر موظفو البلدية الحالات في البوابة أثناء العرض. في النسخة الكاملة ستصلك إشعارات بكل تغيير."
         }
       }
     },
@@ -270,20 +270,20 @@
       "surfaces": ["mobile"],
       "text": {
         "en": {
-          "question": "How do petitions and signatures work?",
-          "answer": "Browse published petitions, complete KYC mock verification, then sign with staff OTP 123456. Signatures are stored locally in mock beta."
+          "question": "How do I sign an initiative?",
+          "answer": "Open a published initiative, verify your phone number, complete the identity check and tap “Sign”. In the demo version the verification code is 123456."
         },
         "ru": {
-          "question": "Как работают петиции и подписи?",
-          "answer": "Просматривайте опубликованные петиции, пройдите mock KYC и подпишите с OTP 123456. Подписи сохраняются локально."
+          "question": "Как подписать инициативу?",
+          "answer": "Откройте опубликованную инициативу, подтвердите телефон, пройдите проверку личности и нажмите «Подписать». В демонстрационной версии код подтверждения — 123456."
         },
         "he": {
-          "question": "איך עובדות עצומות וחתימות?",
-          "answer": "עיינו ביוזמות, השלימו mock KYC וחתמו עם OTP 123456. החתימות נשמרות מקומית."
+          "question": "איך חותמים על יוזמה?",
+          "answer": "פתחו יוזמה שפורסמה, אמתו את מספר הטלפון, השלימו את אימות הזהות והקישו „לחתום“. בגרסת ההדגמה קוד האימות הוא 123456."
         },
         "ar": {
-          "question": "كيف تعمل الالتماسات والتوقيعات؟",
-          "answer": "تصفح الالتماسات المنشورة، أكمل mock KYC، ثم وقّع برمز OTP 123456."
+          "question": "كيف أوقّع على مبادرة؟",
+          "answer": "افتح مبادرة منشورة، وأكّد رقم هاتفك، وأكمل التحقق من الهوية، ثم اضغط «التوقيع». في النسخة التجريبية رمز التحقق هو 123456."
         }
       }
     },
@@ -293,19 +293,19 @@
       "text": {
         "en": {
           "question": "How do I submit a complaint?",
-          "answer": "Open Complaints, attach photos or video, confirm location on the map, and submit. Status updates appear in your lists and inbox."
+          "answer": "Open Complaints, attach photos or a video, confirm the location on the map and send. Status updates appear in Notifications."
         },
         "ru": {
           "question": "Как отправить жалобу?",
-          "answer": "Откройте Жалобы, прикрепите медиа, подтвердите адрес на карте и отправьте."
+          "answer": "Откройте «Жалобы», прикрепите фото или видео, подтвердите место на карте и отправьте."
         },
         "he": {
           "question": "איך שולחים תלונה?",
-          "answer": "פתחו תלונות, צרפו מדיה, אשרו מיקום במפה ושלחו."
+          "answer": "פתחו „תלונות“, צרפו תמונה או וידאו, אשרו את המיקום במפה ושלחו."
         },
         "ar": {
           "question": "كيف أرسل شكوى؟",
-          "answer": "افتح الشكاوى، أرفق الوسائط، أكد الموقع على الخريطة وأرسل."
+          "answer": "افتح «الشكاوى»، وأرفق صورة أو فيديو، وأكّد الموقع على الخريطة، ثم أرسل."
         }
       }
     },
@@ -315,19 +315,19 @@
       "text": {
         "en": {
           "question": "Where do notifications appear?",
-          "answer": "Open Inbox from Home. Tap a notification with a link icon to jump to the related petition, complaint, or report."
+          "answer": "Open Notifications on the Home screen. Tap a notification with a link icon to open the related initiative, complaint or report."
         },
         "ru": {
           "question": "Где смотреть уведомления?",
-          "answer": "Входящие на главном экране. Нажмите уведомление со значком ссылки для перехода к объекту."
+          "answer": "Откройте «Уведомления» на главном экране. Нажмите на уведомление со значком ссылки, чтобы перейти к инициативе, жалобе или сообщению."
         },
         "he": {
           "question": "איפה רואים התראות?",
-          "answer": "פתחו Inbox מהבית. הקשה על התראה עם קישור תפתח את הפריט."
+          "answer": "פתחו „התראות“ במסך הבית. הקשה על התראה עם סמל קישור תפתח את היוזמה, התלונה או הדיווח."
         },
         "ar": {
           "question": "أين تظهر الإشعارات؟",
-          "answer": "افتح الوارد من الرئيسية. اضغط إشعارًا به رابط للانتقال للعنصر."
+          "answer": "افتح «الإشعارات» من الشاشة الرئيسية. اضغط على إشعار يحمل رمز رابط لفتح المبادرة أو الشكوى أو البلاغ."
         }
       }
     },
@@ -336,20 +336,20 @@
       "surfaces": ["mobile", "web"],
       "text": {
         "en": {
-          "question": "How does mock sync work?",
-          "answer": "Staff export JSON from the admin portal and import it in Profile → Mock beta (resident) or Inspector mock sync. Seed versions must match."
+          "question": "How do I move demo data from the portal to the app?",
+          "answer": "In the staff portal, open Settings → Demo data and save the file. In the app, open Profile → Demo mode → Load demo data from a file. The versions must match."
         },
         "ru": {
-          "question": "Как работает mock sync?",
-          "answer": "Staff экспортирует JSON, житель импортирует в Профиль → Mock beta. Версия seed должна совпадать."
+          "question": "Как перенести демо-данные из портала в приложение?",
+          "answer": "В портале сотрудников откройте «Настройки» → «Демо-данные» и сохраните файл. В приложении откройте «Профиль» → «Демо-режим» → «Загрузить демо-данные из файла». Версии должны совпадать."
         },
         "he": {
-          "question": "איך עובד mock sync?",
-          "answer": "Staff מייצא JSON ומייבא ב-Profile → Mock beta או באפליקציית inspector."
+          "question": "איך מעבירים נתוני הדגמה מהפורטל לאפליקציה?",
+          "answer": "בפורטל העובדים פתחו „הגדרות“ ← „נתוני הדגמה“ ושמרו את הקובץ. באפליקציה פתחו „פרופיל“ ← „מצב הדגמה“ ← „טעינת נתוני הדגמה מקובץ“. הגרסאות צריכות להתאים."
         },
         "ar": {
-          "question": "كيف يعمل mock sync؟",
-          "answer": "يصدّر staff ملف JSON ويستورده في الملف → Mock beta. يجب تطابق إصدار seed."
+          "question": "كيف أنقل البيانات التجريبية من البوابة إلى التطبيق؟",
+          "answer": "في بوابة الموظفين افتح «الإعدادات» ← «البيانات التجريبية» واحفظ الملف. في التطبيق افتح «الملف الشخصي» ← «الوضع التجريبي» ← «تحميل البيانات التجريبية من ملف». يجب أن تتطابق الإصدارات."
         }
       }
     }

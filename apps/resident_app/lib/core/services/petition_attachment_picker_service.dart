@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/petition_attachment.dart';
 import 'media_picker_service.dart';
+import '../models/localized_text.dart';
 
 final petitionAttachmentPickerServiceProvider =
     Provider<PetitionAttachmentPickerService>(
@@ -37,7 +38,7 @@ class PetitionAttachmentPickerService {
     return PetitionAttachment(
       path: media.path,
       kind: PetitionAttachmentKind.photo,
-      displayName: _basename(media.path),
+      displayName: LocalizedText.user(_basename(media.path)),
     );
   }
 
@@ -55,7 +56,7 @@ class PetitionAttachmentPickerService {
           (media) => PetitionAttachment(
             path: media.path,
             kind: PetitionAttachmentKind.photo,
-            displayName: _basename(media.path),
+            displayName: LocalizedText.user(_basename(media.path)),
           ),
         )
         .toList();
@@ -93,7 +94,9 @@ class PetitionAttachmentPickerService {
         PetitionAttachment(
           path: path,
           kind: kind,
-          displayName: file.name.isNotEmpty ? file.name : _basename(path),
+          displayName: LocalizedText.user(
+            file.name.isNotEmpty ? file.name : _basename(path),
+          ),
         ),
       );
     }

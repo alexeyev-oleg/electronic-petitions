@@ -1,3 +1,5 @@
+import 'localized_text.dart';
+
 const petitionMaxAttachments = 5;
 
 enum PetitionAttachmentKind {
@@ -16,7 +18,7 @@ class PetitionAttachment {
 
   final String path;
   final PetitionAttachmentKind kind;
-  final String displayName;
+  final LocalizedText displayName;
 
   bool get isPhoto => kind == PetitionAttachmentKind.photo;
 
@@ -24,7 +26,7 @@ class PetitionAttachment {
     return {
       'path': path,
       'kind': kind.name,
-      'displayName': displayName,
+      'displayName': displayName.toJson(),
     };
   }
 
@@ -32,7 +34,7 @@ class PetitionAttachment {
     return PetitionAttachment(
       path: json['path'] as String,
       kind: PetitionAttachmentKind.values.byName(json['kind'] as String),
-      displayName: json['displayName'] as String,
+      displayName: LocalizedText.fromJson(json['displayName']),
     );
   }
 

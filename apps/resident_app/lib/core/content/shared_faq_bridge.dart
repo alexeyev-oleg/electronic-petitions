@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../utils/bidi.dart';
+
 class FaqEntry {
   const FaqEntry({
     required this.question,
@@ -32,8 +34,8 @@ class SharedFaqBridge {
               text['en'] ??
               text['ru']) as Map<String, dynamic>;
           return FaqEntry(
-            question: block['question'] as String,
-            answer: block['answer'] as String,
+            question: isolateBrand(block['question'] as String, languageCode),
+            answer: isolateBrand(block['answer'] as String, languageCode),
           );
         })
         .toList();

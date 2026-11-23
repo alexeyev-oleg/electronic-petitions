@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../../features/triage/application/triage_report.dart';
+import '../models/localized_text.dart';
 
 /// Loads enforcement demo entities from `assets/mock/seed.json` (W3.1).
 class SharedSeedBridge {
@@ -24,17 +25,17 @@ class SharedSeedBridge {
       final json = item as Map<String, dynamic>;
       return TriageReport(
         id: json['id'] as String,
-        title: json['title'] as String,
-        description: json['description'] as String,
+        title: LocalizedText.fromJson(json['title']),
+        description: LocalizedText.fromJson(json['description']),
         status: json['status'] as String,
-        locationLabel: json['locationLabel'] as String,
+        locationLabel: LocalizedText.fromJson(json['locationLabel']),
         geoMismatch: json['geoMismatch'] as bool? ?? false,
         trustLabel: json['trustLabel'] as String,
-        submittedAtLabel: json['submittedAtLabel'] as String? ?? '',
+        submittedAt: parseSeedDate(json['submittedAt']),
         latitude: (json['latitude'] as num?)?.toDouble(),
         longitude: (json['longitude'] as num?)?.toDouble(),
-        actionNote: json['actionNote'] as String?,
-        oversightNote: json['oversightNote'] as String?,
+        actionNote: LocalizedText.fromJsonOrNull(json['actionNote']),
+        oversightNote: LocalizedText.fromJsonOrNull(json['oversightNote']),
       );
     }).toList();
   }

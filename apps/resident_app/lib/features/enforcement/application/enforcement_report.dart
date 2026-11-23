@@ -1,4 +1,5 @@
 import '../../../core/models/media_attachment.dart';
+import '../../../core/models/localized_text.dart';
 
 class EnforcementReport {
   const EnforcementReport({
@@ -15,10 +16,10 @@ class EnforcementReport {
   });
 
   final String id;
-  final String title;
-  final String description;
+  final LocalizedText title;
+  final LocalizedText description;
   final String status;
-  final String locationLabel;
+  final LocalizedText locationLabel;
   final bool geoMismatch;
   final String trustLabel;
   final double? latitude;
@@ -30,10 +31,10 @@ class EnforcementReport {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'title': title,
-      'description': description,
+      'title': title.toJson(),
+      'description': description.toJson(),
       'status': status,
-      'locationLabel': locationLabel,
+      'locationLabel': locationLabel.toJson(),
       'geoMismatch': geoMismatch,
       'trustLabel': trustLabel,
       'latitude': latitude,
@@ -47,10 +48,10 @@ class EnforcementReport {
     final media = json['mediaAttachments'] as List<dynamic>? ?? const [];
     return EnforcementReport(
       id: json['id'] as String,
-      title: json['title'] as String,
-      description: json['description'] as String,
+      title: LocalizedText.fromJson(json['title']),
+      description: LocalizedText.fromJson(json['description']),
       status: json['status'] as String,
-      locationLabel: json['locationLabel'] as String,
+      locationLabel: LocalizedText.fromJson(json['locationLabel']),
       geoMismatch: json['geoMismatch'] as bool? ?? false,
       trustLabel: json['trustLabel'] as String,
       latitude: (json['latitude'] as num?)?.toDouble(),

@@ -1,6 +1,6 @@
 const COMPLAINT_FILTERS = [
   { id: 'all', label: 'Все' },
-  { id: 'triage', label: 'Триаж' },
+  { id: 'triage', label: 'Принятые' },
   { id: 'in_progress', label: 'В работе' },
   { id: 'resolved', label: 'Решённые' },
 ];
@@ -63,11 +63,11 @@ function renderComplaintsTable(container, complaints, options = {}) {
     <table class="table">
       <thead>
         <tr>
-          <th>ID</th>
+          <th>№</th>
           <th>Жалоба</th>
           <th>Статус</th>
           <th>Отдел</th>
-          <th>Локация</th>
+          <th>Адрес</th>
         </tr>
       </thead>
       <tbody>
@@ -81,12 +81,12 @@ function renderComplaintsTable(container, complaints, options = {}) {
           <tr ${attrs}>
             <td>${item.id}</td>
             <td>
-              <strong>${item.title}</strong><br>
-              <span style="color:var(--color-text-muted);font-size:0.875rem;">${item.submittedAtLabel}</span>
+              <strong>${loc(item.title)}</strong><br>
+              <span style="color:var(--color-text-muted);font-size:0.875rem;">${formatDate(item.submittedAt)}</span>
             </td>
             <td><span class="${statusChipClass(item.status)}">${formatStatus(item.status)}</span></td>
             <td>${departmentLabel(item.department)}</td>
-            <td>${item.locationLabel}</td>
+            <td>${loc(item.locationLabel)}</td>
           </tr>`;
           })
           .join('')}
@@ -157,7 +157,7 @@ function applyComplaintAction({ complaintId, session, action, department, note }
         department: null,
         assignedOperatorLabel: null,
         resolutionNote: null,
-        operatorNote: note?.trim() || 'Возвращено на триаж супервайзером.',
+        operatorNote: note?.trim() || 'Возвращено на проверку супервайзером.',
       };
       break;
     default:

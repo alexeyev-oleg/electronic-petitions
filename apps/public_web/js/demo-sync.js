@@ -10,7 +10,6 @@ function renderMockBetaBanner(seed) {
   host.innerHTML = `
     <div class="mock-beta-banner__inner">
       <div>
-        <strong>${t('mockBadge')}</strong>
         <span class="mock-beta-banner__version">${t('demoSeedVersion')}: <code>${version}</code></span>
       </div>
       <p class="mock-beta-banner__text">${t('demoBannerText')}</p>
@@ -32,6 +31,7 @@ function renderDemoSyncContent() {
 
   if (title) {
     title.textContent = t('demoSyncTitle');
+    document.title = `G.E.S.H.E.R. — ${t('demoSyncTitle')}`;
   }
   if (intro) {
     intro.textContent = t('demoSyncIntro');

@@ -95,9 +95,9 @@ class DispatchQueueScreen extends ConsumerWidget {
                 itemBuilder: (context, index) {
                   final report = reports[index];
                   return AppListItemCard(
-                    title: report.title,
+                    title: report.title.of(context),
                     subtitle:
-                        '${report.locationLabel} · ${report.trustLabel.replaceAll('_', ' ')}',
+                        '${report.locationLabel.of(context)} · ${l10n.trustValue(report.trustLabel)}',
                     status: report.status,
                     trailing: report.hasMedia
                         ? const Icon(Icons.perm_media_outlined)
