@@ -68,7 +68,8 @@ Five meanings, the same in every client: dark text on a light tint, plus a dot.
 | `success` | `#1E6A41` | `#E2F1E7` | `#2F8F5B` | 5.63 | `implemented`, `resolved`, `validated`, `validated_warning`, `validated_fine`, identity `approved` |
 | `danger` | `#A3261D` | `#FBE5E2` | `#C8382C` | 6.10 | `rejected` (initiative and identity), `invalid` |
 
-Status labels come from `docs/content/glossary.md`. A status key missing from this table
+The `dot` is decorative: the label always carries the meaning, so the dot has no contrast
+threshold (`review` dot on its tint is 2.30). Status labels come from `docs/content/glossary.md`. A status key missing from this table
 falls back to `neutral` and must be added here.
 
 ## Typography
@@ -118,7 +119,8 @@ filters and icon buttons. Regular buttons and inputs are 48 high; small buttons 
 - **Secondary button:** `surface` fill, 1 px `borderStrong`, `text` label.
 - **Text button / link:** `link` colour, underlined on the web.
 - **Filter chip:** unselected — `surface`, 1 px `borderStrong`, `text`; selected — `brandTint`,
-  1 px `brand`, `text` label and a check mark.
+  1 px `brand`, `text` label and a check icon (SVG on the web, `Icons.check` in the apps —
+  Rubik has no ✓ glyph, a text character would fall back to a system font).
 - **Status chip:** `fg` / `bg` / `dot` of its meaning, no border, label always present.
 - **Input:** `surface`, 1 px `borderStrong`, radius `sm`, label above the field (never
   placeholder-only); error — 2 px `error` border and the message under the field in `error`.
