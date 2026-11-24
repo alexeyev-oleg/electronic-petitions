@@ -6,33 +6,20 @@ function renderLogo(target, inverse = false) {
     .join('');
 }
 
+// Chip colour comes from the status meaning (status-map.js, generated from shared/design/tokens.json).
 function statusChipClass(status) {
-  const value = (status || '').toLowerCase();
-  if (value.includes('rejected') || value.includes('invalid')) {
-    return 'chip chip--danger';
-  }
-  if (
-    value.includes('published') ||
-    value.includes('resolved') ||
-    value.includes('validated') ||
-    value.includes('implemented')
-  ) {
-    return 'chip chip--success';
-  }
-  if (
-    value.includes('review') ||
-    value.includes('triage') ||
-    value.includes('progress') ||
-    value.includes('draft') ||
-    value.includes('dispatch')
-  ) {
-    return 'chip chip--warning';
-  }
-  if (value.includes('merged')) {
-    return 'chip';
-  }
-  return 'chip';
+  return `chip chip--${gesherStatusMeaning(status)}`;
 }
+
+// Result line of a form: colour is switched by the is-success / is-error classes.
+function setMessageTone(el, tone) {
+  el.classList.toggle('is-error', tone === 'error');
+  el.classList.toggle('is-success', tone === 'success');
+}
+
+// Check mark of the selected filter chip (Rubik has no check glyph, so it is an icon).
+const FILTER_CHECK_ICON =
+  '<svg class="filter-chip__check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const STATUS_LABELS = {
   en: {
@@ -151,6 +138,12 @@ function formatDate(iso) {
   }).format(date);
 }
 
+// Short prepositions and conjunctions (1-2 letters) are glued to the next word with U+00A0,
+// so a caption never wraps with a dangling "о", "в", "на"... at the end of a line.
+function glueShortWords(text) {
+  return String(text).replace(/(?<=^|\s)([А-Яа-яЁёA-Za-z]{1,2})\s+/g, '$1\u00a0');
+}
+
 function renderQueueKpis(container, kpis, role) {
   const cards = [];
 
@@ -182,7 +175,7 @@ function renderQueueKpis(container, kpis, role) {
           (card) => `
         <div class="kpi-card">
           <strong>${card.value}</strong>
-          <span>${card.label}</span>
+          <span>${glueShortWords(card.label)}</span>
         </div>`,
         )
         .join('')}

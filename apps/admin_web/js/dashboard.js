@@ -53,13 +53,13 @@ function setupPetitionKeyboardNav(table, petitions) {
   _petitionNav.items = petitions;
   _petitionNav.selectedIndex = 0;
 
-  function focusRow() {
+  function focusRow(moveFocus) {
     table.querySelectorAll('[data-row-index]').forEach((row) => {
       const index = Number(row.getAttribute('data-row-index'));
       row.classList.toggle('is-focused', index === _petitionNav.selectedIndex);
     });
     const activeRow = table.querySelector(`[data-row-index="${_petitionNav.selectedIndex}"]`);
-    if (activeRow) {
+    if (moveFocus && activeRow) {
       activeRow.focus();
     }
   }
@@ -79,14 +79,14 @@ function setupPetitionKeyboardNav(table, petitions) {
         _petitionNav.items.length - 1,
         _petitionNav.selectedIndex + 1,
       );
-      focusRow();
+      focusRow(true);
       return;
     }
 
     if (event.key === 'k') {
       event.preventDefault();
       _petitionNav.selectedIndex = Math.max(0, _petitionNav.selectedIndex - 1);
-      focusRow();
+      focusRow(true);
       return;
     }
 
@@ -97,7 +97,7 @@ function setupPetitionKeyboardNav(table, petitions) {
   };
 
   document.addEventListener('keydown', _petitionNav.keyHandler);
-  focusRow();
+  focusRow(false);
 }
 
 function showModule(moduleId) {
@@ -135,7 +135,7 @@ function showModule(moduleId) {
       setupPetitionKeyboardNav(table, items);
     }
 
-    filtersHost.style.display = 'flex';
+    filtersHost.hidden = false;
     renderList();
   } else if (module.id === 'complaints') {
     const filtersHost = document.getElementById('module-filters');
@@ -150,7 +150,7 @@ function showModule(moduleId) {
       renderComplaintsTable(table, items);
     }
 
-    filtersHost.style.display = 'flex';
+    filtersHost.hidden = false;
     renderList();
   } else if (module.id === 'enforcement') {
     const filtersHost = document.getElementById('module-filters');
@@ -165,13 +165,13 @@ function showModule(moduleId) {
       renderEnforcementTable(table, items);
     }
 
-    filtersHost.style.display = 'flex';
+    filtersHost.hidden = false;
     renderList();
   } else if (module.id === 'admin') {
-    document.getElementById('module-filters').style.display = 'none';
+    document.getElementById('module-filters').hidden = true;
     renderAdminModule(table, _session);
   } else {
-    document.getElementById('module-filters').style.display = 'none';
+    document.getElementById('module-filters').hidden = true;
     table.innerHTML = '<p>Модуль не найден.</p>';
   }
 
@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const banner = document.getElementById('role-banner');
   banner.innerHTML = `
     <strong>Добро пожаловать, ${_session.displayName}</strong>
-    <p style="margin:8px 0 0;">
+    <p class="mt-xs">
       Демонстрационная версия: данные вымышлены и общие с приложениями жителя и инспектора.
     </p>
   `;

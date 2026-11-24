@@ -12,7 +12,7 @@
       <aside class="sidebar">
         <div>
           <div class="logo logo--inverse" id="sidebar-logo" aria-label="G.E.S.H.E.R."></div>
-          <p style="margin:8px 0 0;font-size:0.8rem;opacity:0.75;">Портал сотрудников · демо-версия</p>
+          <p class="sidebar__subtitle">Портал сотрудников · демо-версия</p>
         </div>
 
         <nav class="sidebar__nav" id="sidebar-nav" aria-label="Модули"></nav>
@@ -24,7 +24,7 @@
         <header class="topbar">
           <div>
             <h1 class="page-title" id="page-title">Рабочее место</h1>
-            <p id="page-subtitle" style="margin:4px 0 0;color:var(--color-text-muted);"></p>
+            <p id="page-subtitle" class="page-subtitle"></p>
           </div>
           <div class="topbar__meta">
             <span class="chip" id="role-chip"></span>
@@ -35,18 +35,18 @@
         <div class="content">
           <section class="banner" id="role-banner"></section>
 
-          <section class="card" style="padding:var(--space-lg);">
-            <h2 style="margin-top:0;">Очереди</h2>
+          <section class="card card--pad">
+            <h2 class="mt-0">Очереди</h2>
             <div id="kpi-panel"></div>
           </section>
 
-          <section class="card" style="padding:var(--space-lg);">
-            <h2 style="margin-top:0;">Очередь по роли</h2>
+          <section class="card card--pad">
+            <h2 class="mt-0">Очередь по роли</h2>
             <p class="keyboard-hint" id="keyboard-hint" hidden>
               Горячие клавиши в списке инициатив: <kbd>j</kbd> / <kbd>k</kbd> — строка,
               <kbd>Enter</kbd> — открыть
             </p>
-            <div class="filter-row" id="module-filters" style="display:none;"></div>
+            <div class="filter-row" id="module-filters" hidden></div>
             <div id="module-table"></div>
           </section>
         </div>

@@ -12,10 +12,10 @@
       <aside class="sidebar">
         <div>
           <div class="logo logo--inverse" id="sidebar-logo" aria-label="G.E.S.H.E.R."></div>
-          <p style="margin:8px 0 0;font-size:0.8rem;opacity:0.75;">Портал сотрудников · демо-версия</p>
+          <p class="sidebar__subtitle">Портал сотрудников · демо-версия</p>
         </div>
         <nav class="sidebar__nav">
-          <a class="sidebar__link" id="back-dashboard" href="#">← К рабочему месту</a>
+          <a class="sidebar__link sidebar__link--back" id="back-dashboard" href="#"><svg class="sidebar__link-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>К рабочему месту</span></a>
         </nav>
         <button class="btn btn--secondary" id="sign-out-btn" type="button">Выйти</button>
       </aside>
@@ -24,7 +24,7 @@
         <header class="topbar">
           <div>
             <h1 class="page-title" id="enforcement-title">Нарушение</h1>
-            <p id="enforcement-subtitle" style="margin:4px 0 0;color:var(--color-text-muted);"></p>
+            <p id="enforcement-subtitle" class="page-subtitle"></p>
           </div>
           <div class="topbar__meta">
             <span class="chip" id="role-chip"></span>
@@ -33,9 +33,9 @@
         </header>
 
         <div class="content">
-          <section class="card" style="padding:var(--space-lg);" id="enforcement-detail"></section>
-          <section class="card" style="padding:var(--space-lg);" id="enforcement-actions"></section>
-          <p id="action-message" style="min-height:1.25rem;color:var(--color-success);font-weight:600;"></p>
+          <section class="card card--pad" id="enforcement-detail"></section>
+          <section class="card card--pad" id="enforcement-actions"></section>
+          <p id="action-message" class="form-message"></p>
         </div>
       </div>
     </div>

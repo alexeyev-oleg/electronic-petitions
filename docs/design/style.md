@@ -127,8 +127,13 @@ filters and icon buttons. Regular buttons and inputs are 48 high; small buttons 
 - **Progress bar:** track `border`, fill `brand`, 8 high, radius `pill`; fills from the start
   side (right in Hebrew and Arabic).
 - **Banner:** informational — `brandTint` fill, 1 px `brand` border; warning — status
-  `review.bg` fill, 1 px `review.dot` border. Text is `text` in both (11.69 and 12.32).
-  Radius `md`.
+  `review.bg` fill, 1 px `review.dot` border; neutral — status `neutral.bg` fill, 1 px `border`.
+  Text is `text` in all three (11.69, 12.32 and 11.69). Radius `md`.
+- **KPI (queue counters):** desktop — grid of cards, 4 columns (4 + 3 for seven). Up to 600 px — a
+  list of rows on one `surface` (1 px `border`, radius `md`, no per-row frame), rows at least 56 high
+  split by a 1 px `border`; the number first (`section` size, tabular-nums, fixed-width column),
+  the caption after it in `body` size and `text` colour, wrapping by whole words. Logical
+  properties only, so Hebrew and Arabic mirror. Not clickable.
 - **Header:** solid `surface`, no translucency.
 - **Focus:** every interactive element shows the `focus` ring on keyboard focus.
 

@@ -10,24 +10,24 @@ function renderEnforcementDetail(container, report) {
 
   const geoBanner = report.geoMismatch
     ? `
-      <div class="banner" style="margin-bottom:var(--space-md);border-color:var(--color-warning);">
+      <div class="banner banner--warning">
         <strong>Место съёмки не совпадает с адресом</strong>
-        <p style="margin:8px 0 0;">Перед назначением выезда уточните адрес вручную.</p>
+        <p class="mt-xs">Перед назначением выезда уточните адрес вручную.</p>
       </div>
     `
     : '';
 
   container.innerHTML = `
     ${geoBanner}
-    <div style="display:flex;justify-content:space-between;gap:var(--space-md);align-items:flex-start;flex-wrap:wrap;">
+    <div class="detail-head">
       <div>
         <span class="${statusChipClass(report.status)}">${formatStatus(report.status)}</span>
-        <span class="chip" style="margin-left:8px;">${trustLabel(report.trustLabel)}</span>
+        <span class="chip ms-xs">${trustLabel(report.trustLabel)}</span>
       </div>
-      <span style="color:var(--color-text-muted);font-size:0.875rem;">${formatDate(report.submittedAt)}</span>
+      <span class="text-meta">${formatDate(report.submittedAt)}</span>
     </div>
 
-    <p style="margin:var(--space-md) 0;">${loc(report.description)}</p>
+    <p class="my-md">${loc(report.description)}</p>
 
     <dl class="meta-grid">
       <div><dt>Номер</dt><dd>${report.id}</dd></div>
@@ -38,7 +38,7 @@ function renderEnforcementDetail(container, report) {
       ${loc(report.oversightNote) ? `<div><dt>Заметка супервайзера</dt><dd>${loc(report.oversightNote)}</dd></div>` : ''}
     </dl>
 
-    <div class="banner banner--muted" style="margin-top:var(--space-md);">
+    <div class="banner banner--muted mt-md">
       Фото и видео по этому сообщению доступны в приложении инспектора.
     </div>
   `;
@@ -60,32 +60,32 @@ function renderEnforcementActions(container, report, session) {
   if (!closed && ['triage', 'review_required'].includes(report.status)) {
     parts.push(`
       <div>
-        <h2 style="margin-top:0;">Проверка и выезд</h2>
+        <h2 class="mt-0">Проверка и выезд</h2>
         ${
           report.status === 'review_required'
             ? `
         <div class="field">
           <label for="manual-address">Уточнённый адрес</label>
-          <input id="manual-address" type="text" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);" placeholder="ул. Пример, 1" />
+          <input id="manual-address" type="text" placeholder="ул. Пример, 1" / class="input">
         </div>
         <div class="action-bar">
           <button class="btn btn--secondary" type="button" data-action="resolve_geo">Уточнить адрес и вернуть на проверку</button>
         </div>
-        <hr style="border:none;border-top:1px solid var(--color-border);margin:var(--space-lg) 0;" />
+        <hr / class="divider">
         `
             : ''
         }
         <div class="field">
           <label for="dispatch-note">Комментарий (необязательно)</label>
-          <textarea id="dispatch-note" rows="2" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);"></textarea>
+          <textarea id="dispatch-note" rows="2" class="input"></textarea>
         </div>
         <div class="action-bar">
           <button class="btn btn--primary" type="button" data-action="dispatch_task">Назначить выезд</button>
           <button class="btn btn--secondary" type="button" data-action="mark_invalid">Нарушение не подтвердилось</button>
         </div>
-        <div class="field" style="margin-top:var(--space-md);">
+        <div class="field mt-md">
           <label for="merge-case-id">Номер существующего дела</label>
-          <input id="merge-case-id" type="text" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);" placeholder="CASE-2024-001" />
+          <input id="merge-case-id" type="text" placeholder="CASE-2024-001" / class="input">
         </div>
         <div class="action-bar">
           <button class="btn btn--secondary" type="button" data-action="merge_case">Объединить с делом</button>
@@ -97,10 +97,10 @@ function renderEnforcementActions(container, report, session) {
   if (!closed && report.status === 'dispatch_task') {
     parts.push(`
       <div>
-        <h2 style="margin-top:0;">Подтверждённый итог</h2>
+        <h2 class="mt-0">Подтверждённый итог</h2>
         <div class="field">
           <label for="outcome-note">Комментарий (необязательно)</label>
-          <textarea id="outcome-note" rows="2" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);"></textarea>
+          <textarea id="outcome-note" rows="2" class="input"></textarea>
         </div>
         <div class="action-bar">
           <button class="btn btn--primary" type="button" data-action="validated_warning">Предупреждение</button>
@@ -114,10 +114,10 @@ function renderEnforcementActions(container, report, session) {
   if (closed && session.role === 'admin') {
     parts.push(`
       <div>
-        <h2 style="margin-top:0;">Администрирование</h2>
+        <h2 class="mt-0">Администрирование</h2>
         <div class="field">
           <label for="reopen-note">Причина возврата (необязательно)</label>
-          <textarea id="reopen-note" rows="2" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);"></textarea>
+          <textarea id="reopen-note" rows="2" class="input"></textarea>
         </div>
         <div class="action-bar">
           <button class="btn btn--secondary" type="button" data-action="reopen_to_triage">Вернуть на проверку</button>
@@ -135,7 +135,7 @@ function renderEnforcementActions(container, report, session) {
     return;
   }
 
-  container.innerHTML = parts.join('<hr style="border:none;border-top:1px solid var(--color-border);margin:var(--space-lg) 0;" />');
+  container.innerHTML = parts.join('<hr / class="divider">');
 
   container.querySelectorAll('[data-action]').forEach((button) => {
     button.addEventListener('click', () =>
@@ -155,13 +155,13 @@ async function handleEnforcementAction(action, reportId, session) {
   const reopenNote = document.getElementById('reopen-note')?.value || '';
 
   if (action === 'resolve_geo' && !manualAddress.trim()) {
-    messageEl.style.color = 'var(--color-danger)';
+    setMessageTone(messageEl, 'error');
     messageEl.textContent = 'Укажите уточнённый адрес.';
     return;
   }
 
   if (action === 'merge_case' && !mergeCaseId.trim()) {
-    messageEl.style.color = 'var(--color-danger)';
+    setMessageTone(messageEl, 'error');
     messageEl.textContent = 'Укажите номер существующего дела.';
     return;
   }
@@ -197,12 +197,12 @@ async function handleEnforcementAction(action, reportId, session) {
   });
 
   if (!result.ok) {
-    messageEl.style.color = 'var(--color-danger)';
+    setMessageTone(messageEl, 'error');
     messageEl.textContent = 'Не удалось выполнить действие.';
     return;
   }
 
-  messageEl.style.color = 'var(--color-success)';
+  setMessageTone(messageEl, 'success');
   messageEl.textContent = 'Действие сохранено.';
 
   document.getElementById('enforcement-title').textContent = loc(result.report.title);

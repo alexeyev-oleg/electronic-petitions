@@ -197,3 +197,17 @@ for (const locale of LOCALES) {
     expect(r.ovfl).toBe(0);
   });
 }
+
+test('demo page: the seed version is set in Rubik with tabular digits, not monospace', async ({ browser }) => {
+  const { context, page } = await openPage(browser, 'demo-sync.html', 'ru', 1440);
+  await page.evaluate(() => document.fonts.ready);
+  const c = await page.evaluate(() => {
+    const el = document.querySelector('.mock-beta-banner__version code')!;
+    const cs = getComputedStyle(el);
+    return { family: cs.fontFamily, nums: cs.fontVariantNumeric };
+  });
+  await context.close();
+  expect(c.family).toContain('Rubik');
+  expect(c.family).not.toMatch(/mono|menlo/i);
+  expect(c.nums).toContain('tabular-nums');
+});

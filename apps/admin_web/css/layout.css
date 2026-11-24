@@ -1,5 +1,10 @@
 @import url("components.css");
 
+/* Layout dimensions: local to the portal, not design tokens. */
+:root {
+  --sidebar-width: 260px;
+}
+
 .auth-page {
   min-height: 100vh;
   display: grid;
@@ -7,27 +12,28 @@
 }
 
 .auth-hero {
-  background: linear-gradient(180deg, #fff 0%, #f7f7f7 100%);
-  padding: var(--space-xl);
+  background: linear-gradient(180deg, var(--g-color-surface) 0%, var(--g-color-bg) 100%);
+  padding: var(--g-space-xl);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: var(--space-lg);
+  gap: var(--g-space-lg);
 }
 
 .auth-hero h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.1;
+  font-size: var(--g-type-display-size);
+  font-weight: var(--g-type-display-weight);
+  line-height: var(--g-type-display-line);
   margin: 0;
 }
 
 .auth-hero h1 .accent-dot {
-  color: var(--color-terracotta);
+  color: var(--g-color-brand);
 }
 
 .auth-hero p {
   max-width: 520px;
-  color: var(--color-text-muted);
+  color: var(--g-color-text-secondary);
   margin: 0;
 }
 
@@ -35,46 +41,63 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-xl);
-  background: var(--color-graphite);
-  color: #fff;
+  padding: var(--g-space-xl);
+  background: var(--g-color-inverse);
+  color: var(--g-color-on-inverse);
 }
 
 .auth-card {
   width: min(420px, 100%);
   display: grid;
-  gap: var(--space-md);
+  gap: var(--g-space-md);
 }
 
 .auth-card h2 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--g-type-section-size);
+  line-height: var(--g-type-section-line);
 }
 
 .auth-hint {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+  font-size: var(--g-type-body-small-size);
+  line-height: var(--g-type-body-small-line);
+  color: var(--g-color-on-inverse-muted);
 }
 
 .auth-error {
-  color: #ffb4a8;
-  font-size: 0.875rem;
+  margin: 0;
+  color: var(--g-color-error-on-inverse);
+  font-size: var(--g-type-body-small-size);
+  line-height: var(--g-type-body-small-line);
   min-height: 1.25rem;
+}
+
+/* Dark surfaces: the focus ring is light, the dark one would vanish. */
+:is(.auth-panel, .sidebar) :is(a, button, select, input):focus-visible {
+  outline-color: var(--g-color-on-inverse);
 }
 
 .app-shell {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
 }
 
 .sidebar {
-  background: var(--color-graphite);
-  color: #fff;
-  padding: var(--space-lg) var(--space-md);
+  background: var(--g-color-inverse);
+  color: var(--g-color-on-inverse);
+  padding: var(--g-space-lg) var(--g-space-md);
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--g-space-lg);
+}
+
+.sidebar__subtitle {
+  margin: var(--g-space-xs) 0 0;
+  font-size: var(--g-type-caption-size);
+  line-height: var(--g-type-caption-line);
+  color: var(--g-color-on-inverse-muted);
 }
 
 .sidebar__nav {
@@ -83,16 +106,34 @@
 }
 
 .sidebar__link {
-  display: block;
-  padding: 10px 12px;
-  border-radius: var(--radius-md);
-  color: rgba(255, 255, 255, 0.82);
+  display: flex;
+  align-items: center;
+  min-height: var(--g-size-touch-web);
+  padding: 0 var(--g-space-sm);
+  border-radius: var(--g-radius-md);
+  color: var(--g-color-on-inverse-muted);
+  font-weight: var(--g-type-label-weight);
 }
 
 .sidebar__link:hover,
 .sidebar__link.is-active {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  background: var(--g-color-on-inverse-line);
+  color: var(--g-color-on-inverse);
+}
+
+/* "Back" link: chevron icon (mirrored in RTL) plus text without an arrow glyph. */
+.sidebar__link--back {
+  gap: var(--g-space-xs);
+}
+
+.sidebar__link-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+html[dir="rtl"] .sidebar__link-icon {
+  transform: scaleX(-1);
 }
 
 .main {
@@ -103,42 +144,46 @@
 
 .topbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
-  padding: var(--space-md) var(--space-lg);
-  background: #fff;
-  border-bottom: 1px solid var(--color-border);
+  gap: var(--g-space-md);
+  padding: var(--g-space-md) var(--g-space-lg);
+  background: var(--g-color-surface);
+  border-bottom: var(--g-size-border-width) solid var(--g-color-border);
 }
 
 .topbar__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--g-space-sm);
 }
 
 .content {
-  padding: var(--space-lg);
+  padding: var(--g-space-lg);
   display: grid;
-  gap: var(--space-lg);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--g-space-lg);
 }
 
 .page-title {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: var(--g-type-title-size);
+  line-height: var(--g-type-title-line);
 }
 
 .grid-2 {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
-  gap: var(--space-lg);
+  gap: var(--g-space-lg);
 }
 
 @media (max-width: 960px) {
   .auth-page,
   .app-shell,
   .grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sidebar {

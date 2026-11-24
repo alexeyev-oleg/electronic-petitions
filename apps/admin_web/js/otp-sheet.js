@@ -5,13 +5,13 @@ function confirmStaffOtp(message) {
     backdrop.innerHTML = `
       <form class="modal-card" id="otp-form">
         <h3>Подтверждение действия</h3>
-        <p style="margin:0 0 var(--space-sm);color:var(--color-text-muted);">${message}</p>
-        <p style="margin:0 0 var(--space-md);font-size:0.85rem;">Демо-код: <strong>${window.GESHER_CONFIG.mockOtp}</strong></p>
+        <p class="section-lead section-lead--sm">${message}</p>
+        <p class="otp-demo">Демо-код: <strong>${window.GESHER_CONFIG.mockOtp}</strong></p>
         <div class="field">
           <label for="otp-input">Код подтверждения</label>
           <input id="otp-input" inputmode="numeric" maxlength="6" required />
         </div>
-        <p id="otp-error" style="color:var(--color-danger);min-height:1.25rem;font-size:0.875rem;"></p>
+        <p id="otp-error" class="form-message is-error"></p>
         <div class="action-bar">
           <button class="btn btn--primary" type="submit">Подтвердить</button>
           <button class="btn btn--secondary" type="button" id="otp-cancel">Отмена</button>

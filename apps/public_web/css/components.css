@@ -580,7 +580,8 @@ html[dir="rtl"] .back-link__icon {
 }
 
 .mock-beta-banner__version code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
 }
 
 .mock-beta-banner__text {

@@ -9,15 +9,15 @@ function renderComplaintDetail(container, complaint) {
       : '—';
 
   container.innerHTML = `
-    <div style="display:flex;justify-content:space-between;gap:var(--space-md);align-items:flex-start;flex-wrap:wrap;">
+    <div class="detail-head">
       <div>
         <span class="${statusChipClass(complaint.status)}">${formatStatus(complaint.status)}</span>
-        <span class="chip" style="margin-left:8px;">${departmentLabel(complaint.department)}</span>
+        <span class="chip ms-xs">${departmentLabel(complaint.department)}</span>
       </div>
-      <span style="color:var(--color-text-muted);font-size:0.875rem;">${formatDate(complaint.submittedAt)}</span>
+      <span class="text-meta">${formatDate(complaint.submittedAt)}</span>
     </div>
 
-    <p style="margin:var(--space-md) 0;">${loc(complaint.description)}</p>
+    <p class="my-md">${loc(complaint.description)}</p>
 
     <dl class="meta-grid">
       <div><dt>Номер</dt><dd>${complaint.id}</dd></div>
@@ -36,7 +36,7 @@ function departmentSelectHtml(selectedId) {
       `<option value="${item.id}" ${item.id === selectedId ? 'selected' : ''}>${item.label}</option>`,
   ).join('');
   return `
-    <select id="complaint-department" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);">
+    <select id="complaint-department" class="input">
       <option value="">Выберите отдел</option>
       ${options}
     </select>
@@ -49,14 +49,14 @@ function renderComplaintActions(container, complaint, session) {
   if (canOperateComplaints(session.role) && complaint.status === 'triage') {
     parts.push(`
       <div>
-        <h2 style="margin-top:0;">Назначение в отдел</h2>
+        <h2 class="mt-0">Назначение в отдел</h2>
         <div class="field">
           <label for="complaint-department">Ответственный отдел</label>
           ${departmentSelectHtml(complaint.department)}
         </div>
         <div class="field">
           <label for="operator-note">Комментарий (необязательно)</label>
-          <textarea id="operator-note" rows="2" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);">${complaint.operatorNote || ''}</textarea>
+          <textarea id="operator-note" rows="2" class="input">${complaint.operatorNote || ''}</textarea>
         </div>
         <div class="action-bar">
           <button class="btn btn--primary" type="button" data-action="assign_department">Назначить и взять в работу</button>
@@ -68,10 +68,10 @@ function renderComplaintActions(container, complaint, session) {
   if (canOperateComplaints(session.role) && complaint.status === 'in_progress') {
     parts.push(`
       <div>
-        <h2 style="margin-top:0;">Закрытие жалобы</h2>
+        <h2 class="mt-0">Закрытие жалобы</h2>
         <div class="field">
           <label for="resolution-note">Описание решения</label>
-          <textarea id="resolution-note" rows="3" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);">${complaint.resolutionNote || ''}</textarea>
+          <textarea id="resolution-note" rows="3" class="input">${complaint.resolutionNote || ''}</textarea>
         </div>
         <div class="action-bar">
           <button class="btn btn--primary" type="button" data-action="resolve">Отметить решённой</button>
@@ -83,10 +83,10 @@ function renderComplaintActions(container, complaint, session) {
   if (canReopenComplaint(session.role) && ['in_progress', 'resolved'].includes(complaint.status)) {
     parts.push(`
       <div>
-        <h2 style="margin-top:0;">Супервизия</h2>
+        <h2 class="mt-0">Супервизия</h2>
         <div class="field">
           <label for="reopen-note">Причина возврата (необязательно)</label>
-          <textarea id="reopen-note" rows="2" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);"></textarea>
+          <textarea id="reopen-note" rows="2" class="input"></textarea>
         </div>
         <div class="action-bar">
           <button class="btn btn--secondary" type="button" data-action="return_to_triage">Вернуть на проверку</button>
@@ -104,7 +104,7 @@ function renderComplaintActions(container, complaint, session) {
     return;
   }
 
-  container.innerHTML = parts.join('<hr style="border:none;border-top:1px solid var(--color-border);margin:var(--space-lg) 0;" />');
+  container.innerHTML = parts.join('<hr / class="divider">');
 
   container.querySelectorAll('[data-action]').forEach((button) => {
     button.addEventListener('click', () =>
@@ -123,13 +123,13 @@ async function handleComplaintAction(action, complaintId, session) {
   const reopenNote = document.getElementById('reopen-note')?.value || '';
 
   if (action === 'assign_department' && !department) {
-    messageEl.style.color = 'var(--color-danger)';
+    setMessageTone(messageEl, 'error');
     messageEl.textContent = 'Выберите отдел для назначения.';
     return;
   }
 
   if (action === 'resolve' && !resolutionNote.trim()) {
-    messageEl.style.color = 'var(--color-danger)';
+    setMessageTone(messageEl, 'error');
     messageEl.textContent = 'Укажите описание решения.';
     return;
   }
@@ -154,12 +154,12 @@ async function handleComplaintAction(action, complaintId, session) {
   });
 
   if (!result.ok) {
-    messageEl.style.color = 'var(--color-danger)';
+    setMessageTone(messageEl, 'error');
     messageEl.textContent = 'Не удалось выполнить действие.';
     return;
   }
 
-  messageEl.style.color = 'var(--color-success)';
+  setMessageTone(messageEl, 'success');
   messageEl.textContent = 'Действие сохранено.';
 
   document.getElementById('complaint-title').textContent = loc(result.complaint.title);

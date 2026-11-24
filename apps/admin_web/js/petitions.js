@@ -39,7 +39,7 @@ function petitionDetailPath(id) {
 function renderPetitionFilters(container, activeFilter, onChange) {
   container.innerHTML = PETITION_FILTERS.map(
     (filter) => `
-      <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-filter="${filter.id}">
+      <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-filter="${filter.id}">${filter.id === activeFilter ? FILTER_CHECK_ICON : ''}
         ${filter.label}
       </button>`,
   ).join('');
@@ -57,14 +57,14 @@ function renderPetitionsTable(container, petitions, options = {}) {
   }
 
   container.innerHTML = `
-    <table class="table" data-keyboard-table="petitions">
+    <div class="table-scroll"><table class="table" data-keyboard-table="petitions">
       <thead>
         <tr>
           <th>№</th>
           <th>Инициатива</th>
           <th>Категория</th>
           <th>Статус</th>
-          <th>Подписи</th>
+          <th class="num">Подписи</th>
         </tr>
       </thead>
       <tbody>
@@ -84,16 +84,16 @@ function renderPetitionsTable(container, petitions, options = {}) {
             <td>${item.id}</td>
             <td>
               <strong>${loc(item.title)}</strong><br>
-              <span style="color:var(--color-text-muted);font-size:0.875rem;">${loc(item.summary)}</span>
+              <span class="text-meta">${loc(item.summary)}</span>
             </td>
             <td>${categoryLabel(item.category)}</td>
             <td><span class="${statusChipClass(item.status)}">${formatStatus(item.status)}</span></td>
-            <td><bdi dir="ltr">${item.signatureCount} / ${item.signatureGoal}</bdi></td>
+            <td class="num"><bdi dir="ltr">${item.signatureCount} / ${item.signatureGoal}</bdi></td>
           </tr>`;
           })
           .join('')}
       </tbody>
-    </table>
+    </table></div>
   `;
 
   if (clickable) {

@@ -12,15 +12,15 @@ function signaturePercent(petition) {
 function renderPetitionDetail(container, petition) {
   const percent = signaturePercent(petition);
   container.innerHTML = `
-    <div style="display:flex;justify-content:space-between;gap:var(--space-md);align-items:flex-start;flex-wrap:wrap;">
+    <div class="detail-head">
       <div>
         <span class="${statusChipClass(petition.status)}">${formatStatus(petition.status)}</span>
-        <span class="chip" style="margin-left:8px;">${categoryLabel(petition.category)}</span>
+        <span class="chip ms-xs">${categoryLabel(petition.category)}</span>
       </div>
-      <span style="color:var(--color-text-muted);font-size:0.875rem;">${formatDate(petition.submittedAt)}</span>
+      <span class="text-meta">${formatDate(petition.submittedAt)}</span>
     </div>
 
-    <p style="margin:var(--space-md) 0;">${loc(petition.summary)}</p>
+    <p class="my-md">${loc(petition.summary)}</p>
 
     <div>
       <bdi dir="ltr"><strong>${petition.signatureCount}</strong> / ${petition.signatureGoal}</bdi> подписей (<bdi dir="ltr">${percent}%</bdi>)
@@ -42,10 +42,10 @@ function renderPetitionActions(container, petition, session) {
   if (canModerate(session.role) && ['draft', 'moderation_review'].includes(petition.status)) {
     parts.push(`
       <div>
-        <h2 style="margin-top:0;">Модерация</h2>
+        <h2 class="mt-0">Модерация</h2>
         <div class="field">
           <label for="moderation-note">Комментарий (для доработки обязателен)</label>
-          <textarea id="moderation-note" rows="3" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);">${petition.moderationNote || ''}</textarea>
+          <textarea id="moderation-note" rows="3" class="input">${petition.moderationNote || ''}</textarea>
         </div>
         <div class="action-bar">
           <button class="btn btn--primary" type="button" data-action="approve">Опубликовать</button>
@@ -59,10 +59,10 @@ function renderPetitionActions(container, petition, session) {
   if (canPublishResponse(session.role) && petition.status === 'published') {
     parts.push(`
       <div>
-        <h2 style="margin-top:0;">Официальный ответ мэрии</h2>
+        <h2 class="mt-0">Официальный ответ мэрии</h2>
         <div class="field">
           <label for="official-response">Текст ответа</label>
-          <textarea id="official-response" rows="4" style="width:100%;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);">${petition.officialResponse || ''}</textarea>
+          <textarea id="official-response" rows="4" class="input">${petition.officialResponse || ''}</textarea>
         </div>
         <div class="action-bar">
           <button class="btn btn--primary" type="button" data-action="official_response">Сохранить ответ</button>
@@ -80,7 +80,7 @@ function renderPetitionActions(container, petition, session) {
     return;
   }
 
-  container.innerHTML = parts.join('<hr style="border:none;border-top:1px solid var(--color-border);margin:var(--space-lg) 0;" />');
+  container.innerHTML = parts.join('<hr / class="divider">');
 
   container.querySelectorAll('[data-action]').forEach((button) => {
     button.addEventListener('click', () =>
@@ -98,13 +98,13 @@ async function handlePetitionAction(action, petitionId, session) {
   const note = action === 'official_response' ? officialResponse : moderationNote;
 
   if (action === 'request_changes' && !note.trim()) {
-    messageEl.style.color = 'var(--color-danger)';
+    setMessageTone(messageEl, 'error');
     messageEl.textContent = 'Укажите комментарий для доработки.';
     return;
   }
 
   if (action === 'official_response' && !note.trim()) {
-    messageEl.style.color = 'var(--color-danger)';
+    setMessageTone(messageEl, 'error');
     messageEl.textContent = 'Введите текст официального ответа.';
     return;
   }
@@ -129,12 +129,12 @@ async function handlePetitionAction(action, petitionId, session) {
   });
 
   if (!result.ok) {
-    messageEl.style.color = 'var(--color-danger)';
+    setMessageTone(messageEl, 'error');
     messageEl.textContent = 'Не удалось выполнить действие.';
     return;
   }
 
-  messageEl.style.color = 'var(--color-success)';
+  setMessageTone(messageEl, 'success');
   messageEl.textContent = 'Действие сохранено.';
 
   document.getElementById('petition-title').textContent = loc(result.petition.title);

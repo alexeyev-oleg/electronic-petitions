@@ -77,7 +77,7 @@ function filterAuditEntries(entries, filterId) {
 function renderAdminSectionNav(container, activeSection, onChange) {
   container.innerHTML = ADMIN_SECTIONS.map(
     (section) => `
-      <button type="button" class="filter-chip ${section.id === activeSection ? 'is-active' : ''}" data-admin-section="${section.id}">
+      <button type="button" class="filter-chip ${section.id === activeSection ? 'is-active' : ''}" data-admin-section="${section.id}">${section.id === activeSection ? FILTER_CHECK_ICON : ''}
         ${section.label}
       </button>`,
   ).join('');
@@ -90,11 +90,11 @@ function renderAdminSectionNav(container, activeSection, onChange) {
 function renderStaffTable(container) {
   const users = GesherMockStore.getStaffUsers();
   container.innerHTML = `
-    <h2 style="margin-top:0;">Сотрудники портала</h2>
-    <p style="color:var(--color-text-muted);margin:0 0 var(--space-md);">
+    <h2 class="mt-0">Сотрудники портала</h2>
+    <p class="section-lead">
       В демо-версии список сотрудников открыт только для просмотра.
     </p>
-    <table class="table">
+    <div class="table-scroll"><table class="table">
       <thead>
         <tr>
           <th>Имя</th>
@@ -116,7 +116,7 @@ function renderStaffTable(container) {
           )
           .join('')}
       </tbody>
-    </table>
+    </table></div>
   `;
 }
 
@@ -125,7 +125,7 @@ function settingsToggleRow(id, label, description, checked) {
     <label class="settings-toggle" for="${id}">
       <div>
         <strong>${label}</strong>
-        <p style="margin:4px 0 0;color:var(--color-text-muted);font-size:0.875rem;">${description}</p>
+        <p class="hint">${description}</p>
       </div>
       <input id="${id}" type="checkbox" ${checked ? 'checked' : ''} />
     </label>
@@ -136,7 +136,7 @@ function renderSettingsPanel(container, session) {
   const settings = GesherMockStore.getSettings();
 
   container.innerHTML = `
-    <h2 style="margin-top:0;">Настройки портала</h2>
+    <h2 class="mt-0">Настройки портала</h2>
     <form id="settings-form" class="settings-form">
       ${settingsToggleRow(
         'setting-maintenance',
@@ -164,7 +164,7 @@ function renderSettingsPanel(container, session) {
       )}
       <div class="field">
         <label for="setting-locale">Язык по умолчанию</label>
-        <select id="setting-locale" style="width:100%;max-width:240px;border-radius:var(--radius-md);padding:var(--space-sm);border:1px solid var(--color-border);">
+        <select id="setting-locale" class="input input--narrow">
           <option value="ru" ${settings.defaultLocale === 'ru' ? 'selected' : ''}>Русский</option>
           <option value="he" ${settings.defaultLocale === 'he' ? 'selected' : ''}>עברית</option>
           <option value="en" ${settings.defaultLocale === 'en' ? 'selected' : ''}>English</option>
@@ -174,30 +174,30 @@ function renderSettingsPanel(container, session) {
       <div class="action-bar">
         <button class="btn btn--primary" type="submit">Сохранить настройки</button>
       </div>
-      <p id="settings-message" style="min-height:1.25rem;font-weight:600;"></p>
+      <p id="settings-message" class="form-message"></p>
     </form>
 
-    <hr style="border:none;border-top:1px solid var(--color-border);margin:var(--space-xl) 0;" />
+    <hr / class="divider divider--xl">
 
     <section id="demo-data" class="demo-data" aria-labelledby="demo-data-title">
     <h2 id="demo-data-title">Демо-данные</h2>
-    <p style="color:var(--color-text-muted);margin:0 0 var(--space-md);">
+    <p class="section-lead">
       Чтобы перенести демо-данные в другой браузер или в приложение, сохраните их в файл и загрузите этот файл там.
-      В приложении жителя: Профиль → Демо-режим. В приложении инспектора: Помощь → Демо-режим.
+      В приложении жителя: Профиль › Демо-режим. В приложении инспектора: Помощь › Демо-режим.
     </p>
     <div class="action-bar">
       <button class="btn btn--secondary" type="button" id="export-mock-btn">Сохранить демо-данные в файл</button>
-      <label class="btn btn--secondary" style="cursor:pointer;">
+      <label class="btn btn--secondary">
         Загрузить демо-данные из файла
         <input id="import-mock-file" type="file" accept="application/json,.json" hidden />
       </label>
     </div>
-    <p id="sync-message" style="min-height:1.25rem;font-weight:600;"></p>
+    <p id="sync-message" class="form-message"></p>
 
-    <hr style="border:none;border-top:1px solid var(--color-border);margin:var(--space-xl) 0;" />
+    <hr / class="divider divider--xl">
 
     <h2>Сброс демо-данных</h2>
-    <p style="color:var(--color-text-muted);margin:0 0 var(--space-md);">
+    <p class="section-lead">
       Сброс вернёт инициативы, жалобы, сообщения о нарушениях и журнал действий к исходным демо-данным.
       Вы останетесь в системе.
     </p>
@@ -205,7 +205,7 @@ function renderSettingsPanel(container, session) {
       <button class="btn btn--secondary" type="button" id="reset-mock-btn">Сбросить демо-данные</button>
       <button class="btn btn--secondary" type="button" id="clear-audit-btn">Очистить журнал действий</button>
     </div>
-    <p id="danger-message" style="min-height:1.25rem;font-weight:600;"></p>
+    <p id="danger-message" class="form-message"></p>
     </section>
   `;
 
@@ -243,7 +243,7 @@ function handleExportMock(root) {
   link.click();
   URL.revokeObjectURL(url);
 
-  messageEl.style.color = 'var(--color-success)';
+  setMessageTone(messageEl, 'success');
   messageEl.textContent = 'Демо-данные сохранены в файл.';
 }
 
@@ -267,7 +267,7 @@ async function handleImportMock(event, session, root) {
     const text = await file.text();
     const result = GesherMockStore.importSnapshot(text);
     if (!result.ok) {
-      messageEl.style.color = 'var(--color-danger)';
+      setMessageTone(messageEl, 'error');
       messageEl.textContent =
         result.error === 'version_mismatch'
           ? `Файл сохранён в версии ${result.snapshotVersion}, текущая версия — ${result.currentVersion}. Сохраните демо-данные заново.`
@@ -286,10 +286,10 @@ async function handleImportMock(event, session, root) {
       note: file.name,
     });
 
-    messageEl.style.color = 'var(--color-success)';
+    setMessageTone(messageEl, 'success');
     messageEl.textContent = 'Демо-данные загружены из файла.';
   } catch {
-    messageEl.style.color = 'var(--color-danger)';
+    setMessageTone(messageEl, 'error');
     messageEl.textContent = 'Не удалось прочитать файл.';
   }
 
@@ -324,7 +324,7 @@ async function handleSaveSettings(session, root) {
     note: JSON.stringify(patch),
   });
 
-  messageEl.style.color = 'var(--color-success)';
+  setMessageTone(messageEl, 'success');
   messageEl.textContent =
     'Настройки сохранены. Названия статусов обновятся при следующем открытии раздела.';
 }
@@ -349,7 +349,7 @@ async function handleResetMockData(session, root) {
     note: 'Демо-данные сброшены к исходным',
   });
 
-  messageEl.style.color = 'var(--color-success)';
+  setMessageTone(messageEl, 'success');
   messageEl.textContent = 'Демо-данные сброшены. Обновите открытые разделы, чтобы увидеть изменения.';
 }
 
@@ -373,7 +373,7 @@ async function handleClearAuditLog(session, root) {
     note: null,
   });
 
-  messageEl.style.color = 'var(--color-success)';
+  setMessageTone(messageEl, 'success');
   messageEl.textContent = 'Журнал действий очищен. В нём осталась только запись об очистке.';
 
   const auditHost = root.closest('[data-admin-root]')?.querySelector('[data-admin-audit-host]');
@@ -385,7 +385,7 @@ async function handleClearAuditLog(session, root) {
 function renderAuditFilters(container, activeFilter, onChange) {
   container.innerHTML = AUDIT_ENTITY_FILTERS.map(
     (filter) => `
-      <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-audit-filter="${filter.id}">
+      <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-audit-filter="${filter.id}">${filter.id === activeFilter ? FILTER_CHECK_ICON : ''}
         ${filter.label}
       </button>`,
   ).join('');
@@ -402,7 +402,7 @@ function renderAuditTable(container, entries) {
   }
 
   container.innerHTML = `
-    <table class="table table--compact">
+    <div class="table-scroll"><table class="table table--compact">
       <thead>
         <tr>
           <th>Время</th>
@@ -417,22 +417,22 @@ function renderAuditTable(container, entries) {
           .map(
             (entry) => `
           <tr>
-            <td style="white-space:nowrap;">${formatAuditTimestamp(entry.at)}</td>
+            <td class="nowrap">${formatAuditTimestamp(entry.at)}</td>
             <td>
               <strong>${entry.actorName}</strong><br>
-              <span style="color:var(--color-text-muted);font-size:0.8rem;">${roleLabel(entry.role)}</span>
+              <span class="text-meta--sm">${roleLabel(entry.role)}</span>
             </td>
             <td>
               ${entityTypeLabel(entry.entityType)}<br>
-              <span style="color:var(--color-text-muted);font-size:0.8rem;">${entry.entityId}</span>
+              <span class="text-meta--sm">${entry.entityId}</span>
             </td>
             <td>${auditActionLabel(entry.action)}</td>
-            <td style="max-width:220px;word-break:break-word;">${entry.note || '—'}</td>
+            <td class="cell-note">${entry.note || '—'}</td>
           </tr>`,
           )
           .join('')}
       </tbody>
-    </table>
+    </table></div>
   `;
 }
 
@@ -444,8 +444,8 @@ function renderAuditPanel(container) {
   tableHost.setAttribute('data-admin-audit-host', '');
 
   container.innerHTML = `
-    <h2 style="margin-top:0;">Журнал действий</h2>
-    <p style="color:var(--color-text-muted);margin:0 0 var(--space-md);">
+    <h2 class="mt-0">Журнал действий</h2>
+    <p class="section-lead">
       Здесь записаны важные действия сотрудников: проверка инициатив, работа с жалобами и сообщениями о нарушениях.
     </p>
   `;
@@ -474,7 +474,7 @@ function renderAdminModule(container, session) {
   let activeSection = 'staff';
   const navHost = document.createElement('div');
   navHost.className = 'filter-row';
-  navHost.style.marginBottom = 'var(--space-md)';
+  navHost.classList.add('mb-md');
 
   const contentHost = document.createElement('div');
   contentHost.setAttribute('data-admin-root', '');

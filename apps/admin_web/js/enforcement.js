@@ -45,7 +45,7 @@ function enforcementDetailPath(id) {
 function renderEnforcementFilters(container, activeFilter, onChange) {
   container.innerHTML = ENFORCEMENT_FILTERS.map(
     (filter) => `
-      <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-filter="${filter.id}">
+      <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-filter="${filter.id}">${filter.id === activeFilter ? FILTER_CHECK_ICON : ''}
         ${filter.label}
       </button>`,
   ).join('');
@@ -63,7 +63,7 @@ function renderEnforcementTable(container, reports, options = {}) {
   }
 
   container.innerHTML = `
-    <table class="table">
+    <div class="table-scroll"><table class="table">
       <thead>
         <tr>
           <th>№</th>
@@ -85,7 +85,7 @@ function renderEnforcementTable(container, reports, options = {}) {
             <td>${item.id}</td>
             <td>
               <strong>${loc(item.title)}</strong><br>
-              <span style="color:var(--color-text-muted);font-size:0.875rem;">${formatDate(item.submittedAt)}</span>
+              <span class="text-meta">${formatDate(item.submittedAt)}</span>
             </td>
             <td><span class="${statusChipClass(item.status)}">${formatStatus(item.status)}</span></td>
             <td>${trustLabel(item.trustLabel)}</td>
@@ -94,7 +94,7 @@ function renderEnforcementTable(container, reports, options = {}) {
           })
           .join('')}
       </tbody>
-    </table>
+    </table></div>
   `;
 
   if (clickable) {
