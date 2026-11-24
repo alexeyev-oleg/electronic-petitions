@@ -24,7 +24,7 @@ import '../../../notifications/application/notifications_controller.dart';
 import '../../../notifications/presentation/notification_navigation.dart';
 import '../../../petitions/application/petitions_controller.dart';
 import '../../application/preferences_controller.dart';
-import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/utils/bidi.dart';
 import '../../../../core/utils/language_names.dart';
 import '../../../../shared/repositories/secure_storage_auth_repository.dart';
@@ -150,7 +150,6 @@ class ProfileScreen extends ConsumerWidget {
           AppFeatureTile(
             title: l10n.helpAndSupport,
             icon: Icons.help_outline,
-            iconColor: AppColors.primary,
             onTap: () => context.push('/help'),
           ),
         ],
@@ -425,7 +424,7 @@ class _DemoModeCardState extends ConsumerState<_DemoModeCard> {
             Text(
               _importMessage!,
               style: TextStyle(
-                color: _importSuccess ? AppColors.statusSuccess : AppColors.statusWarning,
+                color: _importSuccess ? DsStatus.success.fg : DsColors.error,
               ),
             ),
           ],

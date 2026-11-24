@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_spacing.dart';
 import '../models/media_attachment.dart';
+import '../../app/theme/design_tokens.dart';
 
 class AppMediaAttachmentEditor extends StatelessWidget {
   const AppMediaAttachmentEditor({
@@ -82,7 +83,7 @@ class AppMediaAttachmentEditor extends StatelessWidget {
                             height: 112,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(DsRadius.md),
                               border: Border.all(
                                 color: Theme.of(context).dividerColor,
                               ),
@@ -90,7 +91,7 @@ class AppMediaAttachmentEditor extends StatelessWidget {
                             child: const Icon(Icons.videocam_outlined, size: 36),
                           )
                         : ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(DsRadius.md),
                             child: Image.file(
                               File(attachment.path),
                               width: 112,

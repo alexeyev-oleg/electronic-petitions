@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme/app_spacing.dart';
 import 'app_status_chip.dart';
+import '../../app/theme/design_tokens.dart';
 
 class AppListItemCard extends StatelessWidget {
   const AppListItemCard({
@@ -25,7 +26,7 @@ class AppListItemCard extends StatelessWidget {
       hint: subtitle,
       child: Card(
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(DsRadius.lg),
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.md),

@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/design_tokens.dart';
 import '../../app/theme/app_spacing.dart';
 import '../constants/app_links.dart';
 
@@ -41,15 +41,15 @@ abstract final class PetitionQrSheet {
                   title,
                   textAlign: TextAlign.center,
                   style: Theme.of(sheetContext).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textMuted,
+                        color: DsColors.textSecondary,
                       ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 DecoratedBox(
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.outline),
+                    color: DsColors.surface,
+                    borderRadius: BorderRadius.circular(DsRadius.lg),
+                    border: Border.all(color: DsColors.border),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(AppSpacing.md),
@@ -57,14 +57,15 @@ abstract final class PetitionQrSheet {
                       data: link,
                       version: QrVersions.auto,
                       size: 220,
-                      backgroundColor: Colors.white,
+                      // The QR keeps a plain light background (scan reliability).
+                      backgroundColor: DsColors.surface,
                       eyeStyle: const QrEyeStyle(
                         eyeShape: QrEyeShape.square,
-                        color: AppColors.graphite,
+                        color: DsColors.text,
                       ),
                       dataModuleStyle: const QrDataModuleStyle(
                         dataModuleShape: QrDataModuleShape.square,
-                        color: AppColors.graphite,
+                        color: DsColors.text,
                       ),
                     ),
                   ),

@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
 import '../../../auth/application/auth_controller.dart';
@@ -50,7 +50,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      backgroundColor: AppColors.graphite,
+      backgroundColor: DsColors.inverse,
       body: SafeArea(
         child: Center(
           child: Padding(
@@ -65,7 +65,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                 ),
                 const SizedBox(height: AppSpacing.xl),
                 const CircularProgressIndicator(
-                  color: Colors.white,
+                  color: DsColors.onInverse,
                 ),
               ],
             ),

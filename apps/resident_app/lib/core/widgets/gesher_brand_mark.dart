@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/design_tokens.dart';
 import '../../app/theme/app_spacing.dart';
 
 class GesherBrandMark extends StatelessWidget {
@@ -19,10 +19,10 @@ class GesherBrandMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = inverted ? Colors.white : AppColors.graphite;
-    final accent = inverted ? Colors.white : AppColors.terracotta;
+    final fg = inverted ? DsColors.onInverse : DsColors.text;
+    final accent = inverted ? DsColors.brandOnInverse : DsColors.brand;
     final subtitleColor =
-        inverted ? Colors.white.withValues(alpha: 0.86) : AppColors.textMuted;
+        inverted ? DsColors.onInverseMuted : DsColors.textSecondary;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -31,9 +31,7 @@ class GesherBrandMark extends StatelessWidget {
           width: size,
           height: size,
           decoration: BoxDecoration(
-            color: inverted
-                ? Colors.white.withValues(alpha: 0.14)
-                : AppColors.terracotta.withValues(alpha: 0.12),
+            color: inverted ? DsColors.onInverseLine : DsColors.brandTint,
             borderRadius: BorderRadius.circular(size * 0.22),
           ),
           alignment: Alignment.center,
@@ -53,7 +51,6 @@ class GesherBrandMark extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   color: fg,
                   letterSpacing: 2,
-                  fontWeight: FontWeight.w800,
                 ),
           ),
         ],
@@ -93,9 +90,8 @@ class _LogoGlyph extends StatelessWidget {
         children: [
           Text(
             'G',
-            style: TextStyle(
+            style: DsText.title.copyWith(
               fontSize: size * 0.82,
-              fontWeight: FontWeight.w800,
               color: foreground,
               height: 1,
             ),

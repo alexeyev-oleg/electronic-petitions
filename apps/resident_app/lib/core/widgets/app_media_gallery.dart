@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/design_tokens.dart';
 import '../../app/theme/app_spacing.dart';
 import '../models/media_attachment.dart';
 
@@ -60,9 +60,9 @@ class _MediaTile extends StatelessWidget {
         width: 112,
         height: 112,
         decoration: BoxDecoration(
-          color: AppColors.primary.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.outline),
+          color: DsColors.bg,
+          borderRadius: BorderRadius.circular(DsRadius.md),
+          border: Border.all(color: DsColors.border),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -79,7 +79,7 @@ class _MediaTile extends StatelessWidget {
     }
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(DsRadius.md),
       child: Image.file(
         File(attachment.path),
         width: 112,

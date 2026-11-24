@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/app_links.dart';
 import '../../../../core/widgets/app_section_card.dart';
@@ -63,25 +63,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       ),
       _OnboardingSlideData(
         icon: Icons.how_to_vote_outlined,
-        iconColor: AppColors.primary,
         title: l10n.onboardingSlidePetitionsTitle,
         body: l10n.onboardingSlidePetitionsBody,
       ),
       _OnboardingSlideData(
         icon: Icons.report_problem_outlined,
-        iconColor: AppColors.secondary,
         title: l10n.onboardingSlideComplaintsTitle,
         body: l10n.onboardingSlideComplaintsBody,
       ),
       _OnboardingSlideData(
         icon: Icons.local_police_outlined,
-        iconColor: AppColors.statusPending,
         title: l10n.onboardingSlideViolationsTitle,
         body: l10n.onboardingSlideViolationsBody,
       ),
       _OnboardingSlideData(
         icon: Icons.language_outlined,
-        iconColor: AppColors.primary,
         title: l10n.onboardingSlideWebTitle,
         body: l10n.onboardingSlideWebBody,
         showPublicWebCta: true,
@@ -127,14 +123,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                     width: 72,
                                     height: 72,
                                     decoration: BoxDecoration(
-                                      color: slide.iconColor
-                                          .withValues(alpha: 0.12),
-                                      borderRadius: BorderRadius.circular(16),
+                                      color: DsColors.brandTint,
+                                      borderRadius:
+                                          BorderRadius.circular(DsRadius.lg),
                                     ),
                                     child: Icon(
                                       slide.icon,
                                       size: 36,
-                                      color: slide.iconColor,
+                                      color: DsColors.brand,
                                     ),
                                   ),
                                 const SizedBox(height: AppSpacing.lg),
@@ -224,14 +220,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       final active = index == _pageIndex;
                       return AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
-                        margin: const EdgeInsets.symmetric(horizontal: 4),
+                        margin: const EdgeInsets.symmetric(horizontal: DsSpacing.xxs),
                         width: active ? 20 : 8,
                         height: 8,
                         decoration: BoxDecoration(
-                          color: active
-                              ? AppColors.primary
-                              : AppColors.outline,
-                          borderRadius: BorderRadius.circular(999),
+                          color: active ? DsColors.action : DsColors.border,
+                          borderRadius: BorderRadius.circular(DsRadius.pill),
                         ),
                       );
                     }),
@@ -269,14 +263,12 @@ class _OnboardingSlideData {
     required this.title,
     required this.body,
     this.icon = Icons.circle_outlined,
-    this.iconColor = AppColors.primary,
     this.useBrandMark = false,
     this.showLanguagePicker = false,
     this.showPublicWebCta = false,
   });
 
   final IconData icon;
-  final Color iconColor;
   final String title;
   final String body;
   final bool useBrandMark;

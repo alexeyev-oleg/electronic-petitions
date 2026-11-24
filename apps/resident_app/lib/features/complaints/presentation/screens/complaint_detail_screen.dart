@@ -41,7 +41,10 @@ class ComplaintDetailScreen extends ConsumerWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: AppSpacing.sm),
-          AppStatusChip(status: complaint.status),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AppStatusChip(status: complaint.status),
+          ),
           const SizedBox(height: AppSpacing.md),
           Text(complaint.description.of(context)),
           const SizedBox(height: AppSpacing.md),

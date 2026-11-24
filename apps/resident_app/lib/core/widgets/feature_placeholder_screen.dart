@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../app/theme/design_tokens.dart';
 
 class FeaturePlaceholderScreen extends StatelessWidget {
   const FeaturePlaceholderScreen({
@@ -14,7 +15,7 @@ class FeaturePlaceholderScreen extends StatelessWidget {
       appBar: AppBar(title: Text(title)),
       body: Center(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(DsSpacing.lg),
           child: Text(
             '$title module will be implemented in the next mobile milestones.',
             textAlign: TextAlign.center,

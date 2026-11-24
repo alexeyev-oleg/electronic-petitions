@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_petition_attachment_gallery.dart';
@@ -75,7 +75,10 @@ class PetitionDetailScreen extends ConsumerWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: AppSpacing.sm),
-          AppStatusChip(status: petition.status),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AppStatusChip(status: petition.status),
+          ),
           if (petition.submittedAt != null) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
@@ -90,9 +93,12 @@ class PetitionDetailScreen extends ConsumerWidget {
           ],
           if (petition.signedByCurrentUser) ...[
             const SizedBox(height: AppSpacing.sm),
-            Chip(
-              avatar: const Icon(Icons.check_circle_outline, size: 18),
-              label: Text(l10n.petitionSignedLabel),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Chip(
+                avatar: const Icon(Icons.check_circle_outline, size: 18),
+                label: Text(l10n.petitionSignedLabel),
+              ),
             ),
           ],
           const SizedBox(height: AppSpacing.md),
@@ -107,13 +113,9 @@ class PetitionDetailScreen extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.xs),
           ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 10,
-              backgroundColor: AppColors.outline,
-              color: AppColors.primary,
-            ),
+            borderRadius: BorderRadius.circular(DsRadius.pill),
+            // Track, fill and height come from the progress theme (8 high).
+            child: LinearProgressIndicator(value: progress),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(

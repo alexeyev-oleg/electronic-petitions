@@ -21,7 +21,7 @@ class ResidentApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'G.E.S.H.E.R.',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.build(),
+      theme: AppTheme.build(arabicText: preferences.locale.languageCode == 'ar'),
       routerConfig: router,
       locale: preferences.locale,
       supportedLocales: AppLocalizations.supportedLocales,

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/design_tokens.dart';
 import '../../app/theme/app_spacing.dart';
 
 class AppFeatureTile extends StatelessWidget {
@@ -8,7 +8,6 @@ class AppFeatureTile extends StatelessWidget {
     super.key,
     required this.title,
     required this.icon,
-    required this.iconColor,
     required this.onTap,
     this.subtitle,
   });
@@ -16,7 +15,6 @@ class AppFeatureTile extends StatelessWidget {
   final String title;
   final String? subtitle;
   final IconData icon;
-  final Color iconColor;
   final VoidCallback onTap;
 
   @override
@@ -27,7 +25,7 @@ class AppFeatureTile extends StatelessWidget {
       hint: subtitle,
       child: Card(
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(DsRadius.lg),
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
@@ -37,10 +35,12 @@ class AppFeatureTile extends StatelessWidget {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: iconColor.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(12),
+                    color: DsColors.brandTint,
+                    borderRadius: BorderRadius.circular(DsRadius.md),
                   ),
-                  child: Icon(icon, color: iconColor),
+                  // One colour for every tile: colour is reserved for statuses,
+                  // tiles differ by the shape of the glyph (brand on brandTint 3.28:1).
+                  child: Icon(icon, color: DsColors.brand),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
@@ -65,7 +65,7 @@ class AppFeatureTile extends StatelessWidget {
                   Directionality.of(context) == TextDirection.rtl
                       ? Icons.chevron_left
                       : Icons.chevron_right,
-                  color: AppColors.statusNeutral,
+                  color: DsColors.textSecondary,
                 ),
               ],
             ),

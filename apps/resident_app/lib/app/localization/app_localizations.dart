@@ -274,6 +274,7 @@ class AppLocalizations {
       'statusManualReview': 'Staff review',
       'statusApproved': 'Verified',
       'statusInvalid': 'Not confirmed',
+      'statusSubmitted': 'Submitted',
       'statusValidatedWarning': 'Warning issued',
       'statusValidatedFine': 'Fine issued',
       'statusValidatedNoAction': 'Closed, no action',
@@ -516,6 +517,7 @@ class AppLocalizations {
       'statusManualReview': 'בבדיקת עובד',
       'statusApproved': 'אומת',
       'statusInvalid': 'לא אושר',
+      'statusSubmitted': 'נשלח',
       'statusValidatedWarning': 'ניתנה אזהרה',
       'statusValidatedFine': 'ניתן קנס',
       'statusValidatedNoAction': 'נסגר ללא צעדים',
@@ -766,6 +768,7 @@ class AppLocalizations {
       'statusManualReview': 'Проверяет сотрудник',
       'statusApproved': 'Подтверждено',
       'statusInvalid': 'Не подтвердилось',
+      'statusSubmitted': 'Отправлено',
       'statusValidatedWarning': 'Вынесено предупреждение',
       'statusValidatedFine': 'Выписан штраф',
       'statusValidatedNoAction': 'Закрыто без мер',
@@ -1015,6 +1018,7 @@ class AppLocalizations {
       'statusManualReview': 'يراجعه موظف',
       'statusApproved': 'تم التحقق',
       'statusInvalid': 'لم يتم التأكيد',
+      'statusSubmitted': 'تم الإرسال',
       'statusValidatedWarning': 'تم توجيه إنذار',
       'statusValidatedFine': 'تم فرض غرامة',
       'statusValidatedNoAction': 'أُغلق دون إجراء',
@@ -1123,6 +1127,9 @@ class AppLocalizations {
         return _text('statusManualReview');
       case 'approved':
         return _text('statusApproved');
+      case 'submitted':
+      case 'submitted_with_media':
+        return _text('statusSubmitted');
       default:
         debugPrint('AppLocalizations: no label for status "$raw"');
         return unknownStatusLabel;

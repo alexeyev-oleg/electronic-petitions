@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_feature_tile.dart';
 import '../../../../core/widgets/app_info_banner.dart';
@@ -51,35 +50,30 @@ class HomeScreen extends ConsumerWidget {
           AppFeatureTile(
             title: l10n.petitions,
             icon: Icons.how_to_vote_outlined,
-            iconColor: AppColors.primary,
             onTap: () => context.push('/petitions'),
           ),
           const SizedBox(height: AppSpacing.sm),
           AppFeatureTile(
             title: l10n.complaints,
             icon: Icons.report_problem_outlined,
-            iconColor: AppColors.secondary,
             onTap: () => context.push('/complaints'),
           ),
           const SizedBox(height: AppSpacing.sm),
           AppFeatureTile(
             title: l10n.enforcement,
             icon: Icons.local_police_outlined,
-            iconColor: AppColors.statusPending,
             onTap: () => context.push('/enforcement'),
           ),
           const SizedBox(height: AppSpacing.sm),
           AppFeatureTile(
             title: l10n.inbox,
             icon: Icons.notifications_outlined,
-            iconColor: AppColors.statusActive,
             onTap: () => context.push('/inbox'),
           ),
           const SizedBox(height: AppSpacing.sm),
           AppFeatureTile(
             title: l10n.profile,
             icon: Icons.person_outline,
-            iconColor: AppColors.statusNeutral,
             onTap: () => context.push('/profile'),
           ),
         ],

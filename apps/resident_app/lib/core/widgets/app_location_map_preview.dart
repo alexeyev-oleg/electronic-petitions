@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/design_tokens.dart';
 import '../../app/theme/app_spacing.dart';
 import '../utils/bidi.dart';
 
@@ -25,9 +25,9 @@ class AppLocationMapPreview extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.outline),
+        color: DsColors.surface,
+        borderRadius: BorderRadius.circular(DsRadius.lg),
+        border: Border.all(color: DsColors.border),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -35,28 +35,19 @@ class AppLocationMapPreview extends StatelessWidget {
         children: [
           Container(
             height: 160,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  AppColors.primary.withValues(alpha: 0.12),
-                  AppColors.secondary.withValues(alpha: 0.10),
-                ],
-              ),
-            ),
+            decoration: const BoxDecoration(color: DsColors.bg),
             child: Stack(
               alignment: Alignment.center,
               children: [
                 Icon(
                   Icons.map_outlined,
                   size: 72,
-                  color: AppColors.primary.withValues(alpha: 0.35),
+                  color: DsColors.borderStrong,
                 ),
                 Icon(
                   Icons.location_on,
                   size: 42,
-                  color: geoMismatch
-                      ? AppColors.statusWarning
-                      : AppColors.primary,
+                  color: geoMismatch ? DsColors.error : DsColors.action,
                 ),
               ],
             ),
@@ -87,7 +78,7 @@ class AppLocationMapPreview extends StatelessWidget {
                   Text(
                     l10n.geoMismatchDetected,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.statusWarning,
+                          color: DsColors.error,
                         ),
                   ),
                 ],

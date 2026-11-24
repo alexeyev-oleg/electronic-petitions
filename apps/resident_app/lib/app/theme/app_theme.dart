@@ -5,7 +5,9 @@ import 'design_tokens.dart';
 /// App theme built from the generated design tokens (docs/design/style.md).
 /// The resident and the inspector app keep this file identical.
 class AppTheme {
-  static ThemeData build() {
+  /// [arabicText]: Arabic running text gets the taller line height of the style
+  /// (docs/design/style.md, Typography); headings and labels keep the scale.
+  static ThemeData build({bool arabicText = false}) {
     final scheme = ColorScheme(
       brightness: Brightness.light,
       primary: DsColors.action,
@@ -53,6 +55,7 @@ class AppTheme {
           // Secondary text and metadata: the default text of a bare Text().
           bodyMedium: DsText.bodySmall.copyWith(color: DsColors.textSecondary),
         );
+    final bodyTheme = arabicText ? _withArabicLineHeight(textTheme) : textTheme;
 
     const focusRing = BorderSide(
       color: DsColors.focus,
@@ -72,8 +75,8 @@ class AppTheme {
 
     return base.copyWith(
       scaffoldBackgroundColor: DsColors.bg,
-      textTheme: textTheme,
-      primaryTextTheme: textTheme,
+      textTheme: bodyTheme,
+      primaryTextTheme: bodyTheme,
       focusColor: DsColors.focus.withValues(alpha: 0.12),
       dividerColor: DsColors.border,
       dividerTheme: const DividerThemeData(
@@ -220,9 +223,15 @@ class AppTheme {
         linearMinHeight: DsSize.progressHeight,
         circularTrackColor: Color(0x00000000),
       ),
-      chipTheme: _chipTheme(textTheme),
+      chipTheme: _chipTheme(bodyTheme),
     );
   }
+
+  static TextTheme _withArabicLineHeight(TextTheme t) => t.copyWith(
+        bodyLarge: t.bodyLarge?.copyWith(height: DsFont.arabicLineHeight),
+        bodyMedium: t.bodyMedium?.copyWith(height: DsFont.arabicLineHeight),
+        bodySmall: t.bodySmall?.copyWith(height: DsFont.arabicLineHeight),
+      );
 
   /// Text scale from docs/design/style.md (column "Flutter TextTheme").
   static final TextTheme _textTheme = TextTheme(

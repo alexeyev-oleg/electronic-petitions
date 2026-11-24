@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_spacing.dart';
 import '../models/petition_attachment.dart';
+import '../../app/theme/design_tokens.dart';
 
 class AppPetitionAttachmentGallery extends StatelessWidget {
   const AppPetitionAttachmentGallery({
@@ -75,14 +76,19 @@ class _PhotoTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final placeholder = _PhotoPlaceholder(attachment: attachment);
+
+    // Anything that cannot be shown (an SVG demo asset, a missing or broken
+    // file) falls back to the neutral placeholder tile.
     if (attachment.path.startsWith('assets/')) {
       return ClipRRect(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(DsRadius.md),
         child: Image.asset(
           attachment.path,
           width: 112,
           height: 112,
           fit: BoxFit.cover,
+          errorBuilder: (_, __, ___) => placeholder,
         ),
       );
     }
@@ -90,37 +96,50 @@ class _PhotoTile extends StatelessWidget {
     final file = File(attachment.path);
     if (file.existsSync()) {
       return ClipRRect(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(DsRadius.md),
         child: Image.file(
           file,
           width: 112,
           height: 112,
           fit: BoxFit.cover,
+          errorBuilder: (_, __, ___) => placeholder,
         ),
       );
     }
 
-    return Container(
-      width: 112,
-      height: 112,
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Theme.of(context).dividerColor),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(Icons.image_outlined, size: 32),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            attachment.displayName.of(context),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.labelSmall,
+    return placeholder;
+  }
+}
+
+/// A photo that cannot be drawn: same size as a photo tile, `bg` fill, `border`
+/// frame, an image glyph. The file name is never shown; a screen reader gets the
+/// attachment's display name.
+class _PhotoPlaceholder extends StatelessWidget {
+  const _PhotoPlaceholder({required this.attachment});
+
+  final PetitionAttachment attachment;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      image: true,
+      label: attachment.displayName.of(context),
+      child: ExcludeSemantics(
+        child: Container(
+          width: 112,
+          height: 112,
+          decoration: BoxDecoration(
+            color: DsColors.bg,
+            borderRadius: BorderRadius.circular(DsRadius.md),
+            border: Border.all(color: DsColors.border),
           ),
-        ],
+          alignment: Alignment.center,
+          child: const Icon(
+            Icons.image_outlined,
+            size: 32,
+            color: DsColors.textSecondary,
+          ),
+        ),
       ),
     );
   }

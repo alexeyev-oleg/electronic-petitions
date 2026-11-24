@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_spacing.dart';
 import '../models/petition_attachment.dart';
+import '../../app/theme/design_tokens.dart';
 
 class AppPetitionAttachmentEditor extends StatelessWidget {
   const AppPetitionAttachmentEditor({
@@ -117,7 +118,7 @@ class _AttachmentPreview extends StatelessWidget {
       final file = File(attachment.path);
       if (file.existsSync()) {
         return ClipRRect(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(DsRadius.md),
           child: Image.file(
             file,
             width: 120,
@@ -133,7 +134,7 @@ class _AttachmentPreview extends StatelessWidget {
       height: 120,
       padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(DsRadius.md),
         border: Border.all(color: Theme.of(context).dividerColor),
       ),
       child: Column(
