@@ -48,7 +48,7 @@ for (const client of CLIENTS) {
       expect(v.text).toBe('#2b2b2b');
       expect(v.action).toBe('#ae5834');
       expect(v.danger).toBe('#a3261d');
-      expect(v.legacy, 'legacy tokens.css still loaded (compat layer)').toBe('#c6643c');
+      expect(v.legacy, 'legacy tokens.css is gone: --color-terracotta is undefined').toBe('');
     });
 
     test('status-map.js: exact key, trim, case, unknown -> neutral', async ({ page }) => {

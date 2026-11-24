@@ -3,8 +3,10 @@
 One visual style for all four clients: public site (`apps/public_web`), staff portal
 (`apps/admin_web`), resident app and inspector app. Approved by the product owner on
 23.11.2026 (stage 3, step 3.1); the inverse-surface tokens, `scrim` and the banner were added
-the same day from the step 3.3 plan. Until steps 3.3–3.4 land, the clients still use their old
-values; `docs/mobile/design-system.md` and `docs/mobile/branding.md` describe that current state.
+the same day from the step 3.3 plan. The two web clients follow this file (step 3.3, the old
+compatibility layer `tokens.css` was removed in step 3.3d, 24.11.2026). The mobile apps still use
+their old values until step 3.4; `docs/mobile/design-system.md` and `docs/mobile/branding.md`
+describe that current state.
 
 Source of the brand: `shared/brand/source/` (brand guide — graphite `#2B2B2B`, terracotta
 `#C6643C`, warm grey palette strip). Light theme only; a dark theme is postponed (decision of
@@ -136,6 +138,15 @@ filters and icon buttons. Regular buttons and inputs are 48 high; small buttons 
   properties only, so Hebrew and Arabic mirror. Not clickable.
 - **Header:** solid `surface`, no translucency.
 - **Focus:** every interactive element shows the `focus` ring on keyboard focus.
+
+## Web: single source and its check
+
+In `apps/public_web` and `apps/admin_web` the only source of colours, sizes, spacing and the font
+is `css/design-tokens.css` (generated from `shared/design/tokens.json`); there is no other token
+file. `scripts/check-web-style.sh` (a CI step) fails on a raw colour in other CSS, on `style=` in
+HTML/JS, on a `font-family` that is not a `--g-font-*` token or `inherit`, and on any `tokens.css`.
+The only exception is the progress-bar fill, `style="width:N%"`, because the width is data.
+`kbd`, `code` and similar elements take `font-family: inherit` (Rubik), never a monospace stack.
 
 ## Visual reference
 

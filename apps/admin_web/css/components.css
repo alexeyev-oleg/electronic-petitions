@@ -442,6 +442,7 @@
   border-radius: 4px;
   border: var(--g-size-border-width) solid var(--g-color-border-strong);
   background: var(--g-color-surface);
+  font-family: inherit;
   font-size: var(--g-type-caption-size);
 }
 

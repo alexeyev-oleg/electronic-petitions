@@ -211,3 +211,22 @@ test('demo page: the seed version is set in Rubik with tabular digits, not monos
   expect(c.family).not.toMatch(/mono|menlo/i);
   expect(c.nums).toContain('tabular-nums');
 });
+
+test('code-like elements on every public page are set in Rubik, never a system monospace', async ({ browser }) => {
+  const pages = ['index.html', 'initiatives.html', 'initiative.html?id=p3', 'how-it-works.html', 'faq.html', 'about.html', 'contact.html', 'download.html', 'privacy.html', 'demo-sync.html'];
+  let seen = 0;
+  for (const path of pages) {
+    const { context, page } = await openPage(browser, path, 'ru', 1440);
+    await page.evaluate(() => document.fonts.ready);
+    const fams = await page.evaluate(() =>
+      [...document.querySelectorAll('code, kbd, samp, pre, tt')].map((el) => getComputedStyle(el).fontFamily),
+    );
+    await context.close();
+    seen += fams.length;
+    for (const f of fams) {
+      expect(f, `${path}: ${f}`).toContain('Rubik');
+      expect(f, path).not.toMatch(/mono|menlo|courier/i);
+    }
+  }
+  expect(seen, 'the scan met at least one code element').toBeGreaterThan(0);
+});

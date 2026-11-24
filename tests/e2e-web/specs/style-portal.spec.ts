@@ -297,6 +297,17 @@ test('table row: selected row is a fill, the ring only on keyboard focus; counts
   expect(ring.outline, 'ring on keyboard focus').toBe('solid');
 });
 
+test('keyboard hint: kbd is set in Rubik, not a system monospace', async ({ page }) => {
+  await signIn(page);
+  await page.evaluate(() => document.fonts.ready);
+  const fams = await page.evaluate(() => [...document.querySelectorAll('.keyboard-hint kbd')].map((k) => getComputedStyle(k).fontFamily));
+  expect(fams.length).toBe(3);
+  for (const f of fams) {
+    expect(f).toContain('Rubik');
+    expect(f).not.toMatch(/mono|menlo|courier/i);
+  }
+});
+
 test('neutral banner on the enforcement page', async ({ page }) => {
   await signIn(page);
   await page.goto(`${STAFF}/enforcement.html?id=e1`, { waitUntil: 'networkidle' });

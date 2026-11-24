@@ -33,6 +33,9 @@ jobs:
       - name: Brand fonts in sync
         run: scripts/sync-brand-fonts.sh --check
 
+      - name: Web style rules
+        run: scripts/check-web-style.sh
+
   pages-smoke:
     name: Pages smoke
     runs-on: ubuntu-latest

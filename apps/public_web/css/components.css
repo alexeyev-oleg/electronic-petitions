@@ -696,6 +696,7 @@ html[dir="rtl"] .back-link__icon {
 
 .download-url {
   display: block;
+  font-family: inherit;
   margin-top: var(--g-space-sm);
   word-break: break-all;
   font-size: var(--g-type-body-small-size);
