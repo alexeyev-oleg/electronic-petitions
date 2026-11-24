@@ -89,6 +89,8 @@ abstract final class DsStatus {
     'review_required': DsStatusMeaning.review,
     'pending': DsStatusMeaning.review,
     'manual_review': DsStatusMeaning.review,
+    'submitted': DsStatusMeaning.review,
+    'submitted_with_media': DsStatusMeaning.review,
     'published': DsStatusMeaning.active,
     'in_progress': DsStatusMeaning.active,
     'dispatch_task': DsStatusMeaning.active,

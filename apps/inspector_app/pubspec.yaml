@@ -30,6 +30,18 @@ flutter:
     - assets/l10n/
     - assets/brand/
     - assets/mock/seed.json
+    - assets/fonts/rubik/OFL.txt
+  fonts:
+    - family: Rubik
+      fonts:
+        - asset: assets/fonts/rubik/Rubik-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/rubik/Rubik-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/rubik/Rubik-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/rubik/Rubik-Bold.ttf
+          weight: 700
 
 flutter_launcher_icons:
   android: true

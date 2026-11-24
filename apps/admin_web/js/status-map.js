@@ -16,6 +16,8 @@ const GESHER_STATUS_MEANING = Object.freeze({
   review_required: 'review',
   pending: 'review',
   manual_review: 'review',
+  submitted: 'review',
+  submitted_with_media: 'review',
   published: 'active',
   in_progress: 'active',
   dispatch_task: 'active',

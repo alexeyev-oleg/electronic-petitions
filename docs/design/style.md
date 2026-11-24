@@ -4,8 +4,9 @@ One visual style for all four clients: public site (`apps/public_web`), staff po
 (`apps/admin_web`), resident app and inspector app. Approved by the product owner on
 23.11.2026 (stage 3, step 3.1); the inverse-surface tokens, `scrim` and the banner were added
 the same day from the step 3.3 plan. The two web clients follow this file (step 3.3, the old
-compatibility layer `tokens.css` was removed in step 3.3d, 24.11.2026). The mobile apps still use
-their old values until step 3.4; `docs/mobile/design-system.md` and `docs/mobile/branding.md`
+compatibility layer `tokens.css` was removed in step 3.3d, 24.11.2026). The mobile apps got the base in step 3.4a
+(theme, Rubik, status colours; `AppColors` is a temporary adapter over the tokens) and their screens
+move in 3.4b–3.4d; `docs/mobile/design-system.md` and `docs/mobile/branding.md`
 describe that current state.
 
 Source of the brand: `shared/brand/source/` (brand guide — graphite `#2B2B2B`, terracotta
@@ -65,7 +66,7 @@ Five meanings, the same in every client: dark text on a light tint, plus a dot.
 | Meaning | `fg` | `bg` | `dot` | Contrast | Status keys |
 |---|---|---|---|---|---|
 | `neutral` | `#4A4641` | `#ECE9E4` | `#8A847D` | 7.73 | `draft`, `merged`, `merged_with_existing_case`, `validated_no_action`, identity `not_started` |
-| `review` | `#7A4B00` | `#FBEED3` | `#D9900F` | 6.45 | `moderation_review`, `triage`, `review_required`, identity `pending`, `manual_review` |
+| `review` | `#7A4B00` | `#FBEED3` | `#D9900F` | 6.45 | `moderation_review`, `triage`, `review_required`, `submitted`, `submitted_with_media`, identity `pending`, `manual_review` |
 | `active` | `#8F4022` | `#F8E6DC` | `#C6643C` | 5.93 | `published`, `in_progress`, `dispatch_task`, `field_in_progress` |
 | `success` | `#1E6A41` | `#E2F1E7` | `#2F8F5B` | 5.63 | `implemented`, `resolved`, `validated`, `validated_warning`, `validated_fine`, identity `approved` |
 | `danger` | `#A3261D` | `#FBE5E2` | `#C8382C` | 6.10 | `rejected` (initiative and identity), `invalid` |

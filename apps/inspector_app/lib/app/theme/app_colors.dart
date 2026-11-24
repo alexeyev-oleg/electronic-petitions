@@ -1,57 +1,29 @@
 import 'package:flutter/material.dart';
 
+import 'design_tokens.dart';
+
+/// Transitional adapter: the old names now point at the design tokens, so screens
+/// get the unified palette before they are rewritten (stages 3.4b, 3.4c). New code
+/// should use [DsColors], [DsStatus] and [DsText] directly.
 abstract final class AppColors {
-  static const terracotta = Color(0xFFC6643C);
-  static const graphite = Color(0xFF2B2B2B);
-  static const primary = terracotta;
-  static const primaryDark = graphite;
-  static const secondary = Color(0xFF00897B);
-  static const surfaceMuted = Color(0xFFF4F7FB);
-  static const outline = Color(0xFFD7E0EA);
-  static const textMuted = Color(0xFF64748B);
+  static const terracotta = DsColors.brand;
+  static const graphite = DsColors.text;
+  static const primary = DsColors.action;
+  static const primaryDark = DsColors.text;
+  // The teal secondary was removed from the palette; a neutral stands in.
+  static const secondary = DsColors.textSecondary;
+  static const surfaceMuted = DsColors.bg;
+  static const outline = DsColors.border;
+  static const textMuted = DsColors.textSecondary;
 
-  static const statusPending = Color(0xFFF59E0B);
-  static const statusActive = Color(0xFFC6643C);
-  static const statusSuccess = Color(0xFF059669);
-  static const statusNeutral = Color(0xFF64748B);
-  static const statusWarning = Color(0xFFDC2626);
+  // Status accents used as icon / text colours: the dark `fg` of the meaning.
+  static final statusPending = DsStatus.review.fg;
+  static final statusActive = DsStatus.active.fg;
+  static final statusSuccess = DsStatus.success.fg;
+  static final statusNeutral = DsStatus.neutral.fg;
+  static final statusWarning = DsStatus.danger.fg;
 
-  static Color statusBackground(String status) {
-    return statusColor(status).withValues(alpha: 0.12);
-  }
+  static Color statusColor(String status) => DsStatus.colorsOf(status).fg;
 
-  static Color statusColor(String status) {
-    final normalized = status.toLowerCase();
-
-    if (normalized.contains('dispatch')) {
-      return statusActive;
-    }
-
-    if (normalized.contains('validated') ||
-        normalized.contains('resolved') ||
-        normalized.contains('implemented') ||
-        normalized.contains('closed')) {
-      return statusSuccess;
-    }
-
-    if (normalized.contains('invalid') || normalized.contains('rejected')) {
-      return statusWarning;
-    }
-
-    if (normalized.contains('merged')) {
-      return statusNeutral;
-    }
-
-    if (normalized.contains('triage') ||
-        normalized.contains('review') ||
-        normalized.contains('moderation')) {
-      return statusPending;
-    }
-
-    if (normalized.contains('progress') || normalized.contains('published')) {
-      return statusActive;
-    }
-
-    return statusNeutral;
-  }
+  static Color statusBackground(String status) => DsStatus.colorsOf(status).bg;
 }

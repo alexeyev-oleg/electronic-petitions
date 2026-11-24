@@ -31,8 +31,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 const _minContrast = 4.5;
 
-/// Status chips: pale text is a known stage 3 item (lead, 2026-11-18). TODO(stage 3): use _minContrast.
-const _statusMinContrastUntilStage3 = 1.5;
 const _locales = ['ru', 'en', 'he', 'ar'];
 final _boundaryKey = GlobalKey();
 
@@ -245,10 +243,8 @@ void main() {
       final status = _measure(tester, frame, statusChip, 'status chip (moderation_review)');
       // ignore: avoid_print
       print('[$locale detail]\n  $signed\n  $status');
-      _expectReadable([signed]);
-      // Known, out of stage 1 scope: pale status colours are a stage 3 token decision.
-      // Guard only against invisibility for now; raise to _minContrast in stage 3.
-      expect(status.ratio, greaterThanOrEqualTo(_statusMinContrastUntilStage3), reason: '$status');
+      // Status chips now follow the unified palette (dark fg on a light tint, >= 4.5:1).
+      _expectReadable([signed, status]);
     });
   }
 }
