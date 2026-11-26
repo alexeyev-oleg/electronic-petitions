@@ -1,77 +1,72 @@
 #!/usr/bin/env python3
-"""Sync launcher icon from official G.E.S.H.E.R. design files (no generated artwork)."""
+"""Build the app icon PNGs from the SVG sources in shared/brand/.
+
+For each app (resident, inspector):
+  - apps/<app>/assets/brand/app_icon.png             1024 px, full icon (no alpha)
+  - apps/<app>/assets/brand/app_icon_foreground.png  1024 px, adaptive foreground layer
+  - apps/<app>/ios/Runner/Assets.xcassets/AppIcon.appiconset/*.png  every size from
+    Contents.json, RGB without an alpha channel
+
+Android launcher resources are made by scripts/apply-android-launcher-icons.py.
+The SVG sources come from scripts/build-gesher-icon-svg.py (design decision 25.11.2026).
+Only Pillow is needed.
+"""
 
 from __future__ import annotations
 
-import shutil
+import json
 import sys
 from pathlib import Path
 
-try:
-    from PIL import Image
-except ImportError as exc:  # pragma: no cover
-    raise SystemExit('Pillow is required: pip install pillow') from exc
+sys.dont_write_bytecode = True  # keep scripts/ free of __pycache__
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gesher_icon_svg as svg  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DESIGN_DIR = Path('/Users/duck/Pictures/Projects/gesher')
-DESIGN_DIR = Path(
-    __import__('os').environ.get('GESHER_DESIGN_DIR', str(DEFAULT_DESIGN_DIR)),
-)
-BRAND_GUIDE_NAME = 'file_0000000049c471f48165cddb29c6d7b6.png'
-# Mini-version "G." on white rounded square — brand guide, bottom-left panel.
-ICON_CROP_BOX = (90, 720, 310, 940)
-OUTPUT_SIZE = 1024
-SOURCE_DIR = ROOT / 'shared/brand/source'
-MASTER_PNG = ROOT / 'shared/brand/app_icon_master.png'
-TARGETS = [
-    ROOT / 'apps/resident_app/assets/brand/app_icon.png',
-    ROOT / 'apps/inspector_app/assets/brand/app_icon.png',
-]
+BRAND = ROOT / 'shared/brand'
+APPS = ['resident', 'inspector']
+MASTER_SIZE = 1024
 
 
-def sync_design_sources() -> Path:
-    SOURCE_DIR.mkdir(parents=True, exist_ok=True)
-    if not DESIGN_DIR.is_dir():
-        raise FileNotFoundError(
-            f'Design folder not found: {DESIGN_DIR}\n'
-            'Set GESHER_DESIGN_DIR to your gesher design directory.',
-        )
-
-    brand_guide = DESIGN_DIR / BRAND_GUIDE_NAME
-    if not brand_guide.is_file():
-        raise FileNotFoundError(
-            f'Brand guide missing: {brand_guide}\n'
-            f'Expected: {BRAND_GUIDE_NAME}',
-        )
-
-    for item in sorted(DESIGN_DIR.glob('*.png')):
-        shutil.copy2(item, SOURCE_DIR / item.name)
-
-    return brand_guide
+def source(app: str, foreground: bool) -> Path:
+    suffix = '-foreground' if foreground else ''
+    return BRAND / f'app-icon-{app}{suffix}.svg'
 
 
-def crop_master_icon(brand_guide: Path) -> Image.Image:
-    with Image.open(brand_guide) as image:
-        rgb = image.convert('RGB')
-        return rgb.crop(ICON_CROP_BOX)
+def save(image, target: Path, alpha: bool) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    image = image if alpha else image.convert('RGB')
+    image.save(target, format='PNG', optimize=True)
+    print(f'Wrote {target.relative_to(ROOT)} {image.size[0]}x{image.size[1]} {image.mode}')
 
 
-def write_targets(master: Image.Image) -> None:
-    resized = master.resize((OUTPUT_SIZE, OUTPUT_SIZE), Image.Resampling.LANCZOS)
-    MASTER_PNG.parent.mkdir(parents=True, exist_ok=True)
-    resized.save(MASTER_PNG, format='PNG', optimize=True)
-    for target in TARGETS:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        resized.save(target, format='PNG', optimize=True)
-        print(f'Wrote {target}')
+def build_app(app: str) -> None:
+    app_dir = ROOT / f'apps/{app}_app'
+    brand_dir = app_dir / 'assets/brand'
+    full = source(app, foreground=False)
+    save(svg.render(full, MASTER_SIZE, transparent=False), brand_dir / 'app_icon.png', False)
+    save(
+        svg.render(source(app, foreground=True), MASTER_SIZE, transparent=True),
+        brand_dir / 'app_icon_foreground.png',
+        True,
+    )
+
+    icon_set = app_dir / 'ios/Runner/Assets.xcassets/AppIcon.appiconset'
+    contents = json.loads((icon_set / 'Contents.json').read_text(encoding='utf-8'))
+    for entry in contents['images']:
+        points = float(entry['size'].split('x')[0])
+        pixels = round(points * int(entry['scale'].rstrip('x')))
+        save(svg.render(full, pixels, transparent=False), icon_set / entry['filename'], False)
 
 
 def main() -> int:
-    brand_guide = sync_design_sources()
-    master = crop_master_icon(brand_guide)
-    write_targets(master)
-    print(f'Source: {brand_guide}')
-    print(f'Crop: {ICON_CROP_BOX} (G. mini-version from brand guide)')
+    for app in APPS:
+        for foreground in (False, True):
+            if not source(app, foreground).is_file():
+                raise SystemExit(
+                    f'Missing {source(app, foreground)}: run scripts/build-gesher-icon-svg.py',
+                )
+        build_app(app)
     return 0
 
 

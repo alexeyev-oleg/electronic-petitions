@@ -46,11 +46,10 @@ Material 3 text theme via `AppTheme.build()` — graphite headlines, terracotta 
 | Inspector | `G.E.S.H.E.R. Inspector` |
 
 ## Launcher Icons
-1. **Official design:** `/Users/duck/Pictures/Projects/gesher/` (brand guide + mobile mockup)
-2. Master PNG: `shared/brand/app_icon_master.png` (cropped **G.** mini-version from brand guide)
-3. Sync: `python3 scripts/generate-gesher-app-icon.py`
-4. Apply to Android: `python3 scripts/apply-android-launcher-icons.py`
-5. Build scripts run sync automatically before `flutter build apk`
+1. Sources: `shared/brand/app-icon-{resident,inspector}[-foreground].svg` - letter G (Rubik Bold, outlines) + terracotta stone; resident variant A (light), inspector variant B (graphite). Decision of Oleg, 25.11.2026. Details: `shared/brand/README.md`
+2. PNG and iOS: `python3 scripts/generate-gesher-app-icon.py`
+3. Android: `python3 scripts/apply-android-launcher-icons.py` (adaptive foreground inside the 66 dp safe circle + legacy icons)
+4. Build scripts run both before `flutter build apk`
 
 ## Beta Banner
 Mock/dev flavors show a corner banner with flavor name (`MOCK`, etc.).

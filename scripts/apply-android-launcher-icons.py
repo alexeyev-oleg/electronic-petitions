@@ -1,16 +1,25 @@
 #!/usr/bin/env python3
-"""Apply G.E.S.H.E.R. brand launcher icons to a Flutter Android app."""
+"""Apply the G.E.S.H.E.R. launcher icons to a Flutter Android app.
+
+Built from the SVG sources in shared/brand/ (see scripts/build-gesher-icon-svg.py):
+  - adaptive icon: ic_launcher_foreground (mark inside the 66 dp safe circle) and the
+    ic_launcher_background colour of the app;
+  - legacy ic_launcher.png in every density (the app has no round variant).
+"""
 
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
-try:
-    from PIL import Image
-except ImportError as exc:  # pragma: no cover
-    raise SystemExit('Pillow is required: pip install pillow') from exc
+sys.dont_write_bytecode = True  # keep scripts/ free of __pycache__
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gesher_icon_svg as svg  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+BRAND = ROOT / 'shared/brand'
 
 LEGACY_SIZES = {
     'mipmap-mdpi': 48,
@@ -20,6 +29,7 @@ LEGACY_SIZES = {
     'mipmap-xxxhdpi': 192,
 }
 
+# Adaptive layer is 108 dp.
 FOREGROUND_SIZES = {
     'mipmap-mdpi': 108,
     'mipmap-hdpi': 162,
@@ -36,69 +46,48 @@ ADAPTIVE_ICON_XML = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 
-def resize_icon(source: Path, size: int) -> Image.Image:
-    with Image.open(source) as image:
-        rgba = image.convert('RGBA')
-        return rgba.resize((size, size), Image.Resampling.LANCZOS)
-
-
-def resize_adaptive_foreground(source: Path, canvas_size: int) -> Image.Image:
-    """Fit icon into Android adaptive-icon safe zone (66/108 of canvas)."""
-    safe_size = max(1, round(canvas_size * 66 / 108))
-    icon = resize_icon(source, safe_size)
-    canvas = Image.new('RGBA', (canvas_size, canvas_size), (0, 0, 0, 0))
-    offset = (canvas_size - safe_size) // 2
-    canvas.paste(icon, (offset, offset), icon)
-    return canvas
-
-
-def write_png(image: Image.Image, target: Path) -> None:
+def write_png(image, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     image.save(target, format='PNG', optimize=True)
 
 
-def ensure_launcher_background_color(colors_xml: Path) -> None:
-    marker = 'ic_launcher_background'
+def set_launcher_background(colors_xml: Path, color: str) -> None:
     content = colors_xml.read_text(encoding='utf-8')
-    if marker in content:
-        return
-    insert = '    <color name="ic_launcher_background">#FFFFFF</color>\n'
-    if '</resources>' not in content:
+    entry = f'<color name="ic_launcher_background">{color}</color>'
+    if 'ic_launcher_background' in content:
+        content = re.sub(r'<color name="ic_launcher_background">[^<]*</color>', entry, content)
+    elif '</resources>' in content:
+        content = content.replace('</resources>', f'    {entry}\n</resources>')
+    else:
         raise ValueError(f'Unexpected colors.xml format: {colors_xml}')
-    colors_xml.write_text(
-        content.replace('</resources>', f'{insert}</resources>'),
-        encoding='utf-8',
-    )
+    colors_xml.write_text(content, encoding='utf-8')
 
 
 def apply_icons(app_dir: Path) -> None:
-    root = Path(__file__).resolve().parents[1]
-    shared_png = root / 'apps/resident_app/assets/brand/app_icon.png'
-    source = app_dir / 'assets/brand/app_icon.png'
-    if not source.is_file() and shared_png.is_file():
-        source = shared_png
-    if not source.is_file():
-        raise FileNotFoundError(
-            f'Missing brand icon: {source}. Run scripts/generate-gesher-app-icon.py first.',
-        )
+    name = app_dir.name.removesuffix('_app')
+    full = BRAND / f'app-icon-{name}.svg'
+    foreground = BRAND / f'app-icon-{name}-foreground.svg'
+    for path in (full, foreground):
+        if not path.is_file():
+            raise FileNotFoundError(f'Missing {path}: run scripts/build-gesher-icon-svg.py')
 
     res_dir = app_dir / 'android/app/src/main/res'
-    colors_xml = res_dir / 'values/colors.xml'
-    ensure_launcher_background_color(colors_xml)
+    set_launcher_background(res_dir / 'values/colors.xml', svg.background_hex(full))
 
     for folder, size in LEGACY_SIZES.items():
-        write_png(resize_icon(source, size), res_dir / folder / 'ic_launcher.png')
-
+        write_png(
+            svg.render(full, size, transparent=False).convert('RGB'),
+            res_dir / folder / 'ic_launcher.png',
+        )
     for folder, size in FOREGROUND_SIZES.items():
         write_png(
-            resize_adaptive_foreground(source, size),
+            svg.render(foreground, size, transparent=True),
             res_dir / folder / 'ic_launcher_foreground.png',
         )
 
     adaptive_dir = res_dir / 'mipmap-anydpi-v26'
     adaptive_dir.mkdir(parents=True, exist_ok=True)
     (adaptive_dir / 'ic_launcher.xml').write_text(ADAPTIVE_ICON_XML, encoding='utf-8')
-
     print(f'Applied launcher icons for {app_dir.name}')
 
 
@@ -111,15 +100,9 @@ def main() -> int:
         help='Flutter app directories (default: resident_app and inspector_app)',
     )
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
-    app_dirs = args.app_dir or [
-        root / 'apps/resident_app',
-        root / 'apps/inspector_app',
-    ]
-
+    app_dirs = args.app_dir or [ROOT / 'apps/resident_app', ROOT / 'apps/inspector_app']
     for app_dir in app_dirs:
         apply_icons(app_dir.resolve())
-
     return 0
 
 

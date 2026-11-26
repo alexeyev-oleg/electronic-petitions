@@ -16,7 +16,7 @@ Official design files live in:
 
 - Brand guide: `file_0000000049c471f48165cddb29c6d7b6.png` (logo G., colors `#2B2B2B` / `#C6643C`)
 - Web mockup + mobile 6-screen mockup (ChatGPT Image files)
-- Launcher icon: crop mini **G.** from brand guide via `scripts/generate-gesher-app-icon.py`
+- Launcher icon: drawn from `shared/brand/app-icon-*.svg` (G in Rubik Bold + stone, decision 25.11.2026) via `scripts/generate-gesher-app-icon.py`
 - Copies synced to `shared/brand/source/`
 - Never invent logos/icons; always sync from that folder
 
