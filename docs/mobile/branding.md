@@ -40,10 +40,14 @@ Material 3 text theme via `AppTheme.build()` — graphite headlines, terracotta 
 - Android native launch: `@color/launch_background` (`#2B2B2B`)
 
 ## App Labels
-| App | Android / iOS label |
-|-----|---------------------|
-| Resident | `G.E.S.H.E.R.` |
-| Inspector | `G.E.S.H.E.R. Inspector` |
+Launcher label only (approved by Oleg, 26.11.2026): long names were cut to "G.E.S.H.E..." under the icon. The internal app name, `applicationId` / bundle id and in-app titles do not change.
+
+| App | Label |
+|-----|-------|
+| Resident | `GESHER` on every language (Android `android:label`, iOS `CFBundleDisplayName`) |
+| Inspector | follows the phone language: `Inspector` (default, en and any other), ru `Инспектор`, he `מפקח`, ar `مفتش` |
+
+Inspector Android: `@string/app_name` in `res/values`, `values-ru`, `values-iw` and `values-he` (same text; `iw` is the old Hebrew code), `values-ar`. Inspector iOS: `CFBundleDisplayName` in `Runner/{en,ru,he,ar}.lproj/InfoPlist.strings` (registered in the Xcode project, `knownRegions` ru/he/ar added); `Info.plist` holds the default `Inspector`. The he and ar names are machine translations: a native speaker checks them before the pilot.
 
 ## Launcher Icons
 1. Sources: `shared/brand/app-icon-{resident,inspector}[-foreground].svg` - letter G (Rubik Bold, outlines) + terracotta stone; resident variant A (light), inspector variant B (graphite). Decision of Oleg, 25.11.2026. Details: `shared/brand/README.md`
