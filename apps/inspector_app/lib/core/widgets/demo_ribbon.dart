@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/design_tokens.dart';
 
 /// Corner ribbon on demo builds (D-10): text in the UI language, graphite,
 /// announced by screen readers (Banner itself paints without semantics).
@@ -23,7 +23,7 @@ class DemoRibbon extends StatelessWidget {
         Banner(
           message: label,
           location: BannerLocation.topEnd,
-          color: AppColors.graphite,
+          color: DsColors.inverse,
           child: child,
         ),
         PositionedDirectional(

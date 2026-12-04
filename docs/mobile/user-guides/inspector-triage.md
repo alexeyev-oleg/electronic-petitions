@@ -21,7 +21,7 @@ In the current inspector app mock build, staff can:
 3. Enter password: `inspector123`
 4. Tap **Sign in**.
 
-Session persists on device until **Sign out**.
+Session persists on device until **Sign out** (the **⋮** menu in the top bar of the home screen). Help and FAQ: the **?** icon next to the language button.
 
 ## Open the Triage Queue
 1. From the inspector home screen, tap **Open triage queue**.

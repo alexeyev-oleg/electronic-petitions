@@ -6,7 +6,7 @@ One visual style for all four clients: public site (`apps/public_web`), staff po
 the same day from the step 3.3 plan. The two web clients follow this file (step 3.3, the old
 compatibility layer `tokens.css` was removed in step 3.3d, 24.11.2026). The mobile apps got the base in step 3.4a
 (theme, Rubik, status colours; `AppColors` is a temporary adapter over the tokens) and their screens
-move in 3.4b–3.4d; `docs/mobile/design-system.md` and `docs/mobile/branding.md`
+moved in 3.4b (resident, done) and 3.4c (inspector, 04.12.2026); 3.4d removes the adapter; `docs/mobile/design-system.md` and `docs/mobile/branding.md`
 describe that current state.
 
 Source of the brand: `shared/brand/source/` (brand guide — graphite `#2B2B2B`, terracotta
@@ -20,6 +20,9 @@ Rules that hold everywhere:
 - Components take colours, sizes and spacing from tokens only. A new value needs the owner's OK
   and an entry in this file first.
 - Status colour never stands alone: every status chip carries its text label.
+- Menu paths in texts (Settings › Demo data) use a chevron with spaces, never an arrow: Rubik has
+  no arrows. ru/en write « › »; he/ar write « ‹ » (U+2039), because bidi does not mirror the
+  chevron inside running text and « › » would point backwards when read right to left.
 
 ## Colours
 

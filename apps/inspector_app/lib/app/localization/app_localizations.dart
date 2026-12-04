@@ -30,7 +30,7 @@ class AppLocalizations {
       'languageLabel': 'Language',
       'invalidCredentials': 'Wrong email or password.',
       'unknownError': 'Unable to sign in right now.',
-      'inspectorHomeTitle': 'Inspector workspace',
+      'inspectorHomeTitle': 'Home',
       'inspectorHomeSubtitle':
           'Review violation reports and record the outcome of field visits.',
       'badgeIdLabel': 'Badge number',
@@ -108,7 +108,7 @@ class AppLocalizations {
           'Field visits assigned to you. On site, tap “Start field visit”; after the check, record the outcome: a warning, a fine or closing with no action.',
       'faqQuestionSync': 'How do I see the same data as in the portal?',
       'faqAnswerSync':
-          'In the staff portal, save the demo data to a file (Settings → Demo data). Then here: Help → Demo mode → “Load demo data from a file”.',
+          'In the staff portal, save the demo data to a file (Settings › Demo data). Then here: Help › Demo mode › “Load demo data from a file”.',
       'faqQuestionIds': 'Why do report numbers match the resident app?',
       'faqAnswerIds':
           'In the demo version residents, city staff and inspectors see the same reports, so you can follow a report all the way through.',
@@ -117,7 +117,7 @@ class AppLocalizations {
           'This is a demo version: the data is fictional and actions are not sent anywhere.',
       'demoLoadFromFileAction': 'Load demo data from a file',
       'demoLoadFromFileHelp':
-          'Pick the file saved in the staff portal (Settings → Demo data) to see the same reports as in the portal.',
+          'Pick the file saved in the staff portal (Settings › Demo data) to see the same reports as in the portal.',
       'demoLoadSuccess': 'Demo data loaded.',
       'demoLoadFailed':
           'Couldn\'t load the file. Make sure it\'s a demo data file from the staff portal.',
@@ -150,7 +150,7 @@ class AppLocalizations {
       'languageLabel': 'שפה',
       'invalidCredentials': 'כתובת הדוא״ל או הסיסמה שגויים.',
       'unknownError': 'לא ניתן להתחבר כעת.',
-      'inspectorHomeTitle': 'סביבת פיקוח',
+      'inspectorHomeTitle': 'בית',
       'inspectorHomeSubtitle':
           'בדיקת דיווחים על הפרות ותיעוד תוצאות הביקורים בשטח.',
       'badgeIdLabel': 'מספר תג',
@@ -226,7 +226,7 @@ class AppLocalizations {
           'ביקורים בשטח שהוקצו לכם. במקום, הקישו „התחלת ביקור בשטח“, ואחרי הבדיקה תעדו את התוצאה: אזהרה, קנס או סגירה ללא צעדים.',
       'faqQuestionSync': 'איך רואים את אותם נתונים כמו בפורטל?',
       'faqAnswerSync':
-          'בפורטל העובדים שמרו את נתוני ההדגמה לקובץ (הגדרות ← נתוני הדגמה). ואז כאן: עזרה ← מצב הדגמה ← „טעינת נתוני הדגמה מקובץ“.',
+          'בפורטל העובדים שמרו את נתוני ההדגמה לקובץ (הגדרות ‹ נתוני הדגמה). ואז כאן: עזרה ‹ מצב הדגמה ‹ „טעינת נתוני הדגמה מקובץ“.',
       'faqQuestionIds': 'למה מספרי הדיווחים זהים לאפליקציית התושבים?',
       'faqAnswerIds':
           'בגרסת ההדגמה תושבים, עובדי העירייה ופקחים רואים את אותם דיווחים, כך שאפשר לעקוב אחרי דיווח לאורך כל הדרך.',
@@ -235,7 +235,7 @@ class AppLocalizations {
           'זו גרסת הדגמה: הנתונים בדויים והפעולות לא נשלחות לשום מקום.',
       'demoLoadFromFileAction': 'טעינת נתוני הדגמה מקובץ',
       'demoLoadFromFileHelp':
-          'בחרו את הקובץ שנשמר בפורטל העובדים (הגדרות ← נתוני הדגמה) כדי לראות את אותם דיווחים כמו בפורטל.',
+          'בחרו את הקובץ שנשמר בפורטל העובדים (הגדרות ‹ נתוני הדגמה) כדי לראות את אותם דיווחים כמו בפורטל.',
       'demoLoadSuccess': 'נתוני ההדגמה נטענו.',
       'demoLoadFailed':
           'לא ניתן לטעון את הקובץ. ודאו שזה קובץ נתוני הדגמה מפורטל העובדים.',
@@ -268,7 +268,7 @@ class AppLocalizations {
       'languageLabel': 'Язык',
       'invalidCredentials': 'Неверная почта или пароль.',
       'unknownError': 'Сейчас войти не удалось.',
-      'inspectorHomeTitle': 'Рабочее место инспектора',
+      'inspectorHomeTitle': 'Главная',
       'inspectorHomeSubtitle':
           'Проверяйте сообщения о нарушениях и фиксируйте результат выезда.',
       'badgeIdLabel': 'Номер жетона',
@@ -346,7 +346,7 @@ class AppLocalizations {
           'Выезды, назначенные вам. На месте нажмите «Начать выезд», а после проверки зафиксируйте результат: предупреждение, штраф или закрытие без мер.',
       'faqQuestionSync': 'Как увидеть те же данные, что в портале?',
       'faqAnswerSync':
-          'В портале сотрудников сохраните демо-данные в файл (Настройки → Демо-данные). Затем здесь: Справка → Демо-режим → «Загрузить демо-данные из файла».',
+          'В портале сотрудников сохраните демо-данные в файл (Настройки › Демо-данные). Затем здесь: Справка › Демо-режим › «Загрузить демо-данные из файла».',
       'faqQuestionIds':
           'Почему номера сообщений совпадают с приложением жителя?',
       'faqAnswerIds':
@@ -356,7 +356,7 @@ class AppLocalizations {
           'Это демонстрационная версия: данные вымышлены, действия никуда не отправляются.',
       'demoLoadFromFileAction': 'Загрузить демо-данные из файла',
       'demoLoadFromFileHelp':
-          'Выберите файл, сохранённый в портале сотрудников (Настройки → Демо-данные), чтобы видеть те же сообщения, что и в портале.',
+          'Выберите файл, сохранённый в портале сотрудников (Настройки › Демо-данные), чтобы видеть те же сообщения, что и в портале.',
       'demoLoadSuccess': 'Демо-данные загружены.',
       'demoLoadFailed':
           'Не удалось загрузить файл. Проверьте, что это файл демо-данных из портала сотрудников.',
@@ -390,7 +390,7 @@ class AppLocalizations {
       'languageLabel': 'اللغة',
       'invalidCredentials': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
       'unknownError': 'تعذر تسجيل الدخول الآن.',
-      'inspectorHomeTitle': 'مساحة عمل المفتش',
+      'inspectorHomeTitle': 'الرئيسية',
       'inspectorHomeSubtitle':
           'مراجعة بلاغات المخالفات وتسجيل نتائج الزيارات الميدانية.',
       'badgeIdLabel': 'رقم الشارة',
@@ -466,7 +466,7 @@ class AppLocalizations {
           'الزيارات الميدانية المسندة إليك. في الموقع اضغط «بدء الزيارة الميدانية»، وبعد الفحص سجّل النتيجة: إنذار أو غرامة أو إغلاق دون إجراء.',
       'faqQuestionSync': 'كيف أرى البيانات نفسها الموجودة في البوابة؟',
       'faqAnswerSync':
-          'في بوابة الموظفين احفظ البيانات التجريبية في ملف (الإعدادات ← البيانات التجريبية). ثم هنا: المساعدة ← الوضع التجريبي ← «تحميل البيانات التجريبية من ملف».',
+          'في بوابة الموظفين احفظ البيانات التجريبية في ملف (الإعدادات ‹ البيانات التجريبية). ثم هنا: المساعدة ‹ الوضع التجريبي ‹ «تحميل البيانات التجريبية من ملف».',
       'faqQuestionIds': 'لماذا تتطابق أرقام البلاغات مع تطبيق السكان؟',
       'faqAnswerIds':
           'في النسخة التجريبية يرى السكان وموظفو البلدية والمفتشون البلاغات نفسها، لذلك يمكن متابعة البلاغ من البداية إلى النهاية.',
@@ -475,7 +475,7 @@ class AppLocalizations {
           'هذه نسخة تجريبية: البيانات وهمية ولا تُرسَل الإجراءات إلى أي جهة.',
       'demoLoadFromFileAction': 'تحميل البيانات التجريبية من ملف',
       'demoLoadFromFileHelp':
-          'اختر الملف المحفوظ في بوابة الموظفين (الإعدادات ← البيانات التجريبية) لرؤية البلاغات نفسها كما في البوابة.',
+          'اختر الملف المحفوظ في بوابة الموظفين (الإعدادات ‹ البيانات التجريبية) لرؤية البلاغات نفسها كما في البوابة.',
       'demoLoadSuccess': 'تم تحميل البيانات التجريبية.',
       'demoLoadFailed':
           'تعذر تحميل الملف. تأكّد من أنه ملف بيانات تجريبية من بوابة الموظفين.',

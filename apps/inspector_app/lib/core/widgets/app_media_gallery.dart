@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/design_tokens.dart';
 import '../../app/theme/app_spacing.dart';
 import '../models/media_attachment.dart';
 
@@ -59,14 +59,14 @@ class _MediaTile extends StatelessWidget {
         width: 112,
         height: 112,
         decoration: BoxDecoration(
-          color: AppColors.primary.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.outline),
+          color: DsColors.brandTint,
+          borderRadius: BorderRadius.circular(DsRadius.md),
+          border: Border.all(color: DsColors.border),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.videocam_outlined, size: 36),
+            const Icon(Icons.videocam_outlined, size: 36, color: DsColors.brand),
             const SizedBox(height: AppSpacing.xs),
             Text(AppLocalizations.of(context).videoLabel),
           ],
@@ -77,7 +77,7 @@ class _MediaTile extends StatelessWidget {
     final file = File(attachment.path);
     if (file.existsSync()) {
       return ClipRRect(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(DsRadius.md),
         child: Image.file(
           file,
           width: 112,
@@ -91,11 +91,15 @@ class _MediaTile extends StatelessWidget {
       width: 112,
       height: 112,
       decoration: BoxDecoration(
-        color: AppColors.surfaceMuted,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.outline),
+        color: DsColors.bg,
+        borderRadius: BorderRadius.circular(DsRadius.md),
+        border: Border.all(color: DsColors.border),
       ),
-      child: const Icon(Icons.image_outlined, size: 36),
+      child: const Icon(
+        Icons.image_outlined,
+        size: 36,
+        color: DsColors.textSecondary,
+      ),
     );
   }
 }

@@ -6,8 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/environment/app_environment.dart';
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/mock/mock_local_store.dart';
 import '../../../../core/mock/mock_snapshot_importer.dart';
 import '../../../auth/application/mock_inspector_auth_repository.dart';
@@ -138,8 +138,8 @@ class _DemoModeSectionState extends ConsumerState<DemoModeSection> {
                 _importMessage!,
                 style: TextStyle(
                   color: _importSuccess
-                      ? AppColors.statusSuccess
-                      : AppColors.statusWarning,
+                      ? DsStatus.success.fg
+                      : DsStatus.danger.fg,
                 ),
               ),
             ],

@@ -3,14 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_brand_header.dart';
+import '../../../../core/widgets/app_feature_tile.dart';
+import '../../../../core/widgets/app_glyph_badge.dart';
 import '../../../../core/widgets/language_menu_button.dart';
 import '../../../auth/application/auth_controller.dart';
 import '../../../triage/application/triage_controller.dart';
 import '../../application/inspector_queue_stats.dart';
 import '../../../../core/utils/bidi.dart';
+
+enum _HomeMenuAction { signOut }
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -34,23 +38,29 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.inspectorHomeTitle),
+        title: Text(l10n.inspectorHomeTitle, maxLines: 1),
         actions: [
           const LanguageMenuButton(),
-          TextButton(
+          IconButton(
+            icon: const Icon(Icons.help_outline),
+            tooltip: l10n.openHelpAction,
             onPressed: () => context.push('/help'),
-            child: Text(l10n.openHelpAction),
           ),
-          TextButton(
-            onPressed: auth.isLoading
-                ? null
-                : () async {
-                    await ref.read(authControllerProvider.notifier).signOut();
-                    if (context.mounted) {
-                      context.go('/login');
-                    }
-                  },
-            child: Text(l10n.signOutAction),
+          PopupMenuButton<_HomeMenuAction>(
+            tooltip: MaterialLocalizations.of(context).showMenuTooltip,
+            enabled: !auth.isLoading,
+            onSelected: (_) async {
+              await ref.read(authControllerProvider.notifier).signOut();
+              if (context.mounted) {
+                context.go('/login');
+              }
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                value: _HomeMenuAction.signOut,
+                child: Text(l10n.signOutAction),
+              ),
+            ],
           ),
         ],
       ),
@@ -75,42 +85,25 @@ class HomeScreen extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           Card(
             child: ListTile(
-              leading: const Icon(Icons.badge_outlined),
+              leading: const AppGlyphBadge(icon: Icons.badge_outlined),
               title: Text(l10n.badgeIdLabel),
               subtitle: Text(ltrIsolate(user.badgeId)),
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Semantics(
-            button: true,
-            label: l10n.openTriageQueueAction,
-            child: Card(
-              child: ListTile(
-                leading: const Icon(Icons.inbox_outlined),
-                title: Text(l10n.openTriageQueueAction),
-                subtitle: Text(
-                  '${l10n.triageQueueTitle} · ${l10n.queueCountLabel(stats.triageOpen)}',
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push('/triage'),
-              ),
-            ),
+          AppFeatureTile(
+            title: l10n.openTriageQueueAction,
+            subtitle:
+                '${l10n.triageQueueTitle} · ${l10n.queueCountLabel(stats.triageOpen)}',
+            icon: Icons.inbox_outlined,
+            onTap: () => context.push('/triage'),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Semantics(
-            button: true,
-            label: l10n.openDispatchQueueAction,
-            child: Card(
-              child: ListTile(
-                leading: const Icon(Icons.directions_walk_outlined),
-                title: Text(l10n.openDispatchQueueAction),
-                subtitle: Text(
-                  '${l10n.dispatchQueueTitle} · ${stats.dispatchActive}',
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push('/dispatch'),
-              ),
-            ),
+          AppFeatureTile(
+            title: l10n.openDispatchQueueAction,
+            subtitle: '${l10n.dispatchQueueTitle} · ${stats.dispatchActive}',
+            icon: Icons.directions_walk_outlined,
+            onTap: () => context.push('/dispatch'),
           ),
         ],
       ),
@@ -180,19 +173,15 @@ class _KpiChip extends StatelessWidget {
         vertical: AppSpacing.sm,
       ),
       decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+        color: DsColors.brandTint,
+        borderRadius: BorderRadius.circular(DsRadius.md),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             '$value',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w700,
-                ),
+            style: Theme.of(context).textTheme.titleLarge,
           ),
           Text(label, style: Theme.of(context).textTheme.bodySmall),
         ],

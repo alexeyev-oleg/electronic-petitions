@@ -54,7 +54,10 @@ class _TriageReportDetailScreenState
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: AppSpacing.sm),
-          AppStatusChip(status: report.status),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AppStatusChip(status: report.status),
+          ),
           const SizedBox(height: AppSpacing.md),
           Text(report.description.of(context)),
           const SizedBox(height: AppSpacing.md),

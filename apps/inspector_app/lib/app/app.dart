@@ -21,7 +21,7 @@ class InspectorApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'G.E.S.H.E.R. Inspector',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.build(),
+      theme: AppTheme.build(arabicText: locale.languageCode == 'ar'),
       routerConfig: router,
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
