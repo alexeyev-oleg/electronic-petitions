@@ -63,7 +63,7 @@ function renderEnforcementTable(container, reports, options = {}) {
   }
 
   container.innerHTML = `
-    <div class="table-scroll"><table class="table">
+    ${tableScrollOpen('Сообщения о нарушениях')}<table class="table">
       <thead>
         <tr>
           <th>№</th>

@@ -3,7 +3,7 @@ function renderLogo(target, inverse = false) {
   const className = inverse ? 'logo logo--inverse' : 'logo';
   target.setAttribute('dir', 'ltr');
   target.innerHTML = letters
-    .map((letter) => `<span class="logo__letter">${letter}</span><span class="logo__dot"></span>`)
+    .map((letter) => `<span class="logo__letter">${letter}</span><span class="logo__dot" aria-hidden="true"></span>`)
     .join('');
 }
 
@@ -36,9 +36,10 @@ function renderSiteHeader() {
   const page = currentPageName();
   header.innerHTML = `
     <div class="site-header__inner">
-      <a class="site-brand" href="${pagePath('/index.html')}" aria-label="G.E.S.H.E.R.">
+      <a class="site-brand" href="${pagePath('/index.html')}">
         <div class="logo-mark" aria-hidden="true">G</div>
         <div class="logo" id="header-logo" aria-hidden="true"></div>
+        <span class="sr-only">GESHER</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="${t('navMenu')}">
         <div class="site-nav__links">
@@ -162,7 +163,7 @@ function renderSiteFooter() {
     <div class="site-footer__inner">
       <div class="site-footer__grid">
         <div>
-          <div class="logo logo--inverse" id="footer-logo" aria-label="G.E.S.H.E.R."></div>
+          <div class="logo logo--inverse" id="footer-logo"></div>
           <p class="site-footer__tagline">${t('heroTagline')}</p>
         </div>
         <div>

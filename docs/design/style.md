@@ -20,6 +20,9 @@ Rules that hold everywhere:
   input borders and meaningful graphics at least 3:1 (WCAG 2.x AA, the base of IS 5568).
 - Components take colours, sizes and spacing from tokens only. A new value needs the owner's OK
   and an entry in this file first.
+- Hero text of the public site lies on a gradient made only of `surface`, `bg` and `brandTint`; the
+  worst pair (`textSecondary` on `brandTint`, 5.72) is in the token contrast check. A new colour in
+  that gradient needs a new pair first.
 - Status colour never stands alone: every status chip carries its text label.
 - Menu paths in texts (Settings › Demo data) use a chevron with spaces, never an arrow: Rubik has
   no arrows. ru/en write « › »; he/ar write « ‹ » (U+2039), because bidi does not mirror the
@@ -158,9 +161,9 @@ The only exception is the progress-bar fill, `style="width:N%"`, because the wid
 In `apps/resident_app` and `apps/inspector_app` the only source of colours, status colours, text
 styles, spacing, radii and sizes is `lib/app/theme/design_tokens.dart` (generated from
 `shared/design/tokens.json`; the same file in both apps). `scripts/check-app-style.sh` (a CI step)
-scans `lib/` except `lib/app/theme/**` and fails with `file:line` on `Color(0x...)`, any
+scans `lib/` except `lib/app/theme/**` and fails with `file:line` on colour literals (`Color(0x...)`, `Color.fromARGB(`, `Color.fromRGBO(`, `Color.from(`), any
 `Colors.*`, `BorderRadius.circular(<number>)` / `Radius.circular(<number>)`, `FontWeight.wNNN`,
-an arrow `→` / `←` inside a string literal, and `AppColors`. Arrows in comments are allowed
+an arrow `→` / `←` inside a string literal (also multi-line), and `AppColors`. Calls split over lines are seen; arrows and code in `//` and `/* */` comments are allowed
 (they are not interface text). Expressions such as `BorderRadius.circular(size * 0.22)` in the
 brand mark are not number literals and pass: they scale with the logo size.
 

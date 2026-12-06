@@ -335,6 +335,7 @@
   background: var(--g-color-bg);
 }
 
+.table-scroll:focus-visible,
 .table-row-link:focus-visible {
   outline: var(--g-size-focus-ring-width) solid var(--g-color-focus);
   outline-offset: -2px;

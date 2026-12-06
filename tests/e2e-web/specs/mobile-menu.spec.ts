@@ -23,7 +23,6 @@ async function state(page: Page) {
       selectVisible: visible(document.getElementById('locale-select')),
       selectInPanel: !!nav?.querySelector('#locale-select'),
       wordmarkVisible: visible(document.getElementById('header-logo')),
-      brandLabel: document.querySelector('.site-brand')?.getAttribute('aria-label') || '',
       expanded: t?.getAttribute('aria-expanded') ?? null,
       controls: t?.getAttribute('aria-controls') ?? null,
       label: t?.getAttribute('aria-label') ?? '',
@@ -58,7 +57,7 @@ for (const locale of LOCALES) {
         expect(s.ctaInPanel, 'CTA in panel').toBe(true);
         expect(s.ctaHref).toContain('download.html');
         expect(s.shown, 'panel content hidden while closed').toBe(0);
-        expect(s.brandLabel, 'brand link accessible name').toBe('G.E.S.H.E.R.');
+        await expect(page.locator('.site-brand'), 'brand link accessible name').toHaveAccessibleName('GESHER');
         expect(s.wordmarkVisible, `wordmark ${width < WORDMARK_MIN_WIDTH ? 'hidden' : 'shown'}`).toBe(width >= WORDMARK_MIN_WIDTH);
         await context.close();
       });

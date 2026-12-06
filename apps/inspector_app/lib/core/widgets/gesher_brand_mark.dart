@@ -62,7 +62,8 @@ class GesherBrandMark extends StatelessWidget {
             badge!,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: accent,
+                  // text, not a graphic: brand (3.55:1) is too light, link gives 5.50:1 on bg
+                  color: inverted ? DsColors.brandOnInverse : DsColors.link,
                   letterSpacing: 0.6,
                 ),
           ),

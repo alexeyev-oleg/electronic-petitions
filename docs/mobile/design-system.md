@@ -32,8 +32,10 @@ staff portal. Light theme only.
 Hand-written files next to it in `lib/app/theme/`:
 - `app_theme.dart`: `AppTheme.build({bool arabicText = false})` builds the `ThemeData` from the tokens
   (colour scheme, text theme, inputs, buttons, chips, dialogs); the same file in both apps
-- `app_spacing.dart`: `AppSpacing` (same steps as `DsSpacing`, plus `formMaxWidth` 420), used by the
-  layout code; it is not a second source of values
+- `app_spacing.dart`: `AppSpacing` (the `DsSpacing` steps up to 32 plus `formMaxWidth` 420; it has
+  no `xl2` = 48 step), used by the layout code. It duplicates values, so it is a second copy, not a
+  source (correction of 06.12.2026: this file used to say "same steps as `DsSpacing`"; merging it
+  into `DsSpacing` is a separate task after stage 3)
 
 `AppColors` and the old palette were removed in 3.4d.
 
@@ -59,13 +61,14 @@ Inspector app, `apps/inspector_app/lib/core/widgets/`: the same family plus `App
 ## Style check
 `scripts/check-app-style.sh` (CI step "App style rules", next to "Web style rules") scans
 `apps/{resident,inspector}_app/lib`, except `lib/app/theme/**`, and fails with `file:line` on:
-1. `Color(0x...)` literals
+1. colour literals: `Color(0x...)`, `Color.fromARGB(`, `Color.fromRGBO(`, `Color.from(`
 2. any `Colors.*`
 3. `BorderRadius.circular(<number>)` and `Radius.circular(<number>)`
 4. `FontWeight.wNNN`
-5. `→` or `←` inside a string literal (arrows in comments are allowed)
+5. `→` or `←` inside a string literal, including multi-line `'''` / `"""` strings (arrows in comments are allowed)
 6. `AppColors` / `app_colors`
 
+The scanner reads each file whole (calls split over lines are seen, `//` and `/* */` comments are ignored).
 A new value needs a token first: change `shared/design/tokens.json`, run the generator.
 
 ## RTL / LTR Rules

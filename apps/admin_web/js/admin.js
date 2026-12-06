@@ -94,7 +94,7 @@ function renderStaffTable(container) {
     <p class="section-lead">
       В демо-версии список сотрудников открыт только для просмотра.
     </p>
-    <div class="table-scroll"><table class="table">
+    ${tableScrollOpen('Сотрудники портала')}<table class="table">
       <thead>
         <tr>
           <th>Имя</th>
@@ -402,7 +402,7 @@ function renderAuditTable(container, entries) {
   }
 
   container.innerHTML = `
-    <div class="table-scroll"><table class="table table--compact">
+    ${tableScrollOpen('Журнал действий')}<table class="table table--compact">
       <thead>
         <tr>
           <th>Время</th>

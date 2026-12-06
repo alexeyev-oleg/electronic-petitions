@@ -469,7 +469,7 @@
 
 }
 
-/* Very narrow: keep only the "G." mark (the link has an aria-label). */
+/* Very narrow: keep only the "G" mark (the link name "GESHER" is the .sr-only text). */
 @media (max-width: 399px) {
   .site-brand .logo {
     display: none;

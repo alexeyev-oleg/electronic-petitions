@@ -60,7 +60,7 @@ function renderComplaintsTable(container, complaints, options = {}) {
   }
 
   container.innerHTML = `
-    <div class="table-scroll"><table class="table">
+    ${tableScrollOpen('Жалобы')}<table class="table">
       <thead>
         <tr>
           <th>№</th>
