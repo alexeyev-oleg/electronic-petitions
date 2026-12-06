@@ -5,9 +5,10 @@ One visual style for all four clients: public site (`apps/public_web`), staff po
 23.11.2026 (stage 3, step 3.1); the inverse-surface tokens, `scrim` and the banner were added
 the same day from the step 3.3 plan. The two web clients follow this file (step 3.3, the old
 compatibility layer `tokens.css` was removed in step 3.3d, 24.11.2026). The mobile apps got the base in step 3.4a
-(theme, Rubik, status colours; `AppColors` is a temporary adapter over the tokens) and their screens
-moved in 3.4b (resident, done) and 3.4c (inspector, 04.12.2026); 3.4d removes the adapter; `docs/mobile/design-system.md` and `docs/mobile/branding.md`
-describe that current state.
+(theme, Rubik, status colours) and their screens moved in 3.4b (resident) and 3.4c (inspector,
+04.12.2026). **Step 3.4 is closed (3.4d, 06.12.2026):** the temporary adapter `AppColors` is
+deleted, and `scripts/check-app-style.sh` guards the apps. `docs/mobile/design-system.md` and
+`docs/mobile/branding.md` describe the current state.
 
 Source of the brand: `shared/brand/source/` (brand guide — graphite `#2B2B2B`, terracotta
 `#C6643C`, warm grey palette strip). Light theme only; a dark theme is postponed (decision of
@@ -151,6 +152,17 @@ file. `scripts/check-web-style.sh` (a CI step) fails on a raw colour in other CS
 HTML/JS, on a `font-family` that is not a `--g-font-*` token or `inherit`, and on any `tokens.css`.
 The only exception is the progress-bar fill, `style="width:N%"`, because the width is data.
 `kbd`, `code` and similar elements take `font-family: inherit` (Rubik), never a monospace stack.
+
+## Apps: single source and its check
+
+In `apps/resident_app` and `apps/inspector_app` the only source of colours, status colours, text
+styles, spacing, radii and sizes is `lib/app/theme/design_tokens.dart` (generated from
+`shared/design/tokens.json`; the same file in both apps). `scripts/check-app-style.sh` (a CI step)
+scans `lib/` except `lib/app/theme/**` and fails with `file:line` on `Color(0x...)`, any
+`Colors.*`, `BorderRadius.circular(<number>)` / `Radius.circular(<number>)`, `FontWeight.wNNN`,
+an arrow `→` / `←` inside a string literal, and `AppColors`. Arrows in comments are allowed
+(they are not interface text). Expressions such as `BorderRadius.circular(size * 0.22)` in the
+brand mark are not number literals and pass: they scale with the logo size.
 
 ## Visual reference
 

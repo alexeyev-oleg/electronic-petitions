@@ -1,134 +1,80 @@
-# Resident App Design System
+# Mobile Apps Design System
 
-> **23.11.2026:** a unified style for all four clients was approved — see
-> [`docs/design/style.md`](../design/style.md). The colours, status colours and typography
-> below describe the current app code until stage 3.4 moves the apps to the new style.
+> **06.12.2026 (stage 3.4d):** this file was rewritten. It used to describe the retired
+> `AppColors` palette (teal secondary, `#F4F7FB`, system fonts); that was wrong from step 3.4a.
+> The values live in [`docs/design/style.md`](../design/style.md); this file says how the
+> apps apply them. It covers both apps: resident and inspector.
 
 ## Purpose
-This document defines the first UI/UX baseline for the resident mobile app.
-It is intended for beta builds without backend dependency and can later be aligned with municipality branding.
+One visual style for the resident and the inspector app, shared with the public site and the
+staff portal. Light theme only.
 
 ## Design Principles
 - civic and trustworthy, not playful
-- high readability in 4 languages
-- RTL-safe layouts for Hebrew and Arabic
-- clear status communication for petitions, complaints, and enforcement reports
-- mobile-first spacing and touch targets
+- high readability in 4 languages (ru, en, he, ar), RTL-safe layouts
+- status is never colour alone: a chip always carries its text
+- touch targets at least 48 dp
+- components take colours, sizes and spacing from tokens only
 
-## Brand Direction
-### Product positioning
-Electronic petitions and municipal services for residents: petitions, complaints, violation reporting, notifications.
+## Tokens
+`lib/app/theme/design_tokens.dart` is generated from `shared/design/tokens.json` by
+`scripts/generate-design-tokens.py` and is identical in both apps. Do not edit it by hand.
 
-### Visual tone
-- professional municipal service
-- clean surfaces
-- strong hierarchy
-- minimal decorative elements
+| Class | Holds |
+|-------|-------|
+| `DsColors` | base, brand, action, link, inverse, scrim colours |
+| `DsStatus` / `DsStatusColors` | five status meanings (neutral, review, active, success, danger) and the status-key to meaning map |
+| `DsFont`, `DsText` | Rubik, the text scale, Arabic line height 1.7, mapping to `TextTheme` slots |
+| `DsSpacing` | 4 · 8 · 12 · 16 · 24 · 32 · 48 |
+| `DsRadius` | `sm` 8 · `md` 12 · `lg` 16 · `pill` 999 |
+| `DsShadow`, `DsSize` | shadows, touch size 48, control heights, border and focus widths |
 
-### Logo mark
-`GesherBrandMark` — stylized **G** with terracotta accent dot, matching the public web identity.
+Hand-written files next to it in `lib/app/theme/`:
+- `app_theme.dart`: `AppTheme.build({bool arabicText = false})` builds the `ThemeData` from the tokens
+  (colour scheme, text theme, inputs, buttons, chips, dialogs); the same file in both apps
+- `app_spacing.dart`: `AppSpacing` (same steps as `DsSpacing`, plus `formMaxWidth` 420), used by the
+  layout code; it is not a second source of values
 
-## Color System
-| Token | Hex | Usage |
-|------|-----|-------|
-| Terracotta (primary) | `#C6643C` | main actions, brand accents |
-| Graphite (primary dark) | `#2B2B2B` | titles, splash background |
-| Secondary | `#00897B` | secondary actions, complaints accent |
-| Surface muted | `#F4F7FB` | screen background |
-| Outline | `#D7E0EA` | card borders, input borders |
-| Text muted | `#64748B` | secondary body copy |
-
-### Status colors
-| Meaning | Hex | Example statuses |
-|--------|-----|------------------|
-| Pending / review | `#F59E0B` | draft, moderation, triage |
-| Active / submitted | `#C6643C` | published, submitted, in progress |
-| Success | `#059669` | resolved, approved |
-| Warning / rejected | `#DC2626` | rejected, failed |
-| Neutral | `#64748B` | fallback |
-
-## Typography
-System fonts are used in beta:
-- Android: Roboto
-- iOS: SF Pro
-
-Hierarchy:
-- `headlineSmall` — screen hero / brand title
-- `titleMedium` — section headers
-- `titleSmall` — card titles
-- `bodyLarge` — primary content
-- `bodyMedium` — secondary content
-- `labelLarge` — chips and compact labels
-
-## Spacing
-| Token | Value |
-|------|-------|
-| xxs | 4 |
-| xs | 8 |
-| sm | 12 |
-| md | 16 |
-| lg | 24 |
-| xl | 32 |
-
-Form max width: `420`
+`AppColors` and the old palette were removed in 3.4d.
 
 ## Core Components
-Implemented in `apps/resident_app/lib/core/widgets/`:
-- `AppBrandHeader` — civic logo mark + title
-- `AppSectionCard` — grouped settings/content card
-- `AppFeatureTile` — home navigation tile with icon
-- `AppListItemCard` — list item with status chip
-- `AppStatusChip` — colored workflow status
-- `AppInfoBanner` — beta/mock notices
+Resident app, `apps/resident_app/lib/core/widgets/`:
+- `AppBrandHeader`, `GesherBrandMark` (graphite G with terracotta stone, also inverted)
+- `AppSectionCard`, `AppListItemCard`, `AppFeatureTile` (home tile: glyph badge, title, status chip)
+- `AppStatusChip` (colours from `DsStatus`), `AppInfoBanner`
+- media and attachments: `AppMediaGallery`, `AppMediaAttachmentEditor`,
+  `AppPetitionAttachmentGallery` / `Editor`, `AppLocationMapPreview`
+- sheets: `AppSensitiveActionSheet`, `PetitionQrSheet`, `PetitionShareSheet`
+- `DemoRibbon`, `AppVersionLine`, `AppListStateView`
 
-Theme tokens live in:
-- `lib/app/theme/app_colors.dart`
-- `lib/app/theme/app_spacing.dart`
-- `lib/app/theme/app_theme.dart`
+Inspector app, `apps/inspector_app/lib/core/widgets/`: the same family plus `AppGlyphBadge`
+(terracotta glyph on `brandTint`, 48 dp), `AppInspectorActionSheet` and `LanguageMenuButton`.
 
-## Screen Patterns
-### Authentication
-- centered form card
-- brand header above form
-- beta chip inside form card
-- icon-prefixed inputs
+## Rules (also in style.md)
+- no colour literals, `Colors.*`, numeric radii, `FontWeight.wNNN` or arrows in UI strings
+  outside `lib/app/theme/`; `scripts/check-app-style.sh` checks this in CI
+- menu paths use a chevron with spaces: ru/en « › », he/ar « ‹ » (Rubik has no arrows)
+- the status chip sits at the start edge (`AlignmentDirectional.centerStart`)
 
-### Home
-- resident greeting / account context
-- info banner for mock mode
-- feature tiles with semantic icon colors
+## Style check
+`scripts/check-app-style.sh` (CI step "App style rules", next to "Web style rules") scans
+`apps/{resident,inspector}_app/lib`, except `lib/app/theme/**`, and fails with `file:line` on:
+1. `Color(0x...)` literals
+2. any `Colors.*`
+3. `BorderRadius.circular(<number>)` and `Radius.circular(<number>)`
+4. `FontWeight.wNNN`
+5. `→` or `←` inside a string literal (arrows in comments are allowed)
+6. `AppColors` / `app_colors`
 
-### Lists
-- card-based list items
-- status chip under subtitle
-- floating actions via app bar icons
-
-### Profile
-- section cards for account, language, notifications
+A new value needs a token first: change `shared/design/tokens.json`, run the generator.
 
 ## RTL / LTR Rules
-- use `AlignmentDirectional` instead of left/right alignment where possible
-- chevrons flip in RTL on feature tiles
-- Material localization delegates remain enabled for he/ar
-- manual QA required for Hebrew and Arabic on:
-  - auth form
-  - home tiles
-  - create/report forms
+- use `AlignmentDirectional` / `EdgeInsetsDirectional` instead of left/right
+- icons that point (chevrons, back) flip in RTL
+- Material localization delegates stay enabled for he/ar
+- manual QA for Hebrew and Arabic on auth, home tiles and create/report forms
 
-## Beta Environment Indicator
-Mock flavor shows a diagonal banner via `MaterialApp.builder`.
-Banner text comes from environment display name (`MOCK`, etc.).
-
-## Out of Scope for D1
+## Out of Scope
 - official municipality logo asset
-- Figma source files
-- dark mode
-- custom font family
-- map UI styling
-- motion/animation system
-
-## Next Design Steps
-1. replace beta icon mark with approved municipality logo
-2. add splash and onboarding visual system
-3. extend components for media blocks and map confirmation
-4. run Hebrew/Arabic visual QA on all primary flows
+- dark mode (postponed, decision of 23.11.2026)
+- map UI styling, motion system

@@ -188,7 +188,7 @@ def gen_css(t: dict) -> str:
     font = t["font"]
     out: list[str] = ["/*"]
     out += [f" * {line}" for line in HEADER_LINES]
-    out += [" * Prefix --g-* does not overlap the legacy --color-* tokens.", " */", ""]
+    out += [" * Every token carries the --g- prefix; no other custom property holds a colour, font or size.", " */", ""]
 
     prefix = font["webUrlPrefix"]
     for weight, style_name in font["weights"].items():

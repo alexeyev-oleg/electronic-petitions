@@ -2,7 +2,7 @@
  * GENERATED FILE - DO NOT EDIT BY HAND.
  * Source: shared/design/tokens.json. Generator: scripts/generate-design-tokens.py.
  * Change a value in the source, then run the generator.
- * Prefix --g-* does not overlap the legacy --color-* tokens.
+ * Every token carries the --g- prefix; no other custom property holds a colour, font or size.
  */
 
 @font-face {

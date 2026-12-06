@@ -2,9 +2,10 @@
 
 Unified brand identity for resident and inspector Flutter apps, aligned with the public web platform.
 
-> **23.11.2026:** the target colours and font (Rubik) are in
-> [`docs/design/style.md`](../design/style.md). The colour table below is the current app code
-> until stage 3.4; the teal `#00897B`, `#F4F7FB` and `#64748B` are retired there.
+> **06.12.2026 (stage 3.4d):** the apps use the unified style in
+> [`docs/design/style.md`](../design/style.md). The earlier table in this file (teal `#00897B`,
+> `#F4F7FB`, `#64748B`) described the retired `AppColors` palette; it was wrong after step 3.4a
+> and is replaced below. `app_colors.dart` was deleted in 3.4d.
 
 ## Brand Name
 **G.E.S.H.E.R.** — displayed on splash screens, auth headers, and home-screen labels.
@@ -12,17 +13,21 @@ Unified brand identity for resident and inspector Flutter apps, aligned with the
 Tagline (localized): **«Ваш голос. Ваш город.»** / *Your voice. Your city.*
 
 ## Colors
+The brand colours are two: graphite `#2B2B2B` and terracotta `#C6643C`; the full palette (base,
+action, status, inverse) and contrast values are in [`docs/design/style.md`](../design/style.md).
+In code every colour is a token of `DsColors` / `DsStatus`
+(`apps/{resident,inspector}_app/lib/app/theme/design_tokens.dart`, generated from
+`shared/design/tokens.json` by `scripts/generate-design-tokens.py`; the file is the same in both
+apps). Screens and widgets never write a colour literal; `scripts/check-app-style.sh` (a CI step)
+fails on one.
+
 | Token | Hex | Usage |
 |-------|-----|--------|
-| Terracotta | `#C6643C` | Primary actions, accents, active status |
-| Graphite | `#2B2B2B` | Titles, splash background, launcher adaptive bg |
-| Secondary | `#00897B` | Complaints / secondary accents |
-| Surface muted | `#F4F7FB` | Screen background |
-| Text muted | `#64748B` | Secondary body text |
-
-Defined in:
-- `apps/resident_app/lib/app/theme/app_colors.dart`
-- `apps/inspector_app/lib/app/theme/app_colors.dart`
+| `DsColors.brand` | `#C6643C` | Terracotta: brand mark, accents, glyph badges, active status dot |
+| `DsColors.action` | `#AE5834` | Filled buttons with white text (brand is too light for text) |
+| `DsColors.text` / `inverse` | `#2B2B2B` | Titles, graphite splash and launcher background |
+| `DsColors.textSecondary` | `#5E5954` | Secondary text |
+| `DsColors.bg` / `surface` | `#F4F2EF` / `#FFFFFF` | Screen background, cards |
 
 ## Logo Mark
 `GesherBrandMark` widget (`lib/core/widgets/gesher_brand_mark.dart`):
@@ -33,7 +38,10 @@ Defined in:
 Used on splash screens and `AppBrandHeader` (resident auth/about).
 
 ## Typography
-Material 3 text theme via `AppTheme.build()` — graphite headlines, terracotta primary buttons.
+Rubik (static `ttf` per weight, bundled), set by `AppTheme.build()` from the `DsText` scale
+(`DsText.byTextThemeSlot` maps each style to a Material `TextTheme` slot). Arabic running text
+gets line height 1.7 (`DsFont.arabicLineHeight`) through `AppTheme.build(arabicText: true)`.
+Screens use theme text styles, not font weights or sizes of their own.
 
 ## Launch / Splash
 - In-app splash: graphite background + `GesherBrandMark` (inverted)

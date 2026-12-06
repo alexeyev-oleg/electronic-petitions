@@ -10,6 +10,7 @@ GitHub Actions: `.github/workflows/quality.yml`
 |-----|----------------|
 | **JS syntax** | `node --check` on public web, admin web, and `shared/mock/mock-store.js` |
 | **Pages smoke** | `scripts/prepare-github-pages.sh` + required artifact checks |
+| **Style checks** (in the JS job) | `generate-design-tokens.py --check`, `sync-brand-fonts.sh --check`, `check-web-style.sh`, `check-app-style.sh` (apps: colour literals, `Colors.*`, numeric radii, `FontWeight.wNNN`, arrows in strings) |
 | **Flutter analyze** | `flutter analyze` for `resident_app` and `inspector_app` |
 
 Triggers: pull requests and pushes to `main` / `master`.

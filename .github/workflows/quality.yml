@@ -36,6 +36,9 @@ jobs:
       - name: Web style rules
         run: scripts/check-web-style.sh
 
+      - name: App style rules
+        run: scripts/check-app-style.sh
+
   pages-smoke:
     name: Pages smoke
     runs-on: ubuntu-latest
