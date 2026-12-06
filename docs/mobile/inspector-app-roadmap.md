@@ -72,6 +72,26 @@ Exit criteria:
 - inspector home is demo-ready without extra narration
 - FAQ covers OTP, triage, dispatch, and snapshot import
 
+## Backlog (not scheduled, recorded 06.12.2026)
+
+Ideas the owner asked to keep; none has a stage or a date yet.
+
+### Navigate to the incident in Waze
+- on the field task detail (and, if it fits, on the triage report detail) a real
+  button "Navigate" (not a text link): one tap opens Waze and starts the route to the
+  incident location, no extra confirmation step (owner's wish, 06.12.2026)
+- design: the button's look and place need a mockup approved by the owner before
+  implementation; not drawn yet
+- location comes from the report coordinates (`latitude` / `longitude`); when the
+  report has no coordinates or `geoMismatch` is set, the button is hidden or disabled
+  with a reason, and the text `locationLabel` is not used as a route target
+- under the button: deep link `https://waze.com/ul?ll=<lat>,<lng>&navigate=yes`; if Waze is not installed
+  the link falls back to the Waze web page or the platform map app (decide at planning)
+- needs: a URL-launcher dependency, Android package visibility for `waze.com` / `waze://`,
+  iOS `LSApplicationQueriesSchemes`, strings in ru / en / he / ar, a test for the
+  link builder, a line in `inspector-dispatch.md`
+- open questions: which screens get the button; behaviour for mock data without coordinates
+
 ## Mock Credentials
 
 | Field | Value |
