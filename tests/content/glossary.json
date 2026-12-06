@@ -116,8 +116,8 @@
         "reason": "Wordmark is drawn letter by letter (separate spans); its accessible name 'GESHER' comes from the hidden .sr-only text (see below). Approved by lead 2026-11-18."
       },
       {
-        "selector": ".site-brand .sr-only",
-        "reason": "Hidden text that gives the logo link its accessible name 'GESHER' (WCAG 2.5.3, stage 3.5a v2, decision of the lead 2026-12-06); the drawn wordmark above it is aria-hidden. Added by the developer with this change: confirm with the lead."
+        "selector": ".site-brand .sr-only, #footer-logo + .sr-only",
+        "reason": "Hidden text that gives the header logo link and the footer logo their accessible name 'GESHER' (WCAG 2.5.3, stage 3.5a v2, decision of the lead 2026-12-06, confirmed; the footer was added in 3.5a-fix); the drawn wordmark next to it is aria-hidden."
       },
       {
         "selector": "kbd",

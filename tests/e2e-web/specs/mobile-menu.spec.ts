@@ -109,6 +109,17 @@ for (const locale of LOCALES) {
   }
 }
 
+for (const locale of LOCALES) {
+  test(`footer logo reads as "GESHER", not letter by letter (${locale})`, async ({ browser }) => {
+    const { context, page } = await openPage(browser, 'index.html', locale, 1280);
+    const snapshot = await page.locator('#footer-logo').locator('xpath=..').ariaSnapshot();
+    await context.close();
+    expect(snapshot, 'accessibility tree of the footer logo block').toContain('GESHER');
+    // the drawn letters are aria-hidden: no single-letter text node may be left in the tree
+    expect(snapshot).not.toMatch(/^\s*- text: [GESHR]\s*$/m);
+  });
+}
+
 test('clicking a panel link closes the menu and navigates', async ({ browser }) => {
   const { context, page } = await openPage(browser, 'index.html', 'ru', 390);
   await page.locator('#nav-toggle').click();

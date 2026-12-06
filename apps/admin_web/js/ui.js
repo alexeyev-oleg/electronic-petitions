@@ -6,12 +6,12 @@ function renderLogo(target, inverse = false) {
     .join('');
 }
 
-// Chip colour comes from the status meaning (status-map.js, generated from shared/design/tokens.json).
 /** Opening tag of a horizontally scrollable table wrapper: keyboard-focusable and named. */
 function tableScrollOpen(label) {
   return `<div class="table-scroll" tabindex="0" role="region" aria-label="${label}">`;
 }
 
+// Chip colour comes from the status meaning (status-map.js, generated from shared/design/tokens.json).
 function statusChipClass(status) {
   return `chip chip--${gesherStatusMeaning(status)}`;
 }

@@ -163,7 +163,8 @@ function renderSiteFooter() {
     <div class="site-footer__inner">
       <div class="site-footer__grid">
         <div>
-          <div class="logo logo--inverse" id="footer-logo"></div>
+          <div class="logo logo--inverse" id="footer-logo" aria-hidden="true"></div>
+          <span class="sr-only">GESHER</span>
           <p class="site-footer__tagline">${t('heroTagline')}</p>
         </div>
         <div>
