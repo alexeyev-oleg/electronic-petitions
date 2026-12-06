@@ -536,9 +536,31 @@ html[dir="rtl"] .back-link__icon {
 }
 
 .faq-item summary {
+  position: relative;
+  padding-inline-end: var(--g-space-xl);
   cursor: pointer;
   font-weight: 600;
   list-style: none;
+}
+
+/* Expand indicator drawn with borders (Rubik has no arrows): a chevron down, turned up when
+   the answer is open. It sits at the end of the question line through logical properties;
+   the vertical chevron itself is not mirrored in RTL, hence physical border sides. */
+.faq-item summary::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: var(--g-space-xxs);
+  top: 0.3em;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--g-color-brand);
+  border-bottom: 2px solid var(--g-color-brand);
+  transform: rotate(45deg);
+}
+
+.faq-item[open] summary::after {
+  top: 0.55em;
+  transform: rotate(-135deg);
 }
 
 .faq-item summary::-webkit-details-marker {

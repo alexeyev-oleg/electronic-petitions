@@ -1,5 +1,7 @@
 // Stage 2 — public site behaviour introduced with honest demo content:
-//  - #demo-notice: one thin line above the header on every page, links to demo-sync.html;
+//  - #demo-notice: above the header on every page, links to demo-sync.html; one thin line on desktop,
+//    on a phone the text may wrap onto two lines (3.5c) but is never cut off and the link stays
+//    on one line with the last word;
 //  - rejected petition (p6): no sharing, no "sign in the app" block, the response block shows
 //    the rejection reason, the last tracking step is not green;
 //  - implemented petition (p5): sharing available, no "sign" block;
@@ -9,6 +11,7 @@ import { expect, test } from '@playwright/test';
 import { LOCALES, PAGES, openPage } from './helpers';
 
 const NOTICE_HEIGHT = 33;
+const NOTICE_MAX_HEIGHT = 52; // two lines of body-small text plus padding
 
 for (const locale of LOCALES) {
   test(`demo notice on every page [${locale}]`, async ({ browser }) => {
@@ -29,6 +32,10 @@ for (const locale of LOCALES) {
             height: Math.round(r.height),
             visible: r.width > 0 && r.height > 0,
             oneLine: rects.length === 2 && Math.max(...rects.map((x) => x.top)) < Math.min(...rects.map((x) => x.bottom)) && rects.every((x) => x.height < 30),
+            // no truncation: no ellipsis, and the last word + link stay together on one line, inside the viewport
+            noEllipsis: !!text && getComputedStyle(text).textOverflow !== 'ellipsis',
+            tailOneLine: (el.querySelector('.demo-notice__tail')?.getBoundingClientRect().height ?? 99) < 30,
+            linkInside: !!link && link.getBoundingClientRect().left >= 0 && link.getBoundingClientRect().right <= document.documentElement.clientWidth,
             href: link?.getAttribute('href') || '',
             beforeHeader: !!header && !header.contains(el) && !!(el.compareDocumentPosition(header) & Node.DOCUMENT_POSITION_FOLLOWING),
             top: Math.round(r.top),
@@ -38,8 +45,15 @@ for (const locale of LOCALES) {
         const where = `${path} @${width}`;
         if (!n) { problems.push(`${where}: no #demo-notice`); continue; }
         if (!n.visible) problems.push(`${where}: notice not visible`);
-        if (Math.abs(n.height - NOTICE_HEIGHT) > 1) problems.push(`${where}: height ${n.height}px, expected ${NOTICE_HEIGHT}`);
-        if (!n.oneLine) problems.push(`${where}: text and link not on one line`);
+        if (width >= 1440) {
+          if (Math.abs(n.height - NOTICE_HEIGHT) > 1) problems.push(`${where}: height ${n.height}px, expected ${NOTICE_HEIGHT}`);
+          if (!n.oneLine) problems.push(`${where}: text and link not on one line`);
+        } else if (n.height < NOTICE_HEIGHT - 1 || n.height > NOTICE_MAX_HEIGHT) {
+          problems.push(`${where}: height ${n.height}px, expected ${NOTICE_HEIGHT}..${NOTICE_MAX_HEIGHT} (one or two lines)`);
+        }
+        if (!n.noEllipsis) problems.push(`${where}: text is truncated with an ellipsis`);
+        if (!n.tailOneLine) problems.push(`${where}: last word and link split across lines`);
+        if (!n.linkInside) problems.push(`${where}: link outside the viewport`);
         if (!n.href.includes('demo-sync.html')) problems.push(`${where}: link → "${n.href}"`);
         if (!n.beforeHeader) problems.push(`${where}: notice is not above/outside the header`);
         if (n.top !== 0) problems.push(`${where}: notice top ${n.top}px, expected at the very top`);

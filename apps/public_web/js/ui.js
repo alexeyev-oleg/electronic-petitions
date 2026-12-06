@@ -95,10 +95,14 @@ function renderDemoNotice(header) {
     notice.setAttribute('role', 'note');
     header.parentNode.insertBefore(notice, header);
   }
+  // The last word of the text stays on one line with the link ("... вымышлены. Подробнее").
+  const noticeText = t('demoNoticeText');
+  const cut = noticeText.lastIndexOf(' ');
+  const noticeHead = noticeText.slice(0, cut);
+  const noticeTail = noticeText.slice(cut + 1);
   notice.innerHTML = `
     <div class="demo-notice__inner">
-      <span class="demo-notice__text">${t('demoNoticeText')}</span>
-      <a class="demo-notice__link" href="${pagePath('/demo-sync.html')}">${t('demoNoticeLink')}</a>
+      <span class="demo-notice__text">${noticeHead} <span class="demo-notice__tail">${noticeTail} <a class="demo-notice__link" href="${pagePath('/demo-sync.html')}">${t('demoNoticeLink')}</a></span></span>
     </div>
   `;
 }

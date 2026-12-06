@@ -170,6 +170,7 @@
   line-height: var(--g-type-label-line);
   background: var(--chip-bg);
   color: var(--chip-fg);
+  white-space: nowrap; /* a status never wraps onto two lines (3.5c) */
 }
 
 .chip--neutral::before,

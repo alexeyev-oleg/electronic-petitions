@@ -6,36 +6,39 @@
   --content-max: 1120px;
 }
 
-/* Demo notice: one neutral line above the header on every page (stage 2.1).
-   It scrolls away; the header below stays sticky. Text truncates, the
-   "more" link always stays visible. Not dismissible on purpose. */
+/* Demo notice: a neutral note above the header on every page (stage 2.1).
+   It scrolls away; the header below stays sticky. On a phone the text wraps onto two
+   lines (3.5c), the "more" link stays with the last word. Not dismissible on purpose. */
 .demo-notice {
   background: var(--g-color-bg);
   border-bottom: var(--g-size-border-width) solid var(--g-color-border);
   color: var(--g-color-text);
   font-size: var(--g-type-body-small-size);
-  line-height: 1.2;
+  line-height: var(--g-type-body-small-line);
 }
 
 .demo-notice__inner {
   width: min(var(--content-max), calc(100% - 2 * var(--g-space-lg)));
   min-height: 32px;
   margin-inline: auto;
+  padding-block: var(--g-space-xxs);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--g-space-xs);
 }
 
+/* The text wraps onto two lines on a phone instead of being cut off. */
 .demo-notice__text {
   min-width: 0;
-  overflow: hidden;
+  text-align: center;
+}
+
+/* Last word + link never separate. */
+.demo-notice__tail {
   white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 .demo-notice__link {
-  flex-shrink: 0;
   color: var(--g-color-text);
   font-weight: 600;
   text-decoration: underline;

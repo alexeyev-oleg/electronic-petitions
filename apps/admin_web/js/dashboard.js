@@ -110,6 +110,10 @@ function showModule(moduleId) {
   teardownPetitionKeyboardNav();
 
   document.getElementById('page-title').textContent = module.label;
+  // The block heading names what the block holds: queues for the three work modules,
+  // the administration tab has its own sub-tabs (staff, settings, audit) with their headings.
+  document.getElementById('module-heading').textContent =
+    module.id === 'admin' ? 'Администрирование' : 'Очередь по роли';
   document.getElementById('page-subtitle').textContent = `Роль: ${roleLabel(_session.role)}`;
 
   const keyboardHint = document.getElementById('keyboard-hint');
