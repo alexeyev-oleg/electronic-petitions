@@ -72,7 +72,9 @@ A new value needs a token first: change `shared/design/tokens.json`, run the gen
 
 ## RTL / LTR Rules
 - use `AlignmentDirectional` / `EdgeInsetsDirectional` instead of left/right
-- icons that point (chevrons, back) flip in RTL
+- icons that point (chevrons, back) flip in RTL: use `Icons.chevron_right` as is (its IconData mirrors itself);
+  swapping it for `chevron_left` by hand in RTL flipped it twice and pointed it the wrong way in he/ar
+  (found on the 4.1b screenshots, fixed in 4.1b v3, 07.12.2026; the stage 3 code had this defect)
 - Material localization delegates stay enabled for he/ar
 - manual QA for Hebrew and Arabic on auth, home tiles and create/report forms
 

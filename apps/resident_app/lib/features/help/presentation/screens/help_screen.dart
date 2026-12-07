@@ -22,19 +22,19 @@ class HelpScreen extends StatelessWidget {
           AppFeatureTile(
             title: l10n.helpFaq,
             icon: Icons.quiz_outlined,
-            onTap: () => context.push('/help/faq'),
+            onTap: () => context.push('/profile/help/faq'),
           ),
           const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
             title: l10n.contactFeedbackTitle,
             icon: Icons.mail_outline,
-            onTap: () => context.push('/help/contact'),
+            onTap: () => context.push('/profile/help/contact'),
           ),
           const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
             title: l10n.aboutApp,
             icon: Icons.info_outline,
-            onTap: () => context.push('/help/about'),
+            onTap: () => context.push('/profile/help/about'),
           ),
         ],
       ),

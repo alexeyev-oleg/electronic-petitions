@@ -45,7 +45,7 @@ class ComplaintsListScreen extends ConsumerWidget {
               title: complaint.title.of(context),
               subtitle: complaint.locationLabel.of(context),
               status: complaint.status,
-              onTap: () => context.push('/complaints/${complaint.id}'),
+              onTap: () => context.push('/requests/complaints/${complaint.id}'),
             );
           },
         ),

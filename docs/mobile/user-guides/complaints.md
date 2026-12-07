@@ -17,20 +17,19 @@ In the current mobile stage, the complaints section lets residents:
 - Camera captures attach simulated EXIF coordinates from the device location when available.
 
 ## Browse Complaints
-1. Open the `Complaints` section.
+1. Tap `My requests` in the bottom menu, then `My complaints`. The same list opens from the `Complaints` tile on `Home`.
 2. Review the list of complaints.
 3. Tap a complaint to open its detail screen.
 
 ## Create a Complaint
-1. Open the complaints section.
-2. Tap the create action.
-3. Enter the complaint title.
-4. Enter the complaint description.
-5. Tap `Use current location` to attach device coordinates.
-6. If prompted, enter a manual address.
-7. Attach media using `Take photo`, `Choose from gallery`, `Record video`, or `Choose video from gallery`.
-8. Tap submit and review the location confirmation screen.
-9. Confirm the location to finish creating the complaint.
+1. Tap `+` in the bottom menu and choose `Complaint`.
+2. Enter the complaint title.
+3. Enter the complaint description.
+4. Tap `Use current location` to attach device coordinates.
+5. If prompted, enter a manual address.
+6. Attach media using `Take photo`, `Choose from gallery`, `Record video`, or `Choose video from gallery`.
+7. Tap submit and review the location confirmation screen.
+8. Confirm the location to finish creating the complaint.
 
 ## What the Detail Screen Shows
 - complaint title

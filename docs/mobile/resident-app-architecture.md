@@ -206,8 +206,28 @@ Example top-level navigation groups:
 - inbox
 - profile/settings
 
+Bottom menu (stage 4.1b): Home · Initiatives · [+] · My requests · Profile. The four tabs are
+a go_router `StatefulShellRoute.indexedStack` (`app/router/app_router.dart`,
+`features/shell/`), each with its own stack: `/home` (child `inbox`), `/petitions`
+(child `:petitionId`), `/requests` (children `petitions`, `complaints`, `enforcement`, each
+with its card), `/profile` (child `help` with `faq`, `about`, `contact`). `[+]` is not a tab:
+it opens a sheet (initiative, complaint, violation report) that pushes the creation screens
+`/petitions/create`, `/complaints/create`, `/enforcement/create`; these, the review and
+location screens, sign-in and verification are outside the shell, so the menu is hidden there.
+"My requests" is a temporary screen with three links until stage 4.5.
+Look of the menu (`core/widgets/app_bottom_nav.dart`): 72 dp high, an icon row of 48 dp shared by
+all five items (the round `[+]` fills it, so it never rises above the top border), a one-line
+12 sp label under it on one baseline. Labels in the menu are short (`tabMyRequests`: ru
+"Обращения", ar "طلباتي"; `tabProfile`: ar "حسابي"); screen titles stay full
+(`myRequestsTitle`). A label keeps its natural width and may spill into the free space beside its
+neighbours (ru "Инициативы" at 360 dp); `test/bottom_nav_test.dart` checks all four languages.
+The `[+]` circle uses the action colour, not the lighter brand one: it fills most of its item and
+the contrast check measures the whole item (white on action is 4.5:1).
+Android back: inside a stack one step back; on the root of a tab other than Home to Home;
+on Home leave the app.
+
 Recommended navigation behavior:
-- protected routes behind auth state
+- protected routes behind auth state (router `redirect`: signed out → `/auth`, signed in on `/auth` → `/home`)
 - deep-link readiness for later
 - role changes handled centrally in routing guards
 

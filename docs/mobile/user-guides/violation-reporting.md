@@ -25,7 +25,7 @@ In this case, the app asks the user to confirm the location manually.
 This helps preserve the quality of the report and prepare it for later review.
 
 ## Reporting Flow
-1. Open `Report a Violation`.
+1. Tap `+` in the bottom menu and choose `Violation report`.
 2. Enter the report title.
 3. Enter the report description.
 4. Tap `Use current location`.
@@ -35,6 +35,8 @@ This helps preserve the quality of the report and prepare it for later review.
 8. Tap review and confirm the location on the map preview.
 9. Open the evidence review step.
 10. Review the summary and submit the report.
+
+After sending, the report is in `My requests` → `My violation reports`. The same list opens from the `Report a Violation` tile on `Home`.
 
 ## Evidence Review
 Before final submission, the review screen shows:

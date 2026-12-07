@@ -41,7 +41,7 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
             tooltip: l10n.createPetition,
           ),
           IconButton(
-            onPressed: () => context.push('/petitions/mine'),
+            onPressed: () => context.go('/requests/petitions'),
             icon: const Icon(Icons.folder_copy_outlined),
             tooltip: l10n.myPetitions,
           ),

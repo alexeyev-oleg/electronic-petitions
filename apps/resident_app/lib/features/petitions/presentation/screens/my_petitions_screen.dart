@@ -38,7 +38,7 @@ class MyPetitionsScreen extends ConsumerWidget {
               title: petition.title.of(context),
               subtitle: petition.summary.of(context),
               status: petition.status,
-              onTap: () => context.push('/petitions/${petition.id}'),
+              onTap: () => context.push('/requests/petitions/${petition.id}'),
             );
           },
         ),

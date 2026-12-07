@@ -18,7 +18,7 @@ In the current resident app stage, the petitions section lets you:
 - Attachment files are stored locally in mock mode until backend upload is connected.
 
 ## Browse and Filter Petitions
-1. Open the `Petitions` section.
+1. Tap `Initiatives` in the bottom menu.
 2. Use the search field to find petitions by title or summary.
 3. Tap a filter chip: `All`, `Published`, `In review`, or `Draft`.
 4. Tap a petition to open its details.
@@ -37,20 +37,19 @@ If identity verification is not complete, the app shows a link to start mock KYC
 Demo seed petitions may show placeholder previews for mock attachment paths.
 
 ## Create a Petition
-1. Open the petitions screen.
-2. Tap the create action.
-3. Enter a petition title.
-4. Enter a short summary.
-5. Optionally attach up to **5 files total**:
+1. Tap `+` in the bottom menu and choose `Initiative`.
+2. Enter a petition title.
+3. Enter a short summary.
+4. Optionally attach up to **5 files total**:
    - photos from camera or gallery
    - documents: PDF, Word (`.doc`/`.docx`), Excel (`.xls`/`.xlsx`)
-6. Video attachments are **not** supported in petitions.
-7. Save the draft.
+5. Video attachments are **not** supported in petitions.
+6. Save the draft.
 
 The attachment counter shows `current / 5`. When the limit is reached, add buttons are disabled.
 
 ## My Petitions
-Use `My petitions` to review petitions created by the current user in the beta flow.
+Tap `My requests` in the bottom menu, then `My initiatives`, to review petitions created by the current user in the beta flow.
 
 ## What Will Change Later
 In later stages, the petitions flow will be expanded with:

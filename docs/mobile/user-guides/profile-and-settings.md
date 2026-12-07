@@ -13,7 +13,7 @@ The app is prepared for:
 - Russian
 - Arabic
 
-In the profile area, you can switch the app language.
+Tap `Profile` in the bottom menu to switch the app language.
 
 Future releases will also continue improving:
 - right-to-left support for Hebrew and Arabic

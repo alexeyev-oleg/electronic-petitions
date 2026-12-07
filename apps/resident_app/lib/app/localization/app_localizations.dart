@@ -47,6 +47,19 @@ class AppLocalizations {
       'petitions': 'Initiatives',
       'myPetitions': 'My initiatives',
       'createPetition': 'Create initiative',
+      'tabCreate': 'Create',
+      'tabMyRequests': 'My requests',
+      'tabProfile': 'Profile',
+      'myRequestsTitle': 'My requests',
+      'createSheetTitle': 'What would you like to create?',
+      'createSheetPetition': 'Initiative',
+      'createSheetPetitionHint': 'Propose a change in the city and collect signatures',
+      'createSheetComplaint': 'Complaint',
+      'createSheetComplaintHint': 'Report a problem: a broken light, a pothole, litter',
+      'createSheetViolation': 'Violation report',
+      'createSheetViolationHint': 'Report a broken rule, for example a car on the sidewalk',
+      'myComplaints': 'My complaints',
+      'myViolationReports': 'My violation reports',
       'petitionDetail': 'Initiative',
       'petitionTitle': 'Initiative title',
       'petitionSummary': 'Short description',
@@ -297,6 +310,19 @@ class AppLocalizations {
       'petitions': 'יוזמות',
       'myPetitions': 'היוזמות שלי',
       'createPetition': 'יצירת יוזמה',
+      'tabCreate': 'יצירה',
+      'tabMyRequests': 'הפניות שלי',
+      'tabProfile': 'פרופיל',
+      'myRequestsTitle': 'הפניות שלי',
+      'createSheetTitle': 'מה תרצו ליצור?',
+      'createSheetPetition': 'יוזמה',
+      'createSheetPetitionHint': 'הציעו שינוי בעיר ואספו חתימות',
+      'createSheetComplaint': 'תלונה',
+      'createSheetComplaintHint': 'דווחו על בעיה: פנס שבור, בור בכביש, פסולת',
+      'createSheetViolation': 'דיווח על הפרה',
+      'createSheetViolationHint': 'דווחו על הפרת כללים, למשל רכב על המדרכה',
+      'myComplaints': 'התלונות שלי',
+      'myViolationReports': 'הדיווחים שלי על הפרות',
       'petitionDetail': 'יוזמה',
       'petitionTitle': 'שם היוזמה',
       'petitionSummary': 'תיאור קצר',
@@ -541,6 +567,19 @@ class AppLocalizations {
       'petitions': 'Инициативы',
       'myPetitions': 'Мои инициативы',
       'createPetition': 'Создать инициативу',
+      'tabCreate': 'Создать',
+      'tabMyRequests': 'Обращения',
+      'tabProfile': 'Профиль',
+      'myRequestsTitle': 'Мои обращения',
+      'createSheetTitle': 'Что вы хотите создать?',
+      'createSheetPetition': 'Инициатива',
+      'createSheetPetitionHint': 'Предложите изменение в городе и соберите подписи',
+      'createSheetComplaint': 'Жалоба',
+      'createSheetComplaintHint': 'Сообщите о проблеме: сломанный фонарь, яма, мусор',
+      'createSheetViolation': 'Сообщение о нарушении',
+      'createSheetViolationHint': 'Сообщите о нарушении правил, например о машине на тротуаре',
+      'myComplaints': 'Мои жалобы',
+      'myViolationReports': 'Мои сообщения о нарушениях',
       'petitionDetail': 'Инициатива',
       'petitionTitle': 'Название инициативы',
       'petitionSummary': 'Краткое описание',
@@ -793,6 +832,19 @@ class AppLocalizations {
       'petitions': 'المبادرات',
       'myPetitions': 'مبادراتي',
       'createPetition': 'إنشاء مبادرة',
+      'tabCreate': 'إنشاء',
+      'tabMyRequests': 'طلباتي',
+      'tabProfile': 'حسابي',
+      'myRequestsTitle': 'طلباتي',
+      'createSheetTitle': 'ماذا تريد أن تنشئ؟',
+      'createSheetPetition': 'مبادرة',
+      'createSheetPetitionHint': 'اقترحوا تغييرًا في المدينة واجمعوا التواقيع',
+      'createSheetComplaint': 'شكوى',
+      'createSheetComplaintHint': 'أبلغوا عن مشكلة: عمود إنارة معطل أو حفرة أو نفايات',
+      'createSheetViolation': 'بلاغ عن مخالفة',
+      'createSheetViolationHint': 'أبلغوا عن مخالفة للقواعد، مثل سيارة على الرصيف',
+      'myComplaints': 'شكاواي',
+      'myViolationReports': 'بلاغاتي عن المخالفات',
       'petitionDetail': 'مبادرة',
       'petitionTitle': 'عنوان المبادرة',
       'petitionSummary': 'وصف مختصر',
@@ -1049,6 +1101,19 @@ class AppLocalizations {
   String get petitions => _text('petitions');
   String get myPetitions => _text('myPetitions');
   String get createPetition => _text('createPetition');
+  String get tabCreate => _text('tabCreate');
+  String get tabMyRequests => _text('tabMyRequests');
+  String get tabProfile => _text('tabProfile');
+  String get myRequestsTitle => _text('myRequestsTitle');
+  String get createSheetTitle => _text('createSheetTitle');
+  String get createSheetPetition => _text('createSheetPetition');
+  String get createSheetPetitionHint => _text('createSheetPetitionHint');
+  String get createSheetComplaint => _text('createSheetComplaint');
+  String get createSheetComplaintHint => _text('createSheetComplaintHint');
+  String get createSheetViolation => _text('createSheetViolation');
+  String get createSheetViolationHint => _text('createSheetViolationHint');
+  String get myComplaints => _text('myComplaints');
+  String get myViolationReports => _text('myViolationReports');
   String get petitionDetail => _text('petitionDetail');
   String get petitionTitle => _text('petitionTitle');
   String get petitionSummary => _text('petitionSummary');

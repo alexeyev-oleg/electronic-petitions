@@ -149,7 +149,7 @@ class ProfileScreen extends ConsumerWidget {
           AppFeatureTile(
             title: l10n.helpAndSupport,
             icon: Icons.help_outline,
-            onTap: () => context.push('/help'),
+            onTap: () => context.push('/profile/help'),
           ),
         ],
       ),

@@ -60,12 +60,9 @@ class AppFeatureTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                Icon(
-                  Directionality.of(context) == TextDirection.rtl
-                      ? Icons.chevron_left
-                      : Icons.chevron_right,
-                  color: DsColors.textSecondary,
-                ),
+                // Icons.chevron_right mirrors itself in RTL (its IconData has
+                // matchTextDirection); swapping the glyph by hand flipped it twice.
+                const Icon(Icons.chevron_right, color: DsColors.textSecondary),
               ],
             ),
           ),

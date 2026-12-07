@@ -55,7 +55,7 @@ Demo petitions use mock attachment paths. Real photos and files appear after you
 ## Lists and Data
 ### A list shows an error state
 1. Tap `Retry`.
-2. In Profile, turn off `Simulate list load error` if you enabled it for testing.
+2. Tap `Profile` in the bottom menu and turn off `Simulate list load error` if you enabled it for testing.
 
 ### My created complaint disappeared
 In mock mode, data should persist on the device. If you cleared app storage or reinstalled, seed data returns without your items.

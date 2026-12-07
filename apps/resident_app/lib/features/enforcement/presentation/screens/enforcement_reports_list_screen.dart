@@ -45,7 +45,7 @@ class EnforcementReportsListScreen extends ConsumerWidget {
               title: report.title.of(context),
               subtitle: report.locationLabel.of(context),
               status: report.status,
-              onTap: () => context.push('/enforcement/${report.id}'),
+              onTap: () => context.push('/requests/enforcement/${report.id}'),
             );
           },
         ),

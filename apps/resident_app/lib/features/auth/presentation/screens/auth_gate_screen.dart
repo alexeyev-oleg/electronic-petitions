@@ -6,7 +6,6 @@ import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_brand_header.dart';
 import '../../../../core/widgets/app_section_card.dart';
-import '../../../home/presentation/screens/home_screen.dart';
 import '../../application/auth_controller.dart';
 import '../../application/auth_validators.dart';
 import '../../../../app/environment/app_environment.dart';
@@ -49,7 +48,10 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     }
 
     if (auth.isAuthenticated) {
-      return const HomeScreen();
+      // The router sends a signed-in user to /home; show nothing in between.
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
     }
 
     return Scaffold(

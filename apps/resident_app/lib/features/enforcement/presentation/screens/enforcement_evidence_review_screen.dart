@@ -79,6 +79,6 @@ class EnforcementEvidenceReviewScreen extends ConsumerWidget {
       return;
     }
 
-    context.go('/enforcement');
+    context.go('/requests/enforcement');
   }
 }

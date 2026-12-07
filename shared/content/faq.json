@@ -293,19 +293,19 @@
       "text": {
         "en": {
           "question": "How do I submit a complaint?",
-          "answer": "Open Complaints, attach photos or a video, confirm the location on the map and send. Status updates appear in Notifications."
+          "answer": "Tap “+” in the bottom menu and choose “Complaint”, attach photos or a video, confirm the location on the map and send. Status updates appear in Notifications."
         },
         "ru": {
           "question": "Как отправить жалобу?",
-          "answer": "Откройте «Жалобы», прикрепите фото или видео, подтвердите место на карте и отправьте."
+          "answer": "Нажмите «+» в нижнем меню и выберите «Жалоба», прикрепите фото или видео, подтвердите место на карте и отправьте."
         },
         "he": {
           "question": "איך שולחים תלונה?",
-          "answer": "פתחו „תלונות“, צרפו תמונה או וידאו, אשרו את המיקום במפה ושלחו."
+          "answer": "לחצו על „+“ בתפריט התחתון ובחרו „תלונה“, צרפו תמונה או וידאו, אשרו את המיקום במפה ושלחו."
         },
         "ar": {
           "question": "كيف أرسل شكوى؟",
-          "answer": "افتح «الشكاوى»، وأرفق صورة أو فيديو، وأكّد الموقع على الخريطة، ثم أرسل."
+          "answer": "اضغط على «+» في القائمة السفلية واختر «شكوى»، وأرفق صورة أو فيديو، وأكّد الموقع على الخريطة، ثم أرسل."
         }
       }
     },

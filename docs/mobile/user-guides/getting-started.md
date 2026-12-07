@@ -25,35 +25,35 @@ This version is an early beta focused on testing the user experience and the mai
 2. Swipe through onboarding and choose your language on the first slide.
 3. Tap `Get started`.
 4. Create an account or sign in.
-5. Explore the main sections:
-   - Petitions
-   - Complaints
-   - Report a Violation
-   - Profile
-   - Inbox
+5. Explore the app with the bottom menu: `Home`, `Initiatives`, `+` (`Create`), `My requests`, `Profile`.
+   - `Initiatives`: browse petitions
+   - `+`: create an initiative, a complaint, or a violation report
+   - `My requests`: your initiatives, complaints, and violation reports
+   - `Profile`: account, language, notification preferences, help
+   - `Notifications`: a tile on `Home`
 
 On later launches, onboarding is skipped and the app goes directly to sign-in.
 
 ## Help and Support
-From `Profile`, open `Help and support` to access:
+Tap `Profile` in the bottom menu, then `Help and support` to access:
 - FAQ
 - About the app
 
 ## Main Sections
-### Petitions
-Use this area to browse and later create civic petitions.
+### Initiatives (petitions)
+Tap `Initiatives` in the bottom menu to browse civic petitions. To create one, tap `+` and choose `Initiative`.
 
 ### Complaints
-Use this area to report city problems and follow their status.
+Tap `+` and choose `Complaint` to report a city problem. Follow its status in `My requests` → `My complaints`.
 
 ### Report a Violation
-Use this area to submit a possible municipal enforcement report with media and location information.
+Tap `+` and choose `Violation report` to submit a possible municipal enforcement report with media and location information. Follow it in `My requests` → `My violation reports`.
 
 ### Profile
-Use this area to manage your account, language, notification preferences, and help content.
+Tap `Profile` in the bottom menu to manage your account, language, notification preferences, and help content.
 
 ## What to Expect in Beta
 - Some screens may use mock data saved locally on your device between app restarts.
 - Some actions may be placeholders while backend integration is being completed.
-- In Profile, you can enable `Simulate list load error` to test retry states on list screens.
+- In `Profile`, you can enable `Simulate list load error` to test retry states on list screens.
 - Design and user flow may still change based on testing feedback.

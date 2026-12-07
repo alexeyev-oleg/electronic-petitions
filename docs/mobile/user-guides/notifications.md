@@ -1,14 +1,14 @@
-# Notifications and Inbox
+# Notifications
 
-## What the Inbox Is For
-The inbox shows important updates such as:
+## What Notifications Are For
+The `Notifications` screen shows important updates such as:
 - petition status changes
 - complaint updates
 - enforcement report updates
 
 ## What You Can Do in This Stage
 In the current stage, you can:
-- open the inbox
+- open `Notifications`
 - review notification items
 - mark items as read by opening them
 
@@ -19,9 +19,9 @@ Push is prepared but not fully connected yet:
 - the toggle validates UX and future wiring
 
 ## Where to Find It
-1. Open the home screen.
-2. Tap `Inbox` for in-app messages.
-3. Open `Profile` → notification preferences for push toggle and mock token status.
+1. Tap `Home` in the bottom menu.
+2. Tap the `Notifications` tile for in-app messages.
+3. Tap `Profile` in the bottom menu → notification preferences for push toggle and mock token status.
 
 ## Beta Notes
 - Notification list data may come from mock sources.
@@ -30,6 +30,6 @@ Push is prepared but not fully connected yet:
 
 ## What Will Change Later
 In later stages, notifications will be extended with:
-- backend-connected inbox events
+- backend-connected notification events
 - real push notifications with deep links
 - operator-generated status updates from the municipality

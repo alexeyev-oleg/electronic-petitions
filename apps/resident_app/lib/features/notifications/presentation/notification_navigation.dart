@@ -11,5 +11,16 @@ void openNotificationDeepLink(
   if (deepLink == null || deepLink.isEmpty) {
     return;
   }
-  context.push(deepLink);
+  context.go(_currentPath(deepLink));
+}
+
+/// Seed deep links keep the pre-4.1 paths; lists of the resident's own
+/// requests now live under `/requests`.
+String _currentPath(String deepLink) {
+  for (final section in const ['complaints', 'enforcement']) {
+    if (deepLink.startsWith('/$section/')) {
+      return '/requests$deepLink';
+    }
+  }
+  return deepLink;
 }
