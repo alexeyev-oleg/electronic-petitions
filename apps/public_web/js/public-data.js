@@ -37,10 +37,10 @@ function getPublishedInitiatives(petitions) {
 
 /**
  * Statuses shown on the public site, in list order: collecting signatures,
- * then implemented, then rejected (decision of the municipality). Drafts and
+ * then under municipal review, then implemented, then rejected (decision of the municipality). Drafts and
  * moderation stay private.
  */
-const PUBLIC_STATUS_ORDER = ['published', 'implemented', 'rejected'];
+const PUBLIC_STATUS_ORDER = ['published', 'municipal_review', 'implemented', 'rejected'];
 
 function isPublicInitiative(petition) {
   return Boolean(petition) && PUBLIC_STATUS_ORDER.includes(petition.status);
@@ -61,6 +61,7 @@ function getPublicInitiatives(petitions) {
 // the meaning in status-map.js (generated from shared/design/tokens.json).
 const STATUS_CHIPS = {
   published: { key: 'statusPublished' },
+  municipal_review: { key: 'statusMunicipalReview' },
   implemented: { key: 'statusImplemented' },
   rejected: { key: 'statusRejected' },
 };

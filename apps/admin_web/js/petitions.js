@@ -3,6 +3,7 @@ const PETITION_FILTERS = [
   { id: 'draft', label: 'Черновики' },
   { id: 'moderation_review', label: 'На проверке' },
   { id: 'published', label: 'Опубликованные' },
+  { id: 'municipal_review', label: 'Рассмотрение' },
   { id: 'implemented', label: 'Реализованные' },
   { id: 'rejected', label: 'Отклонённые' },
 ];

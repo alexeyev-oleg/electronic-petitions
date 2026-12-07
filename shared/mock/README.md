@@ -8,7 +8,7 @@ Single source of truth for demo data across web and mobile clients.
 |------|---------|
 | `seed.json` | Canonical mock entities and staff users |
 | `mock-store.js` | Browser `localStorage` adapter for web clients |
-| `media/` | Demo SVG previews for initiatives and entities |
+| `media/` | Demo cover pictures (PNG, 1200×675, no text) for initiatives (`p1`–`p7`), `c1` and `e1`; drawn by `scripts/generate-demo-covers.py` |
 
 ## Entity IDs
 
@@ -47,9 +47,34 @@ Protected staff actions OTP (mock): **`123456`**
 - `mock_notifications_v1` — resident notifications
 - `mock_inspector_triage_v1` — inspector triage queue
 
+## Petition fields (seed 1.8.0)
+
+Besides title, summary, status and signatures a petition carries: `category`, `coverImage`
+(`media/<id>-<slug>.png`), `officialResponse`, `rejectionReason`, `moderationNote`
+(`{ru,en,he,ar}` or `null`), `number` (`2026-0001`), `district` (`{ru,en,he,ar}`),
+`collectUntil` (date, `YYYY-MM-DD`) and `statusHistory` (`[{status, at}]`, oldest first: the
+first entry is at `submittedAt`, the last one is the current `status`). Status
+`municipal_review` ("Рассмотрение"): the signatures are collected, the municipality prepares
+the answer (`p7`).
+
+## Covers
+
+`python3 scripts/generate-demo-covers.py` redraws the PNG files in `shared/mock/media`
+(needs Pillow). After a change run `./scripts/sync-mobile-seed.sh` and copy the PNG files
+to `apps/public_web/media` and `apps/admin_web/media`; the web copies of `seed.json`
+(`apps/public_web/mock`, `apps/admin_web/mock`) are copied by hand as well.
+
 ## Versioning
 
 Bump `version` in `seed.json` when schema or seed content changes.
+
+Where the version must match (all moved to 1.8.0 in stage 4.0): `shared/mock/seed.json`
+and its four copies (`apps/public_web/mock`, `apps/admin_web/mock`,
+`apps/resident_app/assets/mock`, `apps/inspector_app/assets/mock`);
+`shared/mock/mobile-release.json` (`seedVersion`); `kMockSeedVersion` in
+`apps/{resident,inspector}_app/lib/core/constants/app_build_info.dart` (generated from the
+release file by the build scripts); `EXPECTED_VERSION` in
+`tests/e2e-web/specs/content-seed.spec.ts`.
 
 After bump:
 

@@ -9,7 +9,7 @@ Cross-client mock data strategy for G.E.S.H.E.R. demo without backend.
 | `shared/mock/seed.json` | Single schema + demo entities |
 | `shared/mock/mock-store.js` | Web mutable store (`localStorage`) |
 
-Current seed version: see `version` field in `seed.json` (e.g. `1.6.0`).
+Current seed version: see `version` field in `seed.json` (e.g. `1.8.0`).
 
 ## Client adapters (W3.1)
 

@@ -5,7 +5,7 @@ function gesherSiteUrl(relativePath = '/index.html') {
 }
 
 function defaultOgImageUrl() {
-  return gesherSiteUrl('/media/p1-park-lighting.svg');
+  return gesherSiteUrl('/media/p1-park-lighting.png');
 }
 
 function upsertMeta(attr, name, content) {

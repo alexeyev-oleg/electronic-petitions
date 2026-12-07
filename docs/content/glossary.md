@@ -76,6 +76,7 @@ gender-neutral (RU neuter «решено», HE/AR impersonal forms).
 | `draft` | Черновик | Draft | טיוטה | مسودة |
 | `moderation_review` | На проверке | Under review | בבדיקה | قيد المراجعة |
 | `published` | Опубликовано | Published | פורסם | منشور |
+| `municipal_review` | Рассмотрение | Municipal review | בבחינת העירייה | قيد نظر البلدية |
 | `implemented` | Реализовано | Implemented | יושם | تم التنفيذ |
 | `rejected` | Отклонено | Rejected | נדחה | مرفوض |
 | `triage` | Принято | Received | התקבל | تم الاستلام |

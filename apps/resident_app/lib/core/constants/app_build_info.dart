@@ -4,4 +4,4 @@ const String kAppVersionFull = '0.2.0+4';
 const String kAppVersionName = '0.2.0';
 const String kAppBuildNumber = '4';
 const String kMockReleaseLabel = 'mock-v0.2.0';
-const String kMockSeedVersion = '1.7.0';
+const String kMockSeedVersion = '1.8.0';

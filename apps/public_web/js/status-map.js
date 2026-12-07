@@ -12,6 +12,7 @@ const GESHER_STATUS_MEANING = Object.freeze({
   validated_no_action: 'neutral',
   not_started: 'neutral',
   moderation_review: 'review',
+  municipal_review: 'review',
   triage: 'review',
   review_required: 'review',
   pending: 'review',

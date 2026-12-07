@@ -41,6 +41,7 @@ const STATUS_LABELS = {
     validated: 'Violation confirmed',
     merged: 'Merged with another report',
     implemented: 'Implemented',
+    municipal_review: 'Municipal review',
   },
   ru: {
     published: 'Опубликовано',
@@ -56,6 +57,7 @@ const STATUS_LABELS = {
     validated: 'Нарушение подтверждено',
     merged: 'Объединено с другим сообщением',
     implemented: 'Реализовано',
+    municipal_review: 'Рассмотрение',
   },
   he: {
     published: 'פורסם',
@@ -71,6 +73,7 @@ const STATUS_LABELS = {
     validated: 'ההפרה אושרה',
     merged: 'אוחד עם דיווח אחר',
     implemented: 'יושם',
+    municipal_review: 'בבחינת העירייה',
   },
   ar: {
     published: 'منشور',
@@ -86,6 +89,7 @@ const STATUS_LABELS = {
     validated: 'تم تأكيد المخالفة',
     merged: 'دُمج مع بلاغ آخر',
     implemented: 'تم التنفيذ',
+    municipal_review: 'قيد نظر البلدية',
   },
 };
 

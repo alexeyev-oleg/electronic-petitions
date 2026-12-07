@@ -1,6 +1,32 @@
 import '../../../core/models/petition_attachment.dart';
 import '../../../core/models/localized_text.dart';
 
+/// One passed step of a petition: the status it entered and when (seed >= 1.8.0).
+class PetitionStatusEntry {
+  const PetitionStatusEntry({required this.status, required this.at});
+
+  final String status;
+  final DateTime at;
+
+  Map<String, dynamic> toJson() => {
+    'status': status,
+    'at': at.toUtc().toIso8601String(),
+  };
+
+  /// Returns null for a broken record (no status or no readable date).
+  static PetitionStatusEntry? tryParse(Object? json) {
+    if (json is! Map) {
+      return null;
+    }
+    final status = json['status'];
+    final at = DateTime.tryParse(json['at'] as String? ?? '');
+    if (status is! String || status.isEmpty || at == null) {
+      return null;
+    }
+    return PetitionStatusEntry(status: status, at: at);
+  }
+}
+
 class Petition {
   const Petition({
     required this.id,
@@ -13,6 +39,15 @@ class Petition {
     this.signedByCurrentUser = false,
     this.attachments = const [],
     this.submittedAt,
+    this.category,
+    this.coverImage,
+    this.officialResponse,
+    this.rejectionReason,
+    this.moderationNote,
+    this.number,
+    this.district,
+    this.collectUntil,
+    this.statusHistory = const [],
   });
 
   final String id;
@@ -28,11 +63,58 @@ class Petition {
   /// From seed >= 1.7.0; null for legacy records.
   final DateTime? submittedAt;
 
+  /// Seed key such as `blagoustroystvo` or `transport`; null if not set.
+  final String? category;
+
+  /// Path relative to the media folder, e.g. `media/p1-park-lighting.png`.
+  final String? coverImage;
+
+  /// Municipality answer, rejection reason and moderator note (per language).
+  final LocalizedText? officialResponse;
+  final LocalizedText? rejectionReason;
+  final LocalizedText? moderationNote;
+
+  /// From seed >= 1.8.0: public number such as `2026-0001`.
+  final String? number;
+
+  /// From seed >= 1.8.0: neighbourhood, per language.
+  final LocalizedText? district;
+
+  /// From seed >= 1.8.0: last day of the signature collection.
+  final DateTime? collectUntil;
+
+  /// From seed >= 1.8.0: dates of the passed steps, oldest first.
+  final List<PetitionStatusEntry> statusHistory;
+
   double get signatureProgress {
     if (signatureGoal <= 0) {
       return 0;
     }
     return (signatureCount / signatureGoal).clamp(0, 1);
+  }
+
+  Petition copyWith({int? signatureCount, bool? signedByCurrentUser}) {
+    return Petition(
+      id: id,
+      title: title,
+      summary: summary,
+      status: status,
+      signatureCount: signatureCount ?? this.signatureCount,
+      signatureGoal: signatureGoal,
+      isOwnedByCurrentUser: isOwnedByCurrentUser,
+      signedByCurrentUser: signedByCurrentUser ?? this.signedByCurrentUser,
+      attachments: attachments,
+      submittedAt: submittedAt,
+      category: category,
+      coverImage: coverImage,
+      officialResponse: officialResponse,
+      rejectionReason: rejectionReason,
+      moderationNote: moderationNote,
+      number: number,
+      district: district,
+      collectUntil: collectUntil,
+      statusHistory: statusHistory,
+    );
   }
 
   Map<String, dynamic> toJson() {
@@ -48,11 +130,23 @@ class Petition {
       'attachments': attachments.map((item) => item.toJson()).toList(),
       if (submittedAt != null)
         'submittedAt': submittedAt!.toUtc().toIso8601String(),
+      if (category != null) 'category': category,
+      if (coverImage != null) 'coverImage': coverImage,
+      if (officialResponse != null)
+        'officialResponse': officialResponse!.toJson(),
+      if (rejectionReason != null) 'rejectionReason': rejectionReason!.toJson(),
+      if (moderationNote != null) 'moderationNote': moderationNote!.toJson(),
+      if (number != null) 'number': number,
+      if (district != null) 'district': district!.toJson(),
+      if (collectUntil != null) 'collectUntil': _dateOnly(collectUntil!),
+      if (statusHistory.isNotEmpty)
+        'statusHistory': statusHistory.map((item) => item.toJson()).toList(),
     };
   }
 
   factory Petition.fromJson(Map<String, dynamic> json) {
     final rawAttachments = json['attachments'] as List<dynamic>?;
+    final rawHistory = json['statusHistory'] as List<dynamic>?;
     return Petition(
       id: json['id'] as String,
       title: LocalizedText.fromJson(json['title']),
@@ -63,14 +157,38 @@ class Petition {
       isOwnedByCurrentUser: json['isOwnedByCurrentUser'] as bool? ?? false,
       signedByCurrentUser: json['signedByCurrentUser'] as bool? ?? false,
       submittedAt: DateTime.tryParse(json['submittedAt'] as String? ?? ''),
+      category: _nonEmpty(json['category']),
+      coverImage: _nonEmpty(json['coverImage']),
+      officialResponse: LocalizedText.fromJsonOrNull(json['officialResponse']),
+      rejectionReason: LocalizedText.fromJsonOrNull(json['rejectionReason']),
+      moderationNote: LocalizedText.fromJsonOrNull(json['moderationNote']),
+      number: _nonEmpty(json['number']),
+      district: LocalizedText.fromJsonOrNull(json['district']),
+      collectUntil: DateTime.tryParse(json['collectUntil'] as String? ?? ''),
+      statusHistory: rawHistory == null
+          ? const []
+          : [
+              for (final item in rawHistory)
+                if (PetitionStatusEntry.tryParse(item) case final entry?) entry,
+            ],
       attachments: rawAttachments == null
           ? const []
           : rawAttachments
-              .map(
-                (item) =>
-                    PetitionAttachment.fromJson(item as Map<String, dynamic>),
-              )
-              .toList(),
+                .map(
+                  (item) =>
+                      PetitionAttachment.fromJson(item as Map<String, dynamic>),
+                )
+                .toList(),
     );
   }
+
+  /// `yyyy-MM-dd`: the collection end is a calendar day, not a moment, so it
+  /// must not shift with the time zone.
+  static String _dateOnly(DateTime date) {
+    String two(int v) => v.toString().padLeft(2, '0');
+    return '${date.year}-${two(date.month)}-${two(date.day)}';
+  }
+
+  static String? _nonEmpty(Object? value) =>
+      value is String && value.trim().isNotEmpty ? value : null;
 }

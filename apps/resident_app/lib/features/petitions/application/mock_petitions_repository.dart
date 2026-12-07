@@ -51,17 +51,9 @@ class MockPetitionsRepository implements PetitionsRepository {
       return petition;
     }
 
-    final updatedPetition = Petition(
-      id: petition.id,
-      title: petition.title,
-      summary: petition.summary,
-      status: petition.status,
+    final updatedPetition = petition.copyWith(
       signatureCount: petition.signatureCount + 1,
-      signatureGoal: petition.signatureGoal,
-      isOwnedByCurrentUser: petition.isOwnedByCurrentUser,
       signedByCurrentUser: true,
-      attachments: petition.attachments,
-      submittedAt: petition.submittedAt,
     );
     final updated = [...items];
     updated[index] = updatedPetition;

@@ -85,6 +85,7 @@ abstract final class DsStatus {
     'validated_no_action': DsStatusMeaning.neutral,
     'not_started': DsStatusMeaning.neutral,
     'moderation_review': DsStatusMeaning.review,
+    'municipal_review': DsStatusMeaning.review,
     'triage': DsStatusMeaning.review,
     'review_required': DsStatusMeaning.review,
     'pending': DsStatusMeaning.review,

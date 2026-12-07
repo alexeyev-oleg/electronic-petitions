@@ -259,6 +259,7 @@ class AppLocalizations {
       'petitionAttachmentTypeDoc': 'Word',
       'petitionAttachmentTypeExcel': 'Excel',
       'statusImplemented': 'Implemented',
+      'statusMunicipalReview': 'Municipal review',
       'demoModeTitle': 'Demo mode',
       'demoModeIntro':
           'Tools for demos. This section won\'t be in the full version.',
@@ -503,6 +504,7 @@ class AppLocalizations {
       'petitionAttachmentTypeDoc': 'Word',
       'petitionAttachmentTypeExcel': 'Excel',
       'statusImplemented': 'יושם',
+      'statusMunicipalReview': 'בבחינת העירייה',
       'demoModeTitle': 'מצב הדגמה',
       'demoModeIntro': 'כלים להדגמה. בגרסה המלאה האזור הזה לא יופיע.',
       'loginDemoHint':
@@ -752,6 +754,7 @@ class AppLocalizations {
       'petitionAttachmentTypeDoc': 'Word',
       'petitionAttachmentTypeExcel': 'Excel',
       'statusImplemented': 'Реализовано',
+      'statusMunicipalReview': 'Рассмотрение',
       'demoModeTitle': 'Демо-режим',
       'demoModeIntro':
           'Инструменты для демонстрации. В рабочей версии этого раздела не будет.',
@@ -1002,6 +1005,7 @@ class AppLocalizations {
       'petitionAttachmentTypeDoc': 'Word',
       'petitionAttachmentTypeExcel': 'Excel',
       'statusImplemented': 'تم التنفيذ',
+      'statusMunicipalReview': 'قيد نظر البلدية',
       'demoModeTitle': 'الوضع التجريبي',
       'demoModeIntro':
           'أدوات للعرض التجريبي. لن يظهر هذا القسم في النسخة الكاملة.',
@@ -1087,6 +1091,8 @@ class AppLocalizations {
         return statusPublished;
       case 'implemented':
         return statusImplemented;
+      case 'municipal_review':
+        return statusMunicipalReview;
       case 'moderation_review':
         return statusModerationReview;
       case 'draft':
@@ -1240,6 +1246,7 @@ class AppLocalizations {
   String get phoneVerifiedNotice => _text('phoneVerifiedNotice');
   String get phoneMismatchError => _text('phoneMismatchError');
   String get statusImplemented => _text('statusImplemented');
+  String get statusMunicipalReview => _text('statusMunicipalReview');
   String get demoModeTitle => _text('demoModeTitle');
   String get demoModeIntro => _text('demoModeIntro');
   String get loginDemoHint => _text('loginDemoHint');
