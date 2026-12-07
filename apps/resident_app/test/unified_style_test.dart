@@ -39,10 +39,10 @@ void main() {
 
   group('photo attachment that cannot be drawn', () {
     for (final locale in ['ru', 'he']) {
-      testWidgets('SVG demo asset shows the neutral placeholder ($locale)', (
+      testWidgets('missing asset shows the neutral placeholder ($locale)', (
         tester,
       ) async {
-        const svgPath = 'assets/mock/media/p1-park-lighting.svg';
+        const missingPath = 'assets/mock/media/missing.png';
         await tester.pumpWidget(
           MaterialApp(
             theme: AppTheme.build(),
@@ -58,7 +58,7 @@ void main() {
               body: AppPetitionAttachmentGallery(
                 attachments: [
                   PetitionAttachment(
-                    path: svgPath,
+                    path: missingPath,
                     kind: PetitionAttachmentKind.photo,
                     displayName: LocalizedText({
                       'ru': 'Foto',
@@ -83,7 +83,7 @@ void main() {
           reason: 'placeholder glyph',
         );
         expect(
-          find.textContaining('svg'),
+          find.textContaining('missing'),
           findsNothing,
           reason: 'no file name',
         );

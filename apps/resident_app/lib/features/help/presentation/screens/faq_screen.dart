@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/content/shared_faq_bridge.dart';
 import '../../../../core/widgets/app_section_card.dart';
 
@@ -34,9 +34,9 @@ class FaqScreen extends StatelessWidget {
           }
 
           return ListView.separated(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.all(DsSpacing.md),
             itemCount: items.length,
-            separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
+            separatorBuilder: (_, __) => const SizedBox(height: DsSpacing.sm),
             itemBuilder: (context, index) {
               final item = items[index];
               return AppSectionCard(

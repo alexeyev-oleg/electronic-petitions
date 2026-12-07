@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_spacing.dart';
 import '../models/petition_attachment.dart';
 import '../../app/theme/design_tokens.dart';
 
@@ -36,12 +35,12 @@ class AppPetitionAttachmentEditor extends StatelessWidget {
           l10n.petitionAttachmentsTitle,
           style: Theme.of(context).textTheme.titleMedium,
         ),
-        const SizedBox(height: AppSpacing.xs),
+        const SizedBox(height: DsSpacing.xs),
         Text(
           l10n.petitionAttachmentsHelp,
           style: Theme.of(context).textTheme.bodySmall,
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: DsSpacing.sm),
         Text(
           l10n.petitionAttachmentCount(
             attachments.length,
@@ -49,10 +48,10 @@ class AppPetitionAttachmentEditor extends StatelessWidget {
           ),
           style: Theme.of(context).textTheme.labelLarge,
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: DsSpacing.sm),
         Wrap(
-          spacing: AppSpacing.xs,
-          runSpacing: AppSpacing.xs,
+          spacing: DsSpacing.xs,
+          runSpacing: DsSpacing.xs,
           children: [
             OutlinedButton.icon(
               onPressed: canAddMore ? onPickPhotoCamera : null,
@@ -72,13 +71,13 @@ class AppPetitionAttachmentEditor extends StatelessWidget {
           ],
         ),
         if (attachments.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           SizedBox(
             height: 120,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: attachments.length,
-              separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.sm),
+              separatorBuilder: (_, __) => const SizedBox(width: DsSpacing.sm),
               itemBuilder: (context, index) {
                 final attachment = attachments[index];
                 return Stack(
@@ -132,7 +131,7 @@ class _AttachmentPreview extends StatelessWidget {
     return Container(
       width: 120,
       height: 120,
-      padding: const EdgeInsets.all(AppSpacing.sm),
+      padding: const EdgeInsets.all(DsSpacing.sm),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(DsRadius.md),
         border: Border.all(color: Theme.of(context).dividerColor),
@@ -144,7 +143,7 @@ class _AttachmentPreview extends StatelessWidget {
             _iconForKind(attachment.kind),
             size: 32,
           ),
-          const SizedBox(height: AppSpacing.xs),
+          const SizedBox(height: DsSpacing.xs),
           Text(
             attachment.displayName.of(context),
             maxLines: 2,

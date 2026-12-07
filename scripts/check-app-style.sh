@@ -34,6 +34,7 @@ CODE_RULES = [
      IDENT + r'(?:Border)?Radius\s*\.\s*circular\s*\(\s*[0-9.]'),
     ('no FontWeight.wNNN outside app/theme', IDENT + r'FontWeight\s*\.\s*w[0-9]'),
     ('no AppColors / app_colors', r'AppColors|app_colors'),
+    ('no AppSpacing / app_spacing (use DsSpacing / DsSize)', r'AppSpacing|app_spacing'),
 ]
 ARROW_RULE = 'no → or ← inside string literals (comments are fine)'
 

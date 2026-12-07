@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_spacing.dart';
 import '../models/media_attachment.dart';
 import '../../app/theme/design_tokens.dart';
 
@@ -36,10 +35,10 @@ class AppMediaAttachmentEditor extends StatelessWidget {
           l10n.attachMedia,
           style: Theme.of(context).textTheme.titleMedium,
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: DsSpacing.sm),
         Wrap(
-          spacing: AppSpacing.xs,
-          runSpacing: AppSpacing.xs,
+          spacing: DsSpacing.xs,
+          runSpacing: DsSpacing.xs,
           children: [
             OutlinedButton.icon(
               onPressed: onPickPhotoCamera,
@@ -64,15 +63,15 @@ class AppMediaAttachmentEditor extends StatelessWidget {
           ],
         ),
         if (attachments.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Text('${l10n.attachedMediaCount}: ${attachments.length}'),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           SizedBox(
             height: 112,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: attachments.length,
-              separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.sm),
+              separatorBuilder: (_, __) => const SizedBox(width: DsSpacing.sm),
               itemBuilder: (context, index) {
                 final attachment = attachments[index];
                 return Stack(

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_feature_tile.dart';
 
 class HelpScreen extends StatelessWidget {
@@ -17,20 +17,20 @@ class HelpScreen extends StatelessWidget {
         title: Text(l10n.helpAndSupport),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           AppFeatureTile(
             title: l10n.helpFaq,
             icon: Icons.quiz_outlined,
             onTap: () => context.push('/help/faq'),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
             title: l10n.contactFeedbackTitle,
             icon: Icons.mail_outline,
             onTap: () => context.push('/help/contact'),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
             title: l10n.aboutApp,
             icon: Icons.info_outline,

@@ -163,7 +163,7 @@ styles, spacing, radii and sizes is `lib/app/theme/design_tokens.dart` (generate
 `shared/design/tokens.json`; the same file in both apps). `scripts/check-app-style.sh` (a CI step)
 scans `lib/` except `lib/app/theme/**` and fails with `file:line` on colour literals (`Color(0x...)`, `Color.fromARGB(`, `Color.fromRGBO(`, `Color.from(`), any
 `Colors.*`, `BorderRadius.circular(<number>)` / `Radius.circular(<number>)`, `FontWeight.wNNN`,
-an arrow `→` / `←` inside a string literal (also multi-line), and `AppColors`. Calls split over lines are seen; arrows and code in `//` and `/* */` comments are allowed
+an arrow `→` / `←` inside a string literal (also multi-line), `AppColors` and `AppSpacing`. Calls split over lines are seen; arrows and code in `//` and `/* */` comments are allowed
 (they are not interface text). Expressions such as `BorderRadius.circular(size * 0.22)` in the
 brand mark are not number literals and pass: they scale with the logo size.
 

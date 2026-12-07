@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
 import '../../app/theme/design_tokens.dart';
-import '../../app/theme/app_spacing.dart';
 import '../models/media_attachment.dart';
 
 class AppMediaGallery extends StatelessWidget {
@@ -30,13 +29,13 @@ class AppMediaGallery extends StatelessWidget {
           l10n.evidenceSectionTitle,
           style: Theme.of(context).textTheme.titleMedium,
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: DsSpacing.sm),
         SizedBox(
           height: 112,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: attachments.length,
-            separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.sm),
+            separatorBuilder: (_, __) => const SizedBox(width: DsSpacing.sm),
             itemBuilder: (context, index) {
               return _MediaTile(attachment: attachments[index]);
             },
@@ -67,7 +66,7 @@ class _MediaTile extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Icon(Icons.videocam_outlined, size: 36, color: DsColors.brand),
-            const SizedBox(height: AppSpacing.xs),
+            const SizedBox(height: DsSpacing.xs),
             Text(AppLocalizations.of(context).videoLabel),
           ],
         ),

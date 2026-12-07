@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/design_tokens.dart';
-import '../../app/theme/app_spacing.dart';
 
 class AppInfoBanner extends StatelessWidget {
   const AppInfoBanner({
@@ -16,7 +15,7 @@ class AppInfoBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.all(DsSpacing.md),
       decoration: BoxDecoration(
         color: DsColors.brandTint,
         borderRadius: BorderRadius.circular(DsRadius.md),
@@ -26,7 +25,7 @@ class AppInfoBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(icon, color: DsColors.brand, size: 20),
-          const SizedBox(width: AppSpacing.sm),
+          const SizedBox(width: DsSpacing.sm),
           Expanded(
             child: Text(
               message,

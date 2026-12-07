@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_spacing.dart';
+import '../../app/theme/design_tokens.dart';
 
 class AppSectionCard extends StatelessWidget {
   const AppSectionCard({
@@ -18,7 +18,7 @@ class AppSectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -34,7 +34,7 @@ class AppSectionCard extends StatelessWidget {
                   if (trailing != null) trailing!,
                 ],
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: DsSpacing.sm),
             ],
             child,
           ],

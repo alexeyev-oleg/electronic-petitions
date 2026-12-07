@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_list_item_card.dart';
 import '../../../../core/widgets/app_list_state_view.dart';
 import '../../application/petitions_controller.dart';
@@ -51,10 +51,10 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              AppSpacing.md,
-              AppSpacing.md,
-              AppSpacing.sm,
+              DsSpacing.md,
+              DsSpacing.md,
+              DsSpacing.md,
+              DsSpacing.sm,
             ),
             child: TextField(
               controller: _searchController,
@@ -69,7 +69,7 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
             height: 44,
             child: ListView(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              padding: const EdgeInsets.symmetric(horizontal: DsSpacing.md),
               children: [
                 _FilterChip(
                   label: l10n.filterAll,
@@ -104,7 +104,7 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Expanded(
             child: AppListStateView(
               isLoading: controller.isLoading,
@@ -115,10 +115,10 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
               onEmptyAction: () => context.push('/petitions/create'),
               onRetry: () => ref.read(petitionsControllerProvider).load(),
               child: ListView.separated(
-                padding: const EdgeInsets.all(AppSpacing.md),
+                padding: const EdgeInsets.all(DsSpacing.md),
                 itemCount: petitions.length,
                 separatorBuilder: (_, __) =>
-                    const SizedBox(height: AppSpacing.sm),
+                    const SizedBox(height: DsSpacing.sm),
                 itemBuilder: (context, index) {
                   final petition = petitions[index];
                   return AppListItemCard(
@@ -152,7 +152,7 @@ class _FilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+      padding: const EdgeInsetsDirectional.only(end: DsSpacing.sm),
       child: FilterChip(
         label: Text(label),
         selected: selected,

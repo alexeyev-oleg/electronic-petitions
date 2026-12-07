@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_section_card.dart';
 import '../../../../core/widgets/app_status_chip.dart';
@@ -43,39 +43,39 @@ class _KycVerificationScreenState extends ConsumerState<KycVerificationScreen> {
         title: Text(l10n.kycVerificationTitle),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           AppInfoBanner(message: l10n.kycVerificationHelp),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           AppSectionCard(
             title: l10n.kycStatusLabel,
             child: Row(
               children: [
                 AppStatusChip(status: _statusChipValue(kycStatus)),
-                const SizedBox(width: AppSpacing.sm),
+                const SizedBox(width: DsSpacing.sm),
                 Expanded(child: Text(_statusLabel(kycStatus, l10n))),
               ],
             ),
           ),
           if (user?.phoneVerified != true) ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
             AppInfoBanner(
               message: l10n.phoneRequiredBeforeKyc,
               icon: Icons.phone_android_outlined,
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             FilledButton(
               onPressed: () => context.push('/auth/verify-phone'),
               child: Text(l10n.verifyPhoneAction),
             ),
           ] else if (kycStatus == KycStatus.approved) ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
             AppInfoBanner(
               message: l10n.kycApprovedNotice,
               icon: Icons.verified_outlined,
             ),
           ] else ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
             AppSectionCard(
               title: l10n.kycDocumentStepTitle,
               child: Form(
@@ -93,7 +93,7 @@ class _KycVerificationScreenState extends ConsumerState<KycVerificationScreen> {
                         prefixIcon: const Icon(Icons.badge_outlined),
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: DsSpacing.md),
                     OutlinedButton.icon(
                       onPressed: auth.isLoading
                           ? null
@@ -105,7 +105,7 @@ class _KycVerificationScreenState extends ConsumerState<KycVerificationScreen> {
                       ),
                       label: Text(l10n.simulateDocumentCapture),
                     ),
-                    const SizedBox(height: AppSpacing.sm),
+                    const SizedBox(height: DsSpacing.sm),
                     OutlinedButton.icon(
                       onPressed: auth.isLoading
                           ? null
@@ -117,7 +117,7 @@ class _KycVerificationScreenState extends ConsumerState<KycVerificationScreen> {
                       ),
                       label: Text(l10n.simulateSelfieCapture),
                     ),
-                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: DsSpacing.md),
                     FilledButton(
                       onPressed: auth.isLoading ||
                               !_documentCaptured ||

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_spacing.dart';
+import '../../app/theme/design_tokens.dart';
 
 class AppListStateView extends StatelessWidget {
   const AppListStateView({
@@ -32,12 +32,12 @@ class AppListStateView extends StatelessWidget {
     if (hasLoadError) {
       return Center(
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsets.all(DsSpacing.lg),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(l10n.loadErrorMessage, textAlign: TextAlign.center),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: DsSpacing.md),
               FilledButton(
                 onPressed: onRetry,
                 child: Text(l10n.retryAction),
@@ -51,7 +51,7 @@ class AppListStateView extends StatelessWidget {
     if (isEmpty) {
       return Center(
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsets.all(DsSpacing.lg),
           child: Text(emptyMessage, textAlign: TextAlign.center),
         ),
       );

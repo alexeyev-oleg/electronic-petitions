@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_spacing.dart';
+import '../../app/theme/design_tokens.dart';
 import '../services/petition_share_service.dart';
 
 abstract final class PetitionShareSheet {
@@ -19,10 +19,10 @@ abstract final class PetitionShareSheet {
         return SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              AppSpacing.sm,
-              AppSpacing.md,
-              AppSpacing.lg,
+              DsSpacing.md,
+              DsSpacing.sm,
+              DsSpacing.md,
+              DsSpacing.lg,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -32,7 +32,7 @@ abstract final class PetitionShareSheet {
                   l10n.sharePetitionTitle,
                   style: Theme.of(sheetContext).textTheme.titleMedium,
                 ),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: DsSpacing.md),
                 ListTile(
                   leading: const Icon(Icons.email_outlined),
                   title: Text(l10n.shareViaEmail),

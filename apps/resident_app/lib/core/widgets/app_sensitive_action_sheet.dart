@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_spacing.dart';
+import '../../app/theme/design_tokens.dart';
 import '../../features/auth/application/auth_controller.dart';
 import '../../features/auth/application/auth_validators.dart';
 import '../../shared/repositories/secure_storage_auth_repository.dart';
@@ -28,10 +28,10 @@ class AppSensitiveActionSheet {
       builder: (sheetContext) {
         return Padding(
           padding: EdgeInsets.only(
-            left: AppSpacing.md,
-            right: AppSpacing.md,
-            top: AppSpacing.md,
-            bottom: MediaQuery.of(sheetContext).viewInsets.bottom + AppSpacing.md,
+            left: DsSpacing.md,
+            right: DsSpacing.md,
+            top: DsSpacing.md,
+            bottom: MediaQuery.of(sheetContext).viewInsets.bottom + DsSpacing.md,
           ),
           child: StatefulBuilder(
             builder: (context, setState) {
@@ -45,10 +45,10 @@ class AppSensitiveActionSheet {
                       title,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
-                    const SizedBox(height: AppSpacing.sm),
+                    const SizedBox(height: DsSpacing.sm),
                     Text(message),
                     if (showDemoHint) ...[
-                      const SizedBox(height: AppSpacing.sm),
+                      const SizedBox(height: DsSpacing.sm),
                       Text(
                         l10n.mockOtpHint(
                           SecureStorageAuthRepository.mockOtpCode,
@@ -56,7 +56,7 @@ class AppSensitiveActionSheet {
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
-                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: DsSpacing.md),
                     TextFormField(
                       controller: otpController,
                       keyboardType: TextInputType.number,
@@ -67,7 +67,7 @@ class AppSensitiveActionSheet {
                         prefixIcon: const Icon(Icons.pin_outlined),
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: DsSpacing.md),
                     FilledButton(
                       onPressed: isSubmitting
                           ? null

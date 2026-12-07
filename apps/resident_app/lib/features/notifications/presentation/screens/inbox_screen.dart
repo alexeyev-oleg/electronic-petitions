@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_list_state_view.dart';
 import '../../application/notifications_controller.dart';
 import '../notification_navigation.dart';
@@ -27,9 +27,9 @@ class InboxScreen extends ConsumerWidget {
         emptyMessage: l10n.noNotificationsYet,
         onRetry: () => ref.read(notificationsControllerProvider).load(),
         child: ListView.separated(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.all(DsSpacing.md),
           itemCount: controller.items.length,
-          separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
+          separatorBuilder: (_, __) => const SizedBox(height: DsSpacing.sm),
           itemBuilder: (context, index) {
             final item = controller.items[index];
             final hasDeepLink = item.deepLink != null && item.deepLink!.isNotEmpty;

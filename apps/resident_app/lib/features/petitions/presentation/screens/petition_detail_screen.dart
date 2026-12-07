@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
-import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_petition_attachment_gallery.dart';
 import '../../../../core/widgets/app_sensitive_action_sheet.dart';
@@ -68,19 +67,19 @@ class PetitionDetailScreen extends ConsumerWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           Text(
             petition.title.of(context),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: AppStatusChip(status: petition.status),
           ),
           if (petition.submittedAt != null) ...[
-            const SizedBox(height: AppSpacing.xs),
+            const SizedBox(height: DsSpacing.xs),
             Text(
               l10n.submittedOn(
                 formatShortDate(
@@ -92,7 +91,7 @@ class PetitionDetailScreen extends ConsumerWidget {
             ),
           ],
           if (petition.signedByCurrentUser) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: Chip(
@@ -101,37 +100,37 @@ class PetitionDetailScreen extends ConsumerWidget {
               ),
             ),
           ],
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           Text(petition.summary.of(context)),
           if (petition.attachments.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
             AppPetitionAttachmentGallery(attachments: petition.attachments),
           ],
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           Text(
             '${l10n.signatureCountLabel}: ${ltrIsolate('${petition.signatureCount} / ${petition.signatureGoal}')}',
           ),
-          const SizedBox(height: AppSpacing.xs),
+          const SizedBox(height: DsSpacing.xs),
           ClipRRect(
             borderRadius: BorderRadius.circular(DsRadius.pill),
             // Track, fill and height come from the progress theme (8 high).
             child: LinearProgressIndicator(value: progress),
           ),
-          const SizedBox(height: AppSpacing.xs),
+          const SizedBox(height: DsSpacing.xs),
           Text(
             '${(progress * 100).round()}%',
             style: Theme.of(context).textTheme.bodySmall,
           ),
           if (user != null && !user.canSignPetitions) ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
             AppInfoBanner(message: l10n.kycRequiredBanner),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             OutlinedButton(
               onPressed: () => context.push('/auth/kyc'),
               child: Text(l10n.startKycAction),
             ),
           ],
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: DsSpacing.lg),
           Row(
             children: [
               Expanded(
@@ -145,7 +144,7 @@ class PetitionDetailScreen extends ConsumerWidget {
                   label: Text(l10n.sharePetitionAction),
                 ),
               ),
-              const SizedBox(width: AppSpacing.sm),
+              const SizedBox(width: DsSpacing.sm),
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () => PetitionQrSheet.show(
@@ -159,7 +158,7 @@ class PetitionDetailScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           Semantics(
             button: true,
             label: canSign ? l10n.signPetitionAction : l10n.betaSignaturePlaceholder,

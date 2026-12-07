@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_spacing.dart';
+import '../../app/theme/design_tokens.dart';
 
 class AppListStateView extends StatelessWidget {
   const AppListStateView({
@@ -36,7 +36,7 @@ class AppListStateView extends StatelessWidget {
     if (hasLoadError) {
       return Center(
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsets.all(DsSpacing.lg),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -45,13 +45,13 @@ class AppListStateView extends StatelessWidget {
                 size: 48,
                 color: Theme.of(context).colorScheme.error,
               ),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: DsSpacing.md),
               Text(
                 l10n.loadErrorMessage,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: DsSpacing.md),
               FilledButton(
                 onPressed: onRetry,
                 child: Text(l10n.retryAction),
@@ -65,7 +65,7 @@ class AppListStateView extends StatelessWidget {
     if (isEmpty) {
       return Center(
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsets.all(DsSpacing.lg),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -74,14 +74,14 @@ class AppListStateView extends StatelessWidget {
                 size: 48,
                 color: Theme.of(context).colorScheme.outline,
               ),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: DsSpacing.md),
               Text(
                 emptyMessage,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               if (emptyActionLabel != null && onEmptyAction != null) ...[
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: DsSpacing.md),
                 FilledButton(
                   onPressed: onEmptyAction,
                   child: Text(emptyActionLabel!),

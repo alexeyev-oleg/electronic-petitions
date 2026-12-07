@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/models/location_confirm_payload.dart';
 import '../../../../core/widgets/app_location_map_preview.dart';
 
@@ -23,13 +23,13 @@ class LocationConfirmScreen extends StatelessWidget {
         title: Text(l10n.confirmLocationTitle),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           Text(
             l10n.confirmLocationHelp,
             style: Theme.of(context).textTheme.bodyLarge,
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           AppLocationMapPreview(
             locationLabel: payload.locationLabel,
             latitude: payload.latitude,
@@ -37,13 +37,13 @@ class LocationConfirmScreen extends StatelessWidget {
             geoMismatch: payload.geoMismatch,
           ),
           if (payload.geoMismatch) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             Text(
               l10n.manualAddressRequiredNotice,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ],
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: DsSpacing.lg),
           FilledButton(
             onPressed: () => context.pop(true),
             child: Text(l10n.confirmLocationAction),

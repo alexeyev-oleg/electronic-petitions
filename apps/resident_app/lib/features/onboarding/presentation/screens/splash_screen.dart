@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
-import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
 import '../../../auth/application/auth_controller.dart';
 import '../../../profile/application/preferences_controller.dart';
@@ -54,7 +53,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       body: SafeArea(
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding: const EdgeInsets.all(DsSpacing.lg),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -63,7 +62,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                   inverted: true,
                   tagline: l10n.brandTagline,
                 ),
-                const SizedBox(height: AppSpacing.xl),
+                const SizedBox(height: DsSpacing.xl),
                 const CircularProgressIndicator(
                   color: DsColors.onInverse,
                 ),

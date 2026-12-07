@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_location_map_preview.dart';
 import '../../../../core/widgets/app_media_gallery.dart';
 import '../../../../core/widgets/app_status_chip.dart';
@@ -34,20 +34,20 @@ class ComplaintDetailScreen extends ConsumerWidget {
         title: Text(l10n.complaintDetail),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           Text(
             complaint.title.of(context),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: AppStatusChip(status: complaint.status),
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           Text(complaint.description.of(context)),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           AppLocationMapPreview(
             locationLabel: complaint.locationLabel.of(context),
             latitude: complaint.latitude,
@@ -55,7 +55,7 @@ class ComplaintDetailScreen extends ConsumerWidget {
             geoMismatch: complaint.geoMismatch,
           ),
           if (complaint.hasMedia) ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
             AppMediaGallery(attachments: complaint.mediaAttachments),
           ],
         ],

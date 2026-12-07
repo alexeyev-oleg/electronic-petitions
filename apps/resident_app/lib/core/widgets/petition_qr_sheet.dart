@@ -4,7 +4,6 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../app/localization/app_localizations.dart';
 import '../../app/theme/design_tokens.dart';
-import '../../app/theme/app_spacing.dart';
 import '../constants/app_links.dart';
 
 abstract final class PetitionQrSheet {
@@ -24,10 +23,10 @@ abstract final class PetitionQrSheet {
         return SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              AppSpacing.sm,
-              AppSpacing.lg,
-              AppSpacing.lg,
+              DsSpacing.lg,
+              DsSpacing.sm,
+              DsSpacing.lg,
+              DsSpacing.lg,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -36,7 +35,7 @@ abstract final class PetitionQrSheet {
                   l10n.petitionQrTitle,
                   style: Theme.of(sheetContext).textTheme.titleMedium,
                 ),
-                const SizedBox(height: AppSpacing.xs),
+                const SizedBox(height: DsSpacing.xs),
                 Text(
                   title,
                   textAlign: TextAlign.center,
@@ -44,7 +43,7 @@ abstract final class PetitionQrSheet {
                         color: DsColors.textSecondary,
                       ),
                 ),
-                const SizedBox(height: AppSpacing.lg),
+                const SizedBox(height: DsSpacing.lg),
                 DecoratedBox(
                   decoration: BoxDecoration(
                     color: DsColors.surface,
@@ -52,7 +51,7 @@ abstract final class PetitionQrSheet {
                     border: Border.all(color: DsColors.border),
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.md),
+                    padding: const EdgeInsets.all(DsSpacing.md),
                     child: QrImageView(
                       data: link,
                       version: QrVersions.auto,
@@ -70,13 +69,13 @@ abstract final class PetitionQrSheet {
                     ),
                   ),
                 ),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: DsSpacing.md),
                 SelectableText(
                   link,
                   textAlign: TextAlign.center,
                   style: Theme.of(sheetContext).textTheme.bodySmall,
                 ),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: DsSpacing.md),
                 OutlinedButton.icon(
                   onPressed: () async {
                     await Clipboard.setData(ClipboardData(text: link));

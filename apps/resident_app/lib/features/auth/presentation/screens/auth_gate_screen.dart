@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_brand_header.dart';
 import '../../../../core/widgets/app_section_card.dart';
 import '../../../home/presentation/screens/home_screen.dart';
@@ -56,16 +56,16 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AppSpacing.formMaxWidth),
+            constraints: const BoxConstraints(maxWidth: DsSize.formMaxWidth),
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSpacing.lg),
+              padding: const EdgeInsets.all(DsSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   AppBrandHeader(
                     subtitle: l10n.brandTagline,
                   ),
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: DsSpacing.lg),
                   AppSectionCard(
                     child: Form(
                       key: _formKey,
@@ -77,7 +77,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                               l10n.loginDemoHint,
                               style: Theme.of(context).textTheme.bodySmall,
                             ),
-                            const SizedBox(height: AppSpacing.md),
+                            const SizedBox(height: DsSpacing.md),
                           ],
                           TextFormField(
                             controller: _emailController,
@@ -91,7 +91,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                               prefixIcon: const Icon(Icons.email_outlined),
                             ),
                           ),
-                          const SizedBox(height: AppSpacing.sm),
+                          const SizedBox(height: DsSpacing.sm),
                           TextFormField(
                             controller: _passwordController,
                             obscureText: true,
@@ -108,7 +108,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                             ),
                           ),
                           if (auth.errorMessage != null) ...[
-                            const SizedBox(height: AppSpacing.sm),
+                            const SizedBox(height: DsSpacing.sm),
                             Text(
                               auth.errorMessage!,
                               style: TextStyle(
@@ -116,7 +116,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                               ),
                             ),
                           ],
-                          const SizedBox(height: AppSpacing.md),
+                          const SizedBox(height: DsSpacing.md),
                           FilledButton(
                             onPressed: auth.isLoading ? null : _submit,
                             child: auth.isLoading

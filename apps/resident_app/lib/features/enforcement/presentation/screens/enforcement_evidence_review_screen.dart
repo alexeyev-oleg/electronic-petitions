@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_location_map_preview.dart';
 import '../../../../core/widgets/app_media_gallery.dart';
@@ -27,15 +27,15 @@ class EnforcementEvidenceReviewScreen extends ConsumerWidget {
         title: Text(l10n.reviewEvidence),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           Text(
             draft.title,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Text(draft.description),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           AppLocationMapPreview(
             locationLabel: draft.locationLabel,
             latitude: draft.latitude,
@@ -43,18 +43,18 @@ class EnforcementEvidenceReviewScreen extends ConsumerWidget {
             geoMismatch: draft.geoMismatch,
           ),
           if (draft.hasMedia) ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
             AppMediaGallery(attachments: draft.mediaAttachments),
           ],
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Text(
             '${l10n.trustLevelLabel}: ${draft.geoMismatch ? l10n.lowGeoConfidence : l10n.standardTrust}',
           ),
           if (draft.geoMismatch) ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
             AppInfoBanner(message: l10n.manualAddressRequiredNotice),
           ],
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: DsSpacing.lg),
           FilledButton(
             onPressed: () => _submit(context, ref),
             child: Text(l10n.submitReport),

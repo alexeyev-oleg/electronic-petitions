@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/design_tokens.dart';
-import '../../app/theme/app_spacing.dart';
 
 class GesherBrandMark extends StatelessWidget {
   const GesherBrandMark({
@@ -57,7 +56,7 @@ class GesherBrandMark extends StatelessWidget {
           ),
         ],
         if (badge != null && badge!.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.xs),
+          const SizedBox(height: DsSpacing.xs),
           Text(
             badge!,
             textAlign: TextAlign.center,
@@ -69,7 +68,7 @@ class GesherBrandMark extends StatelessWidget {
           ),
         ],
         if (tagline != null && tagline!.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.xs),
+          const SizedBox(height: DsSpacing.xs),
           Text(
             tagline!,
             textAlign: TextAlign.center,

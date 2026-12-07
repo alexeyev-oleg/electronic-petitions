@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/environment/app_environment.dart';
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/mock/mock_local_store.dart';
 import '../../../../core/mock/mock_snapshot_exporter.dart';
 import '../../../../core/mock/mock_snapshot_importer.dart';
@@ -45,7 +44,7 @@ class ProfileScreen extends ConsumerWidget {
         title: Text(l10n.profile),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           AppSectionCard(
             title: l10n.accountInformation,
@@ -54,7 +53,7 @@ class ProfileScreen extends ConsumerWidget {
               style: Theme.of(context).textTheme.bodyLarge,
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           AppSectionCard(
             title: l10n.language,
             child: DropdownButtonFormField<String>(
@@ -75,7 +74,7 @@ class ProfileScreen extends ConsumerWidget {
               },
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           AppSectionCard(
             title: l10n.notificationPreferences,
             child: Column(
@@ -115,7 +114,7 @@ class ProfileScreen extends ConsumerWidget {
             ),
           ),
           if (user != null) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             AppSectionCard(
               title: l10n.secureVerificationTitle,
               child: Column(
@@ -126,14 +125,14 @@ class ProfileScreen extends ConsumerWidget {
                         ? '${l10n.phoneVerifiedLabel}: ${ltrIsolate(user.phoneNumber ?? '-')}'
                         : l10n.phoneVerificationBanner,
                   ),
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: DsSpacing.sm),
                   Text('${l10n.kycStatusLabel}: ${_kycLabel(user.kycStatus, l10n)}'),
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: DsSpacing.md),
                   OutlinedButton(
                     onPressed: () => context.push('/auth/verify-phone'),
                     child: Text(l10n.verifyPhoneCta),
                   ),
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: DsSpacing.sm),
                   FilledButton(
                     onPressed: () => context.push('/auth/kyc'),
                     child: Text(l10n.startKycAction),
@@ -143,10 +142,10 @@ class ProfileScreen extends ConsumerWidget {
             ),
           ],
           if (environment.usesMockApi) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             _DemoModeCard(showPushDemo: environment.enablePushScaffold),
           ],
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
             title: l10n.helpAndSupport,
             icon: Icons.help_outline,
@@ -389,9 +388,9 @@ class _DemoModeCardState extends ConsumerState<_DemoModeCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(l10n.demoModeIntro),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Text(l10n.mockOtpHint(SecureStorageAuthRepository.mockOtpCode)),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.simulateLoadError),
@@ -399,28 +398,28 @@ class _DemoModeCardState extends ConsumerState<_DemoModeCard> {
             value: _simulateLoadError,
             onChanged: _onSimulateLoadErrorChanged,
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Text(l10n.importMockSnapshotHelp),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           OutlinedButton.icon(
             onPressed: _onImportSnapshot,
             icon: const Icon(Icons.upload_file_outlined),
             label: Text(l10n.importMockSnapshot),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Text(l10n.exportMockSnapshotHelp),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           OutlinedButton.icon(
             onPressed: _onExportSnapshot,
             icon: const Icon(Icons.download_outlined),
             label: Text(l10n.exportMockSnapshot),
           ),
           if (widget.showPushDemo) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             const _SimulatePushButton(),
           ],
           if (_importMessage != null) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             Text(
               _importMessage!,
               style: TextStyle(

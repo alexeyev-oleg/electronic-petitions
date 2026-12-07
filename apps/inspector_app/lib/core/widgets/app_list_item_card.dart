@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_spacing.dart';
 import '../../app/theme/design_tokens.dart';
 import 'app_status_chip.dart';
 
@@ -27,7 +26,7 @@ class AppListItemCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(DsRadius.lg),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.all(DsSpacing.md),
           child: Row(
             children: [
               Expanded(
@@ -35,12 +34,12 @@ class AppListItemCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(title, style: Theme.of(context).textTheme.titleSmall),
-                    const SizedBox(height: AppSpacing.xs),
+                    const SizedBox(height: DsSpacing.xs),
                     Text(
                       subtitle,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
-                    const SizedBox(height: AppSpacing.sm),
+                    const SizedBox(height: DsSpacing.sm),
                     AppStatusChip(status: status),
                   ],
                 ),

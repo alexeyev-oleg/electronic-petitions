@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_spacing.dart';
 import '../models/petition_attachment.dart';
 import '../../app/theme/design_tokens.dart';
 
@@ -35,18 +34,18 @@ class AppPetitionAttachmentGallery extends StatelessWidget {
           style: Theme.of(context).textTheme.titleMedium,
         ),
         if (photos.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Text(
             l10n.petitionAttachmentPhotosLabel,
             style: Theme.of(context).textTheme.titleSmall,
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           SizedBox(
             height: 112,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: photos.length,
-              separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.sm),
+              separatorBuilder: (_, __) => const SizedBox(width: DsSpacing.sm),
               itemBuilder: (context, index) {
                 return _PhotoTile(attachment: photos.elementAt(index));
               },
@@ -54,12 +53,12 @@ class AppPetitionAttachmentGallery extends StatelessWidget {
           ),
         ],
         if (documents.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           Text(
             l10n.petitionAttachmentDocumentsLabel,
             style: Theme.of(context).textTheme.titleSmall,
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           ...documents.map(
             (attachment) => _DocumentTile(attachment: attachment),
           ),
@@ -153,7 +152,7 @@ class _DocumentTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+      margin: const EdgeInsets.only(bottom: DsSpacing.sm),
       child: ListTile(
         leading: Icon(_iconForKind(attachment.kind)),
         title: Text(attachment.displayName.of(context)),

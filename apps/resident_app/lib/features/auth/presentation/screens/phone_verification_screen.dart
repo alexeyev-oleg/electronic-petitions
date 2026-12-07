@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_section_card.dart';
 import '../../../../shared/repositories/secure_storage_auth_repository.dart';
@@ -46,17 +46,17 @@ class _PhoneVerificationScreenState
         title: Text(l10n.phoneVerificationTitle),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           AppInfoBanner(message: l10n.phoneVerificationHelp),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           if (ref.watch(demoHintsVisibleProvider))
             AppInfoBanner(
               message: l10n.mockOtpHint(SecureStorageAuthRepository.mockOtpCode),
               icon: Icons.sms_outlined,
             ),
           if (user?.phoneVerified == true) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             AppSectionCard(
               title: l10n.phoneVerificationTitle,
               child: Text(
@@ -64,7 +64,7 @@ class _PhoneVerificationScreenState
               ),
             ),
           ] else ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
             AppSectionCard(
               title: l10n.phoneNumberLabel,
               child: Form(
@@ -85,7 +85,7 @@ class _PhoneVerificationScreenState
                         prefixIcon: const Icon(Icons.phone_outlined),
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: DsSpacing.md),
                     FilledButton(
                       onPressed: auth.isLoading || _otpSent ? null : _sendOtp,
                       child: Text(l10n.sendOtpAction),
@@ -95,7 +95,7 @@ class _PhoneVerificationScreenState
               ),
             ),
             if (_otpSent) ...[
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: DsSpacing.md),
               AppSectionCard(
                 title: l10n.otpCodeLabel,
                 child: Form(
@@ -104,7 +104,7 @@ class _PhoneVerificationScreenState
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(l10n.otpSentNotice),
-                      const SizedBox(height: AppSpacing.md),
+                      const SizedBox(height: DsSpacing.md),
                       TextFormField(
                         controller: _otpController,
                         keyboardType: TextInputType.number,
@@ -117,7 +117,7 @@ class _PhoneVerificationScreenState
                           prefixIcon: const Icon(Icons.pin_outlined),
                         ),
                       ),
-                      const SizedBox(height: AppSpacing.md),
+                      const SizedBox(height: DsSpacing.md),
                       FilledButton(
                         onPressed: auth.isLoading ? null : _verifyOtp,
                         child: auth.isLoading

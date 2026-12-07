@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/constants/app_links.dart';
 import '../../../../core/widgets/app_section_card.dart';
 
@@ -59,13 +59,13 @@ class _ContactFeedbackScreenState extends State<ContactFeedbackScreen> {
         title: Text(l10n.contactFeedbackTitle),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           Text(
             l10n.contactFeedbackIntro,
             style: Theme.of(context).textTheme.bodyLarge,
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           AppSectionCard(
             child: Form(
               key: _formKey,
@@ -84,7 +84,7 @@ class _ContactFeedbackScreenState extends State<ContactFeedbackScreen> {
                       return null;
                     },
                   ),
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: DsSpacing.sm),
                   TextFormField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
@@ -98,7 +98,7 @@ class _ContactFeedbackScreenState extends State<ContactFeedbackScreen> {
                       return null;
                     },
                   ),
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: DsSpacing.sm),
                   TextFormField(
                     controller: _messageController,
                     minLines: 4,
@@ -113,7 +113,7 @@ class _ContactFeedbackScreenState extends State<ContactFeedbackScreen> {
                       return null;
                     },
                   ),
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: DsSpacing.md),
                   Semantics(
                     button: true,
                     label: l10n.contactSubmit,
@@ -126,13 +126,13 @@ class _ContactFeedbackScreenState extends State<ContactFeedbackScreen> {
               ),
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Text(
             l10n.contactMockNotice,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           if (_submitted) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             Text(
               l10n.contactSuccess,
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
@@ -140,7 +140,7 @@ class _ContactFeedbackScreenState extends State<ContactFeedbackScreen> {
                   ),
             ),
           ],
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           Text(
             '${l10n.publicWebLabel}: ${AppLinks.publicWebUrl}',
             style: Theme.of(context).textTheme.bodySmall,

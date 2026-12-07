@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/environment/app_environment.dart';
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_spacing.dart';
+import '../../app/theme/design_tokens.dart';
 import '../../features/triage/application/inspector_triage_action.dart';
 
 class AppInspectorActionSheet {
@@ -24,10 +24,10 @@ class AppInspectorActionSheet {
       builder: (sheetContext) {
         return Padding(
           padding: EdgeInsets.only(
-            left: AppSpacing.md,
-            right: AppSpacing.md,
-            top: AppSpacing.md,
-            bottom: MediaQuery.of(sheetContext).viewInsets.bottom + AppSpacing.md,
+            left: DsSpacing.md,
+            right: DsSpacing.md,
+            top: DsSpacing.md,
+            bottom: MediaQuery.of(sheetContext).viewInsets.bottom + DsSpacing.md,
           ),
           child: StatefulBuilder(
             builder: (context, setState) {
@@ -36,16 +36,16 @@ class AppInspectorActionSheet {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(title, style: Theme.of(context).textTheme.titleLarge),
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: DsSpacing.sm),
                   Text(message),
                   if (showDemoHint) ...[
-                    const SizedBox(height: AppSpacing.sm),
+                    const SizedBox(height: DsSpacing.sm),
                     Text(
                       l10n.mockOtpHint(InspectorMockSecurity.mockOtpCode),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ],
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: DsSpacing.md),
                   TextField(
                     controller: otpController,
                     keyboardType: TextInputType.number,
@@ -56,7 +56,7 @@ class AppInspectorActionSheet {
                       prefixIcon: const Icon(Icons.pin_outlined),
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: DsSpacing.md),
                   FilledButton(
                     onPressed: isSubmitting
                         ? null

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_section_card.dart';
 import '../../application/auth_validators.dart';
 
@@ -33,9 +33,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       ),
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppSpacing.formMaxWidth),
+          constraints: const BoxConstraints(maxWidth: DsSize.formMaxWidth),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding: const EdgeInsets.all(DsSpacing.lg),
             child: AppSectionCard(
               child: Form(
                 key: _formKey,
@@ -46,7 +46,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       l10n.forgotPasswordHelp,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
-                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: DsSpacing.md),
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -56,7 +56,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         prefixIcon: const Icon(Icons.email_outlined),
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(height: DsSpacing.md),
                     FilledButton(
                       onPressed: () {
                         if (!_formKey.currentState!.validate()) {
@@ -69,7 +69,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       child: Text(l10n.sendResetLink),
                     ),
                     if (_submitted) ...[
-                      const SizedBox(height: AppSpacing.md),
+                      const SizedBox(height: DsSpacing.md),
                       Text(
                         l10n.resetLinkSentNotice,
                         style: Theme.of(context).textTheme.bodyMedium,

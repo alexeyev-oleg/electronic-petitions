@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/models/petition_attachment.dart';
 import '../../../../core/services/petition_attachment_picker_service.dart';
 import '../../../../core/widgets/app_petition_attachment_editor.dart';
@@ -129,7 +129,7 @@ class _PetitionCreateScreenState extends ConsumerState<PetitionCreateScreen> {
         title: Text(l10n.createPetition),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           TextField(
             controller: _titleController,
@@ -137,7 +137,7 @@ class _PetitionCreateScreenState extends ConsumerState<PetitionCreateScreen> {
               labelText: l10n.petitionTitle,
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           TextField(
             controller: _summaryController,
             minLines: 4,
@@ -146,7 +146,7 @@ class _PetitionCreateScreenState extends ConsumerState<PetitionCreateScreen> {
               labelText: l10n.petitionSummary,
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           AppPetitionAttachmentEditor(
             attachments: _attachments,
             canAddMore: _canAddMore,
@@ -155,7 +155,7 @@ class _PetitionCreateScreenState extends ConsumerState<PetitionCreateScreen> {
             onPickFile: _pickFile,
             onRemove: _removeAttachment,
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           FilledButton(
             onPressed: _submit,
             child: Text(l10n.createPetition),

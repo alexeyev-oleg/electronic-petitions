@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/design_tokens.dart';
-import '../../app/theme/app_spacing.dart';
 
 class AppFeatureTile extends StatelessWidget {
   const AppFeatureTile({
@@ -28,7 +27,7 @@ class AppFeatureTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(DsRadius.lg),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.all(DsSpacing.md),
             child: Row(
               children: [
                 Container(
@@ -42,7 +41,7 @@ class AppFeatureTile extends StatelessWidget {
                   // tiles differ by the shape of the glyph (brand on brandTint 3.28:1).
                   child: Icon(icon, color: DsColors.brand),
                 ),
-                const SizedBox(width: AppSpacing.sm),
+                const SizedBox(width: DsSpacing.sm),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,7 +51,7 @@ class AppFeatureTile extends StatelessWidget {
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       if (subtitle != null) ...[
-                        const SizedBox(height: AppSpacing.xxs),
+                        const SizedBox(height: DsSpacing.xxs),
                         Text(
                           subtitle!,
                           style: Theme.of(context).textTheme.bodyMedium,

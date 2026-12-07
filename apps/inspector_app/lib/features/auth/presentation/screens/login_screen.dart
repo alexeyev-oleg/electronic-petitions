@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
 import '../../application/auth_controller.dart';
 import '../../../../core/widgets/language_menu_button.dart';
@@ -68,9 +68,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       ),
       body: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.all(DsSpacing.md),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AppSpacing.formMaxWidth),
+            constraints: const BoxConstraints(maxWidth: DsSize.formMaxWidth),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -79,12 +79,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   badge: l10n.inspectorAppBadge,
                   tagline: l10n.brandTagline,
                 ),
-                const SizedBox(height: AppSpacing.lg),
+                const SizedBox(height: DsSpacing.lg),
                 Text(
                   l10n.inspectorHomeSubtitle,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: DsSpacing.md),
                 TextField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
@@ -92,7 +92,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     labelText: l10n.emailLabel,
                   ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
+                const SizedBox(height: DsSpacing.sm),
                 TextField(
                   controller: _passwordController,
                   obscureText: true,
@@ -100,7 +100,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     labelText: l10n.passwordLabel,
                   ),
                 ),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: DsSpacing.md),
                 FilledButton(
                   onPressed: auth.isLoading ? null : _submit,
                   child: auth.isLoading

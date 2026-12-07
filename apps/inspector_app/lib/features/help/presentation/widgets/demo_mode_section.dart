@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/environment/app_environment.dart';
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/mock/mock_local_store.dart';
 import '../../../../core/mock/mock_snapshot_importer.dart';
@@ -101,7 +100,7 @@ class _DemoModeSectionState extends ConsumerState<DemoModeSection> {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -109,10 +108,10 @@ class _DemoModeSectionState extends ConsumerState<DemoModeSection> {
               l10n.demoModeTitle,
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             Text(l10n.demoModeIntro),
             if (showHints) ...[
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: DsSpacing.sm),
               Text(
                 l10n.demoCredentialsHint(
                   MockInspectorCredentials.email,
@@ -121,19 +120,19 @@ class _DemoModeSectionState extends ConsumerState<DemoModeSection> {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
             Text(
               l10n.demoLoadFromFileHelp,
               style: Theme.of(context).textTheme.bodySmall,
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             OutlinedButton.icon(
               onPressed: _onImportSnapshot,
               icon: const Icon(Icons.upload_file_outlined),
               label: Text(l10n.demoLoadFromFileAction),
             ),
             if (_importMessage != null) ...[
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: DsSpacing.sm),
               Text(
                 _importMessage!,
                 style: TextStyle(

@@ -5,7 +5,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
-import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/app_links.dart';
 import '../../../../core/widgets/app_section_card.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
@@ -105,7 +104,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 itemBuilder: (context, index) {
                   final slide = slides[index];
                   return Padding(
-                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    padding: const EdgeInsets.all(DsSpacing.lg),
                     child: Column(
                       children: [
                         Expanded(
@@ -133,7 +132,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                       color: DsColors.brand,
                                     ),
                                   ),
-                                const SizedBox(height: AppSpacing.lg),
+                                const SizedBox(height: DsSpacing.lg),
                                 Text(
                                   slide.title,
                                   textAlign: TextAlign.center,
@@ -141,7 +140,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                       .textTheme
                                       .headlineSmall,
                                 ),
-                                const SizedBox(height: AppSpacing.sm),
+                                const SizedBox(height: DsSpacing.sm),
                                 Text(
                                   slide.body,
                                   textAlign: TextAlign.center,
@@ -149,7 +148,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                       Theme.of(context).textTheme.bodyLarge,
                                 ),
                                 if (slide.showLanguagePicker) ...[
-                                  const SizedBox(height: AppSpacing.lg),
+                                  const SizedBox(height: DsSpacing.lg),
                                   Align(
                                     alignment:
                                         AlignmentDirectional.centerStart,
@@ -160,7 +159,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                           .titleSmall,
                                     ),
                                   ),
-                                  const SizedBox(height: AppSpacing.sm),
+                                  const SizedBox(height: DsSpacing.sm),
                                   DropdownButtonFormField<String>(
                                     // Re-create when the locale changes so
                                     // initialValue stays in sync.
@@ -188,7 +187,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                   ),
                                 ],
                                 if (slide.showPublicWebCta) ...[
-                                  const SizedBox(height: AppSpacing.lg),
+                                  const SizedBox(height: DsSpacing.lg),
                                   OutlinedButton.icon(
                                     onPressed: _openPublicWeb,
                                     icon: const Icon(Icons.open_in_new),
@@ -207,10 +206,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
+                DsSpacing.lg,
                 0,
-                AppSpacing.lg,
-                AppSpacing.lg,
+                DsSpacing.lg,
+                DsSpacing.lg,
               ),
               child: Column(
                 children: [
@@ -230,7 +229,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       );
                     }),
                   ),
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: DsSpacing.md),
                   Semantics(
                     button: true,
                     label: _pageIndex >= slides.length - 1

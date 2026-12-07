@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
 import '../../app/theme/design_tokens.dart';
-import '../../app/theme/app_spacing.dart';
 import '../utils/bidi.dart';
 
 class AppLocationMapPreview extends StatelessWidget {
@@ -53,7 +52,7 @@ class AppLocationMapPreview extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.all(DsSpacing.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -61,20 +60,20 @@ class AppLocationMapPreview extends StatelessWidget {
                   l10n.locationLabel,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
-                const SizedBox(height: AppSpacing.xs),
+                const SizedBox(height: DsSpacing.xs),
                 Text(
                   locationLabel,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 if (latitude != null && longitude != null) ...[
-                  const SizedBox(height: AppSpacing.xs),
+                  const SizedBox(height: DsSpacing.xs),
                   Text(
                     '${l10n.deviceCoordinates}: ${ltrIsolate('${latitude!.toStringAsFixed(5)}, ${longitude!.toStringAsFixed(5)}')}',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
                 if (geoMismatch) ...[
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: DsSpacing.sm),
                   Text(
                     l10n.geoMismatchDetected,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(

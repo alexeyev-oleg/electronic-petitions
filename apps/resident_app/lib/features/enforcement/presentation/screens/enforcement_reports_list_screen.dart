@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_list_item_card.dart';
 import '../../../../core/widgets/app_list_state_view.dart';
 import '../../application/enforcement_controller.dart';
@@ -36,9 +36,9 @@ class EnforcementReportsListScreen extends ConsumerWidget {
         onEmptyAction: () => context.push('/enforcement/create'),
         onRetry: () => ref.read(enforcementControllerProvider).load(),
         child: ListView.separated(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.all(DsSpacing.md),
           itemCount: controller.reports.length,
-          separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
+          separatorBuilder: (_, __) => const SizedBox(height: DsSpacing.sm),
           itemBuilder: (context, index) {
             final report = controller.reports[index];
             return AppListItemCard(

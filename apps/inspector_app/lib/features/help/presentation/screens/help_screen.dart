@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_version_line.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
 import '../widgets/demo_mode_section.dart';
@@ -28,7 +28,7 @@ class HelpScreen extends ConsumerWidget {
         title: Text(l10n.helpTitle),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           Center(
             child: GesherBrandMark(
@@ -36,14 +36,14 @@ class HelpScreen extends ConsumerWidget {
               tagline: l10n.inspectorAppBadge,
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           if (ref.watch(appEnvironmentProvider).usesMockApi) ...[
             const DemoModeSection(),
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
           ],
           ...items.map((item) {
             return Card(
-              margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+              margin: const EdgeInsets.only(bottom: DsSpacing.sm),
               child: ExpansionTile(
                 title: Text(
                   item.question,
@@ -52,10 +52,10 @@ class HelpScreen extends ConsumerWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.md,
+                      DsSpacing.md,
                       0,
-                      AppSpacing.md,
-                      AppSpacing.md,
+                      DsSpacing.md,
+                      DsSpacing.md,
                     ),
                     child: Align(
                       alignment: AlignmentDirectional.centerStart,
@@ -66,7 +66,7 @@ class HelpScreen extends ConsumerWidget {
               ),
             );
           }),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           const AppVersionLine(),
         ],
       ),

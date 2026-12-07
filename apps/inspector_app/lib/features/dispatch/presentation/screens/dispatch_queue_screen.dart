@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_list_item_card.dart';
 import '../../../../core/widgets/app_list_state_view.dart';
 import '../../application/dispatch_controller.dart';
@@ -26,10 +26,10 @@ class DispatchQueueScreen extends ConsumerWidget {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              AppSpacing.md,
-              AppSpacing.md,
-              AppSpacing.xs,
+              DsSpacing.md,
+              DsSpacing.md,
+              DsSpacing.md,
+              DsSpacing.xs,
             ),
             child: Text(
               l10n.queueCountLabel(reports.length),
@@ -38,7 +38,7 @@ class DispatchQueueScreen extends ConsumerWidget {
           ),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            padding: const EdgeInsets.symmetric(horizontal: DsSpacing.md),
             child: Row(
               children: [
                 FilterChip(
@@ -49,7 +49,7 @@ class DispatchQueueScreen extends ConsumerWidget {
                       .read(dispatchControllerProvider)
                       .setStatusFilter(DispatchStatusFilter.all),
                 ),
-                const SizedBox(width: AppSpacing.xs),
+                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterDispatchAssigned),
                   selected: controller.statusFilter ==
@@ -58,7 +58,7 @@ class DispatchQueueScreen extends ConsumerWidget {
                       .read(dispatchControllerProvider)
                       .setStatusFilter(DispatchStatusFilter.assigned),
                 ),
-                const SizedBox(width: AppSpacing.xs),
+                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterDispatchInField),
                   selected:
@@ -67,7 +67,7 @@ class DispatchQueueScreen extends ConsumerWidget {
                       .read(dispatchControllerProvider)
                       .setStatusFilter(DispatchStatusFilter.inField),
                 ),
-                const SizedBox(width: AppSpacing.xs),
+                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterDispatchCompleted),
                   selected: controller.statusFilter ==
@@ -79,7 +79,7 @@ class DispatchQueueScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Expanded(
             child: AppListStateView(
               isLoading: controller.isLoading,
@@ -88,10 +88,10 @@ class DispatchQueueScreen extends ConsumerWidget {
               emptyMessage: l10n.emptyDispatchQueue,
               onRetry: () => ref.read(dispatchControllerProvider).load(),
               child: ListView.separated(
-                padding: const EdgeInsets.all(AppSpacing.md),
+                padding: const EdgeInsets.all(DsSpacing.md),
                 itemCount: reports.length,
                 separatorBuilder: (_, __) =>
-                    const SizedBox(height: AppSpacing.sm),
+                    const SizedBox(height: DsSpacing.sm),
                 itemBuilder: (context, index) {
                   final report = reports[index];
                   return AppListItemCard(

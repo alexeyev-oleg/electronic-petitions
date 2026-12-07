@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_brand_header.dart';
 import '../../../../core/widgets/app_feature_tile.dart';
@@ -65,7 +64,7 @@ class HomeScreen extends ConsumerWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           Center(
             child: AppBrandHeader(
@@ -73,16 +72,16 @@ class HomeScreen extends ConsumerWidget {
               subtitle: l10n.inspectorAppBadge,
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           Text(
             user.fullName.isEmpty ? l10n.inspectorDefaultName : user.fullName,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Text(l10n.inspectorHomeSubtitle),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           _KpiSection(stats: stats, l10n: l10n),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           Card(
             child: ListTile(
               leading: const AppGlyphBadge(icon: Icons.badge_outlined),
@@ -90,7 +89,7 @@ class HomeScreen extends ConsumerWidget {
               subtitle: Text(ltrIsolate(user.badgeId)),
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
             title: l10n.openTriageQueueAction,
             subtitle:
@@ -98,7 +97,7 @@ class HomeScreen extends ConsumerWidget {
             icon: Icons.inbox_outlined,
             onTap: () => context.push('/triage'),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
             title: l10n.openDispatchQueueAction,
             subtitle: '${l10n.dispatchQueueTitle} · ${stats.dispatchActive}',
@@ -124,7 +123,7 @@ class _KpiSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -132,10 +131,10 @@ class _KpiSection extends StatelessWidget {
               l10n.kpiSectionTitle,
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
+              spacing: DsSpacing.sm,
+              runSpacing: DsSpacing.sm,
               children: [
                 _KpiChip(label: l10n.kpiTriageOpen, value: stats.triageOpen),
                 _KpiChip(label: l10n.kpiLowTrust, value: stats.lowTrust),
@@ -169,8 +168,8 @@ class _KpiChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.sm,
+        horizontal: DsSpacing.md,
+        vertical: DsSpacing.sm,
       ),
       decoration: BoxDecoration(
         color: DsColors.brandTint,

@@ -25,19 +25,17 @@ staff portal. Light theme only.
 | `DsColors` | base, brand, action, link, inverse, scrim colours |
 | `DsStatus` / `DsStatusColors` | five status meanings (neutral, review, active, success, danger) and the status-key to meaning map |
 | `DsFont`, `DsText` | Rubik, the text scale, Arabic line height 1.7, mapping to `TextTheme` slots |
-| `DsSpacing` | 4 · 8 · 12 · 16 · 24 · 32 · 48 |
+| `DsSpacing` | 4 · 8 · 12 · 16 · 24 · 32 · 48 (`xl2`) |
 | `DsRadius` | `sm` 8 · `md` 12 · `lg` 16 · `pill` 999 |
-| `DsShadow`, `DsSize` | shadows, touch size 48, control heights, border and focus widths |
+| `DsShadow`, `DsSize` | shadows, touch size 48, control heights, border and focus widths, form max width 420 |
 
 Hand-written files next to it in `lib/app/theme/`:
 - `app_theme.dart`: `AppTheme.build({bool arabicText = false})` builds the `ThemeData` from the tokens
   (colour scheme, text theme, inputs, buttons, chips, dialogs); the same file in both apps
-- `app_spacing.dart`: `AppSpacing` (the `DsSpacing` steps up to 32 plus `formMaxWidth` 420; it has
-  no `xl2` = 48 step), used by the layout code. It duplicates values, so it is a second copy, not a
-  source (correction of 06.12.2026: this file used to say "same steps as `DsSpacing`"; merging it
-  into `DsSpacing` is a separate task after stage 3)
 
-`AppColors` and the old palette were removed in 3.4d.
+`AppColors` and the old palette were removed in 3.4d; `AppSpacing` (a second copy of the `DsSpacing` steps
+plus `formMaxWidth`) was removed in 4.1a: spacing comes from `DsSpacing` only, and the form width 420 is
+`DsSize.formMaxWidth`.
 
 ## Core Components
 Resident app, `apps/resident_app/lib/core/widgets/`:
@@ -67,6 +65,7 @@ Inspector app, `apps/inspector_app/lib/core/widgets/`: the same family plus `App
 4. `FontWeight.wNNN`
 5. `→` or `←` inside a string literal, including multi-line `'''` / `"""` strings (arrows in comments are allowed)
 6. `AppColors` / `app_colors`
+7. `AppSpacing` / `app_spacing`
 
 The scanner reads each file whole (calls split over lines are seen, `//` and `/* */` comments are ignored).
 A new value needs a token first: change `shared/design/tokens.json`, run the generator.

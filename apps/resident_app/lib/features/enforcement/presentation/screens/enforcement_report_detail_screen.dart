@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_location_map_preview.dart';
 import '../../../../core/widgets/app_media_gallery.dart';
@@ -35,20 +35,20 @@ class EnforcementReportDetailScreen extends ConsumerWidget {
         title: Text(l10n.enforcementReportDetail),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           Text(
             report.title.of(context),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: AppStatusChip(status: report.status),
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           Text(report.description.of(context)),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           AppLocationMapPreview(
             locationLabel: report.locationLabel.of(context),
             latitude: report.latitude,
@@ -56,13 +56,13 @@ class EnforcementReportDetailScreen extends ConsumerWidget {
             geoMismatch: report.geoMismatch,
           ),
           if (report.hasMedia) ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
             AppMediaGallery(attachments: report.mediaAttachments),
           ],
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Text('${l10n.trustLevelLabel}: ${report.trustLabel}'),
           if (report.geoMismatch) ...[
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: DsSpacing.md),
             AppInfoBanner(message: l10n.manualAddressRequiredNotice),
           ],
         ],

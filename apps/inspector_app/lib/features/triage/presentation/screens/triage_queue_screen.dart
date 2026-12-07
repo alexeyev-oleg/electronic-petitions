@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_list_item_card.dart';
 import '../../../../core/widgets/app_list_state_view.dart';
 import '../../application/triage_controller.dart';
@@ -26,10 +26,10 @@ class TriageQueueScreen extends ConsumerWidget {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              AppSpacing.md,
-              AppSpacing.md,
-              AppSpacing.xs,
+              DsSpacing.md,
+              DsSpacing.md,
+              DsSpacing.md,
+              DsSpacing.xs,
             ),
             child: Text(
               l10n.queueCountLabel(reports.length),
@@ -38,7 +38,7 @@ class TriageQueueScreen extends ConsumerWidget {
           ),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            padding: const EdgeInsets.symmetric(horizontal: DsSpacing.md),
             child: Row(
               children: [
                 FilterChip(
@@ -49,7 +49,7 @@ class TriageQueueScreen extends ConsumerWidget {
                       .read(triageControllerProvider)
                       .setStatusFilter(TriageStatusFilter.all),
                 ),
-                const SizedBox(width: AppSpacing.xs),
+                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterTriage),
                   selected:
@@ -58,7 +58,7 @@ class TriageQueueScreen extends ConsumerWidget {
                       .read(triageControllerProvider)
                       .setStatusFilter(TriageStatusFilter.triage),
                 ),
-                const SizedBox(width: AppSpacing.xs),
+                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterReviewRequired),
                   selected: controller.statusFilter ==
@@ -70,10 +70,10 @@ class TriageQueueScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.xs),
+          const SizedBox(height: DsSpacing.xs),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            padding: const EdgeInsets.symmetric(horizontal: DsSpacing.md),
             child: Row(
               children: [
                 FilterChip(
@@ -83,7 +83,7 @@ class TriageQueueScreen extends ConsumerWidget {
                       .read(triageControllerProvider)
                       .setTrustFilter(TriageTrustFilter.all),
                 ),
-                const SizedBox(width: AppSpacing.xs),
+                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterTrustStandard),
                   selected:
@@ -92,7 +92,7 @@ class TriageQueueScreen extends ConsumerWidget {
                       .read(triageControllerProvider)
                       .setTrustFilter(TriageTrustFilter.standard),
                 ),
-                const SizedBox(width: AppSpacing.xs),
+                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterTrustLowGeo),
                   selected: controller.trustFilter ==
@@ -104,7 +104,7 @@ class TriageQueueScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           Expanded(
             child: AppListStateView(
               isLoading: controller.isLoading,
@@ -113,10 +113,10 @@ class TriageQueueScreen extends ConsumerWidget {
               emptyMessage: l10n.emptyTriageQueue,
               onRetry: () => ref.read(triageControllerProvider).load(),
               child: ListView.separated(
-                padding: const EdgeInsets.all(AppSpacing.md),
+                padding: const EdgeInsets.all(DsSpacing.md),
                 itemCount: reports.length,
                 separatorBuilder: (_, __) =>
-                    const SizedBox(height: AppSpacing.sm),
+                    const SizedBox(height: DsSpacing.sm),
                 itemBuilder: (context, index) {
                   final report = reports[index];
                   return AppListItemCard(

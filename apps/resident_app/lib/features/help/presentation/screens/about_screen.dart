@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_brand_header.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_section_card.dart';
@@ -19,7 +19,7 @@ class AboutScreen extends StatelessWidget {
         title: Text(l10n.aboutApp),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           AppSectionCard(
             child: Column(
@@ -28,18 +28,18 @@ class AboutScreen extends StatelessWidget {
                   subtitle: l10n.brandTagline,
                   compact: true,
                 ),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: DsSpacing.md),
                 Text(
                   l10n.aboutDescription,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: DsSpacing.md),
                 const AppVersionLine(),
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           AppInfoBanner(message: l10n.mockModeNotice),
         ],
       ),

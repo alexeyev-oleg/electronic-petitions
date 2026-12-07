@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/models/device_location.dart';
 import '../../../../core/models/location_confirm_payload.dart';
 import '../../../../core/models/media_attachment.dart';
@@ -135,7 +135,7 @@ class _EnforcementReportCreateScreenState
         title: Text(l10n.createEnforcementReport),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           TextField(
             controller: _titleController,
@@ -143,7 +143,7 @@ class _EnforcementReportCreateScreenState
               labelText: l10n.enforcementTitle,
             ),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           TextField(
             controller: _descriptionController,
             minLines: 4,
@@ -152,12 +152,12 @@ class _EnforcementReportCreateScreenState
               labelText: l10n.enforcementDescription,
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           Text(
             l10n.locationLabel,
             style: Theme.of(context).textTheme.titleMedium,
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           OutlinedButton.icon(
             onPressed: _isCapturingLocation ? null : _captureLocation,
             icon: _isCapturingLocation
@@ -170,19 +170,19 @@ class _EnforcementReportCreateScreenState
             label: Text(l10n.useCurrentLocation),
           ),
           if (_deviceLocation != null) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             Text(
               '${l10n.deviceCoordinates}: ${ltrIsolate(_deviceLocation!.coordinatesLabel)}',
             ),
             if (_geoMismatch) ...[
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: DsSpacing.sm),
               Text(
                 l10n.geoMismatchDetected,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ],
           ],
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             value: _geoMismatchOverride,
@@ -192,7 +192,7 @@ class _EnforcementReportCreateScreenState
               setState(() => _geoMismatchOverride = value);
             },
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           TextField(
             controller: _locationController,
             decoration: InputDecoration(
@@ -200,7 +200,7 @@ class _EnforcementReportCreateScreenState
               helperText: _geoMismatch ? l10n.manualAddressRequiredNotice : null,
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           AppMediaAttachmentEditor(
             attachments: _mediaAttachments,
             onPickPhotoCamera: _pickPhotoFromCamera,
@@ -209,7 +209,7 @@ class _EnforcementReportCreateScreenState
             onPickVideoGallery: _pickVideoFromGallery,
             onRemove: _removeAttachment,
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: DsSpacing.md),
           FilledButton(
             onPressed: _review,
             child: Text(l10n.reviewEvidence),

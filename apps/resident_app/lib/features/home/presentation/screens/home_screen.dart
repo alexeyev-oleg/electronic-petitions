@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_feature_tile.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../shared/models/app_user.dart';
@@ -31,46 +31,46 @@ class HomeScreen extends ConsumerWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           if (user != null) ...[
             Text(
               user.email,
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
           ],
           // At most one verification banner, in plain words, for the next
           // step only: e-mail → phone → identity (stage 2.1).
           if (_verificationBanner(user, l10n) case final banner?) ...[
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: DsSpacing.sm),
             banner,
           ],
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: DsSpacing.lg),
           AppFeatureTile(
             title: l10n.petitions,
             icon: Icons.how_to_vote_outlined,
             onTap: () => context.push('/petitions'),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
             title: l10n.complaints,
             icon: Icons.report_problem_outlined,
             onTap: () => context.push('/complaints'),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
             title: l10n.enforcement,
             icon: Icons.local_police_outlined,
             onTap: () => context.push('/enforcement'),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
             title: l10n.inbox,
             icon: Icons.notifications_outlined,
             onTap: () => context.push('/inbox'),
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
             title: l10n.profile,
             icon: Icons.person_outline,

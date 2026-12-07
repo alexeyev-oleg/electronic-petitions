@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
 import '../../../auth/application/auth_controller.dart';
@@ -53,7 +52,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                 badge: l10n.inspectorAppBadge,
                 tagline: l10n.brandTagline,
               ),
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: DsSpacing.xl),
               const CircularProgressIndicator(color: DsColors.onInverse),
             ],
           ),
