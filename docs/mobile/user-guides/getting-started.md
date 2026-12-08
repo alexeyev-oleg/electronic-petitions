@@ -30,7 +30,7 @@ This version is an early beta focused on testing the user experience and the mai
    - `+`: create an initiative, a complaint, or a violation report
    - `My requests`: your initiatives, complaints, and violation reports
    - `Profile`: account, language, notification preferences, help
-   - `Home`: the bell (top right; a number on it means unread notifications), the search field, the verification reminder, `Recommended for you` (the most signed published initiatives, `All` opens `Initiatives`) and `Quick actions` (create an initiative, `My requests`, report a violation, complaint)
+   - `Home`: the bell (top corner: on the right, on the left in Hebrew and Arabic; a number on it means unread notifications), the search field, the verification reminder, `Recommended for you` (published initiatives with the largest share of collected signatures, `All` opens `Initiatives`) and `Quick actions` (create an initiative, `My requests`, report a violation, complaint)
    - `Notifications`: the bell on `Home`
 
 On later launches, onboarding is skipped and the app goes directly to sign-in.

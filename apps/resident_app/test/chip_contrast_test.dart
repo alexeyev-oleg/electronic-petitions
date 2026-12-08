@@ -25,6 +25,7 @@ import 'package:resident_app/app/theme/app_theme.dart';
 import 'package:resident_app/core/widgets/app_status_chip.dart';
 import 'package:resident_app/features/petitions/application/petitions_controller.dart';
 import 'package:resident_app/features/petitions/presentation/screens/petition_detail_screen.dart';
+import 'package:resident_app/features/petitions/presentation/widgets/petition_notice_block.dart';
 import 'package:resident_app/features/petitions/presentation/screens/petitions_list_screen.dart';
 import 'package:resident_app/shared/repositories/preferences_repository_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -34,7 +35,7 @@ const _minContrast = 4.5;
 const _locales = ['ru', 'en', 'he', 'ar'];
 final _boundaryKey = GlobalKey();
 
-String _signedLabel(String code) => AppLocalizations(Locale(code)).petitionSignedLabel;
+String _signedLabel(String code) => AppLocalizations(Locale(code)).petitionSupportedLabel;
 
 double _luminance(Color c) {
   double ch(double v) => v <= 0.03928 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
@@ -50,9 +51,10 @@ String _hex(Color c) => '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(
 
 /// [logicalWidth]: the filter row is a lazy horizontal list; at phone width only the first
 /// chips are built, so the filter test uses a wider view to get all four (colours do not
-/// depend on width).
-Future<void> _pump(WidgetTester tester, Widget screen, String locale, {SharedPreferences? prefs, double logicalWidth = 360}) async {
-  tester.view.physicalSize = Size(logicalWidth * 3, 2340);
+/// depend on width). [logicalHeight]: the initiative card (cover, texts, signatures) is
+/// taller than a phone screen, and the measured block must be inside the captured frame.
+Future<void> _pump(WidgetTester tester, Widget screen, String locale, {SharedPreferences? prefs, double logicalWidth = 360, double logicalHeight = 780}) async {
+  tester.view.physicalSize = Size(logicalWidth * 3, logicalHeight * 3);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   if (prefs == null) {
@@ -211,36 +213,36 @@ void main() {
       });
     });
 
-    testWidgets('petition detail: "signed" chip and status chip readable ($locale)', (tester) async {
+    testWidgets('petition detail: "supported" block and status chip readable ($locale)', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
-      await _pump(tester, const PetitionDetailScreen(petitionId: 'p2'), locale, prefs: prefs);
+      await _pump(tester, const PetitionDetailScreen(petitionId: 'p1'), locale, prefs: prefs, logicalHeight: 1400);
       // Detail has no spinner: wait until the seed is actually written to the mock store.
       for (var i = 0; i < 100 && prefs.getString('mock_petitions_v2') == null; i++) {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
         await tester.pump(const Duration(milliseconds: 50));
       }
       expect(prefs.getString('mock_petitions_v2'), isNotNull, reason: 'mock petitions seeded');
-      // Mark p2 as signed in the mock store (same as a completed signature) and reload.
+      // Mark p1 (published) as signed in the mock store (same as a completed signature) and reload.
       final stored = jsonDecode(prefs.getString('mock_petitions_v2')!) as List<dynamic>;
       for (final p in stored.cast<Map<String, dynamic>>()) {
-        if (p['id'] == 'p2') p['signedByCurrentUser'] = true;
+        if (p['id'] == 'p1') p['signedByCurrentUser'] = true;
       }
       await prefs.setString('mock_petitions_v2', jsonEncode(stored));
       ProviderScope.containerOf(tester.element(find.byType(PetitionDetailScreen))).invalidate(petitionsControllerProvider);
-      for (var i = 0; i < 100 && find.byType(Chip).evaluate().length < 2; i++) {
+      for (var i = 0; i < 100 && find.byType(PetitionNoticeBlock).evaluate().isEmpty; i++) {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
         await tester.pump(const Duration(milliseconds: 50));
       }
       await _settle(tester);
 
       final statusChip = find.descendant(of: find.byType(AppStatusChip), matching: find.byType(Chip));
-      final signedChip = find.ancestor(of: find.text(_signedLabel(locale)), matching: find.byType(Chip));
+      final signedChip = find.ancestor(of: find.text(_signedLabel(locale)), matching: find.byType(PetitionNoticeBlock));
       expect(statusChip, findsOneWidget, reason: 'status chip');
-      expect(signedChip, findsOneWidget, reason: '"signed" chip with its localized label');
+      expect(signedChip, findsOneWidget, reason: '"supported" block with its localized label');
       final frame = await _capture(tester);
-      final signed = _measure(tester, frame, signedChip, 'signed chip');
-      final status = _measure(tester, frame, statusChip, 'status chip (moderation_review)');
+      final signed = _measure(tester, frame, signedChip, 'supported block');
+      final status = _measure(tester, frame, statusChip, 'status chip (published)');
       // ignore: avoid_print
       print('[$locale detail]\n  $signed\n  $status');
       // Status chips now follow the unified palette (dark fg on a light tint, >= 4.5:1).

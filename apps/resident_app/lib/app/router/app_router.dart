@@ -27,6 +27,7 @@ import '../../features/onboarding/presentation/screens/splash_screen.dart';
 import '../../features/petitions/presentation/screens/my_petitions_screen.dart';
 import '../../features/petitions/presentation/screens/petition_create_screen.dart';
 import '../../features/petitions/presentation/screens/petition_detail_screen.dart';
+import '../../features/petitions/presentation/screens/petition_status_screen.dart';
 import '../../features/petitions/presentation/screens/petitions_list_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/requests/presentation/screens/my_requests_screen.dart';
@@ -103,6 +104,14 @@ GoRouter buildAppRouter({
       GoRoute(
         path: '/petitions/create',
         builder: (context, state) => const PetitionCreateScreen(),
+      ),
+      // Status scale of an initiative; before the tab routes so that `status`
+      // is not read as a petition id.
+      GoRoute(
+        path: '/petitions/:petitionId/status',
+        builder: (context, state) => PetitionStatusScreen(
+          petitionId: state.pathParameters['petitionId']!,
+        ),
       ),
       GoRoute(
         path: '/complaints/create',

@@ -401,6 +401,19 @@ void main() {
       expect(l.notificationsUnreadLabel(11), 'Уведомления, 11 новых');
       expect(l.notificationsUnreadLabel(21), 'Уведомления, 21 новое');
     });
+    test('Hebrew and Arabic count wording', () {
+      final he = _l('he');
+      expect(he.notificationsUnreadLabel(1), 'התראות, 1 חדשה');
+      expect(he.notificationsUnreadLabel(2), 'התראות, 2 חדשות');
+      expect(he.notificationsUnreadLabel(11), 'התראות, 11 חדשות');
+      final ar = _l('ar');
+      expect(ar.notificationsUnreadLabel(1), 'الإشعارات، جديد واحد');
+      expect(ar.notificationsUnreadLabel(2), 'الإشعارات، جديدان');
+      expect(ar.notificationsUnreadLabel(3), 'الإشعارات، 3 جديدة');
+      expect(ar.notificationsUnreadLabel(10), 'الإشعارات، 10 جديدة');
+      expect(ar.notificationsUnreadLabel(11), 'الإشعارات، 11 جديدًا');
+      expect(_l('en').notificationsUnreadLabel(1), 'Notifications, 1 new');
+    });
     testWidgets('sits at the end of the row: left in Hebrew', (tester) async {
       await _pumpHome(tester, locale: 'he');
       final bell = tester.getCenter(find.byIcon(Icons.notifications_outlined));
@@ -494,39 +507,34 @@ void main() {
       expect(field.focusNode?.hasFocus, isTrue);
     });
 
-    testWidgets('a typed query is carried back to the home field', (
-      tester,
-    ) async {
+    testWidgets('a new entry from Home starts a new search', (tester) async {
       final p = await _pumpHome(tester);
       await tester.tap(find.text(_l('ru').homeSearchHint));
       await _settle(tester);
-      await tester.enterText(
-        find.descendant(
-          of: find.byType(PetitionsListScreen),
-          matching: find.byType(TextField),
-        ),
-        'парк',
+      final list = find.descendant(
+        of: find.byType(PetitionsListScreen),
+        matching: find.byType(TextField),
       );
+      await tester.enterText(list, 'парк');
       await tester.pump();
+      expect(p.container.read(petitionsControllerProvider).searchQuery, 'парк');
       p.router.go('/home');
       await _settle(tester);
+      // back on Home the field shows the hint, not the old query
       expect(
         find.descendant(
           of: find.byType(HomeSearchField),
           matching: find.text('парк'),
         ),
-        findsOneWidget,
+        findsNothing,
       );
+      expect(find.text(_l('ru').homeSearchHint), findsOneWidget);
       await tester.tap(find.byType(HomeSearchField));
       await _settle(tester);
-      final text = tester.widget<TextField>(
-        find.descendant(
-          of: find.byType(PetitionsListScreen),
-          matching: find.byType(TextField),
-        ),
-      );
-      expect(text.controller?.text, 'парк');
-      expect(text.focusNode?.hasFocus, isTrue);
+      final field = tester.widget<TextField>(list);
+      expect(field.controller?.text, isEmpty);
+      expect(p.container.read(petitionsControllerProvider).searchQuery, isEmpty);
+      expect(field.focusNode?.hasFocus, isTrue);
     });
   });
 

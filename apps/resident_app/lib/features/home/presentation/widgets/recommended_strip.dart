@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/petition_category_chip.dart';
 import '../../../petitions/application/petition.dart';
 import '../../../petitions/application/petitions_controller.dart';
 
@@ -109,26 +110,7 @@ class RecommendedCard extends StatelessWidget {
                           PositionedDirectional(
                             top: DsSpacing.xs,
                             start: DsSpacing.xs,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: DsColors.surface,
-                                borderRadius: BorderRadius.circular(
-                                  DsRadius.pill,
-                                ),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: DsSpacing.xs,
-                                  vertical: DsSpacing.xxs,
-                                ),
-                                child: Text(
-                                  category,
-                                  style: DsText.caption.copyWith(
-                                    color: DsColors.text,
-                                  ),
-                                ),
-                              ),
-                            ),
+                            child: PetitionCategoryChip(label: category),
                           ),
                       ],
                     ),

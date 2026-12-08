@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../app/localization/app_localizations.dart';
 import '../../app/theme/design_tokens.dart';
 import '../services/petition_share_service.dart';
+import 'petition_qr_sheet.dart';
 
 abstract final class PetitionShareSheet {
   static Future<void> show(
@@ -63,6 +64,18 @@ abstract final class PetitionShareSheet {
                     petitionId: petitionId,
                   ),
                 ),
+                ListTile(
+                  leading: const Icon(Icons.qr_code_2_outlined),
+                  title: Text(l10n.showPetitionQrAction),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    PetitionQrSheet.show(
+                      context,
+                      petitionId: petitionId,
+                      title: title,
+                    );
+                  },
+                ),
               ],
             ),
           ),
@@ -85,8 +98,8 @@ abstract final class PetitionShareSheet {
       petitionId: petitionId,
     );
     if (!context.mounted || launched) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.sharePetitionFailed)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.sharePetitionFailed)));
   }
 }

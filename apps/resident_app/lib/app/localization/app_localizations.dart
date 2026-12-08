@@ -57,8 +57,51 @@ class AppLocalizations {
       'homeSeeAll': 'See all',
       'homeNoRecommended': 'No published initiatives yet.',
       'homeQuickActions': 'Quick actions',
+      'petitionNumber': 'No. {number}',
+      'daysLeftOne': '{n} day left',
+      'daysLeftTwo': '{n} days left',
+      'daysLeftFew': '{n} days left',
+      'daysLeftMany': '{n} days left',
+      'collectionEnded': 'Signature collection has ended',
+      'lastDayToSign': 'Last day to sign',
+      'statusDetailsLink': 'More about the status',
+      'petitionSupportAction': 'Support the initiative',
+      'petitionSupportedLabel': 'You supported this initiative',
+      'petitionNeedPhone': 'To support the initiative, verify your phone.',
+      'petitionNeedKyc': 'To support the initiative, complete the identity check.',
+      'petitionOnModeration': 'The initiative is being reviewed. Signatures open after publication.',
+      'petitionDraftNote': 'A draft is visible only to you.',
+      'petitionMunicipalNote': 'Signatures collected. The municipality is preparing its answer.',
+      'petitionOfficialResponseTitle': 'Municipality answer',
+      'petitionRejectionTitle': 'Reason for rejection',
+      'petitionModeratorNoteTitle': 'Moderator comment',
+      'petitionStatusTitle': 'Initiative status',
+      'stepSubmit': 'Submission',
+      'stepModeration': 'Moderation',
+      'stepCollect': 'Signature collection',
+      'stepReview': 'Review',
+      'stepAnswer': 'Answer',
+      'stepOf': 'Step {n} of {total}',
+      'stepDone': 'completed',
+      'stepCurrent': 'current step',
+      'stepFuture': 'not reached yet',
+      'statusTextDraftTitle': 'The draft has not been submitted yet',
+      'statusTextDraftBody': 'Only you can see this initiative. Submit it for moderation when you are ready.',
+      'statusTextModerationTitle': 'Under review',
+      'statusTextModerationBody': 'Your initiative is being checked against the platform rules. This usually takes a few days. Once it is published, signature collection opens.',
+      'statusTextPublishedTitle': 'Collecting signatures',
+      'statusTextPublishedBody': 'The initiative is published and residents can support it. When enough signatures are collected, the municipality will review it.',
+      'statusTextMunicipalTitle': 'Municipal review',
+      'statusTextMunicipalBody': 'Signatures are collected. The municipality is studying the initiative and preparing its answer.',
+      'statusTextImplementedTitle': 'The initiative is implemented',
+      'statusTextImplementedBody': 'The municipality made a decision and carried it out. Details are in the municipality answer on the initiative page.',
+      'statusTextRejectedTitle': 'The initiative was rejected',
+      'statusTextRejectedBody': 'The initiative did not go further. The reason is shown on the initiative page.',
       'signaturesOfGoal': '{count} of {goal} signatures',
       'notificationsUnread': 'Notifications, {count} new',
+      'notificationsUnreadOne': 'Notifications, {count} new',
+      'notificationsUnreadTwo': 'Notifications, {count} new',
+      'notificationsUnreadMany': 'Notifications, {count} new',
       'categoryBlag': 'Urban improvement',
       'categoryTransport': 'Transport',
       'categoryEcology': 'Ecology',
@@ -331,8 +374,51 @@ class AppLocalizations {
       'homeSeeAll': 'הכל',
       'homeNoRecommended': 'עדיין אין יוזמות שפורסמו.',
       'homeQuickActions': 'פעולות מהירות',
+      'petitionNumber': 'מס׳ {number}',
+      'daysLeftOne': 'נותר יום אחד',
+      'daysLeftTwo': 'נותרו יומיים',
+      'daysLeftFew': 'נותרו {n} ימים',
+      'daysLeftMany': 'נותרו {n} ימים',
+      'collectionEnded': 'איסוף החתימות הסתיים',
+      'lastDayToSign': 'היום האחרון לחתימה',
+      'statusDetailsLink': 'עוד על הסטטוס',
+      'petitionSupportAction': 'תמכו ביוזמה',
+      'petitionSupportedLabel': 'תמכתם ביוזמה זו',
+      'petitionNeedPhone': 'כדי לתמוך ביוזמה, אמתו את מספר הטלפון.',
+      'petitionNeedKyc': 'כדי לתמוך ביוזמה, עברו אימות זהות.',
+      'petitionOnModeration': 'היוזמה נבדקת. אפשר יהיה לחתום לאחר הפרסום.',
+      'petitionDraftNote': 'טיוטה גלויה רק לכם.',
+      'petitionMunicipalNote': 'החתימות נאספו. העירייה מכינה תשובה.',
+      'petitionOfficialResponseTitle': 'תשובת העירייה',
+      'petitionRejectionTitle': 'סיבת הדחייה',
+      'petitionModeratorNoteTitle': 'הערת המודרטור',
+      'petitionStatusTitle': 'סטטוס היוזמה',
+      'stepSubmit': 'הגשה',
+      'stepModeration': 'בדיקה',
+      'stepCollect': 'איסוף חתימות',
+      'stepReview': 'בחינה',
+      'stepAnswer': 'תשובה',
+      'stepOf': 'שלב {n} מתוך {total}',
+      'stepDone': 'הושלם',
+      'stepCurrent': 'השלב הנוכחי',
+      'stepFuture': 'עוד לא הגענו לכאן',
+      'statusTextDraftTitle': 'הטיוטה עדיין לא הוגשה',
+      'statusTextDraftBody': 'רק אתם רואים את היוזמה. שלחו אותה לבדיקה כשתהיו מוכנים.',
+      'statusTextModerationTitle': 'בבדיקה',
+      'statusTextModerationBody': 'היוזמה שלכם נבדקת מול כללי הפלטפורמה. זה נמשך בדרך כלל כמה ימים. לאחר הפרסום יתחיל איסוף החתימות.',
+      'statusTextPublishedTitle': 'איסוף חתימות',
+      'statusTextPublishedBody': 'היוזמה פורסמה והתושבים יכולים לתמוך בה. כשיאספו מספיק חתימות, העירייה תבחן אותה.',
+      'statusTextMunicipalTitle': 'בבחינת העירייה',
+      'statusTextMunicipalBody': 'החתימות נאספו. העירייה לומדת את היוזמה ומכינה תשובה.',
+      'statusTextImplementedTitle': 'היוזמה יושמה',
+      'statusTextImplementedBody': 'העירייה קיבלה החלטה וביצעה אותה. הפרטים בתשובת העירייה בעמוד היוזמה.',
+      'statusTextRejectedTitle': 'היוזמה נדחתה',
+      'statusTextRejectedBody': 'היוזמה לא התקדמה. הסיבה מופיעה בעמוד היוזמה.',
       'signaturesOfGoal': '{count} מתוך {goal} חתימות',
       'notificationsUnread': 'התראות, {count} חדשות',
+      'notificationsUnreadOne': 'התראות, {count} חדשה',
+      'notificationsUnreadTwo': 'התראות, {count} חדשות',
+      'notificationsUnreadMany': 'התראות, {count} חדשות',
       'categoryBlag': 'שיפור עירוני',
       'categoryTransport': 'תחבורה',
       'categoryEcology': 'אקולוגיה',
@@ -559,7 +645,7 @@ class AppLocalizations {
           'גרסת הדגמה: כל כתובת אימייל וסיסמה באורך 8 תווים לפחות יעבדו.',
       'snapshotVersionMismatch':
           'הקובץ נשמר בגרסה {snapshotVersion}, והאפליקציה בגרסה {currentVersion}. שמרו שוב את נתוני ההדגמה בפורטל.',
-      'submittedOn': 'הוגש {date}',
+      'submittedOn': 'הוגשה {date}',
       'appVersionLine': 'גרסה {version} (בנייה {build}) · נתוני הדגמה {seed}',
       'demoRibbon': 'הדגמה',
       'statusNotStarted': 'לא התחיל',
@@ -599,8 +685,51 @@ class AppLocalizations {
       'homeSeeAll': 'Все',
       'homeNoRecommended': 'Опубликованных инициатив пока нет.',
       'homeQuickActions': 'Быстрые действия',
+      'petitionNumber': '№ {number}',
+      'daysLeftOne': 'Остался {n} день',
+      'daysLeftTwo': 'Осталось {n} дня',
+      'daysLeftFew': 'Осталось {n} дня',
+      'daysLeftMany': 'Осталось {n} дней',
+      'collectionEnded': 'Сбор подписей завершён',
+      'lastDayToSign': 'Последний день сбора подписей',
+      'statusDetailsLink': 'Подробнее о статусе',
+      'petitionSupportAction': 'Поддержать инициативу',
+      'petitionSupportedLabel': 'Вы поддержали',
+      'petitionNeedPhone': 'Чтобы поддержать инициативу, подтвердите телефон.',
+      'petitionNeedKyc': 'Чтобы поддержать инициативу, пройдите проверку личности.',
+      'petitionOnModeration': 'Инициатива на проверке, подписи откроются после публикации.',
+      'petitionDraftNote': 'Черновик виден только вам.',
+      'petitionMunicipalNote': 'Подписи собраны. Муниципалитет готовит ответ.',
+      'petitionOfficialResponseTitle': 'Ответ муниципалитета',
+      'petitionRejectionTitle': 'Причина отказа',
+      'petitionModeratorNoteTitle': 'Комментарий модератора',
+      'petitionStatusTitle': 'Статус инициативы',
+      'stepSubmit': 'Подача',
+      'stepModeration': 'Модерация',
+      'stepCollect': 'Сбор подписей',
+      'stepReview': 'Рассмотрение',
+      'stepAnswer': 'Ответ',
+      'stepOf': 'Шаг {n} из {total}',
+      'stepDone': 'пройден',
+      'stepCurrent': 'текущий шаг',
+      'stepFuture': 'впереди',
+      'statusTextDraftTitle': 'Черновик ещё не подан',
+      'statusTextDraftBody': 'Инициативу видите только вы. Отправьте её на модерацию, когда будете готовы.',
+      'statusTextModerationTitle': 'На проверке',
+      'statusTextModerationBody': 'Ваша инициатива проверяется на соответствие правилам платформы. Обычно это занимает несколько дней. После публикации откроется сбор подписей.',
+      'statusTextPublishedTitle': 'Идёт сбор подписей',
+      'statusTextPublishedBody': 'Инициатива опубликована, жители могут её поддержать. Когда наберётся достаточно подписей, её рассмотрит муниципалитет.',
+      'statusTextMunicipalTitle': 'Рассмотрение муниципалитетом',
+      'statusTextMunicipalBody': 'Подписи собраны. Муниципалитет изучает инициативу и готовит ответ.',
+      'statusTextImplementedTitle': 'Инициатива реализована',
+      'statusTextImplementedBody': 'Муниципалитет принял решение и выполнил его. Подробности — в ответе муниципалитета на странице инициативы.',
+      'statusTextRejectedTitle': 'Инициатива отклонена',
+      'statusTextRejectedBody': 'Дальше инициатива не пошла. Причина указана на странице инициативы.',
       'signaturesOfGoal': '{count} из {goal} подписей',
       'notificationsUnread': 'Уведомления, {count} {new}',
+      'notificationsUnreadOne': 'Уведомления, {count} {new}',
+      'notificationsUnreadTwo': 'Уведомления, {count} {new}',
+      'notificationsUnreadMany': 'Уведомления, {count} {new}',
       'categoryBlag': 'Благоустройство',
       'categoryTransport': 'Транспорт',
       'categoryEcology': 'Экология',
@@ -834,7 +963,7 @@ class AppLocalizations {
           'Демо-версия: подойдёт любой email и пароль от 8 символов.',
       'snapshotVersionMismatch':
           'Файл сохранён в версии {snapshotVersion}, а приложение — версии {currentVersion}. Сохраните демо-данные в портале заново.',
-      'submittedOn': 'Подано {date}',
+      'submittedOn': 'Подана {date}',
       'appVersionLine':
           'Версия {version} (сборка {build}) · демо-данные {seed}',
       'demoRibbon': 'Демо',
@@ -875,8 +1004,51 @@ class AppLocalizations {
       'homeSeeAll': 'الكل',
       'homeNoRecommended': 'لا توجد مبادرات منشورة بعد.',
       'homeQuickActions': 'إجراءات سريعة',
+      'petitionNumber': 'رقم {number}',
+      'daysLeftOne': 'تبقّى يوم واحد',
+      'daysLeftTwo': 'تبقّى يومان',
+      'daysLeftFew': 'تبقّت {n} أيام',
+      'daysLeftMany': 'تبقّى {n} يومًا',
+      'collectionEnded': 'انتهى جمع التوقيعات',
+      'lastDayToSign': 'اليوم الأخير لجمع التوقيعات',
+      'statusDetailsLink': 'المزيد عن الحالة',
+      'petitionSupportAction': 'دعم المبادرة',
+      'petitionSupportedLabel': 'لقد دعمت المبادرة',
+      'petitionNeedPhone': 'لدعم المبادرة، أكّد رقم هاتفك.',
+      'petitionNeedKyc': 'لدعم المبادرة، أكمل التحقق من الهوية.',
+      'petitionOnModeration': 'المبادرة قيد المراجعة، وسيُفتح التوقيع بعد نشرها.',
+      'petitionDraftNote': 'المسودة ظاهرة لك وحدك.',
+      'petitionMunicipalNote': 'اكتمل جمع التوقيعات. البلدية تُعدّ ردّها.',
+      'petitionOfficialResponseTitle': 'ردّ البلدية',
+      'petitionRejectionTitle': 'سبب الرفض',
+      'petitionModeratorNoteTitle': 'ملاحظة المشرف',
+      'petitionStatusTitle': 'حالة المبادرة',
+      'stepSubmit': 'التقديم',
+      'stepModeration': 'المراجعة',
+      'stepCollect': 'جمع التوقيعات',
+      'stepReview': 'نظر البلدية',
+      'stepAnswer': 'الرد',
+      'stepOf': 'الخطوة {n} من {total}',
+      'stepDone': 'مكتملة',
+      'stepCurrent': 'الخطوة الحالية',
+      'stepFuture': 'لم تبدأ بعد',
+      'statusTextDraftTitle': 'المسودة لم تُقدَّم بعد',
+      'statusTextDraftBody': 'أنت وحدك ترى المبادرة. أرسلها إلى المراجعة عندما تكون جاهزًا.',
+      'statusTextModerationTitle': 'قيد المراجعة',
+      'statusTextModerationBody': 'تجري مراجعة مبادرتك للتأكد من توافقها مع قواعد المنصة. يستغرق ذلك عادة بضعة أيام. بعد النشر يبدأ جمع التوقيعات.',
+      'statusTextPublishedTitle': 'جمع التوقيعات جارٍ',
+      'statusTextPublishedBody': 'نُشرت المبادرة ويمكن للسكان دعمها. عند جمع عدد كافٍ من التوقيعات ستنظر فيها البلدية.',
+      'statusTextMunicipalTitle': 'قيد نظر البلدية',
+      'statusTextMunicipalBody': 'اكتمل جمع التوقيعات. تدرس البلدية المبادرة وتُعدّ ردّها.',
+      'statusTextImplementedTitle': 'تم تنفيذ المبادرة',
+      'statusTextImplementedBody': 'اتخذت البلدية قرارًا ونفّذته. التفاصيل في ردّ البلدية على صفحة المبادرة.',
+      'statusTextRejectedTitle': 'رُفضت المبادرة',
+      'statusTextRejectedBody': 'لم تتقدم المبادرة أكثر. السبب مذكور على صفحة المبادرة.',
       'signaturesOfGoal': '{count} من {goal} توقيع',
       'notificationsUnread': 'الإشعارات، {count} جديدة',
+      'notificationsUnreadOne': 'الإشعارات، جديد واحد',
+      'notificationsUnreadTwo': 'الإشعارات، جديدان',
+      'notificationsUnreadMany': 'الإشعارات، {count} جديدًا',
       'categoryBlag': 'تحسين المدينة',
       'categoryTransport': 'النقل',
       'categoryEcology': 'البيئة',
@@ -1109,7 +1281,7 @@ class AppLocalizations {
           'نسخة تجريبية: يصلح أي بريد إلكتروني وكلمة مرور من 8 أحرف أو أكثر.',
       'snapshotVersionMismatch':
           'حُفظ الملف في الإصدار {snapshotVersion} بينما التطبيق في الإصدار {currentVersion}. احفظ البيانات التجريبية في البوابة من جديد.',
-      'submittedOn': 'قُدِّم في {date}',
+      'submittedOn': 'قُدِّمت في {date}',
       'appVersionLine':
           'الإصدار {version} (البناء {build}) · البيانات التجريبية {seed}',
       'demoRibbon': 'تجريبي',
@@ -1154,15 +1326,91 @@ class AppLocalizations {
   String get homeSeeAll => _text('homeSeeAll');
   String get homeNoRecommended => _text('homeNoRecommended');
   String get homeQuickActions => _text('homeQuickActions');
+  String get collectionEnded => _text('collectionEnded');
+  String get lastDayToSign => _text('lastDayToSign');
+  String get statusDetailsLink => _text('statusDetailsLink');
+  String get petitionSupportAction => _text('petitionSupportAction');
+  String get petitionSupportedLabel => _text('petitionSupportedLabel');
+  String get petitionNeedPhone => _text('petitionNeedPhone');
+  String get petitionNeedKyc => _text('petitionNeedKyc');
+  String get petitionOnModeration => _text('petitionOnModeration');
+  String get petitionDraftNote => _text('petitionDraftNote');
+  String get petitionMunicipalNote => _text('petitionMunicipalNote');
+  String get petitionOfficialResponseTitle => _text('petitionOfficialResponseTitle');
+  String get petitionRejectionTitle => _text('petitionRejectionTitle');
+  String get petitionModeratorNoteTitle => _text('petitionModeratorNoteTitle');
+  String get petitionStatusTitle => _text('petitionStatusTitle');
+  String get stepSubmit => _text('stepSubmit');
+  String get stepModeration => _text('stepModeration');
+  String get stepCollect => _text('stepCollect');
+  String get stepReview => _text('stepReview');
+  String get stepAnswer => _text('stepAnswer');
+  String get stepDone => _text('stepDone');
+  String get stepCurrent => _text('stepCurrent');
+  String get stepFuture => _text('stepFuture');
+  String get statusTextDraftTitle => _text('statusTextDraftTitle');
+  String get statusTextDraftBody => _text('statusTextDraftBody');
+  String get statusTextModerationTitle => _text('statusTextModerationTitle');
+  String get statusTextModerationBody => _text('statusTextModerationBody');
+  String get statusTextPublishedTitle => _text('statusTextPublishedTitle');
+  String get statusTextPublishedBody => _text('statusTextPublishedBody');
+  String get statusTextMunicipalTitle => _text('statusTextMunicipalTitle');
+  String get statusTextMunicipalBody => _text('statusTextMunicipalBody');
+  String get statusTextImplementedTitle => _text('statusTextImplementedTitle');
+  String get statusTextImplementedBody => _text('statusTextImplementedBody');
+  String get statusTextRejectedTitle => _text('statusTextRejectedTitle');
+  String get statusTextRejectedBody => _text('statusTextRejectedBody');
+  String petitionNumber(String number) =>
+      _text('petitionNumber').replaceAll('{number}', ltrIsolate(number));
+
+  String stepOf(int n, int total) => _text('stepOf')
+      .replaceAll('{n}', '$n')
+      .replaceAll('{total}', '$total');
+
+  /// "N days left" in the right plural form of the language (ru, he, ar differ).
+  String daysLeft(int n) {
+    final key = switch (locale.languageCode) {
+      'ru' => n % 10 == 1 && n % 100 != 11
+          ? 'daysLeftOne'
+          : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14))
+              ? 'daysLeftFew'
+              : 'daysLeftMany',
+      'he' => n == 1 ? 'daysLeftOne' : (n == 2 ? 'daysLeftTwo' : 'daysLeftMany'),
+      'ar' => n == 1
+          ? 'daysLeftOne'
+          : n == 2
+              ? 'daysLeftTwo'
+              : (n % 100 >= 3 && n % 100 <= 10) || n == 0
+                  ? 'daysLeftFew'
+                  : 'daysLeftMany',
+      _ => n == 1 ? 'daysLeftOne' : 'daysLeftMany',
+    };
+    return _text(key).replaceAll('{n}', '$n');
+  }
+
 
   String signaturesOfGoal(int count, int goal) => _text('signaturesOfGoal')
       .replaceAll('{count}', '$count')
       .replaceAll('{goal}', '$goal');
 
   /// Accessible name of the bell: the number of unread notifications.
-  String notificationsUnreadLabel(int count) => _text('notificationsUnread')
-      .replaceAll('{count}', '$count')
-      .replaceAll('{new}', _russianNew(count));
+  String notificationsUnreadLabel(int count) {
+    // he: "1 חדשה" (singular), 2+ "חדשות"; ar: 1, 2, 3-10, 11+ differ.
+    final key = switch (locale.languageCode) {
+      'he' => count == 1 ? 'notificationsUnreadOne' : 'notificationsUnread',
+      'ar' => count == 1
+          ? 'notificationsUnreadOne'
+          : count == 2
+              ? 'notificationsUnreadTwo'
+              : (count % 100 >= 3 && count % 100 <= 10)
+                  ? 'notificationsUnread'
+                  : 'notificationsUnreadMany',
+      _ => 'notificationsUnread',
+    };
+    return _text(key)
+        .replaceAll('{count}', '$count')
+        .replaceAll('{new}', _russianNew(count));
+  }
 
   /// "новое" after 1, 21, 31... (not 11), otherwise "новых".
   static String _russianNew(int n) =>
