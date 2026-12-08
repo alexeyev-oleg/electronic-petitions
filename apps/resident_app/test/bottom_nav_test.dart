@@ -17,6 +17,7 @@ import 'package:resident_app/app/router/app_router.dart';
 import 'package:resident_app/app/theme/app_theme.dart';
 import 'package:resident_app/app/theme/design_tokens.dart';
 import 'package:resident_app/core/widgets/app_bottom_nav.dart';
+import 'package:resident_app/core/widgets/app_feature_tile.dart';
 import 'package:resident_app/features/auth/application/auth_controller.dart';
 import 'package:resident_app/features/auth/presentation/screens/auth_gate_screen.dart';
 import 'package:resident_app/features/complaints/presentation/screens/complaint_create_screen.dart';
@@ -244,8 +245,9 @@ void main() {
       ),
       findsNothing,
     );
-    expect(find.text(_ru.complaints), findsOneWidget);
-    expect(find.text(_ru.inbox), findsOneWidget);
+    // 4.2: the tiles of the old home are gone too (the bell, quick actions and
+    // the "My requests" tab replace them); see home_screen_test.dart.
+    expect(find.byType(AppFeatureTile), findsNothing);
   });
 
   testWidgets('tabs switch screens', (tester) async {
@@ -376,9 +378,21 @@ void main() {
       _ru.createSheetViolation,
       _ru.createSheetViolationHint,
     ]) {
-      expect(find.text(text), findsOneWidget, reason: text);
+      expect(
+        find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.text(text),
+        ),
+        findsOneWidget,
+        reason: text,
+      );
     }
-    await tester.tap(find.text(_ru.createSheetComplaint));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.text(_ru.createSheetComplaint),
+      ),
+    );
     await _settle(tester);
     expect(find.byType(ComplaintCreateScreen), findsOneWidget);
     expect(

@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
-import '../../../../core/widgets/app_feature_tile.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../shared/models/app_user.dart';
 import '../../../auth/application/auth_controller.dart';
+import '../widgets/home_header.dart';
+import '../widgets/home_search_field.dart';
+import '../widgets/quick_actions.dart';
+import '../widgets/recommended_strip.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -15,56 +17,37 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final controller = ref.watch(authControllerProvider);
-    final user = controller.currentUser;
+    final user = ref.watch(authControllerProvider).currentUser;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.homeTitle),
-        actions: [
-          TextButton(
-            onPressed: controller.isLoading
-                ? null
-                : () => ref.read(authControllerProvider).signOut(),
-            child: Text(l10n.logout),
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(DsSpacing.md),
-        children: [
-          if (user != null) ...[
-            Text(
-              user.email,
-              style: Theme.of(context).textTheme.titleMedium,
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(DsSpacing.md),
+          children: [
+            const HomeHeader(),
+            const SizedBox(height: DsSpacing.md),
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.homeGreeting,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
             ),
-            const SizedBox(height: DsSpacing.sm),
+            const SizedBox(height: DsSpacing.md),
+            const HomeSearchField(),
+            // At most one verification banner, in plain words, for the next
+            // step only: e-mail → phone → identity (stage 2.1).
+            if (_verificationBanner(user, l10n) case final banner?) ...[
+              const SizedBox(height: DsSpacing.md),
+              banner,
+            ],
+            const SizedBox(height: DsSpacing.lg),
+            const RecommendedStrip(),
+            const SizedBox(height: DsSpacing.lg),
+            const QuickActions(),
+            const SizedBox(height: DsSpacing.md),
           ],
-          // At most one verification banner, in plain words, for the next
-          // step only: e-mail → phone → identity (stage 2.1).
-          if (_verificationBanner(user, l10n) case final banner?) ...[
-            const SizedBox(height: DsSpacing.sm),
-            banner,
-          ],
-          const SizedBox(height: DsSpacing.lg),
-          AppFeatureTile(
-            title: l10n.complaints,
-            icon: Icons.report_problem_outlined,
-            onTap: () => context.go('/requests/complaints'),
-          ),
-          const SizedBox(height: DsSpacing.sm),
-          AppFeatureTile(
-            title: l10n.enforcement,
-            icon: Icons.local_police_outlined,
-            onTap: () => context.go('/requests/enforcement'),
-          ),
-          const SizedBox(height: DsSpacing.sm),
-          AppFeatureTile(
-            title: l10n.inbox,
-            icon: Icons.notifications_outlined,
-            onTap: () => context.push('/home/inbox'),
-          ),
-        ],
+        ),
       ),
     );
   }

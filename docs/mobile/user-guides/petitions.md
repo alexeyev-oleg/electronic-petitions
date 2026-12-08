@@ -19,8 +19,8 @@ In the current resident app stage, the petitions section lets you:
 
 ## Browse and Filter Petitions
 1. Tap `Initiatives` in the bottom menu.
-2. Use the search field to find petitions by title or summary.
-3. Tap a filter chip: `All`, `Published`, `In review`, or `Draft`.
+2. Use the search field to find petitions by title or summary. The `Find an initiative` field on `Home` opens this tab with the cursor in the search field.
+3. Tap a filter chip: `All`, `Published`, `Under review`, or `Draft`.
 4. Tap a petition to open its details.
 
 ## View Petition Details

@@ -221,6 +221,11 @@ all five items (the round `[+]` fills it, so it never rises above the top border
 "Обращения", ar "طلباتي"; `tabProfile`: ar "حسابي"); screen titles stay full
 (`myRequestsTitle`). A label keeps its natural width and may spill into the free space beside its
 neighbours (ru "Инициативы" at 360 dp); `test/bottom_nav_test.dart` checks all four languages.
+Home (stage 4.2, `features/home/presentation/`): header (brand lockup, bell with the unread count -> `/home/inbox`),
+greeting, search field (opens `/petitions` with focus; `petitionsSearchFocusRequestProvider`), one verification banner,
+"Recommended for you" (`recommendPetitions`: published, share of goal descending, at most 5; card = 16:9 cover,
+category chip on a solid surface, title, "x of y signatures", bar), four quick actions. The old tiles are gone;
+sign-out moved to the bottom of the profile (temporary until 4.5).
 The `[+]` circle uses the action colour, not the lighter brand one: it fills most of its item and
 the contrast check measures the whole item (white on action is 4.5:1).
 Android back: inside a stack one step back; on the root of a tab other than Home to Home;

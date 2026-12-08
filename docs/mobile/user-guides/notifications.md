@@ -20,7 +20,7 @@ Push is prepared but not fully connected yet:
 
 ## Where to Find It
 1. Tap `Home` in the bottom menu.
-2. Tap the `Notifications` tile for in-app messages.
+2. Tap the bell in the top corner of `Home` for in-app messages. A number on the bell shows how many are unread; without unread ones the bell has no number.
 3. Tap `Profile` in the bottom menu → notification preferences for push toggle and mock token status.
 
 ## Beta Notes

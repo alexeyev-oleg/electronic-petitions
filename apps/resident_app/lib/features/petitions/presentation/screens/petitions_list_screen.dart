@@ -18,16 +18,46 @@ class PetitionsListScreen extends ConsumerStatefulWidget {
 
 class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
   final _searchController = TextEditingController();
+  final _searchFocus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController.text = ref.read(petitionsControllerProvider).searchQuery;
+    // Opened from the home search field: put the cursor in the search field.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _takeFocusRequest());
+  }
 
   @override
   void dispose() {
     _searchController.dispose();
+    _searchFocus.dispose();
     super.dispose();
+  }
+
+  void _takeFocusRequest() {
+    if (!mounted || !ref.read(petitionsSearchFocusRequestProvider)) {
+      return;
+    }
+    ref.read(petitionsSearchFocusRequestProvider.notifier).state = false;
+    _searchController.text = ref.read(petitionsControllerProvider).searchQuery;
+    _searchController.selection = TextSelection.collapsed(
+      offset: _searchController.text.length,
+    );
+    _searchFocus.requestFocus();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    ref.listen(petitionsSearchFocusRequestProvider, (_, requested) {
+      if (requested) {
+        // After the frame that switches the tab: an offstage field cannot focus.
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _takeFocusRequest(),
+        );
+      }
+    });
     final controller = ref.watch(petitionsControllerProvider);
     final petitions = controller.filteredPetitions;
 
@@ -58,6 +88,7 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
             ),
             child: TextField(
               controller: _searchController,
+              focusNode: _searchFocus,
               onChanged: ref.read(petitionsControllerProvider).setSearchQuery,
               decoration: InputDecoration(
                 labelText: l10n.searchPetitions,
@@ -96,7 +127,8 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
                 ),
                 _FilterChip(
                   label: l10n.filterDraft,
-                  selected: controller.statusFilter == PetitionStatusFilter.draft,
+                  selected:
+                      controller.statusFilter == PetitionStatusFilter.draft,
                   onSelected: () => ref
                       .read(petitionsControllerProvider)
                       .setStatusFilter(PetitionStatusFilter.draft),

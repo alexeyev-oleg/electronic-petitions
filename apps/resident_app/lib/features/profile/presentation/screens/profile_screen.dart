@@ -151,6 +151,16 @@ class ProfileScreen extends ConsumerWidget {
             icon: Icons.help_outline,
             onTap: () => context.push('/profile/help'),
           ),
+          // Temporary place for sign-out (it left the home header in 4.2);
+          // the profile is redrawn in 4.5.
+          const SizedBox(height: DsSpacing.md),
+          OutlinedButton.icon(
+            onPressed: ref.watch(authControllerProvider).isLoading
+                ? null
+                : () => ref.read(authControllerProvider).signOut(),
+            icon: const Icon(Icons.logout),
+            label: Text(l10n.logout),
+          ),
         ],
       ),
     );

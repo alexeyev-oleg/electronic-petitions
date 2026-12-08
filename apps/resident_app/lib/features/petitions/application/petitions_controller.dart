@@ -14,6 +14,26 @@ enum PetitionStatusFilter {
   draft,
 }
 
+/// Set by the home search field: the Initiatives tab then puts the cursor in
+/// its search field (and clears the flag).
+final petitionsSearchFocusRequestProvider = StateProvider<bool>((ref) => false);
+
+/// Most signed first, by the share of the goal: published only, at most [limit].
+List<Petition> recommendPetitions(List<Petition> petitions, {int limit = 5}) {
+  double share(Petition p) =>
+      p.signatureGoal <= 0 ? 0 : p.signatureCount / p.signatureGoal;
+  final published = [
+    for (final petition in petitions)
+      if (petition.status.toLowerCase().trim() == 'published') petition,
+  ]..sort((a, b) {
+      final byShare = share(b).compareTo(share(a));
+      return byShare != 0
+          ? byShare
+          : b.signatureCount.compareTo(a.signatureCount);
+    });
+  return published.take(limit).toList();
+}
+
 final petitionsRepositoryProvider = Provider<PetitionsRepository>(
   (ref) => MockPetitionsRepository(ref.watch(mockLocalStoreProvider)),
 );

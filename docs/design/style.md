@@ -126,6 +126,7 @@ filters and icon buttons. Regular buttons and inputs are 48 high; small buttons 
 
 - **Primary button:** `action` fill, `onAction` text, radius `md`; pressed `actionPressed`.
   One primary button per screen area.
+- **Round "+" of the app menu:** `action` fill (not the lighter `brand`), white `+`: it is a button, and buttons use `action`.
 - **Secondary button:** `surface` fill, 1 px `borderStrong`, `text` label.
 - **Text button / link:** `link` colour, underlined on the web.
 - **Filter chip:** unselected — `surface`, 1 px `borderStrong`, `text`; selected — `brandTint`,

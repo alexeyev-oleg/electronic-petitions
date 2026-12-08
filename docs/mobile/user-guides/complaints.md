@@ -17,7 +17,7 @@ In the current mobile stage, the complaints section lets residents:
 - Camera captures attach simulated EXIF coordinates from the device location when available.
 
 ## Browse Complaints
-1. Tap `My requests` in the bottom menu, then `My complaints`. The same list opens from the `Complaints` tile on `Home`.
+1. Tap `My requests` in the bottom menu, then `My complaints`. To start a complaint quickly, use `Complaint` under `Quick actions` on `Home`.
 2. Review the list of complaints.
 3. Tap a complaint to open its detail screen.
 

@@ -51,6 +51,17 @@ class AppLocalizations {
       'tabMyRequests': 'My requests',
       'tabProfile': 'Profile',
       'myRequestsTitle': 'My requests',
+      'homeGreeting': 'Hello!',
+      'homeSearchHint': 'Find an initiative',
+      'homeRecommended': 'Recommended for you',
+      'homeSeeAll': 'See all',
+      'homeNoRecommended': 'No published initiatives yet.',
+      'homeQuickActions': 'Quick actions',
+      'signaturesOfGoal': '{count} of {goal} signatures',
+      'notificationsUnread': 'Notifications, {count} new',
+      'categoryBlag': 'Urban improvement',
+      'categoryTransport': 'Transport',
+      'categoryEcology': 'Ecology',
       'createSheetTitle': 'What would you like to create?',
       'createSheetPetition': 'Initiative',
       'createSheetPetitionHint': 'Propose a change in the city and collect signatures',
@@ -314,6 +325,17 @@ class AppLocalizations {
       'tabMyRequests': 'הפניות שלי',
       'tabProfile': 'פרופיל',
       'myRequestsTitle': 'הפניות שלי',
+      'homeGreeting': 'שלום!',
+      'homeSearchHint': 'חיפוש יוזמה',
+      'homeRecommended': 'מומלץ עבורך',
+      'homeSeeAll': 'הכל',
+      'homeNoRecommended': 'עדיין אין יוזמות שפורסמו.',
+      'homeQuickActions': 'פעולות מהירות',
+      'signaturesOfGoal': '{count} מתוך {goal} חתימות',
+      'notificationsUnread': 'התראות, {count} חדשות',
+      'categoryBlag': 'שיפור עירוני',
+      'categoryTransport': 'תחבורה',
+      'categoryEcology': 'אקולוגיה',
       'createSheetTitle': 'מה תרצו ליצור?',
       'createSheetPetition': 'יוזמה',
       'createSheetPetitionHint': 'הציעו שינוי בעיר ואספו חתימות',
@@ -571,6 +593,17 @@ class AppLocalizations {
       'tabMyRequests': 'Обращения',
       'tabProfile': 'Профиль',
       'myRequestsTitle': 'Мои обращения',
+      'homeGreeting': 'Здравствуйте!',
+      'homeSearchHint': 'Найти инициативу',
+      'homeRecommended': 'Рекомендуем вам',
+      'homeSeeAll': 'Все',
+      'homeNoRecommended': 'Опубликованных инициатив пока нет.',
+      'homeQuickActions': 'Быстрые действия',
+      'signaturesOfGoal': '{count} из {goal} подписей',
+      'notificationsUnread': 'Уведомления, {count} {new}',
+      'categoryBlag': 'Благоустройство',
+      'categoryTransport': 'Транспорт',
+      'categoryEcology': 'Экология',
       'createSheetTitle': 'Что вы хотите создать?',
       'createSheetPetition': 'Инициатива',
       'createSheetPetitionHint': 'Предложите изменение в городе и соберите подписи',
@@ -836,6 +869,17 @@ class AppLocalizations {
       'tabMyRequests': 'طلباتي',
       'tabProfile': 'حسابي',
       'myRequestsTitle': 'طلباتي',
+      'homeGreeting': 'مرحباً!',
+      'homeSearchHint': 'ابحث عن مبادرة',
+      'homeRecommended': 'موصى بها لك',
+      'homeSeeAll': 'الكل',
+      'homeNoRecommended': 'لا توجد مبادرات منشورة بعد.',
+      'homeQuickActions': 'إجراءات سريعة',
+      'signaturesOfGoal': '{count} من {goal} توقيع',
+      'notificationsUnread': 'الإشعارات، {count} جديدة',
+      'categoryBlag': 'تحسين المدينة',
+      'categoryTransport': 'النقل',
+      'categoryEcology': 'البيئة',
       'createSheetTitle': 'ماذا تريد أن تنشئ؟',
       'createSheetPetition': 'مبادرة',
       'createSheetPetitionHint': 'اقترحوا تغييرًا في المدينة واجمعوا التواقيع',
@@ -1104,6 +1148,40 @@ class AppLocalizations {
   String get tabCreate => _text('tabCreate');
   String get tabMyRequests => _text('tabMyRequests');
   String get tabProfile => _text('tabProfile');
+  String get homeGreeting => _text('homeGreeting');
+  String get homeSearchHint => _text('homeSearchHint');
+  String get homeRecommended => _text('homeRecommended');
+  String get homeSeeAll => _text('homeSeeAll');
+  String get homeNoRecommended => _text('homeNoRecommended');
+  String get homeQuickActions => _text('homeQuickActions');
+
+  String signaturesOfGoal(int count, int goal) => _text('signaturesOfGoal')
+      .replaceAll('{count}', '$count')
+      .replaceAll('{goal}', '$goal');
+
+  /// Accessible name of the bell: the number of unread notifications.
+  String notificationsUnreadLabel(int count) => _text('notificationsUnread')
+      .replaceAll('{count}', '$count')
+      .replaceAll('{new}', _russianNew(count));
+
+  /// "новое" after 1, 21, 31... (not 11), otherwise "новых".
+  static String _russianNew(int n) =>
+      n % 10 == 1 && n % 100 != 11 ? 'новое' : 'новых';
+
+  /// Category label by seed key; the wording is the public site's.
+  String localizedCategory(String? key) {
+    switch (key) {
+      case 'blagoustroystvo':
+        return _text('categoryBlag');
+      case 'transport':
+        return _text('categoryTransport');
+      case 'ecology':
+        return _text('categoryEcology');
+      default:
+        return '';
+    }
+  }
+
   String get myRequestsTitle => _text('myRequestsTitle');
   String get createSheetTitle => _text('createSheetTitle');
   String get createSheetPetition => _text('createSheetPetition');
