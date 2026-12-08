@@ -103,7 +103,8 @@ GoRouter buildAppRouter({
       // tab routes so that `/petitions/create` is not read as a petition id.
       GoRoute(
         path: '/petitions/create',
-        builder: (context, state) => const PetitionCreateScreen(),
+        builder: (context, state) =>
+            PetitionCreateScreen(draftId: state.uri.queryParameters['draft']),
       ),
       // Status scale of an initiative; before the tab routes so that `status`
       // is not read as a petition id.

@@ -4,15 +4,22 @@ import '../../app/theme/design_tokens.dart';
 
 /// Category label on a solid light background, laid over a cover image.
 class PetitionCategoryChip extends StatelessWidget {
-  const PetitionCategoryChip({super.key, required this.label});
+  const PetitionCategoryChip({
+    super.key,
+    required this.label,
+    this.background = DsColors.surface,
+  });
 
   final String label;
+
+  /// Solid white over a cover; a tint where there is no picture behind it.
+  final Color background;
 
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: DsColors.surface,
+        color: background,
         borderRadius: BorderRadius.circular(DsRadius.pill),
       ),
       child: Padding(

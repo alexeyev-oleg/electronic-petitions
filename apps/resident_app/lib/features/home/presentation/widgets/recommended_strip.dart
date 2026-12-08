@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/petition_category_chip.dart';
+import '../../../../core/widgets/user_text.dart';
 import '../../../petitions/application/petition.dart';
 import '../../../petitions/application/petitions_controller.dart';
 
@@ -117,7 +118,7 @@ class RecommendedCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: DsSpacing.xs),
-                Text(
+                UserText(
                   petition.title.of(context),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,

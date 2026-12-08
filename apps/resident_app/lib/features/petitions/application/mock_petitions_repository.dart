@@ -4,6 +4,7 @@ import '../../../core/mock/mock_id_helper.dart';
 import '../../../core/mock/mock_local_store.dart';
 import '../../../core/models/petition_attachment.dart';
 import 'petition.dart';
+import 'petition_form_data.dart';
 import 'petitions_repository.dart';
 import '../../../core/models/localized_text.dart';
 
@@ -13,28 +14,132 @@ class MockPetitionsRepository implements PetitionsRepository {
   final MockLocalStore _store;
 
   @override
-  Future<Petition> createPetition({
-    required String title,
-    required String summary,
-    List<PetitionAttachment> attachments = const [],
+  Future<Petition> createPetition(
+    PetitionFormData data, {
+    String? draftId,
   }) async {
-    _validateAttachments(attachments);
+    if (!data.isCompleteForSubmit) {
+      throw ArgumentError('petition_incomplete');
+    }
+    _validateAttachments(data.attachments);
     await Future<void>.delayed(const Duration(milliseconds: 500));
     final items = await _store.readPetitions();
-    final created = Petition(
+    final now = DateTime.now().toUtc();
+    final old = draftId == null
+        ? null
+        : items.where((item) => item.id == draftId).firstOrNull;
+    final created = _build(
+      data,
+      id: old?.id ?? MockIdHelper.nextId('p', items.map((item) => item.id)),
+      status: 'moderation_review',
+      number: old?.number ?? _nextNumber(items, now),
+      at: now,
+      history: [PetitionStatusEntry(status: 'moderation_review', at: now)],
+    );
+    await _store.savePetitions(
+      old == null
+          ? [created, ...items]
+          : [for (final item in items) if (item.id == old.id) created else item],
+    );
+    return created;
+  }
+
+  @override
+  Future<Petition> saveDraft(PetitionFormData data) async {
+    _validateAttachments(data.attachments);
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    final items = await _store.readPetitions();
+    final now = DateTime.now().toUtc();
+    final created = _build(
+      data,
       id: MockIdHelper.nextId('p', items.map((item) => item.id)),
-      title: LocalizedText.user(title.trim()),
-      summary: LocalizedText.user(summary.trim()),
       status: 'draft',
+      number: _nextNumber(items, now),
+      at: now,
+      history: [PetitionStatusEntry(status: 'draft', at: now)],
+    );
+    await _store.savePetitions([created, ...items]);
+    return created;
+  }
+
+  @override
+  Future<Petition> updateDraft(String draftId, PetitionFormData data) async {
+    _validateAttachments(data.attachments);
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    final items = await _store.readPetitions();
+    final index = items.indexWhere((item) => item.id == draftId);
+    if (index == -1 || !items[index].isDraft) {
+      throw StateError('Draft not found');
+    }
+    final old = items[index];
+    final updated = _build(
+      data,
+      id: old.id,
+      status: 'draft',
+      number: old.number,
+      at: old.submittedAt ?? DateTime.now().toUtc(),
+      history: old.statusHistory,
+    );
+    final all = [...items];
+    all[index] = updated;
+    await _store.savePetitions(all);
+    return updated;
+  }
+
+  @override
+  Future<void> deleteDraft(String draftId) async {
+    final items = await _store.readPetitions();
+    await _store.savePetitions([
+      for (final item in items)
+        if (!(item.id == draftId && item.isDraft)) item,
+    ]);
+  }
+
+  Petition _build(
+    PetitionFormData data, {
+    required String id,
+    required String status,
+    required String? number,
+    required DateTime at,
+    required List<PetitionStatusEntry> history,
+  }) {
+    final address = data.address.trim();
+    return Petition(
+      id: id,
+      title: LocalizedText.user(data.title.trim()),
+      summary: LocalizedText.user(data.summary.trim()),
+      status: status,
       signatureCount: 0,
       signatureGoal: 500,
       isOwnedByCurrentUser: true,
-      attachments: List<PetitionAttachment>.from(attachments),
-      submittedAt: DateTime.now().toUtc(),
+      attachments: List<PetitionAttachment>.from(data.attachments),
+      submittedAt: at,
+      category: data.category,
+      coverImage: data.coverImage,
+      number: number,
+      district: data.district,
+      statusHistory: history,
+      address: address.isEmpty ? null : address,
+      latitude: data.latitude,
+      longitude: data.longitude,
+      draftStep: status == 'draft' ? data.step : null,
     );
-    final updated = [created, ...items];
-    await _store.savePetitions(updated);
-    return created;
+  }
+
+  /// Public number `year-0001`: one more than the highest of that year.
+  String _nextNumber(List<Petition> items, DateTime now) {
+    final prefix = '${now.year}-';
+    var highest = 0;
+    for (final item in items) {
+      final number = item.number;
+      if (number != null && number.startsWith(prefix)) {
+        final value = int.tryParse(number.substring(prefix.length)) ?? 0;
+        if (value > highest) {
+          highest = value;
+        }
+      }
+    }
+    return '$prefix${(highest + 1).toString().padLeft(4, '0')}';
   }
 
   @override

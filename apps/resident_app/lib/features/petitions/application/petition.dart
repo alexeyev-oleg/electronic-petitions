@@ -48,6 +48,10 @@ class Petition {
     this.district,
     this.collectUntil,
     this.statusHistory = const [],
+    this.address,
+    this.latitude,
+    this.longitude,
+    this.draftStep,
   });
 
   final String id;
@@ -86,6 +90,15 @@ class Petition {
   /// From seed >= 1.8.0: dates of the passed steps, oldest first.
   final List<PetitionStatusEntry> statusHistory;
 
+  /// Written by the creation wizard (stage 4.4): address or landmark, device
+  /// coordinates and, for a draft, the wizard step (0-3) to open it on.
+  final String? address;
+  final double? latitude;
+  final double? longitude;
+  final int? draftStep;
+
+  bool get isDraft => status == 'draft';
+
   double get signatureProgress {
     if (signatureGoal <= 0) {
       return 0;
@@ -114,6 +127,10 @@ class Petition {
       district: district,
       collectUntil: collectUntil,
       statusHistory: statusHistory,
+      address: address,
+      latitude: latitude,
+      longitude: longitude,
+      draftStep: draftStep,
     );
   }
 
@@ -141,6 +158,10 @@ class Petition {
       if (collectUntil != null) 'collectUntil': _dateOnly(collectUntil!),
       if (statusHistory.isNotEmpty)
         'statusHistory': statusHistory.map((item) => item.toJson()).toList(),
+      if (address != null) 'address': address,
+      if (latitude != null) 'latitude': latitude,
+      if (longitude != null) 'longitude': longitude,
+      if (draftStep != null) 'draftStep': draftStep,
     };
   }
 
@@ -165,6 +186,10 @@ class Petition {
       number: _nonEmpty(json['number']),
       district: LocalizedText.fromJsonOrNull(json['district']),
       collectUntil: DateTime.tryParse(json['collectUntil'] as String? ?? ''),
+      address: _nonEmpty(json['address']),
+      latitude: (json['latitude'] as num?)?.toDouble(),
+      longitude: (json['longitude'] as num?)?.toDouble(),
+      draftStep: json['draftStep'] as int?,
       statusHistory: rawHistory == null
           ? const []
           : [

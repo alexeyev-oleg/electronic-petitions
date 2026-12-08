@@ -68,10 +68,13 @@ class AppLocalizations {
       'petitionSupportAction': 'Support the initiative',
       'petitionSupportedLabel': 'You supported this initiative',
       'petitionNeedPhone': 'To support the initiative, verify your phone.',
-      'petitionNeedKyc': 'To support the initiative, complete the identity check.',
-      'petitionOnModeration': 'The initiative is being reviewed. Signatures open after publication.',
+      'petitionNeedKyc':
+          'To support the initiative, complete the identity check.',
+      'petitionOnModeration':
+          'The initiative is being reviewed. Signatures open after publication.',
       'petitionDraftNote': 'A draft is visible only to you.',
-      'petitionMunicipalNote': 'Signatures collected. The municipality is preparing its answer.',
+      'petitionMunicipalNote':
+          'Signatures collected. The municipality is preparing its answer.',
       'petitionOfficialResponseTitle': 'Municipality answer',
       'petitionRejectionTitle': 'Reason for rejection',
       'petitionModeratorNoteTitle': 'Moderator comment',
@@ -82,21 +85,67 @@ class AppLocalizations {
       'stepReview': 'Review',
       'stepAnswer': 'Answer',
       'stepOf': 'Step {n} of {total}',
+      'wizStep1': 'Basic information',
+      'wizStep2': 'Location',
+      'wizStep3': 'Photos and files',
+      'wizStep4': 'Review',
+      'wizTitleLabel': 'Initiative title',
+      'wizCategoryLabel': 'Category',
+      'wizCategoryPick': 'Choose a category',
+      'wizSummaryLabel': 'Initiative description',
+      'wizDistrictLabel': 'Neighbourhood',
+      'wizDistrictPick': 'Choose a neighbourhood',
+      'wizAddressLabel': 'Address or landmark (optional)',
+      'wizAddressRequiredLabel': 'Address or landmark',
+      'wizErrAddress': 'Address is not entered',
+      'wizGeoOutside': 'The place is outside the city. Enter an address or landmark manually.',
+      'wizToReview': 'To review',
+      'petitionAttachmentMaxReached': 'Maximum added: {max}',
+      'wizCoverHint': 'The first photo becomes the cover.',
+      'wizNext': 'Next',
+      'wizBack': 'Back',
+      'wizSubmit': 'Send for moderation',
+      'wizEdit': 'Edit',
+      'wizWhatNext':
+          'What happens next: moderation, publication, signature collection.',
+      'wizErrTitle': 'Title is not filled in',
+      'wizErrCategory': 'Category is not selected',
+      'wizErrSummary': 'Description is not filled in',
+      'wizErrDistrict': 'Neighbourhood is not selected',
+      'wizDraftTitle': 'Save a draft?',
+      'wizDraftBody':
+          'You have started filling in the initiative. Save a draft to continue later.',
+      'wizDraftSave': 'Save draft',
+      'wizDraftDelete': 'Delete',
+      'wizDraftContinue': 'Keep editing',
+      'wizDraftSaved': 'Draft saved.',
+      'wizDraftDeleted': 'Draft deleted.',
+      'wizUntitled': 'Untitled',
+      'draftCreatedOn': 'Draft from {date}',
+      'wizSubmitted': 'The initiative was sent for moderation.',
+      'wizNoFiles': 'No files added.',
+      'wizNoAddress': 'No address given.',
       'stepDone': 'completed',
       'stepCurrent': 'current step',
       'stepFuture': 'not reached yet',
       'statusTextDraftTitle': 'The draft has not been submitted yet',
-      'statusTextDraftBody': 'Only you can see this initiative. Submit it for moderation when you are ready.',
+      'statusTextDraftBody':
+          'Only you can see this initiative. Submit it for moderation when you are ready.',
       'statusTextModerationTitle': 'Under review',
-      'statusTextModerationBody': 'Your initiative is being checked against the platform rules. This usually takes a few days. Once it is published, signature collection opens.',
+      'statusTextModerationBody':
+          'Your initiative is being checked against the platform rules. This usually takes a few days. Once it is published, signature collection opens.',
       'statusTextPublishedTitle': 'Collecting signatures',
-      'statusTextPublishedBody': 'The initiative is published and residents can support it. When enough signatures are collected, the municipality will review it.',
+      'statusTextPublishedBody':
+          'The initiative is published and residents can support it. When enough signatures are collected, the municipality will review it.',
       'statusTextMunicipalTitle': 'Municipal review',
-      'statusTextMunicipalBody': 'Signatures are collected. The municipality is studying the initiative and preparing its answer.',
+      'statusTextMunicipalBody':
+          'Signatures are collected. The municipality is studying the initiative and preparing its answer.',
       'statusTextImplementedTitle': 'The initiative is implemented',
-      'statusTextImplementedBody': 'The municipality made a decision and carried it out. Details are in the municipality answer on the initiative page.',
+      'statusTextImplementedBody':
+          'The municipality made a decision and carried it out. Details are in the municipality answer on the initiative page.',
       'statusTextRejectedTitle': 'The initiative was rejected',
-      'statusTextRejectedBody': 'The initiative did not go further. The reason is shown on the initiative page.',
+      'statusTextRejectedBody':
+          'The initiative did not go further. The reason is shown on the initiative page.',
       'signaturesOfGoal': '{count} of {goal} signatures',
       'notificationsUnread': 'Notifications, {count} new',
       'notificationsUnreadOne': 'Notifications, {count} new',
@@ -107,11 +156,14 @@ class AppLocalizations {
       'categoryEcology': 'Ecology',
       'createSheetTitle': 'What would you like to create?',
       'createSheetPetition': 'Initiative',
-      'createSheetPetitionHint': 'Propose a change in the city and collect signatures',
+      'createSheetPetitionHint':
+          'Propose a change in the city and collect signatures',
       'createSheetComplaint': 'Complaint',
-      'createSheetComplaintHint': 'Report a problem: a broken light, a pothole, litter',
+      'createSheetComplaintHint':
+          'Report a problem: a broken light, a pothole, litter',
       'createSheetViolation': 'Violation report',
-      'createSheetViolationHint': 'Report a broken rule, for example a car on the sidewalk',
+      'createSheetViolationHint':
+          'Report a broken rule, for example a car on the sidewalk',
       'myComplaints': 'My complaints',
       'myViolationReports': 'My violation reports',
       'petitionDetail': 'Initiative',
@@ -143,7 +195,8 @@ class AppLocalizations {
       'locationLabel': 'Location',
       'manualAddress': 'Address',
       'useCurrentLocation': 'Use current location',
-      'captureLocationFailed': 'Could not capture location. Enter address manually.',
+      'captureLocationFailed':
+          'Could not capture location. Enter address manually.',
       'attachMedia': 'Attach media',
       'takePhoto': 'Take photo',
       'takeVideo': 'Record video',
@@ -152,7 +205,8 @@ class AppLocalizations {
       'attachedMediaCount': 'Attached media',
       'videoLabel': 'Video',
       'confirmLocationTitle': 'Confirm the location',
-      'confirmLocationHelp': 'Review the map preview and address before submitting.',
+      'confirmLocationHelp':
+          'Review the map preview and address before submitting.',
       'confirmLocationAction': 'Confirm location',
       'editLocationAction': 'Edit location',
       'deviceCoordinates': 'Device coordinates',
@@ -242,7 +296,8 @@ class AppLocalizations {
       'verifyPhoneAction': 'Verify phone',
       'phoneVerifiedLabel': 'Verified phone',
       'phoneVerifiedNotice': 'Phone number verified.',
-      'phoneMismatchError': 'Phone number does not match the sent code request.',
+      'phoneMismatchError':
+          'Phone number does not match the sent code request.',
       'mockOtpHint': 'Demo: verification code {code}',
       'secureVerificationTitle': 'Account verification',
       'verifyPhoneCta': 'Verify phone number',
@@ -254,7 +309,8 @@ class AppLocalizations {
       'kycStatusApproved': 'Approved',
       'kycStatusManualReview': 'Being checked by staff',
       'kycStatusRejected': 'Rejected',
-      'phoneRequiredBeforeKyc': 'Verify your phone number before starting identity verification.',
+      'phoneRequiredBeforeKyc':
+          'Verify your phone number before starting identity verification.',
       'kycDocumentStepTitle': 'Document and selfie capture',
       'documentNumberLabel': 'Government ID number',
       'documentNumberRequired': 'Document number is required.',
@@ -308,7 +364,8 @@ class AppLocalizations {
       'contactMessageRequired': 'Enter a message.',
       'publicWebLabel': 'Public website',
       'onboardingSlideWebTitle': 'Public website',
-      'onboardingSlideWebBody': 'Browse published initiatives and guides on the G.E.S.H.E.R. citizen site while mobile actions stay in the app.',
+      'onboardingSlideWebBody':
+          'Browse published initiatives and guides on the G.E.S.H.E.R. citizen site while mobile actions stay in the app.',
       'onboardingOpenWebAction': 'Open public site',
       'simulatePushAction': 'Show a test notification',
       'openNotificationAction': 'Open',
@@ -316,7 +373,8 @@ class AppLocalizations {
       'petitionAttachmentsHelp':
           'Add photos or documents: PDF, Word, or Excel (up to 5 total).',
       'attachPetitionFile': 'Attach file',
-      'petitionAttachmentLimitReached': 'You can attach up to 5 files in total.',
+      'petitionAttachmentLimitReached':
+          'You can attach up to 5 files in total.',
       'petitionAttachmentTypeNotAllowed':
           'Only photos, PDF, Word, and Excel files are supported.',
       'petitionAttachmentCountLabel': '{current} / {max} attachments',
@@ -399,19 +457,63 @@ class AppLocalizations {
       'stepReview': 'בחינה',
       'stepAnswer': 'תשובה',
       'stepOf': 'שלב {n} מתוך {total}',
+      'wizStep1': 'מידע בסיסי',
+      'wizStep2': 'מיקום',
+      'wizStep3': 'תמונות וקבצים',
+      'wizStep4': 'סקירה',
+      'wizTitleLabel': 'שם היוזמה',
+      'wizCategoryLabel': 'קטגוריה',
+      'wizCategoryPick': 'בחרו קטגוריה',
+      'wizSummaryLabel': 'תיאור היוזמה',
+      'wizDistrictLabel': 'שכונה',
+      'wizDistrictPick': 'בחרו שכונה',
+      'wizAddressLabel': 'כתובת או ציון דרך (לא חובה)',
+      'wizAddressRequiredLabel': 'כתובת או ציון דרך',
+      'wizErrAddress': 'הכתובת לא הוזנה',
+      'wizGeoOutside': 'המקום מחוץ לעיר. הזינו כתובת או ציון דרך ידנית.',
+      'wizToReview': 'לסקירה',
+      'petitionAttachmentMaxReached': 'נוסף המקסימום: {max}',
+      'wizCoverHint': 'התמונה הראשונה תהיה תמונת הנושא.',
+      'wizNext': 'הבא',
+      'wizBack': 'חזרה',
+      'wizSubmit': 'שליחה לבדיקה',
+      'wizEdit': 'עריכה',
+      'wizWhatNext': 'מה קורה אחר כך: בדיקה, פרסום, איסוף חתימות.',
+      'wizErrTitle': 'השם לא מולא',
+      'wizErrCategory': 'הקטגוריה לא נבחרה',
+      'wizErrSummary': 'התיאור לא מולא',
+      'wizErrDistrict': 'השכונה לא נבחרה',
+      'wizDraftTitle': 'לשמור טיוטה?',
+      'wizDraftBody':
+          'התחלתם למלא את היוזמה. שמרו טיוטה כדי להמשיך מאוחר יותר.',
+      'wizDraftSave': 'שמירת טיוטה',
+      'wizDraftDelete': 'מחיקה',
+      'wizDraftContinue': 'להמשיך',
+      'wizDraftSaved': 'הטיוטה נשמרה.',
+      'wizDraftDeleted': 'הטיוטה נמחקה.',
+      'wizUntitled': 'ללא שם',
+      'draftCreatedOn': 'טיוטה מתאריך {date}',
+      'wizSubmitted': 'היוזמה נשלחה לבדיקה.',
+      'wizNoFiles': 'לא נוספו קבצים.',
+      'wizNoAddress': 'לא צוינה כתובת.',
       'stepDone': 'הושלם',
       'stepCurrent': 'השלב הנוכחי',
       'stepFuture': 'עוד לא הגענו לכאן',
       'statusTextDraftTitle': 'הטיוטה עדיין לא הוגשה',
-      'statusTextDraftBody': 'רק אתם רואים את היוזמה. שלחו אותה לבדיקה כשתהיו מוכנים.',
+      'statusTextDraftBody':
+          'רק אתם רואים את היוזמה. שלחו אותה לבדיקה כשתהיו מוכנים.',
       'statusTextModerationTitle': 'בבדיקה',
-      'statusTextModerationBody': 'היוזמה שלכם נבדקת מול כללי הפלטפורמה. זה נמשך בדרך כלל כמה ימים. לאחר הפרסום יתחיל איסוף החתימות.',
+      'statusTextModerationBody':
+          'היוזמה שלכם נבדקת מול כללי הפלטפורמה. זה נמשך בדרך כלל כמה ימים. לאחר הפרסום יתחיל איסוף החתימות.',
       'statusTextPublishedTitle': 'איסוף חתימות',
-      'statusTextPublishedBody': 'היוזמה פורסמה והתושבים יכולים לתמוך בה. כשיאספו מספיק חתימות, העירייה תבחן אותה.',
+      'statusTextPublishedBody':
+          'היוזמה פורסמה והתושבים יכולים לתמוך בה. כשיאספו מספיק חתימות, העירייה תבחן אותה.',
       'statusTextMunicipalTitle': 'בבחינת העירייה',
-      'statusTextMunicipalBody': 'החתימות נאספו. העירייה לומדת את היוזמה ומכינה תשובה.',
+      'statusTextMunicipalBody':
+          'החתימות נאספו. העירייה לומדת את היוזמה ומכינה תשובה.',
       'statusTextImplementedTitle': 'היוזמה יושמה',
-      'statusTextImplementedBody': 'העירייה קיבלה החלטה וביצעה אותה. הפרטים בתשובת העירייה בעמוד היוזמה.',
+      'statusTextImplementedBody':
+          'העירייה קיבלה החלטה וביצעה אותה. הפרטים בתשובת העירייה בעמוד היוזמה.',
       'statusTextRejectedTitle': 'היוזמה נדחתה',
       'statusTextRejectedBody': 'היוזמה לא התקדמה. הסיבה מופיעה בעמוד היוזמה.',
       'signaturesOfGoal': '{count} מתוך {goal} חתימות',
@@ -696,8 +798,10 @@ class AppLocalizations {
       'petitionSupportAction': 'Поддержать инициативу',
       'petitionSupportedLabel': 'Вы поддержали',
       'petitionNeedPhone': 'Чтобы поддержать инициативу, подтвердите телефон.',
-      'petitionNeedKyc': 'Чтобы поддержать инициативу, пройдите проверку личности.',
-      'petitionOnModeration': 'Инициатива на проверке, подписи откроются после публикации.',
+      'petitionNeedKyc':
+          'Чтобы поддержать инициативу, пройдите проверку личности.',
+      'petitionOnModeration':
+          'Инициатива на проверке, подписи откроются после публикации.',
       'petitionDraftNote': 'Черновик виден только вам.',
       'petitionMunicipalNote': 'Подписи собраны. Муниципалитет готовит ответ.',
       'petitionOfficialResponseTitle': 'Ответ муниципалитета',
@@ -710,21 +814,66 @@ class AppLocalizations {
       'stepReview': 'Рассмотрение',
       'stepAnswer': 'Ответ',
       'stepOf': 'Шаг {n} из {total}',
+      'wizStep1': 'Основная информация',
+      'wizStep2': 'Место',
+      'wizStep3': 'Фото и файлы',
+      'wizStep4': 'Проверка',
+      'wizTitleLabel': 'Название инициативы',
+      'wizCategoryLabel': 'Категория',
+      'wizCategoryPick': 'Выберите категорию',
+      'wizSummaryLabel': 'Описание инициативы',
+      'wizDistrictLabel': 'Район',
+      'wizDistrictPick': 'Выберите район',
+      'wizAddressLabel': 'Адрес или ориентир (необязательно)',
+      'wizAddressRequiredLabel': 'Адрес или ориентир',
+      'wizErrAddress': 'Адрес не указан',
+      'wizGeoOutside': 'Место за пределами города. Укажите адрес или ориентир вручную.',
+      'wizToReview': 'К проверке',
+      'petitionAttachmentMaxReached': 'Добавлено максимум: {max}',
+      'wizCoverHint': 'Первое фото станет обложкой.',
+      'wizNext': 'Далее',
+      'wizBack': 'Назад',
+      'wizSubmit': 'Отправить на модерацию',
+      'wizEdit': 'Изменить',
+      'wizWhatNext': 'Что будет дальше: модерация, публикация, сбор подписей.',
+      'wizErrTitle': 'Название не заполнено',
+      'wizErrCategory': 'Категория не выбрана',
+      'wizErrSummary': 'Описание не заполнено',
+      'wizErrDistrict': 'Район не выбран',
+      'wizDraftTitle': 'Сохранить черновик?',
+      'wizDraftBody':
+          'Вы начали заполнять инициативу. Сохраните черновик, чтобы продолжить позже.',
+      'wizDraftSave': 'Сохранить черновик',
+      'wizDraftDelete': 'Удалить',
+      'wizDraftContinue': 'Продолжить',
+      'wizDraftSaved': 'Черновик сохранён.',
+      'wizDraftDeleted': 'Черновик удалён.',
+      'wizUntitled': 'Без названия',
+      'draftCreatedOn': 'Черновик от {date}',
+      'wizSubmitted': 'Инициатива отправлена на модерацию.',
+      'wizNoFiles': 'Файлы не добавлены.',
+      'wizNoAddress': 'Адрес не указан.',
       'stepDone': 'пройден',
       'stepCurrent': 'текущий шаг',
       'stepFuture': 'впереди',
       'statusTextDraftTitle': 'Черновик ещё не подан',
-      'statusTextDraftBody': 'Инициативу видите только вы. Отправьте её на модерацию, когда будете готовы.',
+      'statusTextDraftBody':
+          'Инициативу видите только вы. Отправьте её на модерацию, когда будете готовы.',
       'statusTextModerationTitle': 'На проверке',
-      'statusTextModerationBody': 'Ваша инициатива проверяется на соответствие правилам платформы. Обычно это занимает несколько дней. После публикации откроется сбор подписей.',
+      'statusTextModerationBody':
+          'Ваша инициатива проверяется на соответствие правилам платформы. Обычно это занимает несколько дней. После публикации откроется сбор подписей.',
       'statusTextPublishedTitle': 'Идёт сбор подписей',
-      'statusTextPublishedBody': 'Инициатива опубликована, жители могут её поддержать. Когда наберётся достаточно подписей, её рассмотрит муниципалитет.',
+      'statusTextPublishedBody':
+          'Инициатива опубликована, жители могут её поддержать. Когда наберётся достаточно подписей, её рассмотрит муниципалитет.',
       'statusTextMunicipalTitle': 'Рассмотрение муниципалитетом',
-      'statusTextMunicipalBody': 'Подписи собраны. Муниципалитет изучает инициативу и готовит ответ.',
+      'statusTextMunicipalBody':
+          'Подписи собраны. Муниципалитет изучает инициативу и готовит ответ.',
       'statusTextImplementedTitle': 'Инициатива реализована',
-      'statusTextImplementedBody': 'Муниципалитет принял решение и выполнил его. Подробности — в ответе муниципалитета на странице инициативы.',
+      'statusTextImplementedBody':
+          'Муниципалитет принял решение и выполнил его. Подробности — в ответе муниципалитета на странице инициативы.',
       'statusTextRejectedTitle': 'Инициатива отклонена',
-      'statusTextRejectedBody': 'Дальше инициатива не пошла. Причина указана на странице инициативы.',
+      'statusTextRejectedBody':
+          'Дальше инициатива не пошла. Причина указана на странице инициативы.',
       'signaturesOfGoal': '{count} из {goal} подписей',
       'notificationsUnread': 'Уведомления, {count} {new}',
       'notificationsUnreadOne': 'Уведомления, {count} {new}',
@@ -735,11 +884,14 @@ class AppLocalizations {
       'categoryEcology': 'Экология',
       'createSheetTitle': 'Что вы хотите создать?',
       'createSheetPetition': 'Инициатива',
-      'createSheetPetitionHint': 'Предложите изменение в городе и соберите подписи',
+      'createSheetPetitionHint':
+          'Предложите изменение в городе и соберите подписи',
       'createSheetComplaint': 'Жалоба',
-      'createSheetComplaintHint': 'Сообщите о проблеме: сломанный фонарь, яма, мусор',
+      'createSheetComplaintHint':
+          'Сообщите о проблеме: сломанный фонарь, яма, мусор',
       'createSheetViolation': 'Сообщение о нарушении',
-      'createSheetViolationHint': 'Сообщите о нарушении правил, например о машине на тротуаре',
+      'createSheetViolationHint':
+          'Сообщите о нарушении правил, например о машине на тротуаре',
       'myComplaints': 'Мои жалобы',
       'myViolationReports': 'Мои сообщения о нарушениях',
       'petitionDetail': 'Инициатива',
@@ -771,7 +923,8 @@ class AppLocalizations {
       'locationLabel': 'Место',
       'manualAddress': 'Адрес',
       'useCurrentLocation': 'Использовать текущую геопозицию',
-      'captureLocationFailed': 'Не удалось получить геопозицию. Введите адрес вручную.',
+      'captureLocationFailed':
+          'Не удалось получить геопозицию. Введите адрес вручную.',
       'attachMedia': 'Прикрепить медиа',
       'takePhoto': 'Сделать фото',
       'takeVideo': 'Записать видео',
@@ -937,7 +1090,8 @@ class AppLocalizations {
       'contactMessageRequired': 'Введите сообщение.',
       'publicWebLabel': 'Публичный сайт',
       'onboardingSlideWebTitle': 'Публичный сайт',
-      'onboardingSlideWebBody': 'Смотрите опубликованные инициативы и справку на сайте G.E.S.H.E.R., а действия — в приложении.',
+      'onboardingSlideWebBody':
+          'Смотрите опубликованные инициативы и справку на сайте G.E.S.H.E.R., а действия — в приложении.',
       'onboardingOpenWebAction': 'Открыть сайт',
       'simulatePushAction': 'Показать тестовое уведомление',
       'openNotificationAction': 'Открыть',
@@ -1016,7 +1170,8 @@ class AppLocalizations {
       'petitionSupportedLabel': 'لقد دعمت المبادرة',
       'petitionNeedPhone': 'لدعم المبادرة، أكّد رقم هاتفك.',
       'petitionNeedKyc': 'لدعم المبادرة، أكمل التحقق من الهوية.',
-      'petitionOnModeration': 'المبادرة قيد المراجعة، وسيُفتح التوقيع بعد نشرها.',
+      'petitionOnModeration':
+          'المبادرة قيد المراجعة، وسيُفتح التوقيع بعد نشرها.',
       'petitionDraftNote': 'المسودة ظاهرة لك وحدك.',
       'petitionMunicipalNote': 'اكتمل جمع التوقيعات. البلدية تُعدّ ردّها.',
       'petitionOfficialResponseTitle': 'ردّ البلدية',
@@ -1029,21 +1184,65 @@ class AppLocalizations {
       'stepReview': 'نظر البلدية',
       'stepAnswer': 'الرد',
       'stepOf': 'الخطوة {n} من {total}',
+      'wizStep1': 'المعلومات الأساسية',
+      'wizStep2': 'الموقع',
+      'wizStep3': 'الصور والملفات',
+      'wizStep4': 'المراجعة',
+      'wizTitleLabel': 'عنوان المبادرة',
+      'wizCategoryLabel': 'الفئة',
+      'wizCategoryPick': 'اختر الفئة',
+      'wizSummaryLabel': 'وصف المبادرة',
+      'wizDistrictLabel': 'الحي',
+      'wizDistrictPick': 'اختر الحي',
+      'wizAddressLabel': 'العنوان أو معلم (اختياري)',
+      'wizAddressRequiredLabel': 'العنوان أو معلم',
+      'wizErrAddress': 'لم يتم إدخال عنوان المكان',
+      'wizGeoOutside': 'الموقع خارج المدينة. أدخل العنوان أو المعلم يدويًا.',
+      'wizToReview': 'إلى المراجعة',
+      'petitionAttachmentMaxReached': 'تمت إضافة الحد الأقصى: {max}',
+      'wizCoverHint': 'ستكون الصورة الأولى هي الغلاف.',
+      'wizNext': 'التالي',
+      'wizBack': 'رجوع',
+      'wizSubmit': 'إرسال للمراجعة',
+      'wizEdit': 'تعديل',
+      'wizWhatNext': 'ما يحدث بعد ذلك: المراجعة، ثم النشر، ثم جمع التوقيعات.',
+      'wizErrTitle': 'لم يتم إدخال العنوان',
+      'wizErrCategory': 'لم يتم اختيار الفئة',
+      'wizErrSummary': 'لم يتم إدخال الوصف',
+      'wizErrDistrict': 'لم يتم اختيار الحي',
+      'wizDraftTitle': 'حفظ كمسودة؟',
+      'wizDraftBody': 'بدأت بتعبئة المبادرة. احفظ مسودة لتتابع لاحقًا.',
+      'wizDraftSave': 'حفظ المسودة',
+      'wizDraftDelete': 'حذف',
+      'wizDraftContinue': 'متابعة',
+      'wizDraftSaved': 'تم حفظ المسودة.',
+      'wizDraftDeleted': 'تم حذف المسودة.',
+      'wizUntitled': 'بلا عنوان',
+      'draftCreatedOn': 'مسودة بتاريخ {date}',
+      'wizSubmitted': 'أُرسلت المبادرة للمراجعة.',
+      'wizNoFiles': 'لم تُضف ملفات.',
+      'wizNoAddress': 'لم يُذكر عنوان.',
       'stepDone': 'مكتملة',
       'stepCurrent': 'الخطوة الحالية',
       'stepFuture': 'لم تبدأ بعد',
       'statusTextDraftTitle': 'المسودة لم تُقدَّم بعد',
-      'statusTextDraftBody': 'أنت وحدك ترى المبادرة. أرسلها إلى المراجعة عندما تكون جاهزًا.',
+      'statusTextDraftBody':
+          'أنت وحدك ترى المبادرة. أرسلها إلى المراجعة عندما تكون جاهزًا.',
       'statusTextModerationTitle': 'قيد المراجعة',
-      'statusTextModerationBody': 'تجري مراجعة مبادرتك للتأكد من توافقها مع قواعد المنصة. يستغرق ذلك عادة بضعة أيام. بعد النشر يبدأ جمع التوقيعات.',
+      'statusTextModerationBody':
+          'تجري مراجعة مبادرتك للتأكد من توافقها مع قواعد المنصة. يستغرق ذلك عادة بضعة أيام. بعد النشر يبدأ جمع التوقيعات.',
       'statusTextPublishedTitle': 'جمع التوقيعات جارٍ',
-      'statusTextPublishedBody': 'نُشرت المبادرة ويمكن للسكان دعمها. عند جمع عدد كافٍ من التوقيعات ستنظر فيها البلدية.',
+      'statusTextPublishedBody':
+          'نُشرت المبادرة ويمكن للسكان دعمها. عند جمع عدد كافٍ من التوقيعات ستنظر فيها البلدية.',
       'statusTextMunicipalTitle': 'قيد نظر البلدية',
-      'statusTextMunicipalBody': 'اكتمل جمع التوقيعات. تدرس البلدية المبادرة وتُعدّ ردّها.',
+      'statusTextMunicipalBody':
+          'اكتمل جمع التوقيعات. تدرس البلدية المبادرة وتُعدّ ردّها.',
       'statusTextImplementedTitle': 'تم تنفيذ المبادرة',
-      'statusTextImplementedBody': 'اتخذت البلدية قرارًا ونفّذته. التفاصيل في ردّ البلدية على صفحة المبادرة.',
+      'statusTextImplementedBody':
+          'اتخذت البلدية قرارًا ونفّذته. التفاصيل في ردّ البلدية على صفحة المبادرة.',
       'statusTextRejectedTitle': 'رُفضت المبادرة',
-      'statusTextRejectedBody': 'لم تتقدم المبادرة أكثر. السبب مذكور على صفحة المبادرة.',
+      'statusTextRejectedBody':
+          'لم تتقدم المبادرة أكثر. السبب مذكور على صفحة المبادرة.',
       'signaturesOfGoal': '{count} من {goal} توقيع',
       'notificationsUnread': 'الإشعارات، {count} جديدة',
       'notificationsUnreadOne': 'الإشعارات، جديد واحد',
@@ -1056,9 +1255,11 @@ class AppLocalizations {
       'createSheetPetition': 'مبادرة',
       'createSheetPetitionHint': 'اقترحوا تغييرًا في المدينة واجمعوا التواقيع',
       'createSheetComplaint': 'شكوى',
-      'createSheetComplaintHint': 'أبلغوا عن مشكلة: عمود إنارة معطل أو حفرة أو نفايات',
+      'createSheetComplaintHint':
+          'أبلغوا عن مشكلة: عمود إنارة معطل أو حفرة أو نفايات',
       'createSheetViolation': 'بلاغ عن مخالفة',
-      'createSheetViolationHint': 'أبلغوا عن مخالفة للقواعد، مثل سيارة على الرصيف',
+      'createSheetViolationHint':
+          'أبلغوا عن مخالفة للقواعد، مثل سيارة على الرصيف',
       'myComplaints': 'شكاواي',
       'myViolationReports': 'بلاغاتي عن المخالفات',
       'petitionDetail': 'مبادرة',
@@ -1298,7 +1499,8 @@ class AppLocalizations {
   };
 
   String _text(String key) {
-    final value = _localizedValues[locale.languageCode]?[key] ??
+    final value =
+        _localizedValues[locale.languageCode]?[key] ??
         _localizedValues['en']![key]!;
     return isolateBrand(value, locale.languageCode);
   }
@@ -1336,7 +1538,8 @@ class AppLocalizations {
   String get petitionOnModeration => _text('petitionOnModeration');
   String get petitionDraftNote => _text('petitionDraftNote');
   String get petitionMunicipalNote => _text('petitionMunicipalNote');
-  String get petitionOfficialResponseTitle => _text('petitionOfficialResponseTitle');
+  String get petitionOfficialResponseTitle =>
+      _text('petitionOfficialResponseTitle');
   String get petitionRejectionTitle => _text('petitionRejectionTitle');
   String get petitionModeratorNoteTitle => _text('petitionModeratorNoteTitle');
   String get petitionStatusTitle => _text('petitionStatusTitle');
@@ -1363,53 +1566,97 @@ class AppLocalizations {
   String petitionNumber(String number) =>
       _text('petitionNumber').replaceAll('{number}', ltrIsolate(number));
 
-  String stepOf(int n, int total) => _text('stepOf')
-      .replaceAll('{n}', '$n')
-      .replaceAll('{total}', '$total');
+  String get wizStep1 => _text('wizStep1');
+  String get wizStep2 => _text('wizStep2');
+  String get wizStep3 => _text('wizStep3');
+  String get wizStep4 => _text('wizStep4');
+  String get wizTitleLabel => _text('wizTitleLabel');
+  String get wizCategoryLabel => _text('wizCategoryLabel');
+  String get wizCategoryPick => _text('wizCategoryPick');
+  String get wizSummaryLabel => _text('wizSummaryLabel');
+  String get wizDistrictLabel => _text('wizDistrictLabel');
+  String get wizDistrictPick => _text('wizDistrictPick');
+  String get wizAddressLabel => _text('wizAddressLabel');
+  String get wizAddressRequiredLabel => _text('wizAddressRequiredLabel');
+  String get wizErrAddress => _text('wizErrAddress');
+  String get wizGeoOutside => _text('wizGeoOutside');
+  String get wizToReview => _text('wizToReview');
+  String petitionAttachmentMaxReached(int max) => _text(
+    'petitionAttachmentMaxReached',
+  ).replaceAll('{max}', ltrIsolate('$max'));
+  String get wizCoverHint => _text('wizCoverHint');
+  String get wizNext => _text('wizNext');
+  String get wizBack => _text('wizBack');
+  String get wizSubmit => _text('wizSubmit');
+  String get wizEdit => _text('wizEdit');
+  String get wizWhatNext => _text('wizWhatNext');
+  String get wizErrTitle => _text('wizErrTitle');
+  String get wizErrCategory => _text('wizErrCategory');
+  String get wizErrSummary => _text('wizErrSummary');
+  String get wizErrDistrict => _text('wizErrDistrict');
+  String get wizDraftTitle => _text('wizDraftTitle');
+  String get wizDraftBody => _text('wizDraftBody');
+  String get wizDraftSave => _text('wizDraftSave');
+  String get wizDraftDelete => _text('wizDraftDelete');
+  String get wizDraftContinue => _text('wizDraftContinue');
+  String get wizDraftSaved => _text('wizDraftSaved');
+  String get wizDraftDeleted => _text('wizDraftDeleted');
+  String get wizUntitled => _text('wizUntitled');
+  String draftCreatedOn(String date) =>
+      _text('draftCreatedOn').replaceAll('{date}', ltrIsolate(date));
+  String get wizSubmitted => _text('wizSubmitted');
+  String get wizNoFiles => _text('wizNoFiles');
+  String get wizNoAddress => _text('wizNoAddress');
+
+  String stepOf(int n, int total) =>
+      _text('stepOf').replaceAll('{n}', '$n').replaceAll('{total}', '$total');
 
   /// "N days left" in the right plural form of the language (ru, he, ar differ).
   String daysLeft(int n) {
     final key = switch (locale.languageCode) {
-      'ru' => n % 10 == 1 && n % 100 != 11
-          ? 'daysLeftOne'
-          : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14))
-              ? 'daysLeftFew'
-              : 'daysLeftMany',
-      'he' => n == 1 ? 'daysLeftOne' : (n == 2 ? 'daysLeftTwo' : 'daysLeftMany'),
-      'ar' => n == 1
-          ? 'daysLeftOne'
-          : n == 2
-              ? 'daysLeftTwo'
-              : (n % 100 >= 3 && n % 100 <= 10) || n == 0
-                  ? 'daysLeftFew'
-                  : 'daysLeftMany',
+      'ru' =>
+        n % 10 == 1 && n % 100 != 11
+            ? 'daysLeftOne'
+            : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14))
+            ? 'daysLeftFew'
+            : 'daysLeftMany',
+      'he' =>
+        n == 1 ? 'daysLeftOne' : (n == 2 ? 'daysLeftTwo' : 'daysLeftMany'),
+      'ar' =>
+        n == 1
+            ? 'daysLeftOne'
+            : n == 2
+            ? 'daysLeftTwo'
+            : (n % 100 >= 3 && n % 100 <= 10) || n == 0
+            ? 'daysLeftFew'
+            : 'daysLeftMany',
       _ => n == 1 ? 'daysLeftOne' : 'daysLeftMany',
     };
     return _text(key).replaceAll('{n}', '$n');
   }
 
-
-  String signaturesOfGoal(int count, int goal) => _text('signaturesOfGoal')
-      .replaceAll('{count}', '$count')
-      .replaceAll('{goal}', '$goal');
+  String signaturesOfGoal(int count, int goal) => _text(
+    'signaturesOfGoal',
+  ).replaceAll('{count}', '$count').replaceAll('{goal}', '$goal');
 
   /// Accessible name of the bell: the number of unread notifications.
   String notificationsUnreadLabel(int count) {
     // he: "1 חדשה" (singular), 2+ "חדשות"; ar: 1, 2, 3-10, 11+ differ.
     final key = switch (locale.languageCode) {
       'he' => count == 1 ? 'notificationsUnreadOne' : 'notificationsUnread',
-      'ar' => count == 1
-          ? 'notificationsUnreadOne'
-          : count == 2
-              ? 'notificationsUnreadTwo'
-              : (count % 100 >= 3 && count % 100 <= 10)
-                  ? 'notificationsUnread'
-                  : 'notificationsUnreadMany',
+      'ar' =>
+        count == 1
+            ? 'notificationsUnreadOne'
+            : count == 2
+            ? 'notificationsUnreadTwo'
+            : (count % 100 >= 3 && count % 100 <= 10)
+            ? 'notificationsUnread'
+            : 'notificationsUnreadMany',
       _ => 'notificationsUnread',
     };
-    return _text(key)
-        .replaceAll('{count}', '$count')
-        .replaceAll('{new}', _russianNew(count));
+    return _text(
+      key,
+    ).replaceAll('{count}', '$count').replaceAll('{new}', _russianNew(count));
   }
 
   /// "новое" after 1, 21, 31... (not 11), otherwise "новых".
@@ -1464,11 +1711,10 @@ class AppLocalizations {
     required String version,
     required String build,
     required String seed,
-  }) =>
-      _text('appVersionLine')
-          .replaceAll('{version}', ltrIsolate(version))
-          .replaceAll('{build}', ltrIsolate(build))
-          .replaceAll('{seed}', ltrIsolate(seed));
+  }) => _text('appVersionLine')
+      .replaceAll('{version}', ltrIsolate(version))
+      .replaceAll('{build}', ltrIsolate(build))
+      .replaceAll('{seed}', ltrIsolate(seed));
 
   /// Corner ribbon on demo builds.
   String get demoRibbon => _text('demoRibbon');
@@ -1572,7 +1818,8 @@ class AppLocalizations {
   String get lowGeoConfidence => _text('lowGeoConfidence');
   String get locationMismatchToggle => _text('locationMismatchToggle');
   String get locationMismatchHelp => _text('locationMismatchHelp');
-  String get manualAddressRequiredNotice => _text('manualAddressRequiredNotice');
+  String get manualAddressRequiredNotice =>
+      _text('manualAddressRequiredNotice');
   String get profile => _text('profile');
   String get inbox => _text('inbox');
   String get noNotificationsYet => _text('noNotificationsYet');
@@ -1585,7 +1832,8 @@ class AppLocalizations {
   String get onboardingNext => _text('onboardingNext');
   String get onboardingGetStarted => _text('onboardingGetStarted');
   String get onboardingLanguagePrompt => _text('onboardingLanguagePrompt');
-  String get onboardingSlideWelcomeTitle => _text('onboardingSlideWelcomeTitle');
+  String get onboardingSlideWelcomeTitle =>
+      _text('onboardingSlideWelcomeTitle');
   String get onboardingSlideWelcomeBody => _text('onboardingSlideWelcomeBody');
   String get onboardingSlidePetitionsTitle =>
       _text('onboardingSlidePetitionsTitle');
@@ -1642,10 +1890,12 @@ class AppLocalizations {
   String get demoModeIntro => _text('demoModeIntro');
   String get loginDemoHint => _text('loginDemoHint');
 
-  String snapshotVersionMismatch(String snapshotVersion, String currentVersion) =>
-      _text('snapshotVersionMismatch')
-          .replaceAll('{snapshotVersion}', ltrIsolate(snapshotVersion))
-          .replaceAll('{currentVersion}', ltrIsolate(currentVersion));
+  String snapshotVersionMismatch(
+    String snapshotVersion,
+    String currentVersion,
+  ) => _text('snapshotVersionMismatch')
+      .replaceAll('{snapshotVersion}', ltrIsolate(snapshotVersion))
+      .replaceAll('{currentVersion}', ltrIsolate(currentVersion));
 
   /// "Подано 12.05.2024" — the date is isolated so it keeps its order in RTL.
   String submittedOn(String date) =>
@@ -1655,8 +1905,8 @@ class AppLocalizations {
       _text('mockOtpHint').replaceAll('{code}', code);
 
   String petitionAttachmentCount(int current, int max) => _text(
-        'petitionAttachmentCountLabel',
-      ).replaceAll('{current} / {max}', ltrIsolate('$current / $max'));
+    'petitionAttachmentCountLabel',
+  ).replaceAll('{current} / {max}', ltrIsolate('$current / $max'));
   String get secureVerificationTitle => _text('secureVerificationTitle');
   String get verifyPhoneCta => _text('verifyPhoneCta');
   String get kycVerificationTitle => _text('kycVerificationTitle');
@@ -1734,10 +1984,12 @@ class AppLocalizations {
       _text('petitionAttachmentDocumentsLabel');
   String get petitionAttachmentTypePdf => _text('petitionAttachmentTypePdf');
   String get petitionAttachmentTypeDoc => _text('petitionAttachmentTypeDoc');
-  String get petitionAttachmentTypeExcel => _text('petitionAttachmentTypeExcel');
+  String get petitionAttachmentTypeExcel =>
+      _text('petitionAttachmentTypeExcel');
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override

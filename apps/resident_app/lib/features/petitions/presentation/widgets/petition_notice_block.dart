@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/user_text.dart';
 
 /// A block in the colour of a status meaning: a short title and a text.
 /// Used for the municipality answer (success), the rejection reason (danger)
@@ -46,7 +47,7 @@ class PetitionNoticeBlock extends StatelessWidget {
                     ),
                     const SizedBox(height: DsSpacing.xxs),
                   ],
-                  Text(
+                  UserText(
                     message,
                     style: Theme.of(
                       context,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_status_chip.dart';
 import '../../app/theme/design_tokens.dart';
+import 'user_text.dart';
 
 class AppListItemCard extends StatelessWidget {
   const AppListItemCard({
@@ -32,12 +33,9 @@ class AppListItemCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
+                UserText(title, style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: DsSpacing.xs),
-                Text(
+                UserText(
                   subtitle,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),

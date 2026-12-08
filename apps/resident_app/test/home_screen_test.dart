@@ -10,7 +10,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:resident_app/app/localization/app_localizations.dart';
 import 'package:resident_app/core/models/localized_text.dart';
-import 'package:resident_app/core/models/petition_attachment.dart';
 import 'package:resident_app/core/widgets/app_feature_tile.dart';
 import 'package:resident_app/core/widgets/gesher_brand_mark.dart';
 import 'package:resident_app/core/widgets/app_info_banner.dart';
@@ -22,6 +21,7 @@ import 'package:resident_app/features/notifications/application/notifications_co
 import 'package:resident_app/features/notifications/presentation/screens/inbox_screen.dart';
 import 'package:resident_app/features/petitions/application/petition.dart';
 import 'package:resident_app/features/petitions/application/petitions_controller.dart';
+import 'package:resident_app/features/petitions/application/petition_form_data.dart';
 import 'package:resident_app/features/petitions/application/petitions_repository.dart';
 import 'package:resident_app/shared/repositories/secure_storage_auth_repository.dart';
 
@@ -69,11 +69,16 @@ class _FakePetitions implements PetitionsRepository {
   Future<Petition?> fetchPetitionById(String id) async =>
       items.where((p) => p.id == id).firstOrNull;
   @override
-  Future<Petition> createPetition({
-    required String title,
-    required String summary,
-    List<PetitionAttachment> attachments = const [],
-  }) => throw UnimplementedError();
+  Future<Petition> createPetition(PetitionFormData data, {String? draftId}) =>
+      throw UnimplementedError();
+  @override
+  Future<Petition> saveDraft(PetitionFormData data) =>
+      throw UnimplementedError();
+  @override
+  Future<Petition> updateDraft(String draftId, PetitionFormData data) =>
+      throw UnimplementedError();
+  @override
+  Future<void> deleteDraft(String draftId) => throw UnimplementedError();
   @override
   Future<Petition> signPetition(String petitionId) =>
       throw UnimplementedError();

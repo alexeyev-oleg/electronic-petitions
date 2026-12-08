@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/mock/mock_local_store.dart';
-import '../../../core/models/petition_attachment.dart';
 import 'mock_petitions_repository.dart';
 import 'petition.dart';
+import 'petition_form_data.dart';
 import 'petitions_repository.dart';
 
 enum PetitionStatusFilter {
@@ -125,19 +125,42 @@ class PetitionsController extends ChangeNotifier {
     return null;
   }
 
-  Future<Petition> createPetition({
-    required String title,
-    required String summary,
-    List<PetitionAttachment> attachments = const [],
+  Future<Petition> createPetition(
+    PetitionFormData data, {
+    String? draftId,
   }) async {
-    final created = await _repository.createPetition(
-      title: title,
-      summary: summary,
-      attachments: attachments,
-    );
-    _petitions = [created, ..._petitions];
-    notifyListeners();
+    final created = await _repository.createPetition(data, draftId: draftId);
+    _replaceOrAdd(created);
     return created;
+  }
+
+  /// Saves the wizard as a draft: a new one, or [draftId] updated.
+  Future<Petition> saveDraft(PetitionFormData data, {String? draftId}) async {
+    final saved = draftId == null
+        ? await _repository.saveDraft(data)
+        : await _repository.updateDraft(draftId, data);
+    _replaceOrAdd(saved);
+    return saved;
+  }
+
+  Future<void> deleteDraft(String draftId) async {
+    await _repository.deleteDraft(draftId);
+    _petitions = [
+      for (final item in _petitions)
+        if (item.id != draftId) item,
+    ];
+    notifyListeners();
+  }
+
+  void _replaceOrAdd(Petition petition) {
+    final exists = _petitions.any((item) => item.id == petition.id);
+    _petitions = exists
+        ? [
+            for (final item in _petitions)
+              if (item.id == petition.id) petition else item,
+          ]
+        : [petition, ..._petitions];
+    notifyListeners();
   }
 
   Future<Petition?> signPetition(String petitionId) async {

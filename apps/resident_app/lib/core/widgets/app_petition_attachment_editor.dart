@@ -24,6 +24,18 @@ class AppPetitionAttachmentEditor extends StatelessWidget {
   final VoidCallback onPickFile;
   final ValueChanged<int> onRemove;
 
+  /// Disabled buttons must look disabled: a grey fill, no outline.
+  static final ButtonStyle _style =
+      OutlinedButton.styleFrom(
+        disabledBackgroundColor: DsColors.border,
+        disabledForegroundColor: DsColors.textSecondary,
+      ).copyWith(
+        side: WidgetStateProperty.resolveWith<BorderSide?>(
+          (states) =>
+              states.contains(WidgetState.disabled) ? BorderSide.none : null,
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -55,21 +67,31 @@ class AppPetitionAttachmentEditor extends StatelessWidget {
           children: [
             OutlinedButton.icon(
               onPressed: canAddMore ? onPickPhotoCamera : null,
+              style: _style,
               icon: const Icon(Icons.photo_camera),
               label: Text(l10n.takePhoto),
             ),
             OutlinedButton.icon(
               onPressed: canAddMore ? onPickPhotoGallery : null,
+              style: _style,
               icon: const Icon(Icons.photo_library),
               label: Text(l10n.pickFromGallery),
             ),
             OutlinedButton.icon(
               onPressed: canAddMore ? onPickFile : null,
+              style: _style,
               icon: const Icon(Icons.attach_file),
               label: Text(l10n.attachPetitionFile),
             ),
           ],
         ),
+        if (!canAddMore) ...[
+          const SizedBox(height: DsSpacing.xs),
+          Text(
+            l10n.petitionAttachmentMaxReached(petitionMaxAttachments),
+            style: DsText.bodySmall.copyWith(color: DsColors.textSecondary),
+          ),
+        ],
         if (attachments.isNotEmpty) ...[
           const SizedBox(height: DsSpacing.sm),
           SizedBox(

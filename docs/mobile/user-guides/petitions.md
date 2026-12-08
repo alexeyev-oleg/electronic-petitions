@@ -4,9 +4,9 @@
 In the current resident app stage, the petitions section lets you:
 - browse petitions
 - search petitions by title or summary
-- filter by status (all, published, in review, draft)
+- filter by status (all, published, under review, draft)
 - open petition details
-- create a petition draft
+- create a petition in four steps, or save it as a draft and finish later
 - attach photos and supporting documents to a petition
 - review your own petitions
 - sign a petition after mock KYC approval
@@ -27,7 +27,7 @@ In the current resident app stage, the petitions section lets you:
 The card shows, from top to bottom:
 - a header with `Back` and `Share`; the QR code is inside the share sheet
 - the cover (16:9, full width) with the category on a solid label; no cover means no picture
-- the title, the line `No. 2026-0001 · Submitted 03.11.2026` with the status chip, and the district
+- the title, the line `No. 2026-0001 · Submitted 03/11/2026` with the status chip (English shows dates as day/month/year with slashes; Russian and Hebrew use dots), and the district. A draft has no submission date: its line reads `No. 2026-0004 · Draft from 15/11/2026`
 - the description
 - the signatures: `128 of 500 signatures`, the percent and a bar. For a published initiative it also says how many days are left (`23 days left`), `Last day to sign` on the last day, or `Signature collection has ended`. The block is shown only if signatures were collected (published, municipal review, implemented, or rejected after publication); for a draft, an initiative on moderation or one rejected on moderation there is only the link on its own line. The link `More about the status` opens the status screen
 - one main block, depending on the state (see below)
@@ -58,16 +58,15 @@ Implemented and rejected initiatives never offer signing or ask for checks. If a
 The screen has no bottom menu; use `Back` to return to the card.
 
 ## Create a Petition
-1. Tap `+` in the bottom menu and choose `Initiative`.
-2. Enter a petition title.
-3. Enter a short summary.
-4. Optionally attach up to **5 files total**:
-   - photos from camera or gallery
-   - documents: PDF, Word (`.doc`/`.docx`), Excel (`.xls`/`.xlsx`)
-5. Video attachments are **not** supported in petitions.
-6. Save the draft.
+Tap `+` in the bottom menu and choose `Initiative`. The screen has no bottom menu. Under the header `Create an initiative` a row of four circles shows the steps: the current one is filled, passed ones have a check, the next ones are outlined (the row runs right to left in Hebrew and Arabic). Tap a passed circle or the button `Back` at the bottom (or the system back button) to return to the previous step; the arrow in the header leaves the wizard from any step. `Next` looks active only when the step is filled; tapping it earlier shows what is missing under the fields.
 
-The attachment counter shows `current / 5`. When the limit is reached, add buttons are disabled.
+1. **Basic information**: the title (up to 120 characters), the category (picked from a list) and the description (up to 1000 characters, with a counter `0/1000`). All three are required.
+2. **Location**: the neighbourhood (picked from a list, required), an address or landmark (optional) and the button `Use my location`. If the device is outside the city, the address becomes required: the label loses `(optional)` and a red line asks for the address until one is typed. When you send the initiative with a device location, the same location confirmation as in complaints opens first.
+3. **Photos and files**: up to **5 files total**, photos from camera or gallery and documents (PDF, Word `.doc`/`.docx`, Excel `.xls`/`.xlsx`). The first photo becomes the cover. You can go on without a photo. Video is **not** supported in petitions. The counter shows `current / 5`; at the limit the add buttons turn grey (disabled) and a line says `Maximum added: 5`.
+4. **Review**: a mini-card with the cover, category, title, neighbourhood, description and files. Each block has `Edit` that leads to its step; after the change the button `Next` reads `To review` and returns straight to the review. Below it: what happens next (moderation, publication, signature collection). The button `Send for moderation` creates the initiative with the status `Under review` and opens its card.
+
+### Draft
+The arrow in the header, from **any** step, with anything filled in opens a dialog: `Save draft`, `Delete` (in red, it loses the data) or `Keep editing`. The system back button does the same on step 1 and goes one step back on steps 2-4. A saved draft appears in `My requests` → `My initiatives` with the status `Draft`. Tapping it opens the wizard on the step where you saved it, with the fields filled in. Sending a draft keeps its number.
 
 ## My Petitions
 Tap `My requests` in the bottom menu, then `My initiatives`, to review petitions created by the current user in the beta flow.

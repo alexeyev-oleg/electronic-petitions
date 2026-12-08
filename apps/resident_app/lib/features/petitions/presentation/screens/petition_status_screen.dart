@@ -5,6 +5,7 @@ import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/utils/bidi.dart';
 import '../../../../core/utils/date_format.dart';
+import '../../../../core/widgets/user_text.dart';
 import '../../application/petition.dart';
 import '../../application/petition_timeline.dart';
 import '../../application/petitions_controller.dart';
@@ -41,14 +42,16 @@ class PetitionStatusScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
-          Text(petition.title.of(context), style: textTheme.headlineSmall),
+          UserText(petition.title.of(context), style: textTheme.headlineSmall),
           const SizedBox(height: DsSpacing.xs),
           Text(
             [
               if (petition.number != null)
                 l10n.petitionNumber(petition.number!),
-              if (petition.status != 'draft' && submitted != null)
-                l10n.submittedOn(formatShortDate(submitted, locale)),
+              if (submitted != null)
+                petition.isDraft
+                    ? l10n.draftCreatedOn(formatShortDate(submitted, locale))
+                    : l10n.submittedOn(formatShortDate(submitted, locale)),
             ].join(' · '),
             style: textTheme.bodyMedium?.copyWith(
               color: DsColors.textSecondary,

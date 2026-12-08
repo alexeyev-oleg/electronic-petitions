@@ -158,7 +158,11 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
                     subtitle:
                         '${l10n.signatureCountLabel}: ${petition.signatureCount}',
                     status: petition.status,
-                    onTap: () => context.push('/petitions/${petition.id}'),
+                    onTap: () => context.push(
+                      petition.isDraft && petition.isOwnedByCurrentUser
+                          ? '/petitions/create?draft=${petition.id}'
+                          : '/petitions/${petition.id}',
+                    ),
                   );
                 },
               ),

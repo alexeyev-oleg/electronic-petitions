@@ -42,7 +42,7 @@ Tap `Profile` in the bottom menu, then `Help and support` to access:
 
 ## Main Sections
 ### Initiatives (petitions)
-Tap `Initiatives` in the bottom menu to browse civic petitions. To create one, tap `+` and choose `Initiative`.
+Tap `Initiatives` in the bottom menu to browse civic petitions. To create one, tap `+` and choose `Initiative`: four steps (basic information, location, photos and files, review) and the button `Send for moderation`. The arrow in the header leaves from any step and offers to save a draft; the draft opens on the same step.
 
 ### Complaints
 Tap `+` and choose `Complaint` to report a city problem. Follow its status in `My requests` → `My complaints`.

@@ -11,7 +11,9 @@ import '../../../../core/widgets/app_petition_attachment_gallery.dart';
 import '../../../../core/widgets/app_sensitive_action_sheet.dart';
 import '../../../../core/widgets/app_status_chip.dart';
 import '../../../../core/widgets/petition_category_chip.dart';
+import '../../../../core/widgets/petition_cover_image.dart';
 import '../../../../core/widgets/petition_share_sheet.dart';
+import '../../../../core/widgets/user_text.dart';
 import '../../../auth/application/auth_controller.dart';
 import '../../application/petition.dart';
 import '../../application/petition_action.dart';
@@ -77,13 +79,7 @@ class PetitionDetailScreen extends ConsumerWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.asset(
-                    'assets/mock/$cover',
-                    fit: BoxFit.cover,
-                    excludeFromSemantics: true,
-                    errorBuilder: (_, __, ___) =>
-                        const ColoredBox(color: DsColors.brandTint),
-                  ),
+                  PetitionCoverImage(path: cover),
                   if (category.isNotEmpty)
                     PositionedDirectional(
                       top: DsSpacing.sm,
@@ -122,7 +118,7 @@ class PetitionDetailScreen extends ConsumerWidget {
                 ],
                 Semantics(
                   header: true,
-                  child: Text(
+                  child: UserText(
                     petition.title.of(context),
                     style: textTheme.headlineSmall,
                   ),
@@ -139,9 +135,13 @@ class PetitionDetailScreen extends ConsumerWidget {
                           if (petition.number != null)
                             l10n.petitionNumber(petition.number!),
                           if (submitted != null)
-                            l10n.submittedOn(
-                              formatShortDate(submitted, locale),
-                            ),
+                            petition.isDraft
+                                ? l10n.draftCreatedOn(
+                                    formatShortDate(submitted, locale),
+                                  )
+                                : l10n.submittedOn(
+                                    formatShortDate(submitted, locale),
+                                  ),
                         ].join(' · '),
                         style: textTheme.bodyMedium?.copyWith(
                           color: DsColors.textSecondary,
@@ -169,7 +169,7 @@ class PetitionDetailScreen extends ConsumerWidget {
                   ),
                 ],
                 const SizedBox(height: DsSpacing.md),
-                Text(petition.summary.of(context)),
+                UserText(petition.summary.of(context)),
                 const SizedBox(height: DsSpacing.md),
                 if (hadSignatureCollection(petition))
                   _SignaturesCard(petition: petition)
