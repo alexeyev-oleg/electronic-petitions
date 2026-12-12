@@ -66,10 +66,10 @@ Tap `+` in the bottom menu and choose `Initiative`. The screen has no bottom men
 4. **Review**: a mini-card with the cover, category, title, neighbourhood, description and files. Each block has `Edit` that leads to its step; after the change the button `Next` reads `To review` and returns straight to the review. Below it: what happens next (moderation, publication, signature collection). The button `Send for moderation` creates the initiative with the status `Under review` and opens its card.
 
 ### Draft
-The arrow in the header, from **any** step, with anything filled in opens a dialog: `Save draft`, `Delete` (in red, it loses the data) or `Keep editing`. The system back button does the same on step 1 and goes one step back on steps 2-4. A saved draft appears in `My requests` → `My initiatives` with the status `Draft`. Tapping it opens the wizard on the step where you saved it, with the fields filled in. Sending a draft keeps its number.
+The arrow in the header, from **any** step, with anything filled in opens a dialog: `Save draft`, `Delete` (in red, it loses the data) or `Keep editing`. The system back button does the same on step 1 and goes one step back on steps 2-4. A saved draft appears in `My requests` → `Initiatives` with the status `Draft`. Tapping it opens the wizard on the step where you saved it, with the fields filled in. Sending a draft keeps its number.
 
 ## My Petitions
-Tap `My requests` in the bottom menu, then `My initiatives`, to review petitions created by the current user in the beta flow.
+Tap `My requests` in the bottom menu, then the `Initiatives` filter, to review petitions created by the current user in the beta flow.
 
 ## What Will Change Later
 In later stages, the petitions flow will be expanded with:

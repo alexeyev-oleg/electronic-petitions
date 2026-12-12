@@ -28,7 +28,6 @@ import 'package:resident_app/shared/repositories/secure_storage_auth_repository.
 import 'package:resident_app/app/router/app_router.dart';
 import 'package:resident_app/app/theme/app_theme.dart';
 import 'package:resident_app/features/auth/application/auth_controller.dart';
-import 'package:resident_app/features/auth/presentation/screens/auth_gate_screen.dart';
 import 'package:resident_app/features/complaints/presentation/screens/complaint_create_screen.dart';
 import 'package:resident_app/features/enforcement/presentation/screens/enforcement_report_create_screen.dart';
 import 'package:resident_app/features/home/presentation/screens/home_screen.dart';
@@ -682,18 +681,4 @@ void main() {
       );
     }
   }
-
-  testWidgets('profile has the temporary sign-out button', (tester) async {
-    final p = await _pumpHome(tester);
-    p.router.go('/profile');
-    await _settle(tester);
-    await tester.scrollUntilVisible(
-      find.widgetWithText(OutlinedButton, _l('ru').logout),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.widgetWithText(OutlinedButton, _l('ru').logout));
-    await _settle(tester);
-    expect(find.byType(AuthGateScreen), findsOneWidget);
-  });
 }

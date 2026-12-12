@@ -34,6 +34,7 @@ class MockComplaintsRepository implements ComplaintsRepository {
       longitude: longitude,
       geoMismatch: geoMismatch,
       mediaAttachments: List<MediaAttachment>.from(mediaAttachments),
+      submittedAt: DateTime.now().toUtc(),
     );
     final updated = [created, ...items];
     await _store.saveComplaints(updated);

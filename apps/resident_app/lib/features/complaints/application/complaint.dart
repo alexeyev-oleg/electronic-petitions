@@ -12,6 +12,7 @@ class Complaint {
     this.longitude,
     this.geoMismatch = false,
     this.mediaAttachments = const [],
+    this.submittedAt,
   });
 
   final String id;
@@ -23,6 +24,9 @@ class Complaint {
   final double? longitude;
   final bool geoMismatch;
   final List<MediaAttachment> mediaAttachments;
+
+  /// When the complaint was sent; null for old records without a date.
+  final DateTime? submittedAt;
 
   bool get hasMedia => mediaAttachments.isNotEmpty;
 
@@ -38,6 +42,8 @@ class Complaint {
       'geoMismatch': geoMismatch,
       'mediaAttachments':
           mediaAttachments.map((item) => item.toJson()).toList(),
+      if (submittedAt != null)
+        'submittedAt': submittedAt!.toUtc().toIso8601String(),
     };
   }
 
@@ -55,6 +61,7 @@ class Complaint {
       mediaAttachments: media
           .map((item) => MediaAttachment.fromJson(item as Map<String, dynamic>))
           .toList(),
+      submittedAt: DateTime.tryParse(json['submittedAt'] as String? ?? ''),
     );
   }
 }

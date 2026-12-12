@@ -23,6 +23,22 @@ enum PetitionAction {
   none,
 }
 
+/// The next check the user has to pass before supporting anything: e-mail,
+/// then phone, then identity. Null when all are passed. The initiative card
+/// and the profile use this one rule.
+PetitionAction? nextCheckAction(AppUser user) {
+  if (!user.emailVerified) {
+    return PetitionAction.needEmail;
+  }
+  if (user.needsPhoneVerification) {
+    return PetitionAction.needPhone;
+  }
+  if (user.needsKycVerification) {
+    return PetitionAction.needKyc;
+  }
+  return null;
+}
+
 PetitionAction resolvePetitionAction(Petition petition, AppUser? user) {
   switch (petition.status) {
     case 'moderation_review':
@@ -38,14 +54,9 @@ PetitionAction resolvePetitionAction(Petition petition, AppUser? user) {
       if (user == null) {
         return PetitionAction.none;
       }
-      if (!user.emailVerified) {
-        return PetitionAction.needEmail;
-      }
-      if (user.needsPhoneVerification) {
-        return PetitionAction.needPhone;
-      }
-      if (user.needsKycVerification) {
-        return PetitionAction.needKyc;
+      final check = nextCheckAction(user);
+      if (check != null) {
+        return check;
       }
       return PetitionAction.support;
     default:

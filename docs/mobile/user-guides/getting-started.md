@@ -29,14 +29,14 @@ This version is an early beta focused on testing the user experience and the mai
    - `Initiatives`: browse petitions
    - `+`: create an initiative, a complaint, or a violation report
    - `My requests`: your initiatives, complaints, and violation reports
-   - `Profile`: account, language, notification preferences, help
+   - `Profile`: your email and verification badge, three counters, the next verification step and the latest notifications; the gear opens `Settings` (language, notification preferences, help, log out)
    - `Home`: the bell (top corner: on the right, on the left in Hebrew and Arabic; a number on it means unread notifications), the search field, the verification reminder, `Recommended for you` (published initiatives with the largest share of collected signatures, `All` opens `Initiatives`) and `Quick actions` (create an initiative, `My requests`, report a violation, complaint)
    - `Notifications`: the bell on `Home`
 
 On later launches, onboarding is skipped and the app goes directly to sign-in.
 
 ## Help and Support
-Tap `Profile` in the bottom menu, then `Help and support` to access:
+Tap `Profile` in the bottom menu, the gear, then `Help and support` to access:
 - FAQ
 - About the app
 
@@ -45,16 +45,16 @@ Tap `Profile` in the bottom menu, then `Help and support` to access:
 Tap `Initiatives` in the bottom menu to browse civic petitions. To create one, tap `+` and choose `Initiative`: four steps (basic information, location, photos and files, review) and the button `Send for moderation`. The arrow in the header leaves from any step and offers to save a draft; the draft opens on the same step.
 
 ### Complaints
-Tap `+` and choose `Complaint` to report a city problem. Follow its status in `My requests` → `My complaints`.
+Tap `+` and choose `Complaint` to report a city problem. Follow its status in `My requests` → `Complaints`.
 
 ### Report a Violation
-Tap `+` and choose `Violation report` to submit a possible municipal enforcement report with media and location information. Follow it in `My requests` → `My violation reports`.
+Tap `+` and choose `Violation report` to submit a possible municipal enforcement report with media and location information. Follow it in `My requests` → `Violations`.
 
 ### Profile
-Tap `Profile` in the bottom menu to manage your account, language, notification preferences, and help content.
+Tap `Profile` in the bottom menu to see your verification status, counters and latest notifications; the gear opens `Settings` for language, notification preferences and help content.
 
 ## What to Expect in Beta
 - Some screens may use mock data saved locally on your device between app restarts.
 - Some actions may be placeholders while backend integration is being completed.
-- In `Profile`, you can enable `Simulate list load error` to test retry states on list screens.
+- In `Settings`, you can enable `Simulate list load error` to test retry states on list screens.
 - Design and user flow may still change based on testing feedback.

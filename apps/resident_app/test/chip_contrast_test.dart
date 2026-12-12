@@ -182,7 +182,7 @@ void main() {
       testWidgets('selected and unselected filter chips have readable labels', (tester) async {
         await _pump(tester, const PetitionsListScreen(), locale, logicalWidth: 800);
         final chips = find.byType(FilterChip);
-        expect(chips, findsNWidgets(4), reason: 'All / Published / In review / Draft');
+        expect(chips, findsNWidgets(5), reason: 'All / Published / In review / Draft / Supported');
 
         var frame = await _capture(tester);
         final measured = <_Measurement>[];

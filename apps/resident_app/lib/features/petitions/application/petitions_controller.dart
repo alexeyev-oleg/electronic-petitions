@@ -12,6 +12,9 @@ enum PetitionStatusFilter {
   published,
   inReview,
   draft,
+
+  /// Initiatives the resident has signed.
+  supported,
 }
 
 /// Set by the home search field: the Initiatives tab then puts the cursor in
@@ -64,6 +67,8 @@ class PetitionsController extends ChangeNotifier {
   PetitionStatusFilter get statusFilter => _statusFilter;
   List<Petition> get myPetitions =>
       _petitions.where((item) => item.isOwnedByCurrentUser).toList();
+  int get supportedCount =>
+      _petitions.where((item) => item.signedByCurrentUser).length;
 
   List<Petition> get filteredPetitions {
     final query = _searchQuery.trim().toLowerCase();
@@ -88,6 +93,8 @@ class PetitionsController extends ChangeNotifier {
         return status.contains('moderation') || status.contains('review');
       case PetitionStatusFilter.draft:
         return status.contains('draft');
+      case PetitionStatusFilter.supported:
+        return petition.signedByCurrentUser;
     }
   }
 

@@ -419,22 +419,27 @@ void main() {
     });
   }
 
-  testWidgets('"My requests" links to the three lists', (tester) async {
+  testWidgets('"My requests" is one list with the four filters', (
+    tester,
+  ) async {
     await _pumpApp(tester);
     await _tapTab(tester, _ru.tabMyRequests);
-    for (final label in [
-      _ru.myPetitions,
-      _ru.myComplaints,
-      _ru.myViolationReports,
-    ]) {
-      expect(find.text(label), findsOneWidget, reason: label);
-    }
-    await tester.tap(find.text(_ru.myComplaints));
-    await _settle(tester);
-    expect(find.text(_ru.complaints), findsWidgets);
-    expect(find.byType(AppBottomNav), findsOneWidget);
-    await _systemBack(tester);
     expect(find.byType(MyRequestsScreen), findsOneWidget);
+    for (final label in [
+      _ru.filterAll,
+      _ru.petitions,
+      _ru.complaints,
+      _ru.requestsFilterViolations,
+    ]) {
+      expect(
+        find.widgetWithText(FilterChip, label),
+        findsOneWidget,
+        reason: label,
+      );
+    }
+    // The old three links are gone.
+    expect(find.byType(AppFeatureTile), findsNothing);
+    expect(find.byType(AppBottomNav), findsOneWidget);
   });
 
   testWidgets('signed out, a tab address leads to sign-in', (tester) async {

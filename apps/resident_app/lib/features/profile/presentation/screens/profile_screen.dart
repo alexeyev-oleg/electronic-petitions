@@ -1,443 +1,404 @@
-import 'dart:convert';
-
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../app/environment/app_environment.dart';
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../core/mock/mock_local_store.dart';
-import '../../../../core/mock/mock_snapshot_exporter.dart';
-import '../../../../core/mock/mock_snapshot_importer.dart';
-import '../../../../core/services/push_notification_service.dart';
-import '../../../../core/widgets/app_feature_tile.dart';
+import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/utils/bidi.dart';
+import '../../../../core/utils/date_format.dart';
+import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_section_card.dart';
-import '../../../../shared/models/kyc_status.dart';
-import '../../../../shared/models/notification_preferences.dart';
+import '../../../../core/widgets/gesher_brand_mark.dart';
+import '../../../../shared/models/app_user.dart';
 import '../../../auth/application/auth_controller.dart';
 import '../../../complaints/application/complaints_controller.dart';
 import '../../../enforcement/application/enforcement_controller.dart';
 import '../../../notifications/application/app_notification.dart';
 import '../../../notifications/application/notifications_controller.dart';
 import '../../../notifications/presentation/notification_navigation.dart';
+import '../../../petitions/application/petition_action.dart';
 import '../../../petitions/application/petitions_controller.dart';
-import '../../application/preferences_controller.dart';
-import '../../../../app/theme/design_tokens.dart';
-import '../../../../core/utils/bidi.dart';
-import '../../../../core/utils/language_names.dart';
-import '../../../../shared/repositories/secure_storage_auth_repository.dart';
 
+/// Profile: who the resident is, how far the checks are, three counters and
+/// the latest notifications. Language, demo tools, help and sign-out live on
+/// the settings screen (the gear).
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final auth = ref.watch(authControllerProvider);
-    final preferences = ref.watch(preferencesControllerProvider);
-    final environment = ref.watch(appEnvironmentProvider);
-    final user = auth.currentUser;
+    final user = ref.watch(authControllerProvider).currentUser;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.profile),
+        actions: [
+          IconButton(
+            onPressed: () => context.push('/profile/settings'),
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: l10n.settingsTitle,
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
-          AppSectionCard(
-            title: l10n.accountInformation,
-            child: Text(
-              user?.email ?? '-',
-              style: Theme.of(context).textTheme.bodyLarge,
+          if (user != null) ...[
+            _Header(user: user),
+            const SizedBox(height: DsSpacing.md),
+          ],
+          const _Counters(),
+          if (user != null && nextCheckAction(user) != null) ...[
+            const SizedBox(height: DsSpacing.md),
+            _NextCheck(action: nextCheckAction(user)!),
+          ],
+          const SizedBox(height: DsSpacing.md),
+          const _LatestNotifications(),
+        ],
+      ),
+    );
+  }
+}
+
+/// Circle with the brand mark, the e-mail (or the phone when there is no
+/// e-mail) and one verification badge.
+class _Header extends StatelessWidget {
+  const _Header({required this.user});
+
+  final AppUser user;
+
+  /// E-mail, e-mail confirmed, phone confirmed and identity approved.
+  static bool isVerified(AppUser user) =>
+      user.emailVerified &&
+      !user.needsPhoneVerification &&
+      !user.needsKycVerification;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final verified = isVerified(user);
+    final colors = verified ? DsStatus.success : DsStatus.review;
+    final main = user.email.isNotEmpty ? user.email : (user.phoneNumber ?? '-');
+    final showPhone =
+        user.email.isNotEmpty && user.phoneVerified && user.phoneNumber != null;
+
+    return Column(
+      children: [
+        Container(
+          width: DsSize.avatar,
+          height: DsSize.avatar,
+          decoration: const BoxDecoration(
+            color: DsColors.brandTint,
+            shape: BoxShape.circle,
+          ),
+          alignment: Alignment.center,
+          child: const ExcludeSemantics(
+            child: GesherBrandMark(
+              size: DsSize.avatarMark,
+              showWordmark: false,
             ),
           ),
-          const SizedBox(height: DsSpacing.sm),
-          AppSectionCard(
-            title: l10n.language,
-            child: DropdownButtonFormField<String>(
-              // Re-create when the locale changes so initialValue stays in sync.
-              key: ValueKey(preferences.locale.languageCode),
-              initialValue: preferences.locale.languageCode,
-              items: AppLocalizations.supportedLocales.map((locale) {
-                return DropdownMenuItem<String>(
-                  value: locale.languageCode,
-                  child: Text(_labelForLocale(locale.languageCode)),
-                );
-              }).toList(),
-              onChanged: (value) {
-                if (value == null) return;
+        ),
+        const SizedBox(height: DsSpacing.sm),
+        Text(
+          ltrIsolate(main),
+          key: const Key('profile-main-line'),
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        if (showPhone) ...[
+          const SizedBox(height: DsSpacing.xxs),
+          Text(
+            ltrIsolate(user.phoneNumber!),
+            key: const Key('profile-phone-line'),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+        ],
+        const SizedBox(height: DsSpacing.xs),
+        Chip(
+          key: const Key('profile-badge'),
+          avatar: ExcludeSemantics(
+            child: Icon(
+              verified ? Icons.verified_outlined : Icons.hourglass_empty,
+              size: 16,
+              color: colors.fg,
+            ),
+          ),
+          label: Text(
+            verified ? l10n.profileBadgeVerified : l10n.profileBadgeIncomplete,
+          ),
+          labelStyle: DsText.label.copyWith(color: colors.fg),
+          backgroundColor: colors.bg,
+          side: BorderSide.none,
+          visualDensity: VisualDensity.compact,
+        ),
+      ],
+    );
+  }
+}
+
+/// Three counters in a row; a tap leads to the list behind the number.
+class _Counters extends ConsumerWidget {
+  const _Counters();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final petitions = ref.watch(petitionsControllerProvider);
+    final complaints = ref.watch(complaintsControllerProvider);
+    final reports = ref.watch(enforcementControllerProvider);
+    // Drafts count: they are initiatives of the resident and sit in the list.
+    final created = petitions.myPetitions.length;
+    final requests = complaints.complaints.length + reports.reports.length;
+
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: _Counter(
+              key: const Key('counter-supported'),
+              value: petitions.supportedCount,
+              label: l10n.profileStatSupported,
+              onTap: () {
                 ref
-                    .read(preferencesControllerProvider)
-                    .setLocale(Locale(value));
+                    .read(petitionsControllerProvider)
+                    .setStatusFilter(PetitionStatusFilter.supported);
+                context.go('/petitions');
               },
             ),
           ),
-          const SizedBox(height: DsSpacing.sm),
-          AppSectionCard(
-            title: l10n.notificationPreferences,
-            child: Column(
-              children: [
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.emailNotifications),
-                  value: preferences.notificationPreferences.emailEnabled,
-                  onChanged: (value) {
-                    _updatePreferences(
-                      ref,
-                      preferences.notificationPreferences.copyWith(
-                        emailEnabled: value,
-                      ),
-                    );
-                  },
-                ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.pushNotifications),
-                  value: preferences.notificationPreferences.pushEnabled,
-                  onChanged: (value) async {
-                    await _updatePreferences(
-                      ref,
-                      preferences.notificationPreferences.copyWith(
-                        pushEnabled: value,
-                      ),
-                    );
-                    if (environment.enablePushScaffold) {
-                      await ref
-                          .read(pushNotificationServiceProvider)
-                          .setEnabled(value);
-                    }
-                  },
-                ),
-              ],
+          const SizedBox(width: DsSpacing.xs),
+          Expanded(
+            child: _Counter(
+              key: const Key('counter-created'),
+              value: created,
+              label: l10n.profileStatCreated,
+              onTap: () => context.go('/requests?filter=petitions'),
             ),
           ),
-          if (user != null) ...[
-            const SizedBox(height: DsSpacing.sm),
-            AppSectionCard(
-              title: l10n.secureVerificationTitle,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    user.phoneVerified
-                        ? '${l10n.phoneVerifiedLabel}: ${ltrIsolate(user.phoneNumber ?? '-')}'
-                        : l10n.phoneVerificationBanner,
-                  ),
-                  const SizedBox(height: DsSpacing.sm),
-                  Text('${l10n.kycStatusLabel}: ${_kycLabel(user.kycStatus, l10n)}'),
-                  const SizedBox(height: DsSpacing.md),
-                  OutlinedButton(
-                    onPressed: () => context.push('/auth/verify-phone'),
-                    child: Text(l10n.verifyPhoneCta),
-                  ),
-                  const SizedBox(height: DsSpacing.sm),
-                  FilledButton(
-                    onPressed: () => context.push('/auth/kyc'),
-                    child: Text(l10n.startKycAction),
-                  ),
-                ],
-              ),
+          const SizedBox(width: DsSpacing.xs),
+          Expanded(
+            child: _Counter(
+              key: const Key('counter-requests'),
+              value: requests,
+              label: l10n.profileStatRequests,
+              // Complaints and violation reports together.
+              onTap: () => context.go('/requests?filter=reports'),
             ),
-          ],
-          if (environment.usesMockApi) ...[
-            const SizedBox(height: DsSpacing.sm),
-            _DemoModeCard(showPushDemo: environment.enablePushScaffold),
-          ],
-          const SizedBox(height: DsSpacing.sm),
-          AppFeatureTile(
-            title: l10n.helpAndSupport,
-            icon: Icons.help_outline,
-            onTap: () => context.push('/profile/help'),
-          ),
-          // Temporary place for sign-out (it left the home header in 4.2);
-          // the profile is redrawn in 4.5.
-          const SizedBox(height: DsSpacing.md),
-          OutlinedButton.icon(
-            onPressed: ref.watch(authControllerProvider).isLoading
-                ? null
-                : () => ref.read(authControllerProvider).signOut(),
-            icon: const Icon(Icons.logout),
-            label: Text(l10n.logout),
           ),
         ],
       ),
     );
   }
-
-  Future<void> _updatePreferences(
-    WidgetRef ref,
-    NotificationPreferences preferences,
-  ) async {
-    await ref
-        .read(preferencesControllerProvider)
-        .updateNotificationPreferences(preferences);
-  }
-
-  String _labelForLocale(String languageCode) =>
-      nativeLanguageNames[languageCode] ?? languageCode;
-
-  String _kycLabel(KycStatus status, AppLocalizations l10n) {
-    switch (status) {
-      case KycStatus.approved:
-        return l10n.kycStatusApproved;
-      case KycStatus.pending:
-        return l10n.kycStatusPending;
-      case KycStatus.manualReview:
-        return l10n.kycStatusManualReview;
-      case KycStatus.rejected:
-        return l10n.kycStatusRejected;
-      case KycStatus.notStarted:
-        return l10n.kycStatusNotStarted;
-    }
-  }
 }
 
-/// Demo only: shows a test notification as if it came from the server.
-class _SimulatePushButton extends ConsumerWidget {
-  const _SimulatePushButton();
+class _Counter extends StatelessWidget {
+  const _Counter({
+    super.key,
+    required this.value,
+    required this.label,
+    required this.onTap,
+  });
+
+  final int value;
+  final String label;
+  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final enabled = ref
-        .watch(preferencesControllerProvider)
-        .notificationPreferences
-        .pushEnabled;
-
-    return OutlinedButton.icon(
-      onPressed: enabled ? () => _simulatePush(context, ref, l10n) : null,
-      icon: const Icon(Icons.notifications_active_outlined),
-      label: Text(l10n.simulatePushAction),
-    );
-  }
-
-  void _simulatePush(
-    BuildContext context,
-    WidgetRef ref,
-    AppLocalizations l10n,
-  ) {
-    final items = ref.read(notificationsControllerProvider).items;
-    AppNotification? target;
-    for (final item in items) {
-      if (item.deepLink != null && item.deepLink!.isNotEmpty && !item.isRead) {
-        target = item;
-        break;
-      }
-    }
-    target ??= () {
-      for (final item in items) {
-        if (item.deepLink != null && item.deepLink!.isNotEmpty) {
-          return item;
-        }
-      }
-      return null;
-    }();
-
-    if (target == null) {
-      return;
-    }
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('${target.title.of(context)}: ${target.body.of(context)}'),
-        action: SnackBarAction(
-          label: l10n.openNotificationAction,
-          onPressed: () => openNotificationDeepLink(context, target!),
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: '$label: $value',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Card(
+        child: InkWell(
+          borderRadius: BorderRadius.circular(DsRadius.lg),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: DsSpacing.xs,
+              vertical: DsSpacing.sm,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  ltrIsolate('$value'),
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: DsSpacing.xxs),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
 }
 
-class _DemoModeCard extends ConsumerStatefulWidget {
-  const _DemoModeCard({required this.showPushDemo});
+/// The next check to pass, with one button; the same rule as on the
+/// initiative card. Not shown once everything is passed.
+class _NextCheck extends StatelessWidget {
+  const _NextCheck({required this.action});
 
-  /// Key for QA: the only place in the app where demo tools live.
-  static const sectionKey = Key('demo-mode-section');
-
-  final bool showPushDemo;
-
-  @override
-  ConsumerState<_DemoModeCard> createState() => _DemoModeCardState();
-}
-
-class _DemoModeCardState extends ConsumerState<_DemoModeCard> {
-  bool _simulateLoadError = false;
-  String? _importMessage;
-  bool _importSuccess = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _simulateLoadError = ref.read(mockLocalStoreProvider).simulateLoadError;
-  }
-
-  Future<void> _reloadFeatureLists() async {
-    await Future.wait([
-      ref.read(complaintsControllerProvider).load(),
-      ref.read(enforcementControllerProvider).load(),
-      ref.read(petitionsControllerProvider).load(),
-      ref.read(notificationsControllerProvider).load(),
-    ]);
-  }
-
-  Future<void> _onSimulateLoadErrorChanged(bool value) async {
-    await ref.read(mockLocalStoreProvider).setSimulateLoadError(value);
-    setState(() => _simulateLoadError = value);
-    await _reloadFeatureLists();
-  }
-
-  Future<void> _onExportSnapshot() async {
-    final l10n = AppLocalizations.of(context);
-    try {
-      final jsonText = await MockSnapshotExporter.exportResidentSnapshot(
-        store: ref.read(mockLocalStoreProvider),
-      );
-      final saved = await FilePicker.platform.saveFile(
-        fileName:
-            'gesher-mock-${DateTime.now().toUtc().toIso8601String().replaceAll(':', '-')}.json',
-        bytes: utf8.encode(jsonText),
-        type: FileType.custom,
-        allowedExtensions: const ['json'],
-      );
-
-      if (!mounted) {
-        return;
-      }
-
-      if (saved == null) {
-        return;
-      }
-
-      setState(() {
-        _importSuccess = true;
-        _importMessage = l10n.exportMockSnapshotSuccess;
-      });
-    } catch (_) {
-      if (!mounted) {
-        return;
-      }
-      setState(() {
-        _importSuccess = false;
-        _importMessage = l10n.exportMockSnapshotFailed;
-      });
-    }
-  }
-
-  Future<void> _onImportSnapshot() async {
-    final l10n = AppLocalizations.of(context);
-    final result = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: const ['json'],
-      withData: true,
-    );
-
-    if (result == null || result.files.isEmpty) {
-      return;
-    }
-
-    final bytes = result.files.single.bytes;
-    if (bytes == null) {
-      setState(() {
-        _importSuccess = false;
-        _importMessage = l10n.importMockSnapshotFailed;
-      });
-      return;
-    }
-
-    final String jsonText;
-    try {
-      jsonText = utf8.decode(bytes);
-    } on FormatException {
-      setState(() {
-        _importSuccess = false;
-        _importMessage = l10n.importMockSnapshotFailed;
-      });
-      return;
-    }
-
-    final importResult = await MockSnapshotImporter.importResidentSnapshot(
-      store: ref.read(mockLocalStoreProvider),
-      jsonText: jsonText,
-    );
-
-    if (!importResult.ok) {
-      setState(() {
-        _importSuccess = false;
-        _importMessage =
-            importResult.error == MockSnapshotImportError.versionMismatch
-                ? l10n.snapshotVersionMismatch(
-                    importResult.snapshotVersion ?? '?',
-                    importResult.currentVersion ?? '?',
-                  )
-                : l10n.importMockSnapshotFailed;
-      });
-      return;
-    }
-
-    await _reloadFeatureLists();
-    if (!mounted) {
-      return;
-    }
-    setState(() {
-      _importSuccess = true;
-      _importMessage = l10n.importMockSnapshotSuccess;
-    });
-  }
+  final PetitionAction action;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-
+    if (action == PetitionAction.needEmail) {
+      return AppSectionCard(
+        key: const Key('profile-checks'),
+        title: l10n.secureVerificationTitle,
+        child: AppInfoBanner(
+          message: l10n.emailVerificationPending,
+          icon: Icons.mark_email_unread_outlined,
+        ),
+      );
+    }
+    final isPhone = action == PetitionAction.needPhone;
     return AppSectionCard(
-      key: _DemoModeCard.sectionKey,
-      title: l10n.demoModeTitle,
+      key: const Key('profile-checks'),
+      title: l10n.secureVerificationTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.demoModeIntro),
+          Text(isPhone ? l10n.profileNeedPhone : l10n.profileNeedKyc),
           const SizedBox(height: DsSpacing.sm),
-          Text(l10n.mockOtpHint(SecureStorageAuthRepository.mockOtpCode)),
-          const SizedBox(height: DsSpacing.sm),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.simulateLoadError),
-            subtitle: Text(l10n.simulateLoadErrorHelp),
-            value: _simulateLoadError,
-            onChanged: _onSimulateLoadErrorChanged,
+          FilledButton(
+            onPressed: () =>
+                context.push(isPhone ? '/auth/verify-phone' : '/auth/kyc'),
+            child: Text(isPhone ? l10n.verifyPhoneAction : l10n.startKycAction),
           ),
-          const SizedBox(height: DsSpacing.sm),
-          Text(l10n.importMockSnapshotHelp),
-          const SizedBox(height: DsSpacing.sm),
-          OutlinedButton.icon(
-            onPressed: _onImportSnapshot,
-            icon: const Icon(Icons.upload_file_outlined),
-            label: Text(l10n.importMockSnapshot),
-          ),
-          const SizedBox(height: DsSpacing.sm),
-          Text(l10n.exportMockSnapshotHelp),
-          const SizedBox(height: DsSpacing.sm),
-          OutlinedButton.icon(
-            onPressed: _onExportSnapshot,
-            icon: const Icon(Icons.download_outlined),
-            label: Text(l10n.exportMockSnapshot),
-          ),
-          if (widget.showPushDemo) ...[
-            const SizedBox(height: DsSpacing.sm),
-            const _SimulatePushButton(),
-          ],
-          if (_importMessage != null) ...[
-            const SizedBox(height: DsSpacing.sm),
-            Text(
-              _importMessage!,
-              style: TextStyle(
-                color: _importSuccess ? DsStatus.success.fg : DsColors.error,
+        ],
+      ),
+    );
+  }
+}
+
+/// Header "Notifications" with "All", the three latest ones, or one line.
+class _LatestNotifications extends ConsumerWidget {
+  const _LatestNotifications();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final items = [...ref.watch(notificationsControllerProvider).items]
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    final latest = items.take(3).toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(
+                  l10n.inbox,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
               ),
             ),
+            TextButton(
+              onPressed: () => context.push('/home/inbox'),
+              child: Text(l10n.homeSeeAll),
+            ),
           ],
-        ],
+        ),
+        const SizedBox(height: DsSpacing.xs),
+        if (latest.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: DsSpacing.sm),
+            child: Text(
+              l10n.profileNoNotifications,
+              key: const Key('profile-no-notifications'),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          )
+        else
+          for (final item in latest) ...[
+            _NotificationRow(item: item),
+            const SizedBox(height: DsSpacing.xs),
+          ],
+      ],
+    );
+  }
+}
+
+class _NotificationRow extends ConsumerWidget {
+  const _NotificationRow({required this.item});
+
+  final AppNotification item;
+
+  static IconData iconOf(AppNotification item) {
+    final link = item.deepLink ?? '';
+    if (link.startsWith('/petitions')) return Icons.how_to_vote_outlined;
+    if (link.startsWith('/complaints')) return Icons.report_problem_outlined;
+    if (link.startsWith('/enforcement')) return Icons.local_police_outlined;
+    return Icons.notifications_none;
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final hasDeepLink = item.deepLink != null && item.deepLink!.isNotEmpty;
+    final date = ltrIsolate(
+      formatShortDate(
+        item.createdAt,
+        Localizations.localeOf(context).languageCode,
+      ),
+    );
+
+    return Semantics(
+      button: true,
+      label: item.title.of(context),
+      hint: hasDeepLink ? l10n.openNotificationAction : date,
+      child: Card(
+        child: InkWell(
+          borderRadius: BorderRadius.circular(DsRadius.lg),
+          // Same as on the notifications screen: mark as read, then follow the link.
+          onTap: () {
+            ref.read(notificationsControllerProvider).markAsRead(item.id);
+            if (hasDeepLink) {
+              openNotificationDeepLink(context, item);
+            }
+          },
+          child: Padding(
+            padding: const EdgeInsets.all(DsSpacing.sm),
+            child: Row(
+              children: [
+                Icon(iconOf(item), color: DsColors.brand),
+                const SizedBox(width: DsSpacing.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.title.of(context),
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      Text(date, style: Theme.of(context).textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+                if (!item.isRead)
+                  const ExcludeSemantics(
+                    child: Icon(Icons.circle, size: 8, color: DsColors.brand),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

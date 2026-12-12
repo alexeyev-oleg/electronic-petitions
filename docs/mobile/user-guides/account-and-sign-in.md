@@ -35,7 +35,7 @@ After sign-up, the app stores a beta session and shows an email verification pen
 After sign-in, you can upgrade from a beta session to a secure session:
 
 1. Open `Profile` or follow the home banner.
-2. Open `Verify phone number`.
+2. Tap `Verify phone` in the verification block.
 3. Enter a phone number and tap `Send code`.
 4. Enter the beta mock code `123456`.
 5. Your session tier changes to `Secure session`.
@@ -44,7 +44,7 @@ After sign-in, you can upgrade from a beta session to a secure session:
 Petition signing and other protected actions require mock KYC approval:
 
 1. Complete phone verification first.
-2. Open `Profile` and tap `Start identity verification`.
+2. Open `Profile` and tap `Start identity check` in the verification block.
 3. Enter a document number.
 4. Tap `Simulate document capture` and `Simulate selfie capture`.
 5. Submit verification.

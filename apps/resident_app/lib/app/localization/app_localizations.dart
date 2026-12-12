@@ -50,6 +50,21 @@ class AppLocalizations {
       'tabCreate': 'Create',
       'tabMyRequests': 'My requests',
       'tabProfile': 'Profile',
+      'settingsTitle': 'Settings',
+      'profileBadgeVerified': 'Verified resident',
+      'profileBadgeIncomplete': 'Verification incomplete',
+      'profileStatSupported': 'Supported',
+      'profileStatCreated': 'Created',
+      'profileStatRequests': 'Requests',
+      'profileNeedPhone': 'Verify your phone number to support initiatives.',
+      'profileNeedKyc': 'Complete the identity check to support initiatives.',
+      'profileNoNotifications': 'No notifications yet',
+      'requestsFilterViolations': 'Violations',
+      'requestsEmptyAll': 'You have not created anything yet.',
+      'filterSupported': 'Supported by me',
+      'petitionsEmptySupported': 'You have not supported any initiative yet.',
+      'petitionsBrowse': 'Browse initiatives',
+      'requestsEmptyReports': 'No complaints or violation reports yet.',
       'myRequestsTitle': 'My requests',
       'homeGreeting': 'Hello!',
       'homeSearchHint': 'Find an initiative',
@@ -98,7 +113,8 @@ class AppLocalizations {
       'wizAddressLabel': 'Address or landmark (optional)',
       'wizAddressRequiredLabel': 'Address or landmark',
       'wizErrAddress': 'Address is not entered',
-      'wizGeoOutside': 'The place is outside the city. Enter an address or landmark manually.',
+      'wizGeoOutside':
+          'The place is outside the city. Enter an address or landmark manually.',
       'wizToReview': 'To review',
       'petitionAttachmentMaxReached': 'Maximum added: {max}',
       'wizCoverHint': 'The first photo becomes the cover.',
@@ -318,6 +334,8 @@ class AppLocalizations {
       'simulateDocumentCapture': 'Photograph the document (demo)',
       'simulateSelfieCapture': 'Take a selfie (demo)',
       'submitKycAction': 'Submit for checking',
+      'kycApprovedHint': 'You can sign initiatives.',
+      'kycCheckingHint': 'We are checking your documents…',
       'kycApprovedNotice': 'Identity check passed.',
       'startKycAction': 'Start identity check',
       'phoneVerificationBanner':
@@ -425,6 +443,21 @@ class AppLocalizations {
       'tabCreate': 'יצירה',
       'tabMyRequests': 'הפניות שלי',
       'tabProfile': 'פרופיל',
+      'settingsTitle': 'הגדרות',
+      'profileBadgeVerified': 'תושב מאומת',
+      'profileBadgeIncomplete': 'האימות לא הושלם',
+      'profileStatSupported': 'תמכתי',
+      'profileStatCreated': 'יצרתי',
+      'profileStatRequests': 'פניות',
+      'profileNeedPhone': 'אמתו את מספר הטלפון כדי לתמוך ביוזמות.',
+      'profileNeedKyc': 'השלימו אימות זהות כדי לתמוך ביוזמות.',
+      'profileNoNotifications': 'אין התראות עדיין',
+      'requestsFilterViolations': 'הפרות',
+      'requestsEmptyAll': 'עוד לא יצרתם דבר.',
+      'filterSupported': 'שתמכתי בהן',
+      'petitionsEmptySupported': 'עדיין לא תמכת באף יוזמה.',
+      'petitionsBrowse': 'לצפייה ביוזמות',
+      'requestsEmptyReports': 'עדיין אין תלונות או דיווחי הפרות.',
       'myRequestsTitle': 'הפניות שלי',
       'homeGreeting': 'שלום!',
       'homeSearchHint': 'חיפוש יוזמה',
@@ -678,6 +711,8 @@ class AppLocalizations {
       'simulateDocumentCapture': 'צילום התעודה (הדגמה)',
       'simulateSelfieCapture': 'צילום סלפי (הדגמה)',
       'submitKycAction': 'שליחה לאימות',
+      'kycApprovedHint': 'ניתן לחתום על יוזמות.',
+      'kycCheckingHint': 'אנחנו בודקים את המסמכים…',
       'kycApprovedNotice': 'אימות הזהות הושלם.',
       'startKycAction': 'התחלת אימות זהות',
       'phoneVerificationBanner': 'אמתו את מספר הטלפון כדי לחתום על יוזמות.',
@@ -780,6 +815,22 @@ class AppLocalizations {
       'tabCreate': 'Создать',
       'tabMyRequests': 'Обращения',
       'tabProfile': 'Профиль',
+      'settingsTitle': 'Настройки',
+      'profileBadgeVerified': 'Проверенный житель',
+      'profileBadgeIncomplete': 'Проверка не завершена',
+      'profileStatSupported': 'Поддержал',
+      'profileStatCreated': 'Создал',
+      'profileStatRequests': 'Обращений',
+      'profileNeedPhone': 'Подтвердите телефон, чтобы поддерживать инициативы.',
+      'profileNeedKyc':
+          'Пройдите проверку личности, чтобы поддерживать инициативы.',
+      'profileNoNotifications': 'Пока нет уведомлений',
+      'requestsFilterViolations': 'Нарушения',
+      'requestsEmptyAll': 'Вы пока ничего не создали.',
+      'filterSupported': 'Я поддержал',
+      'petitionsEmptySupported': 'Вы пока не поддержали ни одной инициативы.',
+      'petitionsBrowse': 'Смотреть инициативы',
+      'requestsEmptyReports': 'Жалоб и сообщений о нарушениях пока нет.',
       'myRequestsTitle': 'Мои обращения',
       'homeGreeting': 'Здравствуйте!',
       'homeSearchHint': 'Найти инициативу',
@@ -827,7 +878,8 @@ class AppLocalizations {
       'wizAddressLabel': 'Адрес или ориентир (необязательно)',
       'wizAddressRequiredLabel': 'Адрес или ориентир',
       'wizErrAddress': 'Адрес не указан',
-      'wizGeoOutside': 'Место за пределами города. Укажите адрес или ориентир вручную.',
+      'wizGeoOutside':
+          'Место за пределами города. Укажите адрес или ориентир вручную.',
       'wizToReview': 'К проверке',
       'petitionAttachmentMaxReached': 'Добавлено максимум: {max}',
       'wizCoverHint': 'Первое фото станет обложкой.',
@@ -1044,6 +1096,8 @@ class AppLocalizations {
       'simulateDocumentCapture': 'Сфотографировать документ (демо)',
       'simulateSelfieCapture': 'Сделать селфи (демо)',
       'submitKycAction': 'Отправить на проверку',
+      'kycApprovedHint': 'Вы можете подписывать инициативы.',
+      'kycCheckingHint': 'Проверяем документы…',
       'kycApprovedNotice': 'Проверка личности пройдена.',
       'startKycAction': 'Пройти проверку личности',
       'phoneVerificationBanner':
@@ -1151,6 +1205,21 @@ class AppLocalizations {
       'tabCreate': 'إنشاء',
       'tabMyRequests': 'طلباتي',
       'tabProfile': 'حسابي',
+      'settingsTitle': 'الإعدادات',
+      'profileBadgeVerified': 'مقيم موثّق',
+      'profileBadgeIncomplete': 'التحقق غير مكتمل',
+      'profileStatSupported': 'دعمتُ',
+      'profileStatCreated': 'أنشأتُ',
+      'profileStatRequests': 'الطلبات',
+      'profileNeedPhone': 'أكّد رقم هاتفك لتتمكن من دعم المبادرات.',
+      'profileNeedKyc': 'أكمل التحقق من الهوية لتتمكن من دعم المبادرات.',
+      'profileNoNotifications': 'لا توجد إشعارات بعد',
+      'requestsFilterViolations': 'مخالفات',
+      'requestsEmptyAll': 'لم تنشئ أي شيء بعد.',
+      'filterSupported': 'دعمتُها',
+      'petitionsEmptySupported': 'لم تدعم أي مبادرة بعد.',
+      'petitionsBrowse': 'تصفّح المبادرات',
+      'requestsEmptyReports': 'لا توجد شكاوى أو بلاغات مخالفات بعد.',
       'myRequestsTitle': 'طلباتي',
       'homeGreeting': 'مرحباً!',
       'homeSearchHint': 'ابحث عن مبادرة',
@@ -1411,6 +1480,8 @@ class AppLocalizations {
       'simulateDocumentCapture': 'تصوير الوثيقة (تجريبي)',
       'simulateSelfieCapture': 'التقاط صورة شخصية (تجريبي)',
       'submitKycAction': 'إرسال للتحقق',
+      'kycApprovedHint': 'يمكنك التوقيع على المبادرات.',
+      'kycCheckingHint': 'نتحقق من مستنداتك…',
       'kycApprovedNotice': 'تم التحقق من الهوية.',
       'startKycAction': 'بدء التحقق من الهوية',
       'phoneVerificationBanner':
@@ -1678,6 +1749,21 @@ class AppLocalizations {
   }
 
   String get myRequestsTitle => _text('myRequestsTitle');
+  String get requestsEmptyReports => _text('requestsEmptyReports');
+  String get settingsTitle => _text('settingsTitle');
+  String get profileBadgeVerified => _text('profileBadgeVerified');
+  String get profileBadgeIncomplete => _text('profileBadgeIncomplete');
+  String get profileStatSupported => _text('profileStatSupported');
+  String get profileStatCreated => _text('profileStatCreated');
+  String get profileStatRequests => _text('profileStatRequests');
+  String get profileNeedPhone => _text('profileNeedPhone');
+  String get profileNeedKyc => _text('profileNeedKyc');
+  String get profileNoNotifications => _text('profileNoNotifications');
+  String get requestsFilterViolations => _text('requestsFilterViolations');
+  String get requestsEmptyAll => _text('requestsEmptyAll');
+  String get filterSupported => _text('filterSupported');
+  String get petitionsEmptySupported => _text('petitionsEmptySupported');
+  String get petitionsBrowse => _text('petitionsBrowse');
   String get createSheetTitle => _text('createSheetTitle');
   String get createSheetPetition => _text('createSheetPetition');
   String get createSheetPetitionHint => _text('createSheetPetitionHint');
@@ -1926,6 +2012,8 @@ class AppLocalizations {
   String get simulateSelfieCapture => _text('simulateSelfieCapture');
   String get submitKycAction => _text('submitKycAction');
   String get kycApprovedNotice => _text('kycApprovedNotice');
+  String get kycApprovedHint => _text('kycApprovedHint');
+  String get kycCheckingHint => _text('kycCheckingHint');
   String get startKycAction => _text('startKycAction');
   String get phoneVerificationBanner => _text('phoneVerificationBanner');
   String get kycRequiredBanner => _text('kycRequiredBanner');

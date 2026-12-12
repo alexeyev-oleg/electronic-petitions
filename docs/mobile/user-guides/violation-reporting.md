@@ -36,7 +36,7 @@ This helps preserve the quality of the report and prepare it for later review.
 9. Open the evidence review step.
 10. Review the summary and submit the report.
 
-After sending, the report is in `My requests` → `My violation reports`. To start a report quickly, use `Report a Violation` under `Quick actions` on `Home`.
+After sending, the report is in `My requests` → `Violations`. To start a report quickly, use `Report a Violation` under `Quick actions` on `Home`.
 
 ## Evidence Review
 Before final submission, the review screen shows:

@@ -60,6 +60,11 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
     });
     final controller = ref.watch(petitionsControllerProvider);
     final petitions = controller.filteredPetitions;
+    // "Supported by me" with nothing in it and nothing typed in the search: the
+    // resident has not supported anything yet, which is not "no results".
+    final noneSupported =
+        controller.statusFilter == PetitionStatusFilter.supported &&
+        controller.searchQuery.trim().isEmpty;
 
     return Scaffold(
       appBar: AppBar(
@@ -71,7 +76,7 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
             tooltip: l10n.createPetition,
           ),
           IconButton(
-            onPressed: () => context.go('/requests/petitions'),
+            onPressed: () => context.go('/requests?filter=petitions'),
             icon: const Icon(Icons.folder_copy_outlined),
             tooltip: l10n.myPetitions,
           ),
@@ -133,6 +138,14 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
                       .read(petitionsControllerProvider)
                       .setStatusFilter(PetitionStatusFilter.draft),
                 ),
+                _FilterChip(
+                  label: l10n.filterSupported,
+                  selected:
+                      controller.statusFilter == PetitionStatusFilter.supported,
+                  onSelected: () => ref
+                      .read(petitionsControllerProvider)
+                      .setStatusFilter(PetitionStatusFilter.supported),
+                ),
               ],
             ),
           ),
@@ -142,9 +155,17 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
               isLoading: controller.isLoading,
               hasLoadError: controller.hasLoadError,
               isEmpty: petitions.isEmpty,
-              emptyMessage: l10n.noPetitionsMatch,
-              emptyActionLabel: l10n.createPetition,
-              onEmptyAction: () => context.push('/petitions/create'),
+              emptyMessage: noneSupported
+                  ? l10n.petitionsEmptySupported
+                  : l10n.noPetitionsMatch,
+              emptyActionLabel: noneSupported
+                  ? l10n.petitionsBrowse
+                  : l10n.createPetition,
+              onEmptyAction: noneSupported
+                  ? () => ref
+                        .read(petitionsControllerProvider)
+                        .setStatusFilter(PetitionStatusFilter.all)
+                  : () => context.push('/petitions/create'),
               onRetry: () => ref.read(petitionsControllerProvider).load(),
               child: ListView.separated(
                 padding: const EdgeInsets.all(DsSpacing.md),
@@ -174,7 +195,7 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
   }
 }
 
-class _FilterChip extends StatelessWidget {
+class _FilterChip extends StatefulWidget {
   const _FilterChip({
     required this.label,
     required this.selected,
@@ -186,13 +207,44 @@ class _FilterChip extends StatelessWidget {
   final VoidCallback onSelected;
 
   @override
+  State<_FilterChip> createState() => _FilterChipState();
+}
+
+class _FilterChipState extends State<_FilterChip> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.selected) _bringIntoView();
+  }
+
+  @override
+  void didUpdateWidget(_FilterChip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.selected && !oldWidget.selected) _bringIntoView();
+  }
+
+  // A filter chosen from outside (the "Supported" counter of the profile) may
+  // sit off screen in the row; bring it into view.
+  void _bringIntoView() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        Scrollable.ensureVisible(
+          context,
+          alignment: 0.5,
+          duration: const Duration(milliseconds: 200),
+        );
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsetsDirectional.only(end: DsSpacing.sm),
       child: FilterChip(
-        label: Text(label),
-        selected: selected,
-        onSelected: (_) => onSelected(),
+        label: Text(widget.label),
+        selected: widget.selected,
+        onSelected: (_) => widget.onSelected(),
       ),
     );
   }

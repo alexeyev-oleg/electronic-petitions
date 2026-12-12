@@ -121,9 +121,21 @@ Future<_App> _pumpWizard(
   );
   await _settle(tester);
   // Load the list in real time, so that saving later does not depend on timing.
-  await tester.runAsync(
-    () => container.read(petitionsControllerProvider).load(),
-  );
+  // The list loads in real time in the test zone; wait until it is there, so
+  // that a late answer of this load cannot overwrite a draft saved later.
+  // (Not inside runAsync: since 4.5 the tab also starts the complaint and
+  // report loads, and awaiting the shared seed read there waits for them.)
+  final petitions = container.read(petitionsControllerProvider);
+  for (var i = 0; i < 100; i++) {
+    if (!petitions.isLoading && petitions.petitions.isNotEmpty) {
+      break;
+    }
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  await _settle(tester);
   router.push(location);
   await _settle(tester);
   return _App(tester, container, router);
@@ -165,6 +177,9 @@ void main() {
       loader.addFont(rootBundle.load('assets/fonts/rubik/Rubik-$weight.ttf'));
     }
     await loader.load();
+    // The demo seed is read through the cached rootBundle; warm it here, in the
+    // real zone, so that no test waits for a read started inside another one.
+    await rootBundle.loadString('assets/mock/seed.json');
   });
 
   testWidgets('all four steps lead to "under review"', (tester) async {

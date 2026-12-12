@@ -110,10 +110,11 @@ lib/
 - auth state
 
 ### `profile`
-- account details
-- locale preference
-- notification preferences
-- help/about
+- short profile: e-mail (or phone), one verification badge, three counters, the next verification step (`nextCheckAction`, the same rule as the initiative card), the three latest notifications
+- `SettingsScreen` (`/profile/settings`): locale, notification preferences, demo mode, help, FAQ, about, contact, sign-out
+
+### `requests`
+- `/requests?filter=all|petitions|complaints|violations`: one list of the resident's own initiatives, complaints and violation reports (`myRequestsProvider`, newest change first); the old list routes redirect to it
 
 ### `petitions`
 - list, detail, create, status

@@ -79,6 +79,6 @@ class EnforcementEvidenceReviewScreen extends ConsumerWidget {
       return;
     }
 
-    context.go('/requests/enforcement');
+    context.go('/requests?filter=violations');
   }
 }

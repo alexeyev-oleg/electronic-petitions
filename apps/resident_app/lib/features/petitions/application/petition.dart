@@ -99,6 +99,18 @@ class Petition {
 
   bool get isDraft => status == 'draft';
 
+  /// Date of the last change of status: the newest history entry, else the
+  /// submission date; null for records without any date.
+  DateTime? get lastChangedAt {
+    DateTime? latest = submittedAt;
+    for (final entry in statusHistory) {
+      if (latest == null || entry.at.isAfter(latest)) {
+        latest = entry.at;
+      }
+    }
+    return latest;
+  }
+
   double get signatureProgress {
     if (signatureGoal <= 0) {
       return 0;

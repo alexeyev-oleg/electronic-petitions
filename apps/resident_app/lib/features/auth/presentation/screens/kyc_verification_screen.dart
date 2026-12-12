@@ -37,27 +37,38 @@ class _KycVerificationScreenState extends ConsumerState<KycVerificationScreen> {
     final auth = ref.watch(authControllerProvider);
     final user = auth.currentUser;
     final kycStatus = user?.kycStatus ?? KycStatus.notStarted;
+    // Confirmed, or already with the staff: nothing left to send from here.
+    final settled =
+        kycStatus == KycStatus.approved ||
+        kycStatus == KycStatus.pending ||
+        kycStatus == KycStatus.manualReview;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.kycVerificationTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.kycVerificationTitle)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
-          AppInfoBanner(message: l10n.kycVerificationHelp),
-          const SizedBox(height: DsSpacing.md),
+          // The call to action only while there is something to do.
+          if (kycStatus == KycStatus.notStarted ||
+              kycStatus == KycStatus.rejected) ...[
+            AppInfoBanner(message: l10n.kycVerificationHelp),
+            const SizedBox(height: DsSpacing.md),
+          ],
           AppSectionCard(
             title: l10n.kycStatusLabel,
-            child: Row(
+            // The status is shown once: the chip, and at most one line under it.
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppStatusChip(status: _statusChipValue(kycStatus)),
-                const SizedBox(width: DsSpacing.sm),
-                Expanded(child: Text(_statusLabel(kycStatus, l10n))),
+                if (_statusHint(l10n, kycStatus) case final hint?) ...[
+                  const SizedBox(height: DsSpacing.sm),
+                  Text(hint, style: DsText.body),
+                ],
               ],
             ),
           ),
-          if (user?.phoneVerified != true) ...[
+          if (!settled && user?.phoneVerified != true) ...[
             const SizedBox(height: DsSpacing.md),
             AppInfoBanner(
               message: l10n.phoneRequiredBeforeKyc,
@@ -68,13 +79,7 @@ class _KycVerificationScreenState extends ConsumerState<KycVerificationScreen> {
               onPressed: () => context.push('/auth/verify-phone'),
               child: Text(l10n.verifyPhoneAction),
             ),
-          ] else if (kycStatus == KycStatus.approved) ...[
-            const SizedBox(height: DsSpacing.md),
-            AppInfoBanner(
-              message: l10n.kycApprovedNotice,
-              icon: Icons.verified_outlined,
-            ),
-          ] else ...[
+          ] else if (!settled) ...[
             const SizedBox(height: DsSpacing.md),
             AppSectionCard(
               title: l10n.kycDocumentStepTitle,
@@ -119,7 +124,8 @@ class _KycVerificationScreenState extends ConsumerState<KycVerificationScreen> {
                     ),
                     const SizedBox(height: DsSpacing.md),
                     FilledButton(
-                      onPressed: auth.isLoading ||
+                      onPressed:
+                          auth.isLoading ||
                               !_documentCaptured ||
                               !_selfieCaptured
                           ? null
@@ -174,6 +180,19 @@ class _KycVerificationScreenState extends ConsumerState<KycVerificationScreen> {
     context.pop();
   }
 
+  String? _statusHint(AppLocalizations l10n, KycStatus status) {
+    switch (status) {
+      case KycStatus.approved:
+        return l10n.kycApprovedHint;
+      case KycStatus.pending:
+      case KycStatus.manualReview:
+        return l10n.kycCheckingHint;
+      case KycStatus.rejected:
+      case KycStatus.notStarted:
+        return null;
+    }
+  }
+
   String _statusChipValue(KycStatus status) {
     switch (status) {
       case KycStatus.approved:
@@ -186,21 +205,6 @@ class _KycVerificationScreenState extends ConsumerState<KycVerificationScreen> {
         return 'rejected';
       case KycStatus.notStarted:
         return 'not_started';
-    }
-  }
-
-  String _statusLabel(KycStatus status, AppLocalizations l10n) {
-    switch (status) {
-      case KycStatus.approved:
-        return l10n.kycStatusApproved;
-      case KycStatus.pending:
-        return l10n.kycStatusPending;
-      case KycStatus.manualReview:
-        return l10n.kycStatusManualReview;
-      case KycStatus.rejected:
-        return l10n.kycStatusRejected;
-      case KycStatus.notStarted:
-        return l10n.kycStatusNotStarted;
     }
   }
 }

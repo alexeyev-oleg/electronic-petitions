@@ -35,6 +35,7 @@ class MockEnforcementRepository implements EnforcementRepository {
       geoMismatch: geoMismatch,
       trustLabel: geoMismatch ? 'low_geo_confidence' : 'standard',
       mediaAttachments: List<MediaAttachment>.from(mediaAttachments),
+      submittedAt: DateTime.now().toUtc(),
     );
     final updated = [created, ...items];
     await _store.saveEnforcementReports(updated);

@@ -224,4 +224,6 @@ abstract final class DsSize {
   static const double focusRingOffset = 2;
   static const double progressHeight = 8;
   static const double formMaxWidth = 420;
+  static const double avatar = 72;
+  static const double avatarMark = 44;
 }
