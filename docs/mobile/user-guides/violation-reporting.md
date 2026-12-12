@@ -39,7 +39,9 @@ This helps preserve the quality of the report and prepare it for later review.
 After sending, the report is in `My requests` → `Violations`. To start a report quickly, use `Report a Violation` under `Quick actions` on `Home`.
 
 ## Titles and Attachments
-- The long title `Create a violation report` wraps onto two lines without an ellipsis (checked in Russian, Hebrew and Arabic at 360 dp).
+- The long title `Create a violation report` wraps onto two lines without an ellipsis (checked in Russian, Hebrew and Arabic at 360 dp). It is the only title that wraps; the complaint form title fits on one line.
+- With `The location may be inaccurate` on, the hint under `Address` is shown in full, wrapped onto several lines, without an ellipsis (all four languages, 360 dp).
+- `This location seems to be outside the city` appears only when the captured point lies outside the city boundary. The `The location may be inaccurate` switch only makes the address required; it never triggers this message.
 - The delete button on an attached photo or video sits on the end edge of the tile: right in English and Russian, left in Hebrew and Arabic.
 - Title, description and address are laid out in the direction of their own content.
 

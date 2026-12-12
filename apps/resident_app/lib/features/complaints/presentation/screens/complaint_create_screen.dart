@@ -108,9 +108,8 @@ class _ComplaintCreateScreenState extends ConsumerState<ComplaintCreateScreen> {
     final manualAddress = _locationController.text.trim();
 
     if (_geoMismatch && manualAddress.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.manualAddressRequired)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.manualAddressRequired)));
       return null;
     }
 
@@ -119,9 +118,8 @@ class _ComplaintCreateScreenState extends ConsumerState<ComplaintCreateScreen> {
         : _deviceLocation?.coordinatesLabel ?? '';
 
     if (locationLabel.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
       return null;
     }
 
@@ -197,6 +195,7 @@ class _ComplaintCreateScreenState extends ConsumerState<ComplaintCreateScreen> {
               helperText: _geoMismatch
                   ? l10n.manualAddressRequiredNotice
                   : null,
+              helperMaxLines: 6,
             ),
           ),
           const SizedBox(height: DsSpacing.md),

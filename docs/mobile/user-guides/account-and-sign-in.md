@@ -34,11 +34,11 @@ After sign-up, the app stores a beta session and shows an email verification pen
 ## Secure Session Upgrade
 After sign-in, you can upgrade from a beta session to a secure session:
 
-1. Open `Profile` or follow the home banner.
+1. Open `Profile`, or open an initiative card and tap the check button (the banner on `Home` only shows the next step and is not tappable).
 2. Tap `Verify phone` in the verification block.
 3. Enter a phone number and tap `Send code`.
 4. Enter the beta mock code `123456`. The code is shown on the screen only while the phone is not confirmed.
-5. Your session tier changes to `Secure session`, and the app returns to the screen you opened the check from (`Profile`, the initiative card or the home banner).
+5. Your session tier changes to `Secure session`, and the app returns to the screen you opened the check from (`Profile` or the initiative card; the identity check screen also opens the phone screen, and returns to where you started).
 
 Once the phone is confirmed, the screen shows one line, `Phone confirmed: +972…`. The call to action and the demo code are gone. The banner on `Home` follows the state: `Verify your phone` first, then `Complete the identity check`, and nothing once both are passed.
 

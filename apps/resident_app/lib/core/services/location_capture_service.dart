@@ -7,18 +7,29 @@ final locationCaptureServiceProvider = Provider<LocationCaptureService>(
   (_) => LocationCaptureService(),
 );
 
-class LocationCaptureService {
-  static const double haifaMinLatitude = 32.70;
-  static const double haifaMaxLatitude = 32.90;
-  static const double haifaMinLongitude = 34.90;
-  static const double haifaMaxLongitude = 35.10;
+const double _haifaMinLatitude = 32.70;
+const double _haifaMaxLatitude = 32.90;
+const double _haifaMinLongitude = 34.90;
+const double _haifaMaxLongitude = 35.10;
 
-  bool isWithinHaifaRegion(double latitude, double longitude) {
-    return latitude >= haifaMinLatitude &&
-        latitude <= haifaMaxLatitude &&
-        longitude >= haifaMinLongitude &&
-        longitude <= haifaMaxLongitude;
-  }
+/// Whether the point lies inside the city boundary (the Haifa box). The only
+/// input is the point itself: the "location may be inaccurate" switch has no
+/// say in whether a place is outside the city.
+bool isPointInHaifa(double latitude, double longitude) {
+  return latitude >= _haifaMinLatitude &&
+      latitude <= _haifaMaxLatitude &&
+      longitude >= _haifaMinLongitude &&
+      longitude <= _haifaMaxLongitude;
+}
+
+class LocationCaptureService {
+  static const double haifaMinLatitude = _haifaMinLatitude;
+  static const double haifaMaxLatitude = _haifaMaxLatitude;
+  static const double haifaMinLongitude = _haifaMinLongitude;
+  static const double haifaMaxLongitude = _haifaMaxLongitude;
+
+  bool isWithinHaifaRegion(double latitude, double longitude) =>
+      isPointInHaifa(latitude, longitude);
 
   Future<DeviceLocation?> captureCurrentLocation() async {
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
@@ -37,19 +48,14 @@ class LocationCaptureService {
     }
 
     final position = await Geolocator.getCurrentPosition(
-      locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.high,
-      ),
+      locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
     );
 
     return DeviceLocation(
       latitude: position.latitude,
       longitude: position.longitude,
       accuracyMeters: position.accuracy,
-      geoMismatch: !isWithinHaifaRegion(
-        position.latitude,
-        position.longitude,
-      ),
+      geoMismatch: !isPointInHaifa(position.latitude, position.longitude),
     );
   }
 }

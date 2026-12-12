@@ -24,7 +24,7 @@ Push is prepared but not fully connected yet:
 3. Tap `Profile` in the bottom menu → the gear (`Settings`) → notification preferences for push toggle and mock token status.
 
 ## Opening an Item
-Tapping an item with a link opens the initiative, complaint or violation report **on top of** the screen you came from. `Back` returns there: to `Notifications` when you came from the full list, to `Profile` when you came from the latest items in the profile. Titles and texts are laid out in the direction of their own content, so an English sentence stays left to right in a Hebrew interface.
+Tapping an item with a link opens the initiative, complaint or violation report **on top of** the screen you came from. `Back` returns there: to `Notifications` when you came from the full list, to `Profile` when you came from the latest items in the profile. A read item with a link shows a chevron (it points along the reading direction: right in English and Russian, left in Hebrew and Arabic) because the jump stays inside the app; an unread item shows an envelope until you open it. Titles and texts are laid out in the direction of their own content, so an English sentence stays left to right in a Hebrew interface.
 
 ## Beta Notes
 - Notification list data may come from mock sources.

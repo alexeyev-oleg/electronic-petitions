@@ -665,6 +665,22 @@ void main() {
       expect(find.text('Машина на газоне'), findsWidgets);
     });
 
+    testWidgets(
+      'notification rows: chevron for an in-app jump, no open-in-new',
+      (tester) async {
+        await _pump(tester, route: '/home/inbox');
+        expect(find.byType(InboxScreen), findsOneWidget);
+        expect(find.byIcon(Icons.open_in_new), findsNothing);
+        // Unread rows show the envelope; opening one marks it read.
+        expect(find.byIcon(Icons.chevron_right), findsNothing);
+        await _tap(tester, find.text('Первое'));
+        await _tap(tester, find.byType(BackButton));
+        expect(find.byType(InboxScreen), findsOneWidget);
+        expect(find.byIcon(Icons.open_in_new), findsNothing);
+        expect(find.byIcon(Icons.chevron_right), findsWidgets);
+      },
+    );
+
     // "Back" from a card opened by a notification returns to where the
     // resident came from, whichever tab the card lives in.
     for (final entry in {

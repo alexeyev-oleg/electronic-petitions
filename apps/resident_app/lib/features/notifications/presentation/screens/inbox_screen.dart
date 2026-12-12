@@ -57,7 +57,9 @@ class InboxScreen extends ConsumerWidget {
                   ),
                   isThreeLine: true,
                   trailing: item.isRead
-                      ? (hasDeepLink ? const Icon(Icons.open_in_new) : null)
+                      // The jump stays inside the app: a chevron, as in the other
+                      // lists. Icons.chevron_right mirrors itself in he/ar.
+                      ? (hasDeepLink ? const Icon(Icons.chevron_right) : null)
                       : const Icon(Icons.mark_email_unread_outlined),
                   onTap: () {
                     ref

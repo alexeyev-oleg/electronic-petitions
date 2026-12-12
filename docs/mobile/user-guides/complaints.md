@@ -22,7 +22,8 @@ In the current mobile stage, the complaints section lets residents:
 3. Tap a complaint to open its detail screen.
 
 ## Titles and Attachments
-- A long screen title such as `Create a complaint` wraps onto two lines without an ellipsis.
+- The complaint form title fits on one line in every language. Only the violation report form has a title long enough to wrap (see `violation-reporting.md`).
+- The address hint under `Address` (`Please enter the address manually: the photo location may not match it.`) is shown in full on several lines, without an ellipsis.
 - The delete button on an attached photo sits on the end edge of the tile: right in English and Russian, left in Hebrew and Arabic.
 - Title, description and address are laid out in the direction of their own content.
 

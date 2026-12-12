@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
+import '../services/location_capture_service.dart';
 import '../utils/geo_text.dart';
 import '../../app/theme/design_tokens.dart';
 import 'user_text.dart';
@@ -18,6 +19,14 @@ class AppLocationMapPreview extends StatelessWidget {
   final double? latitude;
   final double? longitude;
   final bool geoMismatch;
+
+  /// "Outside the city" depends on the point only, never on the
+  /// "location may be inaccurate" switch that also raises [geoMismatch].
+  bool get _outsideCity =>
+      geoMismatch &&
+      latitude != null &&
+      longitude != null &&
+      !isPointInHaifa(latitude!, longitude!);
 
   @override
   Widget build(BuildContext context) {
@@ -78,13 +87,12 @@ class AppLocationMapPreview extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
-                if (geoMismatch) ...[
+                if (_outsideCity) ...[
                   const SizedBox(height: DsSpacing.sm),
                   Text(
                     l10n.geoMismatchDetected,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyMedium?.copyWith(color: DsColors.error),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: DsColors.error),
                   ),
                 ],
               ],

@@ -40,6 +40,9 @@ class _EnforcementReportCreateScreenState
     super.dispose();
   }
 
+  /// The captured point is outside the city. The switch below does not count.
+  bool get _outsideCity => _deviceLocation?.geoMismatch ?? false;
+
   bool get _geoMismatch =>
       _geoMismatchOverride || (_deviceLocation?.geoMismatch ?? false);
 
@@ -111,9 +114,8 @@ class _EnforcementReportCreateScreenState
     final manualAddress = _locationController.text.trim();
 
     if (_geoMismatch && manualAddress.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.manualAddressRequired)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.manualAddressRequired)));
       return null;
     }
 
@@ -122,9 +124,8 @@ class _EnforcementReportCreateScreenState
         : _deviceLocation?.coordinatesLabel ?? '';
 
     if (locationLabel.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
       return null;
     }
 
@@ -184,7 +185,7 @@ class _EnforcementReportCreateScreenState
                 accuracyMeters: _deviceLocation!.accuracyMeters,
               ),
             ),
-            if (_geoMismatch) ...[
+            if (_outsideCity) ...[
               const SizedBox(height: DsSpacing.sm),
               Text(
                 l10n.geoMismatchDetected,
@@ -210,6 +211,7 @@ class _EnforcementReportCreateScreenState
               helperText: _geoMismatch
                   ? l10n.manualAddressRequiredNotice
                   : null,
+              helperMaxLines: 6,
             ),
           ),
           const SizedBox(height: DsSpacing.md),
