@@ -8,12 +8,10 @@ import '../../../../core/widgets/app_location_map_preview.dart';
 import '../../../../core/widgets/app_media_gallery.dart';
 import '../../../../core/widgets/app_status_chip.dart';
 import '../../application/enforcement_controller.dart';
+import '../../../../core/widgets/user_text.dart';
 
 class EnforcementReportDetailScreen extends ConsumerWidget {
-  const EnforcementReportDetailScreen({
-    super.key,
-    required this.reportId,
-  });
+  const EnforcementReportDetailScreen({super.key, required this.reportId});
 
   final String reportId;
 
@@ -31,13 +29,11 @@ class EnforcementReportDetailScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.enforcementReportDetail),
-      ),
+      appBar: AppBar(title: Text(l10n.enforcementReportDetail)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
-          Text(
+          UserText(
             report.title.of(context),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
@@ -47,7 +43,7 @@ class EnforcementReportDetailScreen extends ConsumerWidget {
             child: AppStatusChip(status: report.status),
           ),
           const SizedBox(height: DsSpacing.md),
-          Text(report.description.of(context)),
+          UserText(report.description.of(context)),
           const SizedBox(height: DsSpacing.md),
           AppLocationMapPreview(
             locationLabel: report.locationLabel.of(context),
@@ -60,7 +56,9 @@ class EnforcementReportDetailScreen extends ConsumerWidget {
             AppMediaGallery(attachments: report.mediaAttachments),
           ],
           const SizedBox(height: DsSpacing.sm),
-          Text('${l10n.trustLevelLabel}: ${report.trustLabel}'),
+          Text(
+            '${l10n.trustLevelLabel}: ${l10n.trustLabelText(report.trustLabel)}',
+          ),
           if (report.geoMismatch) ...[
             const SizedBox(height: DsSpacing.md),
             AppInfoBanner(message: l10n.manualAddressRequiredNotice),

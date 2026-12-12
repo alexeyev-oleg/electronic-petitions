@@ -4,15 +4,12 @@ import '../models/notification_preferences.dart';
 import 'preferences_repository.dart';
 
 class MockPreferencesRepository implements PreferencesRepository {
-  Locale _locale = const Locale('en');
+  Locale? _locale;
   NotificationPreferences _notificationPreferences =
-      const NotificationPreferences(
-        emailEnabled: true,
-        pushEnabled: true,
-      );
+      const NotificationPreferences(emailEnabled: true, pushEnabled: true);
 
   @override
-  Future<Locale> getLocale() async {
+  Future<Locale?> getLocale() async {
     return _locale;
   }
 

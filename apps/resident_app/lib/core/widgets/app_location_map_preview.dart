@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
+import '../utils/geo_text.dart';
 import '../../app/theme/design_tokens.dart';
-import '../utils/bidi.dart';
+import 'user_text.dart';
 
 class AppLocationMapPreview extends StatelessWidget {
   const AppLocationMapPreview({
@@ -61,14 +62,19 @@ class AppLocationMapPreview extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: DsSpacing.xs),
-                Text(
-                  locationLabel,
+                UserText(
+                  residentLocationLabel(l10n, locationLabel),
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
-                if (latitude != null && longitude != null) ...[
+                // No numbers for the resident; the coordinates stay in the
+                // data for the inspector. A label that was only coordinates
+                // already reads "Location detected" above.
+                if (latitude != null &&
+                    longitude != null &&
+                    !isRawCoordinates(locationLabel)) ...[
                   const SizedBox(height: DsSpacing.xs),
                   Text(
-                    '${l10n.deviceCoordinates}: ${ltrIsolate('${latitude!.toStringAsFixed(5)}, ${longitude!.toStringAsFixed(5)}')}',
+                    geoCapturedLine(l10n),
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
@@ -76,9 +82,9 @@ class AppLocationMapPreview extends StatelessWidget {
                   const SizedBox(height: DsSpacing.sm),
                   Text(
                     l10n.geoMismatchDetected,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: DsColors.error,
-                        ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(color: DsColors.error),
                   ),
                 ],
               ],

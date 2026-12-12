@@ -7,12 +7,10 @@ import '../../../../core/widgets/app_location_map_preview.dart';
 import '../../../../core/widgets/app_media_gallery.dart';
 import '../../../../core/widgets/app_status_chip.dart';
 import '../../application/complaints_controller.dart';
+import '../../../../core/widgets/user_text.dart';
 
 class ComplaintDetailScreen extends ConsumerWidget {
-  const ComplaintDetailScreen({
-    super.key,
-    required this.complaintId,
-  });
+  const ComplaintDetailScreen({super.key, required this.complaintId});
 
   final String complaintId;
 
@@ -30,13 +28,11 @@ class ComplaintDetailScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.complaintDetail),
-      ),
+      appBar: AppBar(title: Text(l10n.complaintDetail)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
-          Text(
+          UserText(
             complaint.title.of(context),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
@@ -46,7 +42,7 @@ class ComplaintDetailScreen extends ConsumerWidget {
             child: AppStatusChip(status: complaint.status),
           ),
           const SizedBox(height: DsSpacing.md),
-          Text(complaint.description.of(context)),
+          UserText(complaint.description.of(context)),
           const SizedBox(height: DsSpacing.md),
           AppLocationMapPreview(
             locationLabel: complaint.locationLabel.of(context),

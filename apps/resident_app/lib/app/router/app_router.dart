@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -65,7 +66,7 @@ GoRouter buildAppRouter({
 }) {
   return GoRouter(
     initialLocation: initialLocation,
-    refreshListenable: auth,
+    refreshListenable: _SignInChanges(auth),
     redirect: (context, state) {
       if (auth.isLoading) {
         return null; // the session is still being read; asked again when ready
@@ -247,4 +248,40 @@ GoRouter buildAppRouter({
       ),
     ],
   );
+}
+
+/// Tells the router only when the sign-in state changes: the session is read
+/// for the first time, or the resident signs in or out.
+///
+/// Listening to every change of [AuthController] was the cause of a screen that
+/// stayed open after `context.pop()`: "phone confirmed" or "identity passed"
+/// refreshed the router in the same moment, and the refresh put the screen that
+/// was just closed back on the stack.
+class _SignInChanges extends ChangeNotifier {
+  _SignInChanges(this._auth)
+    : _ready = !_auth.isLoading,
+      _signedIn = _auth.isAuthenticated {
+    _auth.addListener(_onAuthChanged);
+  }
+
+  final AuthController _auth;
+  bool _ready;
+  bool _signedIn;
+
+  void _onAuthChanged() {
+    final ready = !_auth.isLoading;
+    final signedIn = _auth.isAuthenticated;
+    final firstRead = ready && !_ready;
+    if (firstRead || signedIn != _signedIn) {
+      _ready = _ready || ready;
+      _signedIn = signedIn;
+      notifyListeners();
+    }
+  }
+
+  @override
+  void dispose() {
+    _auth.removeListener(_onAuthChanged);
+    super.dispose();
+  }
 }

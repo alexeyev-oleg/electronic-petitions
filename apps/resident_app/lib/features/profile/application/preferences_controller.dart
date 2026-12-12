@@ -1,30 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/localization/app_localizations.dart';
+import '../../../app/localization/initial_locale.dart';
 import '../../../shared/models/notification_preferences.dart';
 import '../../../shared/repositories/preferences_repository.dart';
 import '../../../shared/repositories/preferences_repository_provider.dart';
 
 final preferencesControllerProvider =
     ChangeNotifierProvider<PreferencesController>((ref) {
-  final repository = ref.watch(preferencesRepositoryProvider);
-  return PreferencesController(repository: repository);
-});
+      final repository = ref.watch(preferencesRepositoryProvider);
+      return PreferencesController(
+        repository: repository,
+        deviceLocales: WidgetsBinding.instance.platformDispatcher.locales,
+      );
+    });
 
 class PreferencesController extends ChangeNotifier {
   PreferencesController({
     required PreferencesRepository repository,
-  }) : _repository = repository;
+    required List<Locale> deviceLocales,
+  }) : _repository = repository,
+       _deviceLocales = deviceLocales {
+    _locale = resolveInitialLocale(
+      savedCode: null,
+      deviceLocales: deviceLocales,
+    );
+  }
 
   final PreferencesRepository _repository;
+  final List<Locale> _deviceLocales;
 
-  Locale _locale = AppLocalizations.supportedLocales.first;
+  late Locale _locale;
   NotificationPreferences _notificationPreferences =
-      const NotificationPreferences(
-    emailEnabled: true,
-    pushEnabled: true,
-      );
+      const NotificationPreferences(emailEnabled: true, pushEnabled: true);
   bool _onboardingCompleted = false;
   bool _isLoading = true;
   Future<void>? _initFuture;
@@ -43,9 +51,12 @@ class PreferencesController extends ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-    _locale = await _repository.getLocale();
-    _notificationPreferences =
-        await _repository.getNotificationPreferences();
+    final saved = await _repository.getLocale();
+    _locale = resolveInitialLocale(
+      savedCode: saved?.languageCode,
+      deviceLocales: _deviceLocales,
+    );
+    _notificationPreferences = await _repository.getNotificationPreferences();
     _onboardingCompleted = await _repository.isOnboardingCompleted();
 
     _isLoading = false;

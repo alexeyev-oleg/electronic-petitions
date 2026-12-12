@@ -11,7 +11,9 @@ void openNotificationDeepLink(
   if (deepLink == null || deepLink.isEmpty) {
     return;
   }
-  context.go(_currentPath(deepLink));
+  // Pushed, not "go": the card opens on top of the screen the resident came
+  // from (notifications or profile), so "Back" returns there.
+  context.push(_currentPath(deepLink));
 }
 
 /// Seed deep links keep the pre-4.1 paths; lists of the resident's own

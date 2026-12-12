@@ -15,10 +15,10 @@ class SharedPreferencesRepository implements PreferencesRepository {
   static const _onboardingCompletedKey = 'onboarding_completed';
 
   @override
-  Future<Locale> getLocale() async {
+  Future<Locale?> getLocale() async {
     final code = _preferences.getString(_localeKey);
     if (code == null || code.isEmpty) {
-      return const Locale('en');
+      return null;
     }
     return Locale(code);
   }
@@ -44,10 +44,7 @@ class SharedPreferencesRepository implements PreferencesRepository {
       _emailNotificationsKey,
       preferences.emailEnabled,
     );
-    await _preferences.setBool(
-      _pushNotificationsKey,
-      preferences.pushEnabled,
-    );
+    await _preferences.setBool(_pushNotificationsKey, preferences.pushEnabled);
   }
 
   @override

@@ -105,13 +105,16 @@ class AppPetitionAttachmentEditor extends StatelessWidget {
                 return Stack(
                   children: [
                     _AttachmentPreview(attachment: attachment),
-                    Positioned(
+                    // `end`, not `right`: in he/ar the button sits on the
+                    // mirrored edge.
+                    PositionedDirectional(
                       top: 0,
-                      right: 0,
+                      end: 0,
                       child: IconButton(
                         style: IconButton.styleFrom(
-                          backgroundColor:
-                              Theme.of(context).colorScheme.errorContainer,
+                          backgroundColor: Theme.of(
+                            context,
+                          ).colorScheme.errorContainer,
                         ),
                         icon: const Icon(Icons.close, size: 16),
                         onPressed: () => onRemove(index),
@@ -140,12 +143,7 @@ class _AttachmentPreview extends StatelessWidget {
       if (file.existsSync()) {
         return ClipRRect(
           borderRadius: BorderRadius.circular(DsRadius.md),
-          child: Image.file(
-            file,
-            width: 120,
-            height: 120,
-            fit: BoxFit.cover,
-          ),
+          child: Image.file(file, width: 120, height: 120, fit: BoxFit.cover),
         );
       }
     }
@@ -161,10 +159,7 @@ class _AttachmentPreview extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            _iconForKind(attachment.kind),
-            size: 32,
-          ),
+          Icon(_iconForKind(attachment.kind), size: 32),
           const SizedBox(height: DsSpacing.xs),
           Text(
             attachment.displayName.of(context),

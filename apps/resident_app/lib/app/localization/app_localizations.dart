@@ -225,7 +225,8 @@ class AppLocalizations {
           'Review the map preview and address before submitting.',
       'confirmLocationAction': 'Confirm location',
       'editLocationAction': 'Edit location',
-      'deviceCoordinates': 'Device coordinates',
+      'geoCaptured': 'Location detected',
+      'geoAccuracy': '{m} m',
       'geoMismatchDetected':
           'This location seems to be outside the city. Please enter the address manually.',
       'manualAddressRequired': 'Please enter the address manually.',
@@ -239,7 +240,7 @@ class AppLocalizations {
       'submitReport': 'Submit report',
       'trustLevelLabel': 'Report reliability',
       'standardTrust': 'Standard',
-      'lowGeoConfidence': 'Location not confirmed',
+      'lowGeoConfidence': 'Location is approximate',
       'locationMismatchToggle': 'The location may be inaccurate',
       'locationMismatchHelp':
           'Turn this on if the detected location may be wrong; you will then enter the address manually.',
@@ -606,7 +607,8 @@ class AppLocalizations {
       'confirmLocationHelp': 'בדקו את תצוגת המפה והכתובת לפני השליחה.',
       'confirmLocationAction': 'אישור המיקום',
       'editLocationAction': 'עריכת המיקום',
-      'deviceCoordinates': 'קואורדינטות המכשיר',
+      'geoCaptured': 'המיקום זוהה',
+      'geoAccuracy': '{m} מ׳',
       'geoMismatchDetected':
           'נראה שהמיקום מחוץ לתחום העיר. נא להזין את הכתובת ידנית.',
       'manualAddressRequired': 'נא להזין את הכתובת ידנית.',
@@ -620,7 +622,7 @@ class AppLocalizations {
       'submitReport': 'שליחת דיווח',
       'trustLevelLabel': 'אמינות הדיווח',
       'standardTrust': 'רגילה',
-      'lowGeoConfidence': 'המיקום לא אומת',
+      'lowGeoConfidence': 'המיקום נקבע בצורה לא מדויקת',
       'locationMismatchToggle': 'ייתכן שהמיקום אינו מדויק',
       'locationMismatchHelp':
           'סמנו אם המיקום שזוהה עלול להיות שגוי — אז תצטרכו להזין כתובת ידנית.',
@@ -988,7 +990,8 @@ class AppLocalizations {
       'confirmLocationHelp': 'Проверьте карту и адрес перед отправкой.',
       'confirmLocationAction': 'Подтвердить место',
       'editLocationAction': 'Изменить место',
-      'deviceCoordinates': 'Координаты устройства',
+      'geoCaptured': 'Геопозиция определена',
+      'geoAccuracy': '{m} м',
       'geoMismatchDetected':
           'Похоже, место находится за пределами города. Укажите адрес вручную.',
       'manualAddressRequired': 'Укажите адрес вручную.',
@@ -1002,7 +1005,7 @@ class AppLocalizations {
       'submitReport': 'Отправить сообщение',
       'trustLevelLabel': 'Надёжность сообщения',
       'standardTrust': 'Обычная',
-      'lowGeoConfidence': 'Место не подтверждено',
+      'lowGeoConfidence': 'Место определено неточно',
       'locationMismatchToggle': 'Место может быть определено неточно',
       'locationMismatchHelp':
           'Отметьте, если место определилось неверно, — тогда нужно будет указать адрес вручную.',
@@ -1372,7 +1375,8 @@ class AppLocalizations {
       'confirmLocationHelp': 'راجع معاينة الخريطة والعنوان قبل الإرسال.',
       'confirmLocationAction': 'تأكيد الموقع',
       'editLocationAction': 'تعديل الموقع',
-      'deviceCoordinates': 'إحداثيات الجهاز',
+      'geoCaptured': 'تم تحديد الموقع',
+      'geoAccuracy': '{m} م',
       'geoMismatchDetected':
           'يبدو أن الموقع خارج حدود المدينة. يرجى إدخال العنوان يدويًا.',
       'manualAddressRequired': 'يرجى إدخال العنوان يدويًا.',
@@ -1386,7 +1390,7 @@ class AppLocalizations {
       'submitReport': 'إرسال البلاغ',
       'trustLevelLabel': 'موثوقية البلاغ',
       'standardTrust': 'عادية',
-      'lowGeoConfidence': 'لم يتم تأكيد الموقع',
+      'lowGeoConfidence': 'تم تحديد الموقع بشكل غير دقيق',
       'locationMismatchToggle': 'قد لا يكون الموقع دقيقًا',
       'locationMismatchHelp':
           'فعّل هذا الخيار إذا كان الموقع المحدد قد يكون خاطئًا، وعندها ستُدخل العنوان يدويًا.',
@@ -1888,7 +1892,9 @@ class AppLocalizations {
   String get confirmLocationHelp => _text('confirmLocationHelp');
   String get confirmLocationAction => _text('confirmLocationAction');
   String get editLocationAction => _text('editLocationAction');
-  String get deviceCoordinates => _text('deviceCoordinates');
+  String get geoCaptured => _text('geoCaptured');
+  String geoAccuracy(int meters) =>
+      _text('geoAccuracy').replaceAll('{m}', ltrIsolate('±$meters'));
   String get geoMismatchDetected => _text('geoMismatchDetected');
   String get manualAddressRequired => _text('manualAddressRequired');
   String get enforcement => _text('enforcement');
@@ -1902,6 +1908,11 @@ class AppLocalizations {
   String get trustLevelLabel => _text('trustLevelLabel');
   String get standardTrust => _text('standardTrust');
   String get lowGeoConfidence => _text('lowGeoConfidence');
+
+  /// The report reliability in plain words. The stored code stays as it is for
+  /// the inspector; the resident never sees it. Unknown codes read as standard.
+  String trustLabelText(String code) =>
+      code == 'low_geo_confidence' ? lowGeoConfidence : standardTrust;
   String get locationMismatchToggle => _text('locationMismatchToggle');
   String get locationMismatchHelp => _text('locationMismatchHelp');
   String get manualAddressRequiredNotice =>

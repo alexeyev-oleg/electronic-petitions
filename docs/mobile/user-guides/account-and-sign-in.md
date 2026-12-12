@@ -37,8 +37,10 @@ After sign-in, you can upgrade from a beta session to a secure session:
 1. Open `Profile` or follow the home banner.
 2. Tap `Verify phone` in the verification block.
 3. Enter a phone number and tap `Send code`.
-4. Enter the beta mock code `123456`.
-5. Your session tier changes to `Secure session`.
+4. Enter the beta mock code `123456`. The code is shown on the screen only while the phone is not confirmed.
+5. Your session tier changes to `Secure session`, and the app returns to the screen you opened the check from (`Profile`, the initiative card or the home banner).
+
+Once the phone is confirmed, the screen shows one line, `Phone confirmed: +972…`. The call to action and the demo code are gone. The banner on `Home` follows the state: `Verify your phone` first, then `Complete the identity check`, and nothing once both are passed.
 
 ## Identity Verification (Mock KYC)
 Petition signing and other protected actions require mock KYC approval:
@@ -47,9 +49,12 @@ Petition signing and other protected actions require mock KYC approval:
 2. Open `Profile` and tap `Start identity check` in the verification block.
 3. Enter a document number.
 4. Tap `Simulate document capture` and `Simulate selfie capture`.
-5. Submit verification.
+5. Submit verification. The app returns to the screen you opened the check from.
 
-When approved, petition signing becomes available.
+When approved, petition signing becomes available. Opening the screen again shows the status once, with no form.
+
+## Signing Out and In Again
+In the beta demo the phone and identity checks are remembered per e-mail address (not case-sensitive). After `Log out` and signing in with the same e-mail you keep both checks, so the demo does not have to be passed again. Another e-mail starts clean.
 
 ## Sensitive Action Confirmation
 When signing a petition, the app asks for a step-up confirmation code.

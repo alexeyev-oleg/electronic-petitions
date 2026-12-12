@@ -19,6 +19,11 @@ class SecureStorageAuthRepository implements AuthRepository {
   final Duration delay;
 
   static const _sessionKey = 'resident_app_session';
+
+  /// The demo account book: e-mail -> the account as it was last saved. Signing
+  /// out clears the session but not this book, so the same e-mail signs back
+  /// in with its phone and identity checks still passed.
+  static const _accountsKey = 'resident_app_accounts';
   static const mockOtpCode = '123456';
 
   String? _pendingPhoneNumber;
@@ -33,9 +38,7 @@ class SecureStorageAuthRepository implements AuthRepository {
         return null;
       }
 
-      return AppUser.fromJson(
-        jsonDecode(raw) as Map<String, dynamic>,
-      );
+      return AppUser.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     } catch (_) {
       return null;
     }
@@ -53,11 +56,9 @@ class SecureStorageAuthRepository implements AuthRepository {
       return existing;
     }
 
-    final user = AppUser(
-      id: 'mock-user-1',
-      email: email.trim(),
-      emailVerified: true,
-    );
+    final user =
+        await _readAccount(email.trim()) ??
+        AppUser(id: 'mock-user-1', email: email.trim(), emailVerified: true);
     await _persist(user);
     return user;
   }
@@ -132,9 +133,7 @@ class SecureStorageAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<AppUser> submitMockKyc({
-    required String documentNumber,
-  }) async {
+  Future<AppUser> submitMockKyc({required String documentNumber}) async {
     await Future<void>.delayed(const Duration(milliseconds: 900));
     final current = await _requireCurrentUser();
     if (!current.phoneVerified) {
@@ -196,9 +195,34 @@ class SecureStorageAuthRepository implements AuthRepository {
   }
 
   Future<void> _persist(AppUser user) async {
-    await _storage.write(
-      key: _sessionKey,
-      value: jsonEncode(user.toJson()),
-    );
+    await _storage.write(key: _sessionKey, value: jsonEncode(user.toJson()));
+    final accounts = await _readAccounts();
+    accounts[_accountKey(user.email)] = user.toJson();
+    await _storage.write(key: _accountsKey, value: jsonEncode(accounts));
+  }
+
+  String _accountKey(String email) => email.trim().toLowerCase();
+
+  Future<Map<String, dynamic>> _readAccounts() async {
+    try {
+      final raw = await _storage
+          .read(key: _accountsKey)
+          .timeout(const Duration(seconds: 5));
+      if (raw == null || raw.isEmpty) {
+        return <String, dynamic>{};
+      }
+      return Map<String, dynamic>.from(jsonDecode(raw) as Map);
+    } catch (_) {
+      return <String, dynamic>{};
+    }
+  }
+
+  Future<AppUser?> _readAccount(String email) async {
+    final accounts = await _readAccounts();
+    final json = accounts[_accountKey(email)];
+    if (json is! Map) {
+      return null;
+    }
+    return AppUser.fromJson(Map<String, dynamic>.from(json));
   }
 }

@@ -31,10 +31,7 @@ class AppMediaAttachmentEditor extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.attachMedia,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
+        Text(l10n.attachMedia, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: DsSpacing.sm),
         Wrap(
           spacing: DsSpacing.xs,
@@ -87,7 +84,10 @@ class AppMediaAttachmentEditor extends StatelessWidget {
                                 color: Theme.of(context).dividerColor,
                               ),
                             ),
-                            child: const Icon(Icons.videocam_outlined, size: 36),
+                            child: const Icon(
+                              Icons.videocam_outlined,
+                              size: 36,
+                            ),
                           )
                         : ClipRRect(
                             borderRadius: BorderRadius.circular(DsRadius.md),
@@ -98,13 +98,16 @@ class AppMediaAttachmentEditor extends StatelessWidget {
                               fit: BoxFit.cover,
                             ),
                           ),
-                    Positioned(
+                    // `end`, not `right`: in he/ar the button sits on the
+                    // mirrored edge.
+                    PositionedDirectional(
                       top: 0,
-                      right: 0,
+                      end: 0,
                       child: IconButton(
                         style: IconButton.styleFrom(
-                          backgroundColor:
-                              Theme.of(context).colorScheme.errorContainer,
+                          backgroundColor: Theme.of(
+                            context,
+                          ).colorScheme.errorContainer,
                         ),
                         icon: const Icon(Icons.close, size: 16),
                         onPressed: () => onRemove(index),

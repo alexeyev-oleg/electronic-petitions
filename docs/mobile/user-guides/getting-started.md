@@ -20,9 +20,16 @@ This version is an early beta focused on testing the user experience and the mai
 - Russian
 - Arabic
 
+## Language
+The first time you open the app, it uses the language of your phone: Hebrew, Arabic, Russian or English. If your phone is set to another language (for example French or Amharic), the app starts in English.
+
+- The language you choose in `Profile` → the gear (`Settings`) → `Language` is saved and always wins over the phone language.
+- Until you choose one, the app follows the phone at every launch: change the phone language and the app changes with it.
+- Hebrew and Arabic are shown right to left; the layout mirrors with them.
+
 ## First Launch
 1. Open the app and wait for the splash screen.
-2. Swipe through onboarding and choose your language on the first slide.
+2. Swipe through onboarding. The language is already the one of your phone; you can change it later in `Settings`.
 3. Tap `Get started`.
 4. Create an account or sign in.
 5. Explore the app with the bottom menu: `Home`, `Initiatives`, `+` (`Create`), `My requests`, `Profile`.

@@ -17,6 +17,7 @@ import '../../../notifications/application/app_notification.dart';
 import '../../../notifications/application/notifications_controller.dart';
 import '../../../notifications/presentation/notification_navigation.dart';
 import '../../../petitions/application/petition_action.dart';
+import '../../../../core/widgets/user_text.dart';
 import '../../../petitions/application/petitions_controller.dart';
 
 /// Profile: who the resident is, how far the checks are, three counters and
@@ -383,7 +384,7 @@ class _NotificationRow extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      UserText(
                         item.title.of(context),
                         style: Theme.of(context).textTheme.titleSmall,
                       ),

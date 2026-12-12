@@ -42,28 +42,31 @@ class _PhoneVerificationScreenState
     final user = auth.currentUser;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.phoneVerificationTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.phoneVerificationTitle)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
-          AppInfoBanner(message: l10n.phoneVerificationHelp),
-          const SizedBox(height: DsSpacing.sm),
-          if (ref.watch(demoHintsVisibleProvider))
-            AppInfoBanner(
-              message: l10n.mockOtpHint(SecureStorageAuthRepository.mockOtpCode),
-              icon: Icons.sms_outlined,
-            ),
-          if (user?.phoneVerified == true) ...[
+          // The call to action and the demo code only while the phone is not
+          // confirmed; afterwards the status is shown once, in the card below.
+          if (user?.phoneVerified != true) ...[
+            AppInfoBanner(message: l10n.phoneVerificationHelp),
             const SizedBox(height: DsSpacing.sm),
+            if (ref.watch(demoHintsVisibleProvider))
+              AppInfoBanner(
+                message: l10n.mockOtpHint(
+                  SecureStorageAuthRepository.mockOtpCode,
+                ),
+                icon: Icons.sms_outlined,
+              ),
+          ],
+          if (user?.phoneVerified == true)
             AppSectionCard(
               title: l10n.phoneVerificationTitle,
               child: Text(
                 '${l10n.phoneVerifiedLabel}: ${ltrIsolate(user!.phoneNumber ?? '-')}',
               ),
-            ),
-          ] else ...[
+            )
+          else ...[
             const SizedBox(height: DsSpacing.md),
             AppSectionCard(
               title: l10n.phoneNumberLabel,
@@ -124,7 +127,9 @@ class _PhoneVerificationScreenState
                             ? const SizedBox(
                                 width: 20,
                                 height: 20,
-                                child: CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               )
                             : Text(l10n.verifyPhoneAction),
                       ),
@@ -142,9 +147,9 @@ class _PhoneVerificationScreenState
   Future<void> _sendOtp() async {
     if (!_phoneFormKey.currentState!.validate()) return;
 
-    final success = await ref.read(authControllerProvider).sendPhoneOtp(
-          phoneNumber: _phoneController.text.trim(),
-        );
+    final success = await ref
+        .read(authControllerProvider)
+        .sendPhoneOtp(phoneNumber: _phoneController.text.trim());
     if (!mounted || !success) {
       _showError();
       return;
@@ -159,7 +164,9 @@ class _PhoneVerificationScreenState
   Future<void> _verifyOtp() async {
     if (!_otpFormKey.currentState!.validate()) return;
 
-    final success = await ref.read(authControllerProvider).verifyPhoneOtp(
+    final success = await ref
+        .read(authControllerProvider)
+        .verifyPhoneOtp(
           phoneNumber: _phoneController.text.trim(),
           otpCode: _otpController.text.trim(),
         );
@@ -179,9 +186,9 @@ class _PhoneVerificationScreenState
   void _showError() {
     final code = ref.read(authControllerProvider).errorMessage;
     final l10n = AppLocalizations.of(context);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(_messageForCode(code, l10n))),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(_messageForCode(code, l10n))));
   }
 
   String _messageForCode(String? code, AppLocalizations l10n) {

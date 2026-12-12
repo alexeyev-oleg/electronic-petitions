@@ -7,6 +7,7 @@ import '../../../../core/widgets/app_list_state_view.dart';
 import '../../application/notifications_controller.dart';
 import '../notification_navigation.dart';
 import '../../../../core/utils/date_format.dart';
+import '../../../../core/widgets/user_text.dart';
 
 class InboxScreen extends ConsumerWidget {
   const InboxScreen({super.key});
@@ -17,9 +18,7 @@ class InboxScreen extends ConsumerWidget {
     final controller = ref.watch(notificationsControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.inbox),
-      ),
+      appBar: AppBar(title: Text(l10n.inbox)),
       body: AppListStateView(
         isLoading: controller.isLoading,
         hasLoadError: controller.hasLoadError,
@@ -32,7 +31,8 @@ class InboxScreen extends ConsumerWidget {
           separatorBuilder: (_, __) => const SizedBox(height: DsSpacing.sm),
           itemBuilder: (context, index) {
             final item = controller.items[index];
-            final hasDeepLink = item.deepLink != null && item.deepLink!.isNotEmpty;
+            final hasDeepLink =
+                item.deepLink != null && item.deepLink!.isNotEmpty;
 
             return Semantics(
               button: hasDeepLink,
@@ -42,16 +42,22 @@ class InboxScreen extends ConsumerWidget {
                   : item.body.of(context),
               child: Card(
                 child: ListTile(
-                  title: Text(item.title.of(context)),
-                  subtitle: Text(
-                    '${item.body.of(context)}\n'
-                    '${formatShortDate(item.createdAt, Localizations.localeOf(context).languageCode)}',
+                  title: UserText(item.title.of(context)),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      UserText(item.body.of(context)),
+                      Text(
+                        formatShortDate(
+                          item.createdAt,
+                          Localizations.localeOf(context).languageCode,
+                        ),
+                      ),
+                    ],
                   ),
                   isThreeLine: true,
                   trailing: item.isRead
-                      ? (hasDeepLink
-                          ? const Icon(Icons.open_in_new)
-                          : null)
+                      ? (hasDeepLink ? const Icon(Icons.open_in_new) : null)
                       : const Icon(Icons.mark_email_unread_outlined),
                   onTap: () {
                     ref

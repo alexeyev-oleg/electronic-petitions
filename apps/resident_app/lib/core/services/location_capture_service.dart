@@ -45,6 +45,7 @@ class LocationCaptureService {
     return DeviceLocation(
       latitude: position.latitude,
       longitude: position.longitude,
+      accuracyMeters: position.accuracy,
       geoMismatch: !isWithinHaifaRegion(
         position.latitude,
         position.longitude,

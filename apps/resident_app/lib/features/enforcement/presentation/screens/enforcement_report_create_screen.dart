@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
+import '../../../../core/utils/geo_text.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/models/device_location.dart';
 import '../../../../core/models/location_confirm_payload.dart';
@@ -11,7 +12,6 @@ import '../../../../core/services/location_capture_service.dart';
 import '../../../../core/services/media_picker_service.dart';
 import '../../../../core/widgets/app_media_attachment_editor.dart';
 import '../../application/enforcement_report_draft.dart';
-import '../../../../core/utils/bidi.dart';
 
 class EnforcementReportCreateScreen extends ConsumerStatefulWidget {
   const EnforcementReportCreateScreen({super.key});
@@ -46,8 +46,9 @@ class _EnforcementReportCreateScreenState
   Future<void> _captureLocation() async {
     setState(() => _isCapturingLocation = true);
 
-    final location =
-        await ref.read(locationCaptureServiceProvider).captureCurrentLocation();
+    final location = await ref
+        .read(locationCaptureServiceProvider)
+        .captureCurrentLocation();
 
     if (!mounted) return;
 
@@ -58,14 +59,17 @@ class _EnforcementReportCreateScreenState
 
     if (location == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).captureLocationFailed)),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).captureLocationFailed),
+        ),
       );
     }
   }
 
   Future<void> _pickPhotoFromGallery() async {
-    final items =
-        await ref.read(mediaPickerServiceProvider).pickPhotosFromGallery();
+    final items = await ref
+        .read(mediaPickerServiceProvider)
+        .pickPhotosFromGallery();
     if (!mounted || items.isEmpty) return;
     setState(() => _mediaAttachments = [..._mediaAttachments, ...items]);
   }
@@ -79,8 +83,9 @@ class _EnforcementReportCreateScreenState
   }
 
   Future<void> _pickVideoFromGallery() async {
-    final item =
-        await ref.read(mediaPickerServiceProvider).pickVideoFromGallery();
+    final item = await ref
+        .read(mediaPickerServiceProvider)
+        .pickVideoFromGallery();
     if (!mounted || item == null) return;
     setState(() => _mediaAttachments = [..._mediaAttachments, item]);
   }
@@ -106,9 +111,9 @@ class _EnforcementReportCreateScreenState
     final manualAddress = _locationController.text.trim();
 
     if (_geoMismatch && manualAddress.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.manualAddressRequired)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.manualAddressRequired)));
       return null;
     }
 
@@ -117,9 +122,9 @@ class _EnforcementReportCreateScreenState
         : _deviceLocation?.coordinatesLabel ?? '';
 
     if (locationLabel.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.captureLocationFailed)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
       return null;
     }
 
@@ -132,25 +137,27 @@ class _EnforcementReportCreateScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.createEnforcementReport),
+        // Long titles wrap onto a second line, no ellipsis.
+        title: Text(
+          l10n.createEnforcementReport,
+          maxLines: 2,
+          softWrap: true,
+          overflow: TextOverflow.visible,
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           TextField(
             controller: _titleController,
-            decoration: InputDecoration(
-              labelText: l10n.enforcementTitle,
-            ),
+            decoration: InputDecoration(labelText: l10n.enforcementTitle),
           ),
           const SizedBox(height: DsSpacing.sm),
           TextField(
             controller: _descriptionController,
             minLines: 4,
             maxLines: 6,
-            decoration: InputDecoration(
-              labelText: l10n.enforcementDescription,
-            ),
+            decoration: InputDecoration(labelText: l10n.enforcementDescription),
           ),
           const SizedBox(height: DsSpacing.md),
           Text(
@@ -172,7 +179,10 @@ class _EnforcementReportCreateScreenState
           if (_deviceLocation != null) ...[
             const SizedBox(height: DsSpacing.sm),
             Text(
-              '${l10n.deviceCoordinates}: ${ltrIsolate(_deviceLocation!.coordinatesLabel)}',
+              geoCapturedLine(
+                l10n,
+                accuracyMeters: _deviceLocation!.accuracyMeters,
+              ),
             ),
             if (_geoMismatch) ...[
               const SizedBox(height: DsSpacing.sm),
@@ -197,7 +207,9 @@ class _EnforcementReportCreateScreenState
             controller: _locationController,
             decoration: InputDecoration(
               labelText: l10n.manualAddress,
-              helperText: _geoMismatch ? l10n.manualAddressRequiredNotice : null,
+              helperText: _geoMismatch
+                  ? l10n.manualAddressRequiredNotice
+                  : null,
             ),
           ),
           const SizedBox(height: DsSpacing.md),
@@ -210,10 +222,7 @@ class _EnforcementReportCreateScreenState
             onRemove: _removeAttachment,
           ),
           const SizedBox(height: DsSpacing.md),
-          FilledButton(
-            onPressed: _review,
-            child: Text(l10n.reviewEvidence),
-          ),
+          FilledButton(onPressed: _review, child: Text(l10n.reviewEvidence)),
         ],
       ),
     );

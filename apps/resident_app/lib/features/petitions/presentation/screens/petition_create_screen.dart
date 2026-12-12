@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
+import '../../../../core/utils/geo_text.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/models/device_location.dart';
 import '../../../../core/models/localized_text.dart';
@@ -631,7 +632,7 @@ class _PetitionCreateScreenState extends ConsumerState<PetitionCreateScreen> {
         if (device != null) ...[
           const SizedBox(height: DsSpacing.sm),
           Text(
-            '${l10n.deviceCoordinates}: ${ltrIsolate(device.coordinatesLabel)}',
+            geoCapturedLine(l10n, accuracyMeters: device.accuracyMeters),
           ),
           // Red only while the address is still missing.
           if (device.geoMismatch && _addressController.text.trim().isEmpty) ...[

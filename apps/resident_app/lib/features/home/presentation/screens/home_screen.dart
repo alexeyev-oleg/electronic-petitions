@@ -6,6 +6,7 @@ import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../shared/models/app_user.dart';
 import '../../../auth/application/auth_controller.dart';
+import '../../../petitions/application/petition_action.dart';
 import '../widgets/home_header.dart';
 import '../widgets/home_search_field.dart';
 import '../widgets/quick_actions.dart';
@@ -53,27 +54,29 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
+/// The next check only, by the same rule as the profile block and the
+/// initiative card; nothing once all of them are passed.
 Widget? _verificationBanner(AppUser? user, AppLocalizations l10n) {
   if (user == null) {
     return null;
   }
-  if (!user.emailVerified) {
-    return AppInfoBanner(
-      message: l10n.emailVerificationPending,
-      icon: Icons.mark_email_unread_outlined,
-    );
+  switch (nextCheckAction(user)) {
+    case PetitionAction.needEmail:
+      return AppInfoBanner(
+        message: l10n.emailVerificationPending,
+        icon: Icons.mark_email_unread_outlined,
+      );
+    case PetitionAction.needPhone:
+      return AppInfoBanner(
+        message: l10n.phoneVerificationBanner,
+        icon: Icons.phone_android_outlined,
+      );
+    case PetitionAction.needKyc:
+      return AppInfoBanner(
+        message: l10n.kycRequiredBanner,
+        icon: Icons.verified_user_outlined,
+      );
+    default:
+      return null;
   }
-  if (user.needsPhoneVerification) {
-    return AppInfoBanner(
-      message: l10n.phoneVerificationBanner,
-      icon: Icons.phone_android_outlined,
-    );
-  }
-  if (user.needsKycVerification) {
-    return AppInfoBanner(
-      message: l10n.kycRequiredBanner,
-      icon: Icons.verified_user_outlined,
-    );
-  }
-  return null;
 }

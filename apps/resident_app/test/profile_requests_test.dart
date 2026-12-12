@@ -665,6 +665,109 @@ void main() {
       expect(find.text('Машина на газоне'), findsWidgets);
     });
 
+    // "Back" from a card opened by a notification returns to where the
+    // resident came from, whichever tab the card lives in.
+    for (final entry in {
+      'Первое': 'p1', // initiative
+      'Третье': 'c1', // complaint
+      'Четвёртое': 'e1', // violation report
+    }.entries) {
+      for (final from in ['/profile', '/home/inbox']) {
+        testWidgets('${entry.key} from $from: Back returns to $from', (
+          tester,
+        ) async {
+          final p = await _pump(tester, route: from);
+          if (from == '/profile' && entry.key == 'Первое') {
+            // The profile shows only the three newest.
+            await _tap(
+              tester,
+              find.widgetWithText(TextButton, _l('ru').homeSeeAll),
+            );
+            expect(find.byType(InboxScreen), findsOneWidget);
+          }
+          final viaAll = from == '/profile' && entry.key == 'Первое';
+          await _tap(tester, find.text(entry.key));
+          expect(find.byType(InboxScreen), findsNothing);
+          await _tap(tester, find.byType(BackButton));
+          if (viaAll) {
+            // Opened from the full list: back to the full list.
+            expect(find.byType(InboxScreen), findsOneWidget);
+          } else {
+            expect(p.router.routerDelegate.currentConfiguration.uri.path, from);
+          }
+        });
+      }
+    }
+
+    // Text of the resident or the municipality follows its own content, not
+    // the interface (stage 4.6a).
+    TextDirection? directionOf(WidgetTester tester, String text) =>
+        tester.widget<Text>(find.text(text)).textDirection;
+
+    for (final route in ['/home/inbox', '/profile']) {
+      testWidgets('notification text keeps its own direction ($route)', (
+        tester,
+      ) async {
+        await _pump(
+          tester,
+          route: route,
+          locale: 'he',
+          notifications: [
+            _note('n1', 'Your initiative was published', _d(1)),
+            _note('n2', 'היוזמה שלך פורסמה', _d(2)),
+          ],
+        );
+        expect(
+          directionOf(tester, 'Your initiative was published'),
+          TextDirection.ltr,
+        );
+        expect(directionOf(tester, 'היוזמה שלך פורסמה'), TextDirection.rtl);
+      });
+    }
+
+    testWidgets('inbox body follows its own direction too', (tester) async {
+      await _pump(
+        tester,
+        route: '/home/inbox',
+        locale: 'he',
+        notifications: [_note('n1', 'Title', _d(1))],
+      );
+      expect(directionOf(tester, 'body n1'), TextDirection.ltr);
+    });
+
+    testWidgets('complaint and violation cards: own direction', (tester) async {
+      await _pump(
+        tester,
+        route: '/requests/complaints/c1',
+        locale: 'he',
+        complaints: [_complaint('c1', 'Broken street lamp', _d(15))],
+      );
+      expect(directionOf(tester, 'Broken street lamp'), TextDirection.ltr);
+      await _pump(
+        tester,
+        route: '/requests/enforcement/e1',
+        locale: 'he',
+        reports: [_report('e1', 'Car on the lawn', _d(12))],
+      );
+      expect(directionOf(tester, 'Car on the lawn'), TextDirection.ltr);
+    });
+
+    testWidgets('violation card shows the reliability in words', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        route: '/requests/enforcement/e1',
+        reports: [_report('e1', 'Машина на газоне', _d(12))],
+      );
+      final l = _l('ru');
+      expect(
+        find.textContaining('${l.trustLevelLabel}: Обычная'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('standard'), findsNothing);
+    });
+
     testWidgets('no notifications: one line', (tester) async {
       await _pump(tester, notifications: const []);
       expect(find.byKey(const Key('profile-no-notifications')), findsOneWidget);

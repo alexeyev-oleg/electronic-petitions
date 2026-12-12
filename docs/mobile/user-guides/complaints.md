@@ -21,11 +21,16 @@ In the current mobile stage, the complaints section lets residents:
 2. Review the list of complaints.
 3. Tap a complaint to open its detail screen.
 
+## Titles and Attachments
+- A long screen title such as `Create a complaint` wraps onto two lines without an ellipsis.
+- The delete button on an attached photo sits on the end edge of the tile: right in English and Russian, left in Hebrew and Arabic.
+- Title, description and address are laid out in the direction of their own content.
+
 ## Create a Complaint
 1. Tap `+` in the bottom menu and choose `Complaint`.
 2. Enter the complaint title.
 3. Enter the complaint description.
-4. Tap `Use current location` to attach device coordinates.
+4. Tap `Use current location`. The screen says `Location detected` and the accuracy when the phone reports it (`±25 m`); the numbers are not shown. The coordinates stay in the data for the inspector.
 5. If prompted, enter a manual address.
 6. Attach media using `Take photo`, `Choose from gallery`, `Record video`, or `Choose video from gallery`.
 7. Tap submit and review the location confirmation screen.
@@ -35,7 +40,7 @@ In the current mobile stage, the complaints section lets residents:
 - complaint title
 - status chip
 - complaint description
-- map preview with location label and coordinates
+- map preview with the address, or `Location detected` when only the device location was given (no coordinates are shown to the resident)
 - attached photo and video gallery when media is present
 
 ## What Will Change Later

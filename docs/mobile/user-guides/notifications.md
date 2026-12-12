@@ -23,6 +23,9 @@ Push is prepared but not fully connected yet:
 2. Tap the bell in the top corner of `Home` (left in Hebrew and Arabic) for in-app messages. A number on the bell shows how many are unread; without unread ones the bell has no number.
 3. Tap `Profile` in the bottom menu → the gear (`Settings`) → notification preferences for push toggle and mock token status.
 
+## Opening an Item
+Tapping an item with a link opens the initiative, complaint or violation report **on top of** the screen you came from. `Back` returns there: to `Notifications` when you came from the full list, to `Profile` when you came from the latest items in the profile. Titles and texts are laid out in the direction of their own content, so an English sentence stays left to right in a Hebrew interface.
+
 ## Beta Notes
 - Notification list data may come from mock sources.
 - Created items persist on the device between app restarts in mock mode.

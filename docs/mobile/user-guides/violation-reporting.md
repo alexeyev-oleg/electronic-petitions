@@ -28,7 +28,7 @@ This helps preserve the quality of the report and prepare it for later review.
 1. Tap `+` in the bottom menu and choose `Violation report`.
 2. Enter the report title.
 3. Enter the report description.
-4. Tap `Use current location`.
+4. Tap `Use current location`. The screen says `Location detected` and the accuracy when known (`±25 m`); coordinates are not shown to the resident, the inspector still sees them.
 5. Attach photos or videos if available.
 6. If location may be inaccurate, enable the mismatch option or follow the automatic mismatch warning.
 7. Enter the manual address when required.
@@ -38,11 +38,17 @@ This helps preserve the quality of the report and prepare it for later review.
 
 After sending, the report is in `My requests` → `Violations`. To start a report quickly, use `Report a Violation` under `Quick actions` on `Home`.
 
+## Titles and Attachments
+- The long title `Create a violation report` wraps onto two lines without an ellipsis (checked in Russian, Hebrew and Arabic at 360 dp).
+- The delete button on an attached photo or video sits on the end edge of the tile: right in English and Russian, left in Hebrew and Arabic.
+- Title, description and address are laid out in the direction of their own content.
+
 ## Evidence Review
 Before final submission, the review screen shows:
 - report title
 - description
-- map preview with location label and coordinates
+- map preview with the address, or `Location detected` (no coordinates shown)
+- report reliability in words: `Standard` or `Location is approximate` (never the internal code)
 - attached photo and video previews
 - whether geo confidence is standard or low
 

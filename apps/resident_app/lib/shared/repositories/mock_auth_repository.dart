@@ -9,12 +9,14 @@ import 'auth_repository.dart';
 import 'secure_storage_auth_repository.dart';
 
 class MockAuthRepository implements AuthRepository {
-  MockAuthRepository({
-    this.delay = const Duration(milliseconds: 600),
-  });
+  MockAuthRepository({this.delay = const Duration(milliseconds: 600)});
 
   final Duration delay;
   AppUser? _currentUser;
+
+  /// Accounts by e-mail: signing out and in again with the same e-mail keeps
+  /// the phone and identity checks.
+  final Map<String, AppUser> _accounts = {};
 
   @override
   Future<AppUser?> getCurrentUser() async {
@@ -27,11 +29,10 @@ class MockAuthRepository implements AuthRepository {
     required String password,
   }) async {
     await Future<void>.delayed(delay);
-    _currentUser = AppUser(
-      id: 'mock-user-1',
-      email: email.trim(),
-      emailVerified: true,
-    );
+    _currentUser =
+        _accounts[email.trim().toLowerCase()] ??
+        AppUser(id: 'mock-user-1', email: email.trim(), emailVerified: true);
+    _remember();
     return _currentUser!;
   }
 
@@ -41,10 +42,7 @@ class MockAuthRepository implements AuthRepository {
     required String password,
   }) async {
     await Future<void>.delayed(delay);
-    _currentUser = AppUser(
-      id: 'mock-user-1',
-      email: email.trim(),
-    );
+    _currentUser = AppUser(id: 'mock-user-1', email: email.trim());
     return _currentUser!;
   }
 
@@ -68,19 +66,22 @@ class MockAuthRepository implements AuthRepository {
     if (otpCode.trim() != SecureStorageAuthRepository.mockOtpCode) {
       throw const AuthFlowException('otp_invalid');
     }
-    _currentUser = (_currentUser ?? AppUser(id: 'mock-user-1', email: 'demo@example.com'))
-        .copyWith(
-      phoneNumber: phoneNumber.trim(),
-      phoneVerified: true,
-      identityLevel: IdentityLevel.phoneVerified,
-      sessionTier: SessionTier.secure,
-    );
+    _currentUser =
+        (_currentUser ?? AppUser(id: 'mock-user-1', email: 'demo@example.com'))
+            .copyWith(
+              phoneNumber: phoneNumber.trim(),
+              phoneVerified: true,
+              identityLevel: IdentityLevel.phoneVerified,
+              sessionTier: SessionTier.secure,
+            );
+    _remember();
     return _currentUser!;
   }
 
   @override
   Future<AppUser> startKycSession() async {
     _currentUser = _requireUser().copyWith(kycStatus: KycStatus.pending);
+    _remember();
     return _currentUser!;
   }
 
@@ -94,6 +95,7 @@ class MockAuthRepository implements AuthRepository {
       identityLevel: IdentityLevel.identityVerified,
       sessionTier: SessionTier.secure,
     );
+    _remember();
     return _currentUser!;
   }
 
@@ -108,7 +110,15 @@ class MockAuthRepository implements AuthRepository {
   @override
   Future<AppUser> saveUser(AppUser user) async {
     _currentUser = user;
+    _remember();
     return user;
+  }
+
+  void _remember() {
+    final user = _currentUser;
+    if (user != null) {
+      _accounts[user.email.trim().toLowerCase()] = user;
+    }
   }
 
   AppUser _requireUser() {

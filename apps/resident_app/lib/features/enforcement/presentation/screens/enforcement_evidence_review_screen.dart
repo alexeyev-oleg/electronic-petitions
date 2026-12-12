@@ -9,12 +9,10 @@ import '../../../../core/widgets/app_location_map_preview.dart';
 import '../../../../core/widgets/app_media_gallery.dart';
 import '../../application/enforcement_controller.dart';
 import '../../application/enforcement_report_draft.dart';
+import '../../../../core/widgets/user_text.dart';
 
 class EnforcementEvidenceReviewScreen extends ConsumerWidget {
-  const EnforcementEvidenceReviewScreen({
-    super.key,
-    required this.draft,
-  });
+  const EnforcementEvidenceReviewScreen({super.key, required this.draft});
 
   final EnforcementReportDraft draft;
 
@@ -23,18 +21,16 @@ class EnforcementEvidenceReviewScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.reviewEvidence),
-      ),
+      appBar: AppBar(title: Text(l10n.reviewEvidence)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
-          Text(
+          UserText(
             draft.title,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: DsSpacing.sm),
-          Text(draft.description),
+          UserText(draft.description),
           const SizedBox(height: DsSpacing.md),
           AppLocationMapPreview(
             locationLabel: draft.locationLabel,
@@ -65,7 +61,9 @@ class EnforcementEvidenceReviewScreen extends ConsumerWidget {
   }
 
   Future<void> _submit(BuildContext context, WidgetRef ref) async {
-    await ref.read(enforcementControllerProvider).createReport(
+    await ref
+        .read(enforcementControllerProvider)
+        .createReport(
           title: draft.title,
           description: draft.description,
           locationLabel: draft.locationLabel,
