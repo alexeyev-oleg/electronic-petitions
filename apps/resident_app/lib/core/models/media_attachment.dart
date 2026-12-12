@@ -1,7 +1,9 @@
-enum MediaKind {
-  photo,
-  video,
-}
+import 'petition_attachment.dart';
+
+/// Same limit as the attachments of an initiative.
+const mediaMaxAttachments = petitionMaxAttachments;
+
+enum MediaKind { photo, video }
 
 class MediaAttachment {
   const MediaAttachment({

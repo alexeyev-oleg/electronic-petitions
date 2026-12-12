@@ -26,6 +26,7 @@ In the current mobile stage, the complaints section lets residents:
 - The address hint under `Address` (`Please enter the address manually: the photo location may not match it.`) is shown in full on several lines, without an ellipsis.
 - The delete button on an attached photo sits on the end edge of the tile: right in English and Russian, left in Hebrew and Arabic.
 - Title, description and address are laid out in the direction of their own content.
+- If the address is required and you tap submit without it, the red error `Please enter the address manually.` replaces the hint under the field; it is not shown twice and there is no pop-up.
 
 ## Create a Complaint
 1. Tap `+` in the bottom menu and choose `Complaint`.
@@ -33,13 +34,13 @@ In the current mobile stage, the complaints section lets residents:
 3. Enter the complaint description.
 4. Tap `Use current location`. The screen says `Location detected` and the accuracy when the phone reports it (`±25 m`); the numbers are not shown. The coordinates stay in the data for the inspector.
 5. If prompted, enter a manual address.
-6. Attach media using `Take photo`, `Choose from gallery`, `Record video`, or `Choose video from gallery`.
-7. Tap submit and review the location confirmation screen.
+6. Attach media with four tiles of equal width, two in a row: `Take photo`, `Choose from gallery`, `Record video`, `Choose video from gallery`. The block is the same as in an initiative: a counter `0 / 5`, up to **5 files total**; at the limit the buttons turn grey (disabled) and a line says `Maximum added: 5`.
+7. Tap submit and review the location confirmation screen. It says `Location detected (±25 m)` when the accuracy is known, the same as the form.
 8. Confirm the location to finish creating the complaint.
 
 ## What the Detail Screen Shows
 - complaint title
-- status chip
+- `Submission date: 15/11/2026` with the status chip (no line when the record has no date; the complaint has no public number yet), and under them one sentence on what the current status means, for example `Received. Staff are working out who will handle it.`
 - complaint description
 - map preview with the address, or `Location detected` when only the device location was given (no coordinates are shown to the resident)
 - attached photo and video gallery when media is present

@@ -258,7 +258,7 @@ class AppLocalizations {
       'onboardingNext': 'Next',
       'onboardingGetStarted': 'Get started',
       'onboardingLanguagePrompt': 'Choose your language',
-      'onboardingSlideWelcomeTitle': 'Welcome to G.E.S.H.E.R.',
+      'onboardingSlideWelcomeTitle': 'Welcome',
       'onboardingSlideWelcomeBody':
           'Initiatives, complaints and violation reports — a direct line to your municipality.',
       'onboardingSlidePetitionsTitle': 'Residents\' initiatives',
@@ -420,6 +420,21 @@ class AppLocalizations {
       'statusApproved': 'Verified',
       'statusInvalid': 'Not confirmed',
       'statusSubmitted': 'Submitted',
+      'requestSubmittedOn': 'Submitted: {date}',
+      'statusHint_submitted': 'Sent. It waits for a staff member to look at it.',
+      'statusHint_triage': 'Received. Staff are working out who will handle it.',
+      'statusHint_review_required': 'A staff member is checking it: the place or details need to be clarified.',
+      'statusHint_dispatch_task': 'An inspector visit has been scheduled to check it.',
+      'statusHint_field_in_progress': 'The inspector is at the place and is checking it.',
+      'statusHint_in_progress': 'It is being handled; no decision has been made yet.',
+      'statusHint_resolved': 'The matter is resolved.',
+      'statusHint_validated': 'The violation is confirmed.',
+      'statusHint_validated_warning': 'The violation is confirmed; the offender was given a warning.',
+      'statusHint_validated_fine': 'The violation is confirmed; a fine was issued.',
+      'statusHint_validated_no_action': 'The check is finished; no action is needed.',
+      'statusHint_merged': 'It is merged with another report about the same place and is handled together with it.',
+      'statusHint_rejected': 'It was rejected.',
+      'statusHint_invalid': 'The violation was not confirmed.',
       'statusValidatedWarning': 'Warning issued',
       'statusValidatedFine': 'Fine issued',
       'statusValidatedNoAction': 'Closed, no action',
@@ -640,7 +655,7 @@ class AppLocalizations {
       'onboardingNext': 'הבא',
       'onboardingGetStarted': 'התחלה',
       'onboardingLanguagePrompt': 'בחרו שפה',
-      'onboardingSlideWelcomeTitle': 'ברוכים הבאים ל-G.E.S.H.E.R.',
+      'onboardingSlideWelcomeTitle': 'ברוכים הבאים',
       'onboardingSlideWelcomeBody':
           'יוזמות, תלונות ודיווחים על הפרות — קשר ישיר עם העירייה.',
       'onboardingSlidePetitionsTitle': 'יוזמות תושבים',
@@ -793,6 +808,21 @@ class AppLocalizations {
       'statusApproved': 'אומת',
       'statusInvalid': 'לא אושר',
       'statusSubmitted': 'נשלח',
+      'requestSubmittedOn': 'תאריך הגשה: {date}',
+      'statusHint_submitted': 'נשלח. ממתין לבדיקה של איש צוות.',
+      'statusHint_triage': 'התקבל. אנשי הצוות מחליטים מי יטפל בו.',
+      'statusHint_review_required': 'איש צוות בודק: צריך לברר את המקום או הפרטים.',
+      'statusHint_dispatch_task': 'נקבע ביקור של פקח לצורך הבדיקה.',
+      'statusHint_field_in_progress': 'הפקח נמצא במקום ובודק.',
+      'statusHint_in_progress': 'בטיפול, עדיין לא התקבלה החלטה.',
+      'statusHint_resolved': 'הנושא טופל.',
+      'statusHint_validated': 'ההפרה אושרה.',
+      'statusHint_validated_warning': 'ההפרה אושרה, ולמפר ניתנה אזהרה.',
+      'statusHint_validated_fine': 'ההפרה אושרה, ונרשם קנס.',
+      'statusHint_validated_no_action': 'הבדיקה הסתיימה, אין צורך בצעדים.',
+      'statusHint_merged': 'אוחד עם דיווח אחר על אותו מקום ומטופל יחד איתו.',
+      'statusHint_rejected': 'נדחה.',
+      'statusHint_invalid': 'ההפרה לא אושרה.',
       'statusValidatedWarning': 'ניתנה אזהרה',
       'statusValidatedFine': 'ניתן קנס',
       'statusValidatedNoAction': 'נסגר ללא צעדים',
@@ -1023,7 +1053,7 @@ class AppLocalizations {
       'onboardingNext': 'Далее',
       'onboardingGetStarted': 'Начать',
       'onboardingLanguagePrompt': 'Выберите язык',
-      'onboardingSlideWelcomeTitle': 'Добро пожаловать в G.E.S.H.E.R.',
+      'onboardingSlideWelcomeTitle': 'Добро пожаловать',
       'onboardingSlideWelcomeBody':
           'Инициативы, жалобы и сообщения о нарушениях — прямая связь с мэрией.',
       'onboardingSlidePetitionsTitle': 'Инициативы жителей',
@@ -1184,6 +1214,21 @@ class AppLocalizations {
       'statusApproved': 'Подтверждено',
       'statusInvalid': 'Не подтвердилось',
       'statusSubmitted': 'Отправлено',
+      'requestSubmittedOn': 'Дата подачи: {date}',
+      'statusHint_submitted': 'Отправлено. Ждёт, пока его посмотрит сотрудник.',
+      'statusHint_triage': 'Принято. Сотрудники определяют, кто им займётся.',
+      'statusHint_review_required': 'Сотрудник проверяет сообщение: нужно уточнить место или данные.',
+      'statusHint_dispatch_task': 'Для проверки назначен выезд инспектора.',
+      'statusHint_field_in_progress': 'Инспектор на месте и проверяет сообщение.',
+      'statusHint_in_progress': 'Им занимаются, решение ещё не принято.',
+      'statusHint_resolved': 'Вопрос решён.',
+      'statusHint_validated': 'Нарушение подтверждено.',
+      'statusHint_validated_warning': 'Нарушение подтверждено, нарушителю вынесено предупреждение.',
+      'statusHint_validated_fine': 'Нарушение подтверждено, выписан штраф.',
+      'statusHint_validated_no_action': 'Проверка закончена, никаких мер не требуется.',
+      'statusHint_merged': 'Объединено с другим сообщением о том же месте и рассматривается вместе с ним.',
+      'statusHint_rejected': 'Отклонено.',
+      'statusHint_invalid': 'Нарушение не подтвердилось.',
       'statusValidatedWarning': 'Вынесено предупреждение',
       'statusValidatedFine': 'Выписан штраф',
       'statusValidatedNoAction': 'Закрыто без мер',
@@ -1408,7 +1453,7 @@ class AppLocalizations {
       'onboardingNext': 'التالي',
       'onboardingGetStarted': 'ابدأ',
       'onboardingLanguagePrompt': 'اختر اللغة',
-      'onboardingSlideWelcomeTitle': 'مرحباً بك في G.E.S.H.E.R.',
+      'onboardingSlideWelcomeTitle': 'مرحباً بك',
       'onboardingSlideWelcomeBody':
           'مبادرات وشكاوى وبلاغات عن مخالفات — تواصل مباشر مع البلدية.',
       'onboardingSlidePetitionsTitle': 'مبادرات السكان',
@@ -1567,6 +1612,21 @@ class AppLocalizations {
       'statusApproved': 'تم التحقق',
       'statusInvalid': 'لم يتم التأكيد',
       'statusSubmitted': 'تم الإرسال',
+      'requestSubmittedOn': 'تاريخ التقديم: {date}',
+      'statusHint_submitted': 'تم الإرسال. بانتظار أن يطّلع عليه أحد الموظفين.',
+      'statusHint_triage': 'تم الاستلام. يحدّد الموظفون من سيتولى معالجته.',
+      'statusHint_review_required': 'يراجعه أحد الموظفين: يلزم توضيح المكان أو البيانات.',
+      'statusHint_dispatch_task': 'تم تحديد زيارة مفتش للتحقق.',
+      'statusHint_field_in_progress': 'المفتش في الموقع ويتحقق.',
+      'statusHint_in_progress': 'قيد المعالجة ولم يُتخذ قرار بعد.',
+      'statusHint_resolved': 'تمت معالجة الموضوع.',
+      'statusHint_validated': 'تم تأكيد المخالفة.',
+      'statusHint_validated_warning': 'تم تأكيد المخالفة وتوجيه إنذار للمخالف.',
+      'statusHint_validated_fine': 'تم تأكيد المخالفة وتحرير غرامة.',
+      'statusHint_validated_no_action': 'انتهى الفحص ولا حاجة لأي إجراء.',
+      'statusHint_merged': 'تم دمجه مع بلاغ آخر عن المكان نفسه ويُعالج معه.',
+      'statusHint_rejected': 'تم رفضه.',
+      'statusHint_invalid': 'لم تتأكد المخالفة.',
       'statusValidatedWarning': 'تم توجيه إنذار',
       'statusValidatedFine': 'تم فرض غرامة',
       'statusValidatedNoAction': 'أُغلق دون إجراء',
@@ -1578,6 +1638,14 @@ class AppLocalizations {
         _localizedValues[locale.languageCode]?[key] ??
         _localizedValues['en']![key]!;
     return isolateBrand(value, locale.languageCode);
+  }
+
+  /// Like [_text], but null when there is no such string.
+  String? _maybeText(String key) {
+    final value =
+        _localizedValues[locale.languageCode]?[key] ??
+        _localizedValues['en']![key];
+    return value == null ? null : isolateBrand(value, locale.languageCode);
   }
 
   String get brandTagline => _text('brandTagline');
@@ -1869,6 +1937,16 @@ class AppLocalizations {
     }
   }
 
+  /// One plain sentence on what the current status of a complaint or a
+  /// violation report means; null for a status without a sentence.
+  String? statusHint(String raw) {
+    var key = raw.toLowerCase().trim();
+    if (key == 'merged_with_existing_case') key = 'merged';
+    if (key == 'submitted_with_media') key = 'submitted';
+    final text = _maybeText('statusHint_$key');
+    return text;
+  }
+
   String get signatureCountLabel => _text('signatureCountLabel');
   String get betaSignaturePlaceholder => _text('betaSignaturePlaceholder');
   String get complaints => _text('complaints');
@@ -1995,6 +2073,8 @@ class AppLocalizations {
       .replaceAll('{currentVersion}', ltrIsolate(currentVersion));
 
   /// "Подано 12.05.2024" — the date is isolated so it keeps its order in RTL.
+  String requestSubmittedOn(String date) =>
+      _text('requestSubmittedOn').replaceAll('{date}', ltrIsolate(date));
   String submittedOn(String date) =>
       _text('submittedOn').replaceAll('{date}', ltrIsolate(date));
 

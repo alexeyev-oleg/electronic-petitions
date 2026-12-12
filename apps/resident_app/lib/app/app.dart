@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -32,7 +33,10 @@ class ResidentApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       builder: (context, child) {
-        final content = child ?? const SizedBox.shrink();
+        final content = AnnotatedRegion<SystemUiOverlayStyle>(
+          value: AppTheme.systemOverlay,
+          child: child ?? const SizedBox.shrink(),
+        );
         if (!environment.showsDemoRibbon) {
           return content;
         }

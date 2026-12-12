@@ -20,8 +20,17 @@ In the current resident app stage, the petitions section lets you:
 ## Browse and Filter Petitions
 1. Tap `Initiatives` in the bottom menu.
 2. Use the search field to find petitions by title or summary. The `Find an initiative` field on `Home` opens this tab with the cursor in the search field.
-3. Tap a filter chip: `All`, `Published`, `Under review`, or `Draft`.
+3. Tap a filter chip: `All`, `Published`, `Under review`, `Draft` or `Supported by me`.
 4. Tap a petition to open its details.
+
+The header of `Initiatives` has no buttons: `+` in the bottom menu creates an initiative, and your own initiatives are in `My requests`.
+
+### A row of the list
+Each row is a compact card in the style of `Recommended for you` on `Home`:
+- a small cover at the start, only when the initiative has one
+- the category on a label, the title (up to two lines)
+- `128 of 500 signatures` with a bar, only where signatures were collected (published, municipal review, implemented, or rejected after publication). A draft, an initiative on moderation and one rejected on moderation show no signature numbers
+- the status chip
 
 ## View Petition Details
 The card shows, from top to bottom:
@@ -62,7 +71,7 @@ Tap `+` in the bottom menu and choose `Initiative`. The screen has no bottom men
 
 1. **Basic information**: the title (up to 120 characters), the category (picked from a list) and the description (up to 1000 characters, with a counter `0/1000`). All three are required.
 2. **Location**: the neighbourhood (picked from a list, required), an address or landmark (optional) and the button `Use my location`. If the device is outside the city, the address becomes required: the label loses `(optional)` and a red line asks for the address until one is typed. When you send the initiative with a device location, the same location confirmation as in complaints opens first.
-3. **Photos and files**: up to **5 files total**, photos from camera or gallery and documents (PDF, Word `.doc`/`.docx`, Excel `.xls`/`.xlsx`). The first photo becomes the cover. You can go on without a photo. Video is **not** supported in petitions. The counter shows `current / 5`; at the limit the add buttons turn grey (disabled) and a line says `Maximum added: 5`.
+3. **Photos and files**: up to **5 files total**, photos from camera or gallery and documents (PDF, Word `.doc`/`.docx`, Excel `.xls`/`.xlsx`). The first photo becomes the cover. You can go on without a photo. Video is **not** supported in petitions. The add buttons are the same tiles as in a complaint and a violation report: equal, two in a row, the third one (a file) across the whole row. The counter shows `current / 5`; at the limit the add buttons turn grey (disabled) and a line says `Maximum added: 5`.
 4. **Review**: a mini-card with the cover, category, title, neighbourhood, description and files. Each block has `Edit` that leads to its step; after the change the button `Next` reads `To review` and returns straight to the review. Below it: what happens next (moderation, publication, signature collection). The button `Send for moderation` creates the initiative with the status `Under review` and opens its card.
 
 ### Draft

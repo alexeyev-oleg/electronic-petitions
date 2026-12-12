@@ -5,7 +5,7 @@
 - **Header.** A round brand mark, your email (the phone number when there is no email) and one badge: `Verified resident` when the email, the phone and the identity check are all passed, otherwise `Verification incomplete`. If the phone is confirmed, it is shown under the email.
 - **Three counters.** `Supported` (initiatives you signed), `Created` (your initiatives, drafts included) and `Requests` (complaints plus violation reports). Each number equals the rows of the list it opens. A tap on a counter opens that list: `Supported` opens `Initiatives` with the filter `Supported by me`, `Created` opens `My requests` with `Initiatives`, `Requests` opens `My requests` with both `Complaints` and `Violations` selected (complaints and violation reports together). If you have not supported anything yet, `Supported by me` says so and offers `Browse initiatives`, which returns the list to `All`.
 - **Verification.** Shown only while something is not passed: the next step and one button, `Verify phone` or `Start identity check`. It is the same rule as on an initiative card. When everything is passed, the block disappears. A waiting email confirmation is shown as a note without a button.
-- **Notifications.** The three latest notifications with an icon and a date; `See all` opens the notifications screen, a tap on one acts as it does there (marks it as read and opens its card). With no notifications you see one line, `No notifications yet`.
+- **Notifications.** The three latest notifications in the same row as on the notifications screen (kind icon, title, date, a dot while unread, a chevron when there is a link; no text); `See all` opens the notifications screen, a tap on one acts as it does there (marks it as read and opens its card). With no notifications you see one line, `No notifications yet`.
 
 The gear in the top corner opens `Settings`.
 
@@ -13,7 +13,7 @@ The gear in the top corner opens `Settings`.
 - `Language`: English, Hebrew, Russian, Arabic. The app switches at once, right-to-left included.
 - `Notification preferences`: email and push switches (UI-level in the beta).
 - `Demo mode` (demo build only): sample login code, the simulated list load error, import and export of the demo data.
-- `Help and support`, `FAQ`, `About the app`, `Contact & feedback`.
+- `Help and support`, `FAQ`, `About the app`, `Contact & feedback` (the site address at the bottom, shown on one line without `https://` and without the closing slash, is a link to the full address that opens in the browser, like `Open the site` in onboarding).
 - `Log out` at the bottom.
 
 ## My requests

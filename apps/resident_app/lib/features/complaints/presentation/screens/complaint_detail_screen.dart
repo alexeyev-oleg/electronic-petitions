@@ -5,7 +5,7 @@ import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_location_map_preview.dart';
 import '../../../../core/widgets/app_media_gallery.dart';
-import '../../../../core/widgets/app_status_chip.dart';
+import '../../../../core/widgets/request_status_block.dart';
 import '../../application/complaints_controller.dart';
 import '../../../../core/widgets/user_text.dart';
 
@@ -37,9 +37,9 @@ class ComplaintDetailScreen extends ConsumerWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: DsSpacing.sm),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: AppStatusChip(status: complaint.status),
+          RequestStatusBlock(
+            status: complaint.status,
+            submittedAt: complaint.submittedAt,
           ),
           const SizedBox(height: DsSpacing.md),
           UserText(complaint.description.of(context)),

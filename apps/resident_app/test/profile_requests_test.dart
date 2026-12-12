@@ -28,6 +28,7 @@ import 'package:resident_app/features/enforcement/presentation/screens/enforceme
 import 'package:resident_app/features/notifications/application/app_notification.dart';
 import 'package:resident_app/features/notifications/application/notifications_controller.dart';
 import 'package:resident_app/features/notifications/presentation/screens/inbox_screen.dart';
+import 'package:resident_app/features/notifications/presentation/widgets/notification_row.dart';
 import 'package:resident_app/features/petitions/application/petition.dart';
 import 'package:resident_app/features/petitions/application/petition_action.dart';
 import 'package:resident_app/features/petitions/application/petition_form_data.dart';
@@ -39,7 +40,8 @@ import 'package:resident_app/features/petitions/presentation/screens/petitions_l
 import 'package:resident_app/features/profile/presentation/screens/settings_screen.dart';
 import 'package:resident_app/features/notifications/application/notifications_repository.dart';
 import 'package:resident_app/features/requests/application/request_item.dart';
-import 'package:resident_app/core/widgets/app_list_item_card.dart';
+import 'package:resident_app/core/models/location_confirm_payload.dart';
+import 'package:resident_app/features/petitions/presentation/widgets/petition_list_card.dart';
 import 'package:resident_app/core/widgets/app_status_chip.dart';
 import 'package:resident_app/features/requests/presentation/screens/my_requests_screen.dart';
 import 'package:resident_app/features/shell/presentation/create_sheet.dart';
@@ -490,7 +492,7 @@ void main() {
       expect(created, 2);
 
       await _tap(tester, find.byKey(const Key('counter-supported')));
-      expect(find.byType(AppListItemCard), findsNWidgets(supported));
+      expect(find.byType(PetitionListCard), findsNWidgets(supported));
 
       p.router.go('/profile');
       await _settle(tester);
@@ -666,18 +668,32 @@ void main() {
     });
 
     testWidgets(
-      'notification rows: chevron for an in-app jump, no open-in-new',
+      'notification rows: kind icon, dot while unread, chevron only with a link',
       (tester) async {
         await _pump(tester, route: '/home/inbox');
         expect(find.byType(InboxScreen), findsOneWidget);
         expect(find.byIcon(Icons.open_in_new), findsNothing);
-        // Unread rows show the envelope; opening one marks it read.
-        expect(find.byIcon(Icons.chevron_right), findsNothing);
+        expect(find.byIcon(Icons.mark_email_unread_outlined), findsNothing);
+        // Kind icons: initiative, complaint, violation, no link at all.
+        Finder inRows(IconData icon) => find.descendant(
+          of: find.byType(NotificationRow),
+          matching: find.byIcon(icon),
+        );
+        expect(inRows(Icons.how_to_vote_outlined), findsOneWidget);
+        expect(inRows(Icons.report_problem_outlined), findsOneWidget);
+        expect(inRows(Icons.local_police_outlined), findsOneWidget);
+        expect(inRows(Icons.notifications_none), findsOneWidget);
+        // Every row is unread: four dots; three of them lead somewhere.
+        expect(find.byIcon(Icons.circle), findsNWidgets(4));
+        expect(find.byIcon(Icons.chevron_right), findsNWidgets(3));
+        // The text of the notification is on this screen.
+        expect(find.text('body n1'), findsOneWidget);
+        // Opening one marks it read: its dot goes, the chevron stays.
         await _tap(tester, find.text('Первое'));
         await _tap(tester, find.byType(BackButton));
         expect(find.byType(InboxScreen), findsOneWidget);
-        expect(find.byIcon(Icons.open_in_new), findsNothing);
-        expect(find.byIcon(Icons.chevron_right), findsWidgets);
+        expect(find.byIcon(Icons.circle), findsNWidgets(3));
+        expect(find.byIcon(Icons.chevron_right), findsNWidgets(3));
       },
     );
 
@@ -1100,5 +1116,214 @@ void main() {
       find.byKey(const Key('counter-requests')),
     );
     expect(supported.dx, greaterThan(requests.dx));
+  });
+
+  group('4.6b-2: the screens stage 4 had not touched', () {
+    for (final code in ['ru', 'en', 'he', 'ar']) {
+      testWidgets('initiatives list ($code, 360 dp): compact cards', (
+        tester,
+      ) async {
+        await _pump(tester, route: '/petitions', locale: code, width: 360);
+        final l = _l(code);
+        expect(tester.takeException(), isNull);
+        // No "+" and no folder in the app bar.
+        final bar = find.byType(AppBar);
+        expect(
+          find.descendant(of: bar, matching: find.byIcon(Icons.add)),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: bar,
+            matching: find.byIcon(Icons.folder_copy_outlined),
+          ),
+          findsNothing,
+        );
+        final cards = find.byType(PetitionListCard);
+        expect(cards, findsWidgets);
+        // The published initiative shows "N of M" and the bar; the draft shows
+        // no signature numbers at all.
+        final published = find.ancestor(
+          of: find.text('Освещение двора'),
+          matching: cards,
+        );
+        expect(
+          find.descendant(
+            of: published,
+            matching: find.text(l.signaturesOfGoal(10, 100)),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: published,
+            matching: find.byType(LinearProgressIndicator),
+          ),
+          findsOneWidget,
+        );
+        final draft = find.ancestor(
+          of: find.text('Новая лавочка'),
+          matching: cards,
+        );
+        expect(
+          find.descendant(
+            of: draft,
+            matching: find.text(l.signaturesOfGoal(10, 100)),
+          ),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: draft,
+            matching: find.byType(LinearProgressIndicator),
+          ),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: draft,
+            matching: find.textContaining(l.signatureCountLabel),
+          ),
+          findsNothing,
+        );
+      });
+
+      testWidgets('notifications ($code, 360 dp): no overflow', (tester) async {
+        await _pump(tester, route: '/home/inbox', locale: code, width: 360);
+        expect(tester.takeException(), isNull);
+        expect(find.byType(NotificationRow), findsNWidgets(4));
+      });
+
+      testWidgets('complaint card ($code, 360 dp): date and status sentence', (
+        tester,
+      ) async {
+        final l = _l(code);
+        await _pump(
+          tester,
+          route: '/requests/complaints/c1',
+          locale: code,
+          width: 360,
+        );
+        expect(tester.takeException(), isNull);
+        expect(
+          find.text(
+            l.requestSubmittedOn(
+              '15.11.2026'.replaceAll(
+                '.',
+                (code == 'en' || code == 'ar') ? '/' : '.',
+              ),
+            ),
+          ),
+          findsOneWidget,
+        );
+        expect(find.text(l.statusHint('triage')!), findsOneWidget);
+      });
+
+      testWidgets('violation card ($code, 360 dp): no banner once sent', (
+        tester,
+      ) async {
+        final l = _l(code);
+        await _pump(
+          tester,
+          route: '/requests/enforcement/e1',
+          locale: code,
+          width: 360,
+          reports: [
+            EnforcementReport(
+              id: 'e1',
+              title: _t('Машина на газоне'),
+              description: _t('d'),
+              status: 'review_required',
+              locationLabel: _t('l'),
+              geoMismatch: true,
+              trustLabel: 'low_geo_confidence',
+              submittedAt: _d(12),
+            ),
+          ],
+        );
+        expect(tester.takeException(), isNull);
+        expect(find.text(l.manualAddressRequiredNotice), findsNothing);
+        expect(find.text(l.statusHint('review_required')!), findsOneWidget);
+        // The reliability line stays.
+        expect(
+          find.textContaining(l.trustLabelText('low_geo_confidence')),
+          findsOneWidget,
+        );
+      });
+    }
+
+    testWidgets('a record without a date shows no date line at all', (
+      tester,
+    ) async {
+      final l = _l('ru');
+      await _pump(
+        tester,
+        route: '/requests/complaints/c1',
+        complaints: [_complaint('c1', 'Яма на дороге', null)],
+      );
+      expect(find.textContaining(l.requestSubmittedOn('')), findsNothing);
+      expect(find.textContaining('Дата подачи'), findsNothing);
+      expect(find.textContaining('—'), findsNothing);
+      // The status sentence is still there.
+      expect(find.text(l.statusHint('triage')!), findsOneWidget);
+
+      await _pump(
+        tester,
+        route: '/requests/enforcement/e1',
+        reports: [_report('e1', 'Машина на газоне', null)],
+      );
+      expect(find.textContaining('Дата подачи'), findsNothing);
+      expect(find.textContaining('—'), findsNothing);
+    });
+
+    test('every status of a complaint or a report has a sentence', () {
+      for (final code in ['ru', 'en', 'he', 'ar']) {
+        final l = _l(code);
+        for (final status in [
+          'submitted',
+          'submitted_with_media',
+          'triage',
+          'review_required',
+          'dispatch_task',
+          'field_in_progress',
+          'in_progress',
+          'resolved',
+          'validated',
+          'validated_warning',
+          'validated_fine',
+          'validated_no_action',
+          'merged',
+          'merged_with_existing_case',
+          'rejected',
+          'invalid',
+        ]) {
+          expect(l.statusHint(status), isNotNull, reason: '$code $status');
+        }
+        expect(l.statusHint('something_else'), isNull);
+      }
+    });
+
+    for (final code in ['ru', 'en', 'he', 'ar']) {
+      testWidgets(
+        'confirm the place ($code, 360 dp): "±N" glued to the number',
+        (tester) async {
+          final p = await _pump(tester, locale: code, width: 360);
+          p.router.push(
+            '/location/confirm',
+            extra: const LocationConfirmPayload(
+              locationLabel: '32.79000, 34.99000',
+              latitude: 32.79,
+              longitude: 34.99,
+              geoMismatch: false,
+              accuracyMeters: 25,
+            ),
+          );
+          await _settle(tester);
+          expect(tester.takeException(), isNull);
+          expect(find.textContaining('\u2066±25\u2069'), findsOneWidget);
+          expect(find.textContaining('32.79'), findsNothing);
+        },
+      );
+    }
   });
 }

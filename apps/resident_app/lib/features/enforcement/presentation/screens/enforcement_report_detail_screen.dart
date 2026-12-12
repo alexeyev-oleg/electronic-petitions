@@ -3,10 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
-import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_location_map_preview.dart';
 import '../../../../core/widgets/app_media_gallery.dart';
-import '../../../../core/widgets/app_status_chip.dart';
+import '../../../../core/widgets/request_status_block.dart';
 import '../../application/enforcement_controller.dart';
 import '../../../../core/widgets/user_text.dart';
 
@@ -38,9 +37,9 @@ class EnforcementReportDetailScreen extends ConsumerWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: DsSpacing.sm),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: AppStatusChip(status: report.status),
+          RequestStatusBlock(
+            status: report.status,
+            submittedAt: report.submittedAt,
           ),
           const SizedBox(height: DsSpacing.md),
           UserText(report.description.of(context)),
@@ -59,10 +58,6 @@ class EnforcementReportDetailScreen extends ConsumerWidget {
           Text(
             '${l10n.trustLevelLabel}: ${l10n.trustLabelText(report.trustLabel)}',
           ),
-          if (report.geoMismatch) ...[
-            const SizedBox(height: DsSpacing.md),
-            AppInfoBanner(message: l10n.manualAddressRequiredNotice),
-          ],
         ],
       ),
     );

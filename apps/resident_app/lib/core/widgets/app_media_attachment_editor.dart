@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
 import '../models/media_attachment.dart';
+import 'attachment_pick_tiles.dart';
 import '../../app/theme/design_tokens.dart';
 
 class AppMediaAttachmentEditor extends StatelessWidget {
@@ -24,44 +25,53 @@ class AppMediaAttachmentEditor extends StatelessWidget {
   final VoidCallback onPickVideoGallery;
   final ValueChanged<int> onRemove;
 
+  bool get canAddMore => attachments.length < mediaMaxAttachments;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final actions = [
+      AttachmentPickAction(
+        icon: Icons.photo_camera,
+        label: l10n.takePhoto,
+        onPressed: onPickPhotoCamera,
+      ),
+      AttachmentPickAction(
+        icon: Icons.photo_library,
+        label: l10n.pickFromGallery,
+        onPressed: onPickPhotoGallery,
+      ),
+      AttachmentPickAction(
+        icon: Icons.videocam_outlined,
+        label: l10n.takeVideo,
+        onPressed: onPickVideoCamera,
+      ),
+      AttachmentPickAction(
+        icon: Icons.video_library_outlined,
+        label: l10n.pickVideoFromGallery,
+        onPressed: onPickVideoGallery,
+      ),
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(l10n.attachMedia, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: DsSpacing.sm),
-        Wrap(
-          spacing: DsSpacing.xs,
-          runSpacing: DsSpacing.xs,
-          children: [
-            OutlinedButton.icon(
-              onPressed: onPickPhotoCamera,
-              icon: const Icon(Icons.photo_camera),
-              label: Text(l10n.takePhoto),
-            ),
-            OutlinedButton.icon(
-              onPressed: onPickPhotoGallery,
-              icon: const Icon(Icons.photo_library),
-              label: Text(l10n.pickFromGallery),
-            ),
-            OutlinedButton.icon(
-              onPressed: onPickVideoCamera,
-              icon: const Icon(Icons.videocam_outlined),
-              label: Text(l10n.takeVideo),
-            ),
-            OutlinedButton.icon(
-              onPressed: onPickVideoGallery,
-              icon: const Icon(Icons.video_library_outlined),
-              label: Text(l10n.pickVideoFromGallery),
-            ),
-          ],
+        Text(
+          l10n.petitionAttachmentCount(attachments.length, mediaMaxAttachments),
+          style: Theme.of(context).textTheme.labelLarge,
         ),
+        const SizedBox(height: DsSpacing.sm),
+        AttachmentPickTiles(actions: actions, enabled: canAddMore),
+        if (!canAddMore) ...[
+          const SizedBox(height: DsSpacing.xs),
+          Text(
+            l10n.petitionAttachmentMaxReached(mediaMaxAttachments),
+            style: DsText.bodySmall.copyWith(color: DsColors.textSecondary),
+          ),
+        ],
         if (attachments.isNotEmpty) ...[
-          const SizedBox(height: DsSpacing.sm),
-          Text('${l10n.attachedMediaCount}: ${attachments.length}'),
           const SizedBox(height: DsSpacing.sm),
           SizedBox(
             height: 112,

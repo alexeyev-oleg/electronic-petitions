@@ -6,7 +6,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/constants/app_links.dart';
-import '../../../../core/widgets/app_section_card.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
 import '../../../profile/application/preferences_controller.dart';
 import '../../../../core/utils/language_names.dart';
@@ -108,93 +107,111 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     child: Column(
                       children: [
                         Expanded(
-                          child: AppSectionCard(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                if (slide.useBrandMark)
-                                  GesherBrandMark(
-                                    size: 88,
-                                    tagline: l10n.brandTagline,
-                                  )
-                                else
-                                  Container(
-                                    width: 72,
-                                    height: 72,
-                                    decoration: BoxDecoration(
-                                      color: DsColors.brandTint,
-                                      borderRadius:
-                                          BorderRadius.circular(DsRadius.lg),
-                                    ),
-                                    child: Icon(
-                                      slide.icon,
-                                      size: 36,
-                                      color: DsColors.brand,
-                                    ),
-                                  ),
-                                const SizedBox(height: DsSpacing.lg),
-                                Text(
-                                  slide.title,
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineSmall,
-                                ),
-                                const SizedBox(height: DsSpacing.sm),
-                                Text(
-                                  slide.body,
-                                  textAlign: TextAlign.center,
-                                  style:
-                                      Theme.of(context).textTheme.bodyLarge,
-                                ),
-                                if (slide.showLanguagePicker) ...[
-                                  const SizedBox(height: DsSpacing.lg),
-                                  Align(
-                                    alignment:
-                                        AlignmentDirectional.centerStart,
-                                    child: Text(
-                                      l10n.onboardingLanguagePrompt,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleSmall,
-                                    ),
-                                  ),
-                                  const SizedBox(height: DsSpacing.sm),
-                                  DropdownButtonFormField<String>(
-                                    // Re-create when the locale changes so
-                                    // initialValue stays in sync.
-                                    key: ValueKey(
-                                      preferences.locale.languageCode,
-                                    ),
-                                    initialValue:
-                                        preferences.locale.languageCode,
-                                    items: AppLocalizations.supportedLocales
-                                        .map((locale) {
-                                      return DropdownMenuItem<String>(
-                                        value: locale.languageCode,
-                                        child: Text(
-                                          _labelForLocale(locale.languageCode),
+                          // The content sits in the vertical middle of the card.
+                          child: Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(DsSpacing.md),
+                              child: Center(
+                                child: SingleChildScrollView(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      if (slide.useBrandMark)
+                                        GesherBrandMark(
+                                          size: 88,
+                                          tagline: l10n.brandTagline,
+                                        )
+                                      else
+                                        Container(
+                                          width: 72,
+                                          height: 72,
+                                          decoration: BoxDecoration(
+                                            color: DsColors.brandTint,
+                                            borderRadius: BorderRadius.circular(
+                                              DsRadius.lg,
+                                            ),
+                                          ),
+                                          child: Icon(
+                                            slide.icon,
+                                            size: 36,
+                                            color: DsColors.brand,
+                                          ),
                                         ),
-                                      );
-                                    }).toList(),
-                                    onChanged: (value) {
-                                      if (value == null) return;
-                                      ref
-                                          .read(preferencesControllerProvider
-                                              .notifier)
-                                          .setLocale(Locale(value));
-                                    },
+                                      const SizedBox(height: DsSpacing.lg),
+                                      Text(
+                                        slide.title,
+                                        textAlign: TextAlign.center,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.headlineSmall,
+                                      ),
+                                      const SizedBox(height: DsSpacing.sm),
+                                      Text(
+                                        slide.body,
+                                        textAlign: TextAlign.center,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.bodyLarge,
+                                      ),
+                                      if (slide.showLanguagePicker) ...[
+                                        const SizedBox(height: DsSpacing.lg),
+                                        Align(
+                                          alignment:
+                                              AlignmentDirectional.centerStart,
+                                          child: Text(
+                                            l10n.onboardingLanguagePrompt,
+                                            style: Theme.of(
+                                              context,
+                                            ).textTheme.titleSmall,
+                                          ),
+                                        ),
+                                        const SizedBox(height: DsSpacing.sm),
+                                        DropdownButtonFormField<String>(
+                                          // Re-create when the locale changes so
+                                          // initialValue stays in sync.
+                                          key: ValueKey(
+                                            preferences.locale.languageCode,
+                                          ),
+                                          initialValue:
+                                              preferences.locale.languageCode,
+                                          items: AppLocalizations
+                                              .supportedLocales
+                                              .map((locale) {
+                                                return DropdownMenuItem<String>(
+                                                  value: locale.languageCode,
+                                                  child: Text(
+                                                    _labelForLocale(
+                                                      locale.languageCode,
+                                                    ),
+                                                  ),
+                                                );
+                                              })
+                                              .toList(),
+                                          onChanged: (value) {
+                                            if (value == null) return;
+                                            ref
+                                                .read(
+                                                  preferencesControllerProvider
+                                                      .notifier,
+                                                )
+                                                .setLocale(Locale(value));
+                                          },
+                                        ),
+                                      ],
+                                      if (slide.showPublicWebCta) ...[
+                                        const SizedBox(height: DsSpacing.lg),
+                                        OutlinedButton.icon(
+                                          onPressed: _openPublicWeb,
+                                          icon: const Icon(Icons.open_in_new),
+                                          label: Text(
+                                            l10n.onboardingOpenWebAction,
+                                          ),
+                                        ),
+                                      ],
+                                    ],
                                   ),
-                                ],
-                                if (slide.showPublicWebCta) ...[
-                                  const SizedBox(height: DsSpacing.lg),
-                                  OutlinedButton.icon(
-                                    onPressed: _openPublicWeb,
-                                    icon: const Icon(Icons.open_in_new),
-                                    label: Text(l10n.onboardingOpenWebAction),
-                                  ),
-                                ],
-                              ],
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -219,7 +236,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       final active = index == _pageIndex;
                       return AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
-                        margin: const EdgeInsets.symmetric(horizontal: DsSpacing.xxs),
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: DsSpacing.xxs,
+                        ),
                         width: active ? 20 : 8,
                         height: 8,
                         decoration: BoxDecoration(

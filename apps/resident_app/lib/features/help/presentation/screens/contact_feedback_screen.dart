@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
@@ -55,9 +56,7 @@ class _ContactFeedbackScreenState extends State<ContactFeedbackScreen> {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.contactFeedbackTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.contactFeedbackTitle)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
@@ -136,14 +135,37 @@ class _ContactFeedbackScreenState extends State<ContactFeedbackScreen> {
             Text(
               l10n.contactSuccess,
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
+                color: Theme.of(context).colorScheme.primary,
+              ),
             ),
           ],
           const SizedBox(height: DsSpacing.md),
           Text(
-            '${l10n.publicWebLabel}: ${AppLinks.publicWebUrl}',
+            l10n.publicWebLabel,
             style: Theme.of(context).textTheme.bodySmall,
+          ),
+          // The address is a link that opens outside the app, like "Open the
+          // site" in the onboarding.
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () => launchUrl(
+                Uri.parse(AppLinks.publicWebUrl),
+                mode: LaunchMode.externalApplication,
+              ),
+              icon: const Icon(Icons.open_in_new, size: 18),
+              // An address reads left to right in every interface language.
+              // One line, never broken at a slash: it shrinks when the
+              // screen is narrow.
+              label: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  AppLinks.publicWebDisplay,
+                  textDirection: TextDirection.ltr,
+                  softWrap: false,
+                ),
+              ),
+            ),
           ),
         ],
       ),

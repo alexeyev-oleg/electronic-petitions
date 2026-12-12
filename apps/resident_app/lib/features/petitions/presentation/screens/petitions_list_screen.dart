@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
-import '../../../../core/widgets/app_list_item_card.dart';
 import '../../../../core/widgets/app_list_state_view.dart';
 import '../../application/petitions_controller.dart';
+import '../widgets/petition_list_card.dart';
 
 class PetitionsListScreen extends ConsumerStatefulWidget {
   const PetitionsListScreen({super.key});
@@ -67,21 +67,7 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
         controller.searchQuery.trim().isEmpty;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.petitions),
-        actions: [
-          IconButton(
-            onPressed: () => context.push('/petitions/create'),
-            icon: const Icon(Icons.add),
-            tooltip: l10n.createPetition,
-          ),
-          IconButton(
-            onPressed: () => context.go('/requests?filter=petitions'),
-            icon: const Icon(Icons.folder_copy_outlined),
-            tooltip: l10n.myPetitions,
-          ),
-        ],
-      ),
+      appBar: AppBar(title: Text(l10n.petitions)),
       body: Column(
         children: [
           Padding(
@@ -174,11 +160,8 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
                     const SizedBox(height: DsSpacing.sm),
                 itemBuilder: (context, index) {
                   final petition = petitions[index];
-                  return AppListItemCard(
-                    title: petition.title.of(context),
-                    subtitle:
-                        '${l10n.signatureCountLabel}: ${petition.signatureCount}',
-                    status: petition.status,
+                  return PetitionListCard(
+                    petition: petition,
                     onTap: () => context.push(
                       petition.isDraft && petition.isOwnedByCurrentUser
                           ? '/petitions/create?draft=${petition.id}'

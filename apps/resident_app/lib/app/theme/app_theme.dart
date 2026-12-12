@@ -1,10 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'design_tokens.dart';
 
 /// App theme built from the generated design tokens (docs/design/style.md).
 /// The resident and the inspector app keep this file identical.
 class AppTheme {
+  /// One system bar style for every screen: a transparent status bar with dark
+  /// icons, the same the app bars set. Screens without an app bar (sign-in,
+  /// onboarding) would otherwise keep the grey system default.
+  static const SystemUiOverlayStyle systemOverlay = SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.dark,
+    statusBarBrightness: Brightness.light,
+  );
+
   /// [arabicText]: Arabic running text gets the taller line height of the style
   /// (docs/design/style.md, Typography); headings and labels keep the scale.
   static ThemeData build({bool arabicText = false}) {

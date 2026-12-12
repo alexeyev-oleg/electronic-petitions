@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/utils/bidi.dart';
-import '../../../../core/utils/date_format.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_section_card.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
@@ -13,11 +12,9 @@ import '../../../../shared/models/app_user.dart';
 import '../../../auth/application/auth_controller.dart';
 import '../../../complaints/application/complaints_controller.dart';
 import '../../../enforcement/application/enforcement_controller.dart';
-import '../../../notifications/application/app_notification.dart';
 import '../../../notifications/application/notifications_controller.dart';
-import '../../../notifications/presentation/notification_navigation.dart';
+import '../../../notifications/presentation/widgets/notification_row.dart';
 import '../../../petitions/application/petition_action.dart';
-import '../../../../core/widgets/user_text.dart';
 import '../../../petitions/application/petitions_controller.dart';
 
 /// Profile: who the resident is, how far the checks are, three counters and
@@ -328,79 +325,10 @@ class _LatestNotifications extends ConsumerWidget {
           )
         else
           for (final item in latest) ...[
-            _NotificationRow(item: item),
+            NotificationRow(item: item),
             const SizedBox(height: DsSpacing.xs),
           ],
       ],
-    );
-  }
-}
-
-class _NotificationRow extends ConsumerWidget {
-  const _NotificationRow({required this.item});
-
-  final AppNotification item;
-
-  static IconData iconOf(AppNotification item) {
-    final link = item.deepLink ?? '';
-    if (link.startsWith('/petitions')) return Icons.how_to_vote_outlined;
-    if (link.startsWith('/complaints')) return Icons.report_problem_outlined;
-    if (link.startsWith('/enforcement')) return Icons.local_police_outlined;
-    return Icons.notifications_none;
-  }
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final hasDeepLink = item.deepLink != null && item.deepLink!.isNotEmpty;
-    final date = ltrIsolate(
-      formatShortDate(
-        item.createdAt,
-        Localizations.localeOf(context).languageCode,
-      ),
-    );
-
-    return Semantics(
-      button: true,
-      label: item.title.of(context),
-      hint: hasDeepLink ? l10n.openNotificationAction : date,
-      child: Card(
-        child: InkWell(
-          borderRadius: BorderRadius.circular(DsRadius.lg),
-          // Same as on the notifications screen: mark as read, then follow the link.
-          onTap: () {
-            ref.read(notificationsControllerProvider).markAsRead(item.id);
-            if (hasDeepLink) {
-              openNotificationDeepLink(context, item);
-            }
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(DsSpacing.sm),
-            child: Row(
-              children: [
-                Icon(iconOf(item), color: DsColors.brand),
-                const SizedBox(width: DsSpacing.sm),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      UserText(
-                        item.title.of(context),
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                      Text(date, style: Theme.of(context).textTheme.bodySmall),
-                    ],
-                  ),
-                ),
-                if (!item.isRead)
-                  const ExcludeSemantics(
-                    child: Icon(Icons.circle, size: 8, color: DsColors.brand),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

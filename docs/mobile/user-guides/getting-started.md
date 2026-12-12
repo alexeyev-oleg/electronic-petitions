@@ -29,7 +29,7 @@ The first time you open the app, it uses the language of your phone: Hebrew, Ara
 
 ## First Launch
 1. Open the app and wait for the splash screen.
-2. Swipe through onboarding. The language is already the one of your phone; you can change it later in `Settings`.
+2. Swipe through onboarding. The first page shows the mark, the tagline and `Welcome` (the name is not repeated); on every page the card content sits in the vertical middle. On sign-in, registration, `Forgot password` and onboarding the status bar is transparent with dark icons, the same as on the other screens (no grey strip). The language is already the one of your phone; you can change it later in `Settings`.
 3. Tap `Get started`.
 4. Create an account or sign in.
 5. Explore the app with the bottom menu: `Home`, `Initiatives`, `+` (`Create`), `My requests`, `Profile`.

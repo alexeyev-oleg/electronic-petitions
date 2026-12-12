@@ -13,12 +13,16 @@ class AppLocationMapPreview extends StatelessWidget {
     this.latitude,
     this.longitude,
     this.geoMismatch = false,
+    this.accuracyMeters,
   });
 
   final String locationLabel;
   final double? latitude;
   final double? longitude;
   final bool geoMismatch;
+
+  /// Accuracy of the captured point, when known: shown as "(±N m)".
+  final double? accuracyMeters;
 
   /// "Outside the city" depends on the point only, never on the
   /// "location may be inaccurate" switch that also raises [geoMismatch].
@@ -72,7 +76,9 @@ class AppLocationMapPreview extends StatelessWidget {
                 ),
                 const SizedBox(height: DsSpacing.xs),
                 UserText(
-                  residentLocationLabel(l10n, locationLabel),
+                  isRawCoordinates(locationLabel)
+                      ? geoCapturedLine(l10n, accuracyMeters: accuracyMeters)
+                      : locationLabel,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 // No numbers for the resident; the coordinates stay in the
@@ -83,7 +89,7 @@ class AppLocationMapPreview extends StatelessWidget {
                     !isRawCoordinates(locationLabel)) ...[
                   const SizedBox(height: DsSpacing.xs),
                   Text(
-                    geoCapturedLine(l10n),
+                    geoCapturedLine(l10n, accuracyMeters: accuracyMeters),
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
@@ -91,8 +97,9 @@ class AppLocationMapPreview extends StatelessWidget {
                   const SizedBox(height: DsSpacing.sm),
                   Text(
                     l10n.geoMismatchDetected,
-                    style: Theme.of(context).textTheme.bodyMedium
-                        ?.copyWith(color: DsColors.error),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(color: DsColors.error),
                   ),
                 ],
               ],

@@ -31,6 +31,7 @@ class _EnforcementReportCreateScreenState
   List<MediaAttachment> _mediaAttachments = const [];
   bool _geoMismatchOverride = false;
   bool _isCapturingLocation = false;
+  bool _addressAttempted = false;
 
   @override
   void dispose() {
@@ -74,7 +75,7 @@ class _EnforcementReportCreateScreenState
         .read(mediaPickerServiceProvider)
         .pickPhotosFromGallery();
     if (!mounted || items.isEmpty) return;
-    setState(() => _mediaAttachments = [..._mediaAttachments, ...items]);
+    _addMedia(items);
   }
 
   Future<void> _pickPhotoFromCamera() async {
@@ -82,7 +83,7 @@ class _EnforcementReportCreateScreenState
         .read(mediaPickerServiceProvider)
         .pickPhotoFromCamera(locationHint: _deviceLocation);
     if (!mounted || item == null) return;
-    setState(() => _mediaAttachments = [..._mediaAttachments, item]);
+    _addMedia([item]);
   }
 
   Future<void> _pickVideoFromGallery() async {
@@ -90,7 +91,7 @@ class _EnforcementReportCreateScreenState
         .read(mediaPickerServiceProvider)
         .pickVideoFromGallery();
     if (!mounted || item == null) return;
-    setState(() => _mediaAttachments = [..._mediaAttachments, item]);
+    _addMedia([item]);
   }
 
   Future<void> _pickVideoFromCamera() async {
@@ -98,7 +99,16 @@ class _EnforcementReportCreateScreenState
         .read(mediaPickerServiceProvider)
         .pickVideoFromCamera(locationHint: _deviceLocation);
     if (!mounted || item == null) return;
-    setState(() => _mediaAttachments = [..._mediaAttachments, item]);
+    _addMedia([item]);
+  }
+
+  /// Keeps to the shared limit: what does not fit is dropped.
+  void _addMedia(List<MediaAttachment> items) {
+    final room = mediaMaxAttachments - _mediaAttachments.length;
+    if (room <= 0) return;
+    setState(
+      () => _mediaAttachments = [..._mediaAttachments, ...items.take(room)],
+    );
   }
 
   void _removeAttachment(int index) {
@@ -114,8 +124,8 @@ class _EnforcementReportCreateScreenState
     final manualAddress = _locationController.text.trim();
 
     if (_geoMismatch && manualAddress.isEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l10n.manualAddressRequired)));
+      // The error sits under the address field and replaces its hint.
+      setState(() => _addressAttempted = true);
       return null;
     }
 
@@ -124,8 +134,9 @@ class _EnforcementReportCreateScreenState
         : _deviceLocation?.coordinatesLabel ?? '';
 
     if (locationLabel.isEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
       return null;
     }
 
@@ -158,7 +169,10 @@ class _EnforcementReportCreateScreenState
             controller: _descriptionController,
             minLines: 4,
             maxLines: 6,
-            decoration: InputDecoration(labelText: l10n.enforcementDescription),
+            decoration: InputDecoration(
+              labelText: l10n.enforcementDescription,
+              alignLabelWithHint: true,
+            ),
           ),
           const SizedBox(height: DsSpacing.md),
           Text(
@@ -206,12 +220,20 @@ class _EnforcementReportCreateScreenState
           const SizedBox(height: DsSpacing.sm),
           TextField(
             controller: _locationController,
+            onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
               labelText: l10n.manualAddress,
               helperText: _geoMismatch
                   ? l10n.manualAddressRequiredNotice
                   : null,
               helperMaxLines: 6,
+              errorText:
+                  _addressAttempted &&
+                      _geoMismatch &&
+                      _locationController.text.trim().isEmpty
+                  ? l10n.manualAddressRequired
+                  : null,
+              errorMaxLines: 3,
             ),
           ),
           const SizedBox(height: DsSpacing.md),
@@ -242,6 +264,7 @@ class _EnforcementReportCreateScreenState
         latitude: _deviceLocation?.latitude,
         longitude: _deviceLocation?.longitude,
         geoMismatch: _geoMismatch,
+        accuracyMeters: _deviceLocation?.accuracyMeters,
       ),
     );
 

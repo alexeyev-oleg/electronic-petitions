@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
 import '../models/petition_attachment.dart';
+import 'attachment_pick_tiles.dart';
 import '../../app/theme/design_tokens.dart';
 
 class AppPetitionAttachmentEditor extends StatelessWidget {
@@ -23,18 +24,6 @@ class AppPetitionAttachmentEditor extends StatelessWidget {
   final VoidCallback onPickPhotoGallery;
   final VoidCallback onPickFile;
   final ValueChanged<int> onRemove;
-
-  /// Disabled buttons must look disabled: a grey fill, no outline.
-  static final ButtonStyle _style =
-      OutlinedButton.styleFrom(
-        disabledBackgroundColor: DsColors.border,
-        disabledForegroundColor: DsColors.textSecondary,
-      ).copyWith(
-        side: WidgetStateProperty.resolveWith<BorderSide?>(
-          (states) =>
-              states.contains(WidgetState.disabled) ? BorderSide.none : null,
-        ),
-      );
 
   @override
   Widget build(BuildContext context) {
@@ -61,27 +50,23 @@ class AppPetitionAttachmentEditor extends StatelessWidget {
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const SizedBox(height: DsSpacing.sm),
-        Wrap(
-          spacing: DsSpacing.xs,
-          runSpacing: DsSpacing.xs,
-          children: [
-            OutlinedButton.icon(
-              onPressed: canAddMore ? onPickPhotoCamera : null,
-              style: _style,
-              icon: const Icon(Icons.photo_camera),
-              label: Text(l10n.takePhoto),
+        AttachmentPickTiles(
+          enabled: canAddMore,
+          actions: [
+            AttachmentPickAction(
+              icon: Icons.photo_camera,
+              label: l10n.takePhoto,
+              onPressed: onPickPhotoCamera,
             ),
-            OutlinedButton.icon(
-              onPressed: canAddMore ? onPickPhotoGallery : null,
-              style: _style,
-              icon: const Icon(Icons.photo_library),
-              label: Text(l10n.pickFromGallery),
+            AttachmentPickAction(
+              icon: Icons.photo_library,
+              label: l10n.pickFromGallery,
+              onPressed: onPickPhotoGallery,
             ),
-            OutlinedButton.icon(
-              onPressed: canAddMore ? onPickFile : null,
-              style: _style,
-              icon: const Icon(Icons.attach_file),
-              label: Text(l10n.attachPetitionFile),
+            AttachmentPickAction(
+              icon: Icons.attach_file,
+              label: l10n.attachPetitionFile,
+              onPressed: onPickFile,
             ),
           ],
         ),

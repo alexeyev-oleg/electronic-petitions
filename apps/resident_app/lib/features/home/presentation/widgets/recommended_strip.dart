@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/petition_category_chip.dart';
+import '../../../../core/widgets/petition_cover.dart';
 import '../../../../core/widgets/user_text.dart';
 import '../../../petitions/application/petition.dart';
 import '../../../petitions/application/petitions_controller.dart';
@@ -106,7 +107,7 @@ class RecommendedCard extends StatelessWidget {
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        _Cover(path: petition.coverImage),
+                        PetitionCover(path: petition.coverImage),
                         if (category.isNotEmpty)
                           PositionedDirectional(
                             top: DsSpacing.xs,
@@ -157,36 +158,6 @@ class RecommendedCard extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Cover from the mock media folder; a neutral block when there is none.
-class _Cover extends StatelessWidget {
-  const _Cover({required this.path});
-
-  final String? path;
-
-  @override
-  Widget build(BuildContext context) {
-    final placeholder = ColoredBox(
-      color: DsColors.brandTint,
-      child: Center(
-        child: Icon(
-          Icons.image_outlined,
-          size: 32,
-          color: DsColors.textSecondary,
-        ),
-      ),
-    );
-    if (path == null) {
-      return placeholder;
-    }
-    return Image.asset(
-      'assets/mock/$path',
-      fit: BoxFit.cover,
-      excludeFromSemantics: true,
-      errorBuilder: (_, __, ___) => placeholder,
     );
   }
 }

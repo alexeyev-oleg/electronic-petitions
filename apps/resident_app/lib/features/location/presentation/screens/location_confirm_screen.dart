@@ -7,10 +7,7 @@ import '../../../../core/models/location_confirm_payload.dart';
 import '../../../../core/widgets/app_location_map_preview.dart';
 
 class LocationConfirmScreen extends StatelessWidget {
-  const LocationConfirmScreen({
-    super.key,
-    required this.payload,
-  });
+  const LocationConfirmScreen({super.key, required this.payload});
 
   final LocationConfirmPayload payload;
 
@@ -19,9 +16,7 @@ class LocationConfirmScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.confirmLocationTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.confirmLocationTitle)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
@@ -35,6 +30,7 @@ class LocationConfirmScreen extends StatelessWidget {
             latitude: payload.latitude,
             longitude: payload.longitude,
             geoMismatch: payload.geoMismatch,
+            accuracyMeters: payload.accuracyMeters,
           ),
           if (payload.geoMismatch) ...[
             const SizedBox(height: DsSpacing.sm),
