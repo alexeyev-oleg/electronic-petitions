@@ -68,19 +68,19 @@ const ACCESSIBILITY_CONTENT = {
         title: 'What is done on the site',
         items: [
           'The whole site works from the keyboard and the focus is visible.',
-          'The first link on the Tab key is “Skip to main content”.',
+          'The first link you reach with the keyboard is “Skip to main content”.',
           'Text contrast is at least 4.5:1 (checked by automated tests).',
           'Headings follow the levels and every section has a heading.',
           'Each page sets its language and direction; Hebrew and Arabic read right to left.',
           'Meaningful pictures have a text description; decorative ones are hidden from screen readers.',
-          'Nothing scrolls sideways from a width of 320 px.',
+          'Nothing scrolls sideways from a width of 320 pixels.',
           'The page can be enlarged up to 200% without losing content.',
         ],
       },
       {
         title: 'How it was checked',
         paragraphs: [
-          'Automated checks with axe-core on every page of the site in four languages (Russian, English, Hebrew, Arabic) and a manual keyboard check.',
+          'Automated checks with accessibility checking tools on every page of the site in four languages (Russian, English, Hebrew, Arabic) and a manual keyboard check.',
         ],
       },
       {
@@ -108,11 +108,11 @@ const ACCESSIBILITY_CONTENT = {
   },
   he: {
     title: 'הצהרת נגישות',
-    pending: 'בבירור',
+    pending: 'להשלמה',
     intro:
       'זוהי גרסת הדגמה של אתר G.E.S.H.E.R. עם נתונים בדויים. אנו שואפים שכולם יוכלו להשתמש באתר, ופועלים לפי התקן הישראלי ת״י 5568, רמה AA (המבוסס על WCAG 2.0). כאן מתואר מה כבר נעשה, איך זה נבדק ומה עדיין חסר.',
     notice:
-      'בבירור: פרטי רכז הנגישות ודרכי הקשר. יש להשלים אותם לפני ההשקה האמיתית.',
+      'להשלמה: פרטי רכז הנגישות ודרכי הקשר. יש להשלים אותם לפני ההשקה האמיתית.',
     sections: [
       {
         title: 'מה נעשה באתר',
@@ -122,7 +122,7 @@ const ACCESSIBILITY_CONTENT = {
           'ניגודיות הטקסט היא לפחות 4.5:1 (נבדקת בבדיקות אוטומטיות).',
           'הכותרות מסודרות לפי רמות, ולכל פרק יש כותרת.',
           'בכל דף מוגדרים שפה וכיוון; עברית וערבית נקראות מימין לשמאל.',
-          'לתמונות משמעותיות יש תיאור טקסטואלי, ותמונות קישוט מוסתרות מקוראי מסך.',
+          'לתמונות משמעותיות יש תיאור טקסטואלי, ותמונות דקורטיביות מוסתרות מקוראי מסך.',
           'אין גלילה אופקית מרוחב של 320 פיקסלים.',
           'אפשר להגדיל את הדף עד 200% בלי לאבד תוכן.',
         ],
