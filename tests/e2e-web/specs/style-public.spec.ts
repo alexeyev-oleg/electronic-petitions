@@ -145,7 +145,7 @@ for (const locale of LOCALES) {
   }
 }
 
-test('home: "Impact together" sits on the page background, cards stay readable', async ({ browser }) => {
+test('home: "Impact together" is a dark card with four tiles, no own page fill', async ({ browser }) => {
   const { context, page } = await openPage(browser, 'index.html', 'ru', 1440);
   const r = await page.evaluate(() => {
     const s = document.getElementById('stats-panel')!;
@@ -153,20 +153,18 @@ test('home: "Impact together" sits on the page background, cards stay readable',
     const cs = getComputedStyle(card);
     return {
       bg: getComputedStyle(s).backgroundColor,
-      cardBg: cs.backgroundColor,
-      border: cs.borderTopColor,
+      tileBg: cs.backgroundColor,
       borderW: cs.borderTopWidth,
-      shadow: cs.boxShadow,
+      tiles: s.querySelectorAll('.stat-card').length,
       pageBg: getComputedStyle(document.body).backgroundColor,
     };
   });
   await context.close();
-  expect(r.bg, 'section has no own fill').toBe('rgba(0, 0, 0, 0)');
   expect(r.pageBg).toBe('rgb(244, 242, 239)');
-  expect(r.cardBg).toBe('rgb(255, 255, 255)');
-  expect(r.border).toBe('rgb(228, 224, 218)');
+  expect(r.bg, 'dark inverse card').toBe('rgb(43, 43, 43)');
+  expect(r.tileBg, 'tiles have no fill of their own').toBe('rgba(0, 0, 0, 0)');
   expect(r.borderW).toBe('1px');
-  expect(r.shadow).not.toBe('none');
+  expect(r.tiles).toBe(4);
 });
 
 for (const locale of LOCALES) {

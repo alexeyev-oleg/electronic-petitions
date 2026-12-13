@@ -20,9 +20,9 @@ Rules that hold everywhere:
   input borders and meaningful graphics at least 3:1 (WCAG 2.x AA, the base of IS 5568).
 - Components take colours, sizes and spacing from tokens only. A new value needs the owner's OK
   and an entry in this file first.
-- Hero text of the public site lies on a gradient made only of `surface`, `bg` and `brandTint`; the
-  worst pair (`textSecondary` on `brandTint`, 5.72) is in the token contrast check. A new colour in
-  that gradient needs a new pair first.
+- Hero text of the public site (stage 5.2) lies on a `surface` card with a `border`; the Haifa drawing fades into it
+  on the text side. The dark "Impact together" card uses `inverse` with `onInverse`, `onInverseMuted` and
+  `brandOnInverse` for the icons (pairs are in the token contrast check).
 - Status colour never stands alone: every status chip carries its text label.
 - Menu paths in texts (Settings › Demo data) use a chevron with spaces, never an arrow: Rubik has
   no arrows. ru/en write « › »; he/ar write « ‹ » (U+2039), because bidi does not mirror the

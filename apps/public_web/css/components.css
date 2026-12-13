@@ -146,40 +146,6 @@
   --chip-dot: var(--g-status-danger-dot);
 }
 
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--g-space-md);
-}
-
-.stat-card {
-  background: var(--g-color-surface);
-  border: var(--g-size-border-width) solid var(--g-color-border);
-  border-radius: var(--g-radius-lg);
-  padding: var(--g-space-lg);
-  box-shadow: var(--g-shadow-sm);
-}
-
-.stat-card strong {
-  display: block;
-  font-size: var(--g-type-title-size);
-  font-weight: var(--g-type-title-weight);
-  line-height: 1.1;
-  color: var(--g-color-link);
-}
-
-.stat-card span {
-  color: var(--g-color-text-secondary);
-  font-size: var(--g-type-body-small-size);
-  line-height: var(--g-type-body-small-line);
-}
-
-@media (max-width: 900px) {
-  .stat-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 .store-btn.is-disabled {
   cursor: default;
   color: var(--g-color-text-secondary);
@@ -307,15 +273,6 @@
   font-size: var(--g-type-body-small-size);
   line-height: var(--g-type-body-small-line);
   color: var(--g-color-text-secondary);
-}
-
-.hero__mock-card {
-  color: inherit;
-  text-decoration: none;
-}
-
-.hero__mock-card:hover {
-  background: var(--g-color-on-inverse-line);
 }
 
 .page-section--narrow {
@@ -812,6 +769,418 @@ html[dir="rtl"] .back-link__icon {
   }
 
   .flow-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Home page (stage 5.2) ---- */
+
+.home-section {
+  width: min(var(--content-max), calc(100% - 2 * var(--g-space-lg)));
+  margin: 0 auto;
+  padding: 0 0 var(--g-space-lg);
+}
+
+.home-section:first-child {
+  padding-top: var(--g-space-lg);
+}
+
+/* First screen: text on the left (right in RTL), the Haifa drawing fades into the card on the text side. */
+.hero-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  min-height: 400px;
+  overflow: hidden;
+  background: var(--g-color-surface);
+  border: var(--g-size-border-width) solid var(--g-color-border);
+  border-radius: var(--g-radius-lg);
+  box-shadow: var(--g-shadow-sm);
+}
+
+.hero-card__text {
+  align-self: center;
+  z-index: 1;
+  padding: var(--g-space-2xl) 0;
+  padding-inline: var(--g-space-2xl) 0;
+}
+
+.hero-card__text h1 {
+  margin: 0 0 var(--g-space-md);
+  font-size: var(--g-type-display-size);
+  font-weight: var(--g-type-display-weight);
+  line-height: var(--g-type-display-line);
+}
+
+.hero-card__text h1 .accent-dot {
+  color: var(--g-color-brand);
+}
+
+.hero-card__text p {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--g-color-text-secondary);
+}
+
+.hero-card__image {
+  position: relative;
+  margin-inline-start: -40px;
+  min-width: 0;
+}
+
+.hero-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% 50%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 42%);
+  mask-image: linear-gradient(to right, transparent 0, black 42%);
+}
+
+/* The city is never mirrored; only the faded edge follows the text side. */
+html[dir="rtl"] .hero-card__image img {
+  -webkit-mask-image: linear-gradient(to left, transparent 0, black 42%);
+  mask-image: linear-gradient(to left, transparent 0, black 42%);
+}
+
+.home-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--g-space-lg);
+  align-items: stretch;
+}
+
+.home-card {
+  background: var(--g-color-surface);
+  border: var(--g-size-border-width) solid var(--g-color-border);
+  border-radius: var(--g-radius-lg);
+  padding: var(--g-space-lg);
+  box-shadow: var(--g-shadow-sm);
+}
+
+.home-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--g-space-xs) var(--g-space-md);
+  margin-bottom: var(--g-space-md);
+}
+
+.home-card__head h2,
+.impact-card h2 {
+  margin: 0;
+  font-size: var(--g-type-card-title-size);
+  font-weight: var(--g-type-card-title-weight);
+  line-height: var(--g-type-card-title-line);
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--g-space-xxs);
+  color: var(--g-color-link);
+  font-size: var(--g-type-body-small-size);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.home-link:hover {
+  text-decoration: underline;
+}
+
+.icon-chevron {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+html[dir="rtl"] .icon-chevron {
+  transform: scaleX(-1);
+}
+
+/* "How an initiative goes": numbered steps, one line each, no dates. The card is as tall as the
+   dark one beside it, so the steps sit in the middle of the free height. */
+.how-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.how-card .how-steps {
+  flex: 1;
+  align-content: center;
+}
+
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--g-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-steps__item {
+  display: grid;
+  align-content: start;
+  gap: var(--g-space-xs);
+  text-align: start;
+}
+
+.how-steps__num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--g-color-brand-tint);
+  color: var(--g-color-text);
+  font-size: var(--g-type-body-small-size);
+  font-weight: 600;
+}
+
+.how-steps__label {
+  font-size: var(--g-type-body-small-size);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.how-steps__hint {
+  color: var(--g-color-text-secondary);
+  font-size: var(--g-type-body-small-size);
+  line-height: var(--g-type-body-small-line);
+}
+
+/* "Impact together": dark card, four figures with line icons. */
+.impact-card {
+  background: var(--g-color-inverse);
+  color: var(--g-color-on-inverse);
+  border-radius: var(--g-radius-lg);
+  padding: var(--g-space-lg);
+  box-shadow: var(--g-shadow-md);
+}
+
+.impact-card h2 {
+  margin: 0 0 var(--g-space-md);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--g-space-sm);
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--g-space-sm);
+  min-width: 0;
+  padding: var(--g-space-md);
+  border: var(--g-size-border-width) solid var(--g-color-on-inverse-line);
+  border-radius: var(--g-radius-md);
+}
+
+.stat-card__icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  color: var(--g-color-brand-on-inverse);
+}
+
+.stat-card__body {
+  min-width: 0;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: var(--g-type-title-size);
+  font-weight: var(--g-type-title-weight);
+  line-height: 1.1;
+}
+
+.stat-card span {
+  color: var(--g-color-on-inverse-muted);
+  font-size: var(--g-type-body-small-size);
+  line-height: var(--g-type-body-small-line);
+}
+
+/* Current initiatives: a row of cards with scroll-snap, arrows on a computer. */
+.feed__scroller {
+  position: relative;
+}
+
+.feed__track {
+  display: flex;
+  gap: var(--g-space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  padding-bottom: var(--g-space-xs);
+}
+
+.feed-card {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--g-color-surface);
+  border: var(--g-size-border-width) solid var(--g-color-border);
+  border-radius: var(--g-radius-md);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.feed-card:hover {
+  border-color: var(--g-color-border-strong);
+}
+
+.feed-card .initiative-card__cover {
+  border-radius: 0;
+  margin: 0;
+}
+
+.feed-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-space-xs);
+  padding: var(--g-space-md);
+  flex: 1;
+}
+
+.feed-card__title {
+  margin: 0;
+  font-size: var(--g-type-card-title-size);
+  font-weight: var(--g-type-card-title-weight);
+  line-height: var(--g-type-card-title-line);
+}
+
+.feed-card__time-left {
+  color: var(--g-color-text-secondary);
+  font-size: var(--g-type-body-small-size);
+  line-height: var(--g-type-body-small-line);
+}
+
+.feed__arrow {
+  position: absolute;
+  top: 50%;
+  display: none;
+  place-items: center;
+  width: var(--g-size-touch-web);
+  height: var(--g-size-touch-web);
+  padding: 0;
+  transform: translateY(-50%);
+  background: var(--g-color-surface);
+  color: var(--g-color-text);
+  border: var(--g-size-border-width) solid var(--g-color-border);
+  border-radius: 50%;
+  box-shadow: var(--g-shadow-md);
+  cursor: pointer;
+}
+
+.feed__arrow:disabled {
+  display: none;
+}
+
+.feed__arrow--prev {
+  inset-inline-start: calc(-1 * var(--g-space-sm));
+}
+
+.feed__arrow--next {
+  inset-inline-end: calc(-1 * var(--g-space-sm));
+}
+
+/* The "previous" arrow points to the start of the line. */
+.feed__arrow--prev .icon-chevron {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .feed__arrow--prev .icon-chevron {
+  transform: none;
+}
+
+@media (hover: hover) and (min-width: 701px) {
+  .feed__arrow {
+    display: grid;
+  }
+
+  .feed__arrow:disabled {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .home-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .how-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .how-steps__item {
+    grid-template-columns: 28px 1fr;
+    grid-template-areas: "num label" ". hint";
+    column-gap: var(--g-space-sm);
+    row-gap: 2px;
+    align-items: center;
+  }
+
+  .how-steps__num { grid-area: num; }
+  .how-steps__label { grid-area: label; }
+  .how-steps__hint { grid-area: hint; }
+}
+
+@media (max-width: 700px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero-card__text {
+    padding: var(--g-space-lg) var(--g-space-lg) var(--g-space-sm);
+  }
+
+  .hero-card__image {
+    margin: 0;
+    height: 220px;
+  }
+
+  /* On a phone the picture sits under the buttons, its top edge fades into the card. */
+  .hero-card__image img,
+  html[dir="rtl"] .hero-card__image img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 35%);
+    mask-image: linear-gradient(to bottom, transparent 0, black 35%);
+  }
+
+  .feed-card {
+    flex-basis: 78%;
+  }
+}
+
+@media (max-width: 520px) {
+  .stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--g-space-xs);
+  }
+}
+
+@media (max-width: 359px) {
+  .stat-grid {
     grid-template-columns: 1fr;
   }
 }

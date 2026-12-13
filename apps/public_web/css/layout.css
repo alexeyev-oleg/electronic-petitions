@@ -192,90 +192,11 @@
   font-weight: var(--g-type-label-weight);
 }
 
-.hero {
-  padding: var(--g-space-2xl) 0;
-  background:
-    radial-gradient(circle at top right, var(--g-color-brand-tint), transparent 42%),
-    linear-gradient(180deg, var(--g-color-surface) 0%, var(--g-color-bg) 100%);
-}
-
-.hero__grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: var(--g-space-xl);
-  align-items: center;
-}
-
-.hero__copy h1 {
-  margin: var(--g-space-md) 0;
-  font-size: var(--g-type-display-size);
-  font-weight: var(--g-type-display-weight);
-  line-height: var(--g-type-display-line);
-}
-
-.hero__copy h1 .accent-dot {
-  color: var(--g-color-brand);
-}
-
-.hero__copy p {
-  margin: 0;
-  max-width: 540px;
-  color: var(--g-color-text-secondary);
-}
-
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--g-space-sm);
   margin-top: var(--g-space-lg);
-}
-
-.hero__visual {
-  background: var(--g-color-inverse);
-  color: var(--g-color-on-inverse);
-  border-radius: var(--g-radius-lg);
-  padding: var(--g-space-xl);
-  box-shadow: var(--g-shadow-md);
-  min-height: 320px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.hero__visual-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--g-space-md);
-}
-
-.hero__cards {
-  display: grid;
-  gap: var(--g-space-sm);
-}
-
-.hero__caption {
-  margin: 0;
-  color: var(--g-color-on-inverse-muted);
-  font-size: var(--g-type-body-small-size);
-  line-height: var(--g-type-body-small-line);
-}
-
-.hero__mock-card {
-  border: var(--g-size-border-width) solid var(--g-color-on-inverse-line);
-  border-radius: var(--g-radius-md);
-  padding: var(--g-space-md);
-}
-
-.hero__mock-card strong {
-  display: block;
-  margin-bottom: var(--g-space-xxs);
-}
-
-.hero__mock-card span {
-  color: var(--g-color-on-inverse-muted);
-  font-size: var(--g-type-body-small-size);
-  line-height: var(--g-type-body-small-line);
 }
 
 .page-section {
@@ -331,7 +252,7 @@
 }
 
 /* Dark surfaces: the focus ring is light, the dark one would vanish. */
-:is(.cta-band, .hero__visual, .site-footer) :is(a, button):focus-visible {
+:is(.cta-band, .impact-card, .site-footer) :is(a, button):focus-visible {
   outline-color: var(--g-color-on-inverse);
 }
 
@@ -408,7 +329,6 @@
 
 
 @media (max-width: 900px) {
-  .hero__grid,
   .site-footer__grid {
     grid-template-columns: 1fr;
   }

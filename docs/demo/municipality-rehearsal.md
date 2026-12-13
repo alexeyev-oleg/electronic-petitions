@@ -31,7 +31,7 @@ Aligned with **mock-v0.2.0**, seed **1.6.2**, Admin **W1.5**, Resident **R7**.
 
 ### 0:00 — Public story (2 min)
 
-1. Open **public site** → hero + platform stats.
+1. Open **public site** → first screen with the Haifa picture, how an initiative goes, impact figures, feed of current initiatives.
 2. **Инициативы** → `p1` (park lighting) and `p3` (promenade) with cover previews.
 3. Open `p3` → signature progress + **official municipality response** (OG meta if sharing link).
 4. Point to the header: five sections + the **Скачать приложение** button; **About**, **Contact**, **Privacy** live in the footer — citizen site is shareable externally. On a phone the sections are behind **☰**, the language switch stays visible.

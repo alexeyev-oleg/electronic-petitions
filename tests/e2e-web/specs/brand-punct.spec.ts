@@ -10,7 +10,7 @@ import { DESKTOP_WIDTH, RTL_LOCALES, openPage } from './helpers';
 const TARGETS = [
   { path: 'about.html', selector: 'main h1' },
   { path: 'faq.html', selector: 'main summary, main h2, main h3, main dt, main .faq-question, main button' },
-  { path: 'index.html', selector: 'main h1' },
+  // index.html: since 5.2 the h1 is "Your voice. Your city." and holds no brand name.
 ];
 
 for (const locale of RTL_LOCALES) {

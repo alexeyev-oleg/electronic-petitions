@@ -27,7 +27,7 @@ Read-only copy of `shared/mock/seed.json` (via `scripts/prepare-site.sh`).
 
 ## W2.0 — Foundation
 
-- Hero, locales, stats from seed
+- Home page (stage 5.2): first screen with the Haifa picture, how an initiative goes, impact figures from the seed, feed of current initiatives; locales
 - `docs/web/public-web-roadmap.md`
 
 ## W2.1 — Public initiatives
@@ -49,3 +49,9 @@ Read-only copy of `shared/mock/seed.json` (via `scripts/prepare-site.sh`).
 - Helpers: `js/app-cta.js`
 
 ## Related
+
+## Hero picture
+
+`media/hero-haifa.webp` is produced from the web mockup by `scripts/generate-hero-illustration.py`
+(`python3 scripts/generate-hero-illustration.py [output.webp]`; needs `opencv-python` and `Pillow`).
+Re-run it only when the source mockup changes.
