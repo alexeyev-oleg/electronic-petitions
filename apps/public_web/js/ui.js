@@ -172,9 +172,12 @@ function renderSiteFooter() {
   footer.innerHTML = `
     <div class="site-footer__inner">
       <div class="site-footer__grid">
-        <div>
-          <div class="logo logo--inverse" id="footer-logo" aria-hidden="true"></div>
-          <span class="sr-only">GESHER</span>
+        <div class="site-footer__brand">
+          <a class="site-footer__logo" href="${pagePath('/index.html')}">
+            <div class="logo-mark logo-mark--light" aria-hidden="true">G</div>
+            <div class="logo logo--inverse" id="footer-logo" aria-hidden="true"></div>
+            <span class="sr-only">GESHER</span>
+          </a>
           <p class="site-footer__tagline">${t('heroTagline')}</p>
         </div>
         <div>
@@ -186,19 +189,19 @@ function renderSiteFooter() {
           </ul>
         </div>
         <div>
-          <h3>${t('footerLegal')}</h3>
-          <ul>
-            <li><a href="${pagePath('/contact.html')}">${t('navContact')}</a></li>
-            <li><a href="${pagePath('/privacy.html')}">${t('navPrivacy')}</a></li>
-            <li><a href="${pagePath('/download.html')}">${t('navDownload')}</a></li>
-          </ul>
-        </div>
-        <div>
           <h3>${t('footerStaff')}</h3>
           <ul>
             <li><a href="${pagePath(window.GESHER_PUBLIC_CONFIG.staffPortalPath)}">${t('ctaStaff')}</a></li>
             <li><a href="${pagePath('/demo-sync.html')}">${t('navDemoSync')}</a></li>
             <li><a href="${pagePath('/about.html')}">${t('navAbout')}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>${t('footerLegal')}</h3>
+          <ul>
+            <li><a href="${pagePath('/contact.html')}">${t('navContact')}</a></li>
+            <li><a href="${pagePath('/privacy.html')}">${t('navPrivacy')}</a></li>
+            <li><a href="${pagePath('/download.html')}">${t('navDownload')}</a></li>
           </ul>
         </div>
       </div>

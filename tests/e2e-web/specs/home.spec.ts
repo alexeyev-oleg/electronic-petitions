@@ -248,4 +248,76 @@ for (const locale of LOCALES) {
       expect(bad, `contrast @${width}`).toEqual([]);
     }
   });
+
+  test(`feed: list roles and keyboard focus on the 4th card [${locale}]`, async ({ browser }) => {
+    const { context, page } = await openPage(browser, 'index.html', locale, 1440);
+    const roles = await page.evaluate(() => ({
+      list: document.querySelector('.feed__track')!.getAttribute('role'),
+      tag: document.querySelector('.feed__track')!.tagName,
+      items: document.querySelectorAll('.feed__track > li').length,
+      cards: document.querySelectorAll('.feed-card').length,
+      wrongRole: document.querySelectorAll('.feed-card[role]').length,
+    }));
+    expect(roles.tag).toBe('UL');
+    expect(roles.list).toBe('list');
+    expect(roles.items).toBe(roles.cards);
+    expect(roles.wrongRole, 'links keep their link role').toBe(0);
+    expect(await page.getByRole('link').filter({ has: page.locator('.feed-card__title') }).count(), 'cards are links for a screen reader').toBe(roles.cards);
+    const fourth = page.locator('.feed-card').nth(3);
+    await page.locator('.feed-card').first().focus();
+    for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
+    await expect(fourth).toBeFocused();
+    await page.waitForTimeout(500);
+    const r = await page.evaluate(() => {
+      const track = document.querySelector('.feed__track')!.getBoundingClientRect();
+      const card = (document.activeElement as HTMLElement).getBoundingClientRect();
+      const arrows = Array.from(document.querySelectorAll('.feed__arrow')).filter((a) => getComputedStyle(a).display !== 'none').map((a) => a.getBoundingClientRect());
+      const hit = arrows.some((a) => !(a.right <= card.left || a.left >= card.right || a.bottom <= card.top || a.top >= card.bottom));
+      return { inside: card.left >= track.left - 1 && card.right <= track.right + 1, hit };
+    });
+    await context.close();
+    expect(r.inside, 'the focused card is fully inside the visible part of the feed').toBe(true);
+    expect(r.hit, 'an arrow does not cover the focused card').toBe(false);
+  });
+
+  test(`buttons centre their text, also when it wraps [${locale}]`, async ({ browser }) => {
+    for (const [path, width] of [['index.html', 320], ['download.html', 320], ['initiative.html?id=p1', 320]] as const) {
+      const { context, page } = await openPage(browser, path, locale, width);
+      const bad = await page.evaluate(() =>
+        Array.from(document.querySelectorAll<HTMLElement>('.btn')).filter((b) => b.getBoundingClientRect().width > 0).map((b) => ({ t: (b.textContent || '').trim().slice(0, 30), a: getComputedStyle(b).textAlign, j: getComputedStyle(b).justifyContent })).filter((x) => x.a !== 'center' || x.j !== 'center'),
+      );
+      await context.close();
+      expect(bad, `${path} @${width}`).toEqual([]);
+    }
+  });
+
+  test(`how steps: top-aligned, joined by a thin line [${locale}]`, async ({ browser }) => {
+    const { context, page } = await openPage(browser, 'index.html', locale, 1440);
+    const r = await page.evaluate(() => {
+      const card = document.getElementById('how-panel')!.getBoundingClientRect();
+      const head = document.querySelector('#how-panel .home-card__head')!.getBoundingClientRect();
+      const nums = Array.from(document.querySelectorAll('.how-steps__num')).map((n) => n.getBoundingClientRect());
+      const items = Array.from(document.querySelectorAll<HTMLElement>('.how-steps__item'));
+      const lines = items.slice(0, 4).map((i) => {
+        const st = getComputedStyle(i, '::after');
+        return { bg: st.backgroundColor, h: st.height, w: st.width, content: st.content };
+      });
+      const probe = document.createElement('i');
+      probe.style.color = 'var(--g-color-border)';
+      document.body.append(probe);
+      const border = getComputedStyle(probe).color;
+      probe.remove();
+      return { gap: nums[0].top - head.bottom, nums: nums.map((n) => Math.round(n.top)), lines, border, last: getComputedStyle(items[4], '::after').content, cardTop: card.top };
+    });
+    await context.close();
+    expect(r.gap, 'steps right under the heading').toBeLessThanOrEqual(24);
+    expect(new Set(r.nums).size, 'numbers in one row').toBe(1);
+    expect(r.lines.length).toBe(4);
+    for (const l of r.lines) {
+      expect(l.bg, 'line in the border colour').toBe(r.border);
+      expect(parseFloat(l.h)).toBe(1);
+      expect(parseFloat(l.w), 'the line has length').toBeGreaterThan(10);
+    }
+    expect(r.last, 'no line after the last step').toBe('none');
+  });
 }

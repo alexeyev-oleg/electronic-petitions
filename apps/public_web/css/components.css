@@ -44,6 +44,11 @@
   position: relative;
 }
 
+.logo-mark--light {
+  background: var(--g-color-on-inverse);
+  color: var(--g-color-inverse);
+}
+
 .logo-mark::after {
   content: "";
   position: absolute;
@@ -61,7 +66,8 @@
   justify-content: center;
   gap: var(--g-space-xs);
   min-height: var(--g-size-control-height);
-  padding: 0 var(--g-space-lg);
+  padding: var(--g-space-xs) var(--g-space-lg);
+  text-align: center;
   border-radius: var(--g-radius-md);
   border: var(--g-size-border-width) solid transparent;
   cursor: pointer;
@@ -900,17 +906,12 @@ html[dir="rtl"] .icon-chevron {
   transform: scaleX(-1);
 }
 
-/* "How an initiative goes": numbered steps, one line each, no dates. The card is as tall as the
-   dark one beside it, so the steps sit in the middle of the free height. */
+/* "How an initiative goes": numbered steps, one line each, no dates, joined by a thin line. */
 .how-card {
   display: flex;
   flex-direction: column;
 }
 
-.how-card .how-steps {
-  flex: 1;
-  align-content: center;
-}
 
 .how-steps {
   display: grid;
@@ -922,6 +923,7 @@ html[dir="rtl"] .icon-chevron {
 }
 
 .how-steps__item {
+  position: relative;
   display: grid;
   align-content: start;
   gap: var(--g-space-xs);
@@ -929,6 +931,8 @@ html[dir="rtl"] .icon-chevron {
 }
 
 .how-steps__num {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 28px;
@@ -938,6 +942,17 @@ html[dir="rtl"] .icon-chevron {
   color: var(--g-color-text);
   font-size: var(--g-type-body-small-size);
   font-weight: 600;
+}
+
+/* The line runs from one number to the next, in the reading direction (logical offsets, so RTL mirrors). */
+.how-steps__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 34px;
+  inset-inline-end: calc(-1 * var(--g-space-sm) + 6px);
+  height: 1px;
+  background: var(--g-color-border);
 }
 
 .how-steps__label {
@@ -1016,13 +1031,23 @@ html[dir="rtl"] .icon-chevron {
   gap: var(--g-space-md);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 0;
-  padding-bottom: var(--g-space-xs);
+  /* Room for the arrows and the focus ring: a card brought into view stops clear of the edge. */
+  scroll-padding-inline: var(--g-space-lg);
+  margin: 0;
+  list-style: none;
+  padding: var(--g-space-xxs) var(--g-space-xxs) var(--g-space-xs);
+  margin-inline: calc(-1 * var(--g-space-xxs));
+}
+
+.feed__item {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  display: flex;
+  min-width: 0;
 }
 
 .feed-card {
-  flex: 0 0 280px;
-  scroll-snap-align: start;
+  flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -1086,11 +1111,11 @@ html[dir="rtl"] .icon-chevron {
 }
 
 .feed__arrow--prev {
-  inset-inline-start: calc(-1 * var(--g-space-sm));
+  inset-inline-start: calc(-1 * var(--g-size-touch-web) / 2);
 }
 
 .feed__arrow--next {
-  inset-inline-end: calc(-1 * var(--g-space-sm));
+  inset-inline-end: calc(-1 * var(--g-size-touch-web) / 2);
 }
 
 /* The "previous" arrow points to the start of the line. */
@@ -1139,6 +1164,16 @@ html[dir="rtl"] .feed__arrow--prev .icon-chevron {
     align-items: center;
   }
 
+  /* Vertical on a phone: the line goes down between the numbers. */
+  .how-steps__item:not(:last-child)::after {
+    top: 34px;
+    bottom: -10px;
+    inset-inline-start: 14px;
+    inset-inline-end: auto;
+    width: 1px;
+    height: auto;
+  }
+
   .how-steps__num { grid-area: num; }
   .how-steps__label { grid-area: label; }
   .how-steps__hint { grid-area: hint; }
@@ -1166,7 +1201,7 @@ html[dir="rtl"] .feed__arrow--prev .icon-chevron {
     mask-image: linear-gradient(to bottom, transparent 0, black 35%);
   }
 
-  .feed-card {
+  .feed__item {
     flex-basis: 78%;
   }
 }

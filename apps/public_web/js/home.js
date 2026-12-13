@@ -94,7 +94,8 @@ function renderFeedCard(item) {
     ? `<img class="initiative-card__cover" src="${mediaPath(item.coverImage)}" alt="" loading="lazy" />`
     : '';
   return `
-    <a class="feed-card" role="listitem" href="${initiativeDetailPath(item.id)}">
+    <li class="feed__item">
+    <a class="feed-card" href="${initiativeDetailPath(item.id)}">
       ${cover}
       <div class="feed-card__body">
         <div class="initiative-card__meta">
@@ -112,7 +113,8 @@ function renderFeedCard(item) {
         }
         ${timeLeft ? `<span class="feed-card__time-left">${timeLeft}</span>` : ''}
       </div>
-    </a>`;
+    </a>
+    </li>`;
 }
 
 function updateFeedArrows(track, prev, next) {
@@ -135,6 +137,19 @@ function bindFeedArrows(host) {
     track.scrollBy({ left: sign * (rtl ? -1 : 1) * track.clientWidth * 0.85, behavior: 'smooth' });
   prev.addEventListener('click', step(-1));
   next.addEventListener('click', step(1));
+  // Tab onto a half-hidden card brings the whole card into view. It is aligned to the start edge, which is a
+  // snap point (scroll-padding keeps the focus ring clear); "nearest" would be pulled back by the snapping.
+  track.addEventListener('focusin', (event) => {
+    const card = event.target.closest('.feed__item');
+    if (!card) {
+      return;
+    }
+    const box = track.getBoundingClientRect();
+    const rect = card.getBoundingClientRect();
+    if (rect.left < box.left || rect.right > box.right) {
+      card.scrollIntoView({ block: 'nearest', inline: 'start' });
+    }
+  });
   const update = () => updateFeedArrows(track, prev, next);
   track.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
@@ -160,9 +175,9 @@ function renderFeed(petitions) {
         <a class="home-link" href="${pagePath('/initiatives.html')}">${t('feedAll')}${HOME_ARROW_ICON}</a>
       </div>
       <div class="feed__scroller">
-        <div class="feed__track" role="list" tabindex="0" aria-label="${t('feedTitle')}">
+        <ul class="feed__track" role="list" aria-label="${t('feedTitle')}">
           ${items.map(renderFeedCard).join('')}
-        </div>
+        </ul>
         <button type="button" class="feed__arrow feed__arrow--prev" data-feed="prev" aria-label="${t('feedPrev')}">${HOME_ARROW_ICON}</button>
         <button type="button" class="feed__arrow feed__arrow--next" data-feed="next" aria-label="${t('feedNext')}">${HOME_ARROW_ICON}</button>
       </div>
