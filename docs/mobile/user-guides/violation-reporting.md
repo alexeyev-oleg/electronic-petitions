@@ -36,7 +36,7 @@ This helps preserve the quality of the report and prepare it for later review.
 9. Open the evidence review step.
 10. Review the summary and submit the report.
 
-After sending, the report is in `My requests` → `Violations`. To start a report quickly, use `Report a Violation` under `Quick actions` on `Home`.
+After sending, the card of the new report opens in the `Requests` tab and `Back` leads to the `Requests` list; the form, the location screen and the summary do not stay in the history (since 4.7b-fix; before, the app opened the `Violations` filter). The report is in `My requests` → `Violations`. To start a report quickly, use `Report a Violation` under `Quick actions` on `Home`.
 
 ## Titles and Attachments
 - The title of the form wraps onto two lines without an ellipsis only in Russian (`Создать сообщение о нарушении`); in English, Hebrew and Arabic it fits on one line (checked at 360 dp). The complaint form title fits on one line in every language.

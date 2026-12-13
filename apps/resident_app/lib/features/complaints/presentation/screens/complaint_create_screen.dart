@@ -129,8 +129,9 @@ class _ComplaintCreateScreenState extends ConsumerState<ComplaintCreateScreen> {
         : _deviceLocation?.coordinatesLabel ?? '';
 
     if (locationLabel.isEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
       return null;
     }
 
@@ -246,7 +247,8 @@ class _ComplaintCreateScreenState extends ConsumerState<ComplaintCreateScreen> {
 
     if (!mounted || confirmed != true) return;
 
-    await ref
+    final router = GoRouter.of(context);
+    final created = await ref
         .read(complaintsControllerProvider)
         .createComplaint(
           title: _titleController.text.trim(),
@@ -259,6 +261,9 @@ class _ComplaintCreateScreenState extends ConsumerState<ComplaintCreateScreen> {
         );
 
     if (!mounted) return;
-    context.pop();
+    // The card of the new complaint inside "Requests"; "Back" leads to the
+    // list. The form and the location screen do not stay in the stack.
+    router.go('/requests');
+    router.push('/requests/complaints/${created.id}');
   }
 }

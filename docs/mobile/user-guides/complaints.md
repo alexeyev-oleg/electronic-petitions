@@ -36,7 +36,7 @@ In the current mobile stage, the complaints section lets residents:
 5. If prompted, enter a manual address.
 6. Attach media with four tiles of equal width, two in a row: `Take photo`, `Choose from gallery`, `Record video`, `Choose video from gallery`. The block is the same as in an initiative: a counter `0 / 5`, up to **5 files total**; at the limit the buttons turn grey (disabled) and a line says `Maximum added: 5`.
 7. Tap submit and review the location confirmation screen. It says `Location detected (±25 m)` when the accuracy is known, the same as the form.
-8. Confirm the location to finish creating the complaint.
+8. Confirm the location to finish creating the complaint. The card of the new complaint opens in the `Requests` tab; `Back` leads to the `Requests` list. The form and the location screen do not stay in the history (since 4.7b-fix; before, the app returned to the screen where the form was started).
 
 ## What the Detail Screen Shows
 - complaint title

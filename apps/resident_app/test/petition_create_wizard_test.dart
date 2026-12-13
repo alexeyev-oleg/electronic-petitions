@@ -23,6 +23,14 @@ import 'package:resident_app/features/petitions/application/petitions_controller
 import 'package:resident_app/features/petitions/presentation/screens/petition_create_screen.dart';
 import 'package:resident_app/features/petitions/presentation/screens/petition_detail_screen.dart';
 import 'package:resident_app/features/petitions/presentation/widgets/create_step_indicator.dart';
+import 'package:resident_app/features/requests/presentation/screens/my_requests_screen.dart';
+import 'package:resident_app/features/complaints/presentation/screens/complaint_create_screen.dart';
+import 'package:resident_app/features/complaints/presentation/screens/complaint_detail_screen.dart';
+import 'package:resident_app/features/enforcement/presentation/screens/enforcement_report_create_screen.dart';
+import 'package:resident_app/features/enforcement/presentation/screens/enforcement_report_detail_screen.dart';
+import 'package:resident_app/features/location/presentation/screens/location_confirm_screen.dart';
+import 'package:resident_app/features/complaints/application/complaints_controller.dart';
+import 'package:resident_app/features/enforcement/application/enforcement_controller.dart';
 import 'package:resident_app/shared/repositories/auth_repository_provider.dart';
 import 'package:resident_app/shared/repositories/mock_auth_repository.dart';
 import 'package:resident_app/shared/repositories/preferences_repository_provider.dart';
@@ -649,6 +657,214 @@ void main() {
       }
     });
   }
+
+  // Stage 4.7b-fix (D2): after sending, the card of the new record opens in the
+  // "Requests" tab; "Back" leads to its list; no form or location screen stays.
+  for (final complaint in [true, false]) {
+    testWidgets(
+      'after ${complaint ? 'a complaint' : 'a violation report'} the card opens in Requests',
+      (tester) async {
+        final l = _l('ru');
+        await _pumpWizard(
+          tester,
+          location: complaint ? '/complaints/create' : '/enforcement/create',
+        );
+        await tester.enterText(find.byType(TextField).at(0), 'Яма у школы');
+        await tester.enterText(find.byType(TextField).at(1), 'Яма на дороге.');
+        await tester.enterText(find.byType(TextField).at(2), 'Herzl 5');
+        await tester.pump();
+        Future<void> tapButton(String label) async {
+          final button = find.widgetWithText(FilledButton, label);
+          await tester.ensureVisible(button);
+          await tester.pump();
+          await tester.tap(button);
+          await _settle(tester);
+        }
+
+        await tapButton(complaint ? l.createComplaint : l.reviewEvidence);
+        expect(find.byType(LocationConfirmScreen), findsOneWidget);
+        await tapButton(l.confirmLocationAction);
+        if (!complaint) {
+          await tapButton(l.submitReport);
+        }
+        await _settle(tester);
+
+        expect(
+          find.byType(
+            complaint ? ComplaintDetailScreen : EnforcementReportDetailScreen,
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('Яма у школы'), findsWidgets);
+        for (final gone in [
+          ComplaintCreateScreen,
+          EnforcementReportCreateScreen,
+          LocationConfirmScreen,
+        ]) {
+          expect(
+            find.byType(gone, skipOffstage: false),
+            findsNothing,
+            reason: '$gone',
+          );
+        }
+
+        // "Back" leads to the list of "Requests", not to a form or elsewhere.
+        await tester.binding.handlePopRoute();
+        await _settle(tester);
+        expect(find.byType(MyRequestsScreen), findsOneWidget);
+        expect(find.text('Яма у школы'), findsOneWidget);
+      },
+    );
+  }
+
+  // D1: the status phrase of a sent complaint has no grammatical gender.
+  test('statusHint_submitted: one neutral phrase', () {
+    expect(
+      _l('ru').statusHint('submitted'),
+      'Отправлено. Ожидает рассмотрения сотрудником.',
+    );
+    expect(
+      _l('en').statusHint('submitted'),
+      'Sent. Awaiting review by a staff member.',
+    );
+    expect(
+      _l('he').statusHint('triage'),
+      'התקבל. אנשי הצוות מחליטים מי יטפל בפנייה.',
+    );
+  });
+
+  // Stage 4.7b-fix (D3): "All" is the union of the three filters, by ids and
+  // by the number of rows, whatever the resident has done before.
+  Future<Map<String, List<String>>> rowsOfFilters(
+    WidgetTester tester,
+    AppLocalizations l,
+    _App app,
+  ) async {
+    // Tall view: the list builds its rows lazily, only the visible ones.
+    tester.view.physicalSize = const Size(411 * 3, 6000 * 3);
+    app.router.go('/requests');
+    await _settle(tester);
+    final result = <String, List<String>>{};
+    for (final entry in {
+      'all': l.filterAll,
+      'petitions': l.petitions,
+      'complaints': l.complaints,
+      'violations': l.requestsFilterViolations,
+    }.entries) {
+      await tester.tap(
+        find.widgetWithText(FilterChip, entry.value),
+        warnIfMissed: false,
+      );
+      await _settle(tester);
+      result[entry.key] = [
+        for (final card in tester.widgetList<RequestCard>(
+          find.byType(RequestCard),
+        ))
+          '${card.item.kind.name}:${card.item.id}',
+      ];
+    }
+    return result;
+  }
+
+  void expectUnion(Map<String, List<String>> rows, _App app) {
+    final union = {
+      ...rows['petitions']!,
+      ...rows['complaints']!,
+      ...rows['violations']!,
+    };
+    expect(rows['all']!.toSet(), union);
+    expect(
+      rows['all']!.length,
+      rows['petitions']!.length +
+          rows['complaints']!.length +
+          rows['violations']!.length,
+    );
+    expect(rows['all']!.toSet().length, rows['all']!.length);
+    // The seed draft is in the list.
+    expect(rows['all'], contains('petition:p4'));
+    expect(rows['petitions'], contains('petition:p4'));
+  }
+
+  testWidgets('"All" equals the three filters after every step', (
+    tester,
+  ) async {
+    final l = _l('ru');
+    final app = await _pumpWizard(tester);
+    var rows = await rowsOfFilters(tester, l, app);
+    expectUnion(rows, app);
+
+    // Own initiative, sent.
+    app.router.go('/requests');
+    await _settle(tester);
+    app.router.push('/petitions/create');
+    await _settle(tester);
+    await _fillStep1(tester, l);
+    await _tapText(tester, l.wizNext);
+    await _fillStep2(tester, l);
+    await _tapText(tester, l.wizNext);
+    await _tapText(tester, l.wizNext);
+    await _tapText(tester, l.wizSubmit);
+    rows = await rowsOfFilters(tester, l, app);
+    expectUnion(rows, app);
+    final afterSend = rows['all']!.length;
+
+    // The seed draft: out of step 2 and open again.
+    app.router.push('/petitions/create?draft=p4');
+    await _settle(tester);
+    await _tapText(tester, l.wizNext);
+    await tester.tap(find.byType(BackButton));
+    await _settle(tester);
+    await _tapText(tester, l.wizDraftSave);
+    await _settle(tester);
+    rows = await rowsOfFilters(tester, l, app);
+    expectUnion(rows, app);
+    expect(rows['all']!.length, afterSend);
+
+    // A complaint and a violation report.
+    final container = app.container;
+    await tester.runAsync(() async {
+      await container
+          .read(complaintsControllerProvider)
+          .createComplaint(
+            title: 'Яма',
+            description: 'Яма на дороге',
+            locationLabel: 'Herzl 5',
+            geoMismatch: false,
+            mediaAttachments: const [],
+          );
+      await container
+          .read(enforcementControllerProvider)
+          .createReport(
+            title: 'Парковка',
+            description: 'На тротуаре',
+            locationLabel: 'Herzl 5',
+            geoMismatch: false,
+            mediaAttachments: const [],
+          );
+    });
+    rows = await rowsOfFilters(tester, l, app);
+    expectUnion(rows, app);
+    expect(rows['all']!.length, afterSend + 2);
+
+    // On a phone screen the list builds only the visible rows (so a count of
+    // what is on screen is lower than the list); the draft is further down.
+    tester.view.physicalSize = const Size(360 * 3, 800 * 3);
+    app.router.go('/requests');
+    await _settle(tester);
+    await tester.tap(find.widgetWithText(FilterChip, l.filterAll));
+    await _settle(tester);
+    final built = find.byType(RequestCard).evaluate().length;
+    expect(built, lessThan(rows['all']!.length));
+    await tester.scrollUntilVisible(
+      find.text('Велопарковки в центре города'),
+      300,
+      scrollable: find.descendant(
+        of: find.byType(ListView).last,
+        matching: find.byType(Scrollable),
+      ),
+    );
+    expect(find.text('Велопарковки в центре города'), findsOneWidget);
+  });
 
   // Stage 4.7a v2: an opened draft shows its text in the interface language.
   for (final entry in {

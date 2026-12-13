@@ -62,7 +62,8 @@ class EnforcementEvidenceReviewScreen extends ConsumerWidget {
   }
 
   Future<void> _submit(BuildContext context, WidgetRef ref) async {
-    await ref
+    final router = GoRouter.of(context);
+    final created = await ref
         .read(enforcementControllerProvider)
         .createReport(
           title: draft.title,
@@ -78,6 +79,8 @@ class EnforcementEvidenceReviewScreen extends ConsumerWidget {
       return;
     }
 
-    context.go('/requests?filter=violations');
+    // The card of the new report inside "Requests"; "Back" leads to the list.
+    router.go('/requests');
+    router.push('/requests/enforcement/${created.id}');
   }
 }
