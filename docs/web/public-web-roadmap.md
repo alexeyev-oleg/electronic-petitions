@@ -53,6 +53,13 @@ Brand: **G.E.S.H.E.R.** — terracotta `#C6643C`, graphite `#2B2B2B`.
 - Shared helpers: `apps/public_web/js/app-cta.js`
 - Resident app (parallel): share + QR on petition detail (`qr_flutter`, `PetitionShareSheet`)
 
+### Stage 5.1 Initiative list and card to the mockup (completed)
+- 16:9 covers; honest list subtitle (collecting, under review, implemented, rejected)
+- card data line number · date · district, days left while collecting
+- the five-step status scale of the app in one module `js/petition-timeline.js` (also for the home page in 5.2); signature bar and block only where collection happened
+- one "Get the app" plate on the card instead of two
+- supersedes the six-step stepper and the app-only banner of `W2.1`/`W2.5` on the card
+
 ## Related
 
 - `apps/public_web/README.md`

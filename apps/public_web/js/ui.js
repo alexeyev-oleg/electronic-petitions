@@ -12,6 +12,12 @@ function ltrNumber(html) {
   return `<bdi dir="ltr" class="num-ltr">${html}</bdi>`;
 }
 
+/** A date kept in one LTR run inside RTL text (the Arabic/Hebrew format adds direction marks, dropped here). */
+function ltrDate(iso, className = '') {
+  const text = formatDate(iso).replace(/[\u200e\u200f\u061c]/g, '');
+  return `<bdi dir="ltr" class="num-ltr ${className}">${text}</bdi>`;
+}
+
 function formatNumber(value) {
   // Latin digits in every language (ar included), like dates.
   return new Intl.NumberFormat(DATE_LOCALES[getLocale()] || getLocale()).format(value);

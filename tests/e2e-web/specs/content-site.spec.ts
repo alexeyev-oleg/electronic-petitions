@@ -2,13 +2,20 @@
 //  - #demo-notice: above the header on every page, links to demo-sync.html; one thin line on desktop,
 //    on a phone the text may wrap onto two lines (3.5c) but is never cut off and the link stays
 //    on one line with the last word;
-//  - rejected petition (p6): no sharing, no "sign in the app" block, the response block shows
+//  - rejected petition (p6): no sharing, one app plate without the "sign" wording, the response block shows
 //    the rejection reason, the last tracking step is not green;
-//  - implemented petition (p5): sharing available, no "sign" block;
+//  - implemented petition (p5): sharing available, one app plate without the "sign" wording;
 //  - store buttons are disabled stubs: aria-disabled, no href, not reachable with Tab.
 // Horizontal overflow with the notice is covered by overflow.spec.ts (all widths).
 import { expect, test } from '@playwright/test';
 import { LOCALES, PAGES, openPage } from './helpers';
+
+const PLATE_FOLLOW: Record<string, string> = {
+  ru: 'Следить за инициативами и подавать свои можно в приложении',
+  en: 'You can follow initiatives and submit your own in the app',
+  he: 'אפשר לעקוב אחר יוזמות ולהגיש יוזמות משלך באפליקציה',
+  ar: 'يمكن متابعة المبادرات وتقديم مبادراتك في التطبيق',
+};
 
 const NOTICE_HEIGHT = 33;
 const NOTICE_MAX_HEIGHT = 52; // two lines of body-small text plus padding
@@ -71,7 +78,7 @@ for (const locale of LOCALES) {
       const dot = Array.from(document.querySelectorAll('.stepper__item')).pop()?.querySelector('.stepper__dot');
       return {
         share: !!document.querySelector('.share-actions, #copy-initiative-link'),
-        signBlock: !!document.querySelector('.detail-panel--cta'),
+        plate: document.querySelector('[data-testid="app-cta"] p')?.textContent?.trim() || '',
         response: document.querySelector('.detail-panel--highlight')?.textContent?.replace(/\s+/g, ' ').trim() || '',
         lastDot: dot ? getComputedStyle(dot).backgroundColor : '',
         lastClass: Array.from(document.querySelectorAll('.stepper__item')).pop()?.className || '',
@@ -80,7 +87,7 @@ for (const locale of LOCALES) {
     await context.close();
     expect(p6?.status, 'p6 is rejected in seed').toBe('rejected');
     expect(s.share, 'no sharing on a rejected petition').toBe(false);
-    expect(s.signBlock, 'no "sign in the app" block').toBe(false);
+    expect(s.plate, 'one app plate with the "follow" wording').toBe(PLATE_FOLLOW[locale]);
     expect(reason, 'seed has a rejection reason in this language').not.toBe('');
     expect(s.response, 'response block shows the rejection reason').toContain(reason.replace(/\s+/g, ' ').trim());
     const [r, g, b] = (s.lastDot.match(/\d+/g) || ['0', '0', '0']).map(Number);
@@ -91,11 +98,11 @@ for (const locale of LOCALES) {
     const { context, page } = await openPage(browser, 'initiative.html?id=p5', locale, 1440);
     const s = await page.evaluate(() => ({
       share: !!document.querySelector('.share-actions'),
-      signBlock: !!document.querySelector('.detail-panel--cta'),
+      plate: document.querySelector('[data-testid="app-cta"] p')?.textContent?.trim() || '',
     }));
     await context.close();
     expect(s.share, 'sharing available').toBe(true);
-    expect(s.signBlock, 'no "sign" block on an implemented petition').toBe(false);
+    expect(s.plate, 'the "follow" wording on an implemented petition').toBe(PLATE_FOLLOW[locale]);
   });
 }
 

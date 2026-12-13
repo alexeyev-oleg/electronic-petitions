@@ -49,8 +49,9 @@ export const DESKTOP_WIDTH = 1440;
 const LOCALE_KEY = 'gesher_public_locale';
 
 /** Opens a page in a fresh context with the locale preset in localStorage. */
-export async function openPage(browser: Browser, path: string, locale: Locale, width: number, height = 900) {
+export async function openPage(browser: Browser, path: string, locale: Locale, width: number, height = 900, now?: string) {
   const context = await browser.newContext({ viewport: { width, height } });
+  if (now) await context.clock.setFixedTime(new Date(now));
   await context.addInitScript(
     ([key, value]) => {
       try {

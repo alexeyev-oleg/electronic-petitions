@@ -5,66 +5,34 @@ const INITIATIVE_FILTERS = [
   { id: 'ecology', labelKey: 'categoryEcology' },
 ];
 
-const TRACKING_STEPS = [
-  'stepSubmitted',
-  'stepModeration',
-  'stepPublished',
-  'stepSignatures',
-  'stepResponse',
-  'stepImplemented',
-];
+const TIMELINE_CHECK_ICON =
+  '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-function getTrackingStepState(petition) {
-  const states = TRACKING_STEPS.map((key) => ({ key, status: 'upcoming' }));
-
-  // Final decisions: every step is passed; a rejection ends on its own step.
-  if (petition.status === 'implemented' || petition.status === 'rejected') {
-    states.forEach((step) => {
-      step.status = 'done';
-    });
-    if (petition.status === 'rejected') {
-      // Neutral final step: a decision, not a success.
-      states[states.length - 1].key = 'stepRejected';
-      states[states.length - 1].status = 'rejected';
-    }
-    return states;
-  }
-
-  states[0].status = 'done';
-  states[1].status = 'done';
-  states[2].status = 'done';
-
-  const signaturesComplete = petition.signatureCount >= petition.signatureGoal;
-  const hasResponse = Boolean(publicResponseText(petition));
-
-  if (hasResponse) {
-    states[3].status = 'done';
-    states[4].status = 'done';
-    states[5].status = 'upcoming';
-  } else if (signaturesComplete) {
-    states[3].status = 'done';
-    states[4].status = 'current';
-  } else {
-    states[3].status = 'current';
-  }
-
-  return states;
-}
-
+/** The five-step scale of the app (petition-timeline.js): label, date, state. */
 function renderTrackingStepper(petition) {
-  const steps = getTrackingStepState(petition);
+  const steps = buildPetitionTimeline(petition);
+  const stateText = {
+    done: t('timelineDone'),
+    current: t('timelineCurrent'),
+    upcoming: t('timelineFuture'),
+    implemented: t('timelineImplemented'),
+    rejected: t('timelineRejected'),
+  };
   return `
-    <div class="stepper" aria-label="${t('trackingTitle')}">
+    <ol class="stepper" aria-label="${t('trackingTitle')}">
       ${steps
-        .map(
-          (step) => `
-        <div class="stepper__item stepper__item--${step.status}">
-          <div class="stepper__dot" aria-hidden="true">${step.status === 'rejected' ? '✕' : ''}</div>
-          <span class="stepper__label">${t(step.key)}</span>
-        </div>`,
-        )
+        .map((step) => {
+          const mark =
+            step.state === 'rejected' ? '✕' : step.state === 'implemented' ? TIMELINE_CHECK_ICON : '';
+          return `
+        <li class="stepper__item stepper__item--${step.state}">
+          <div class="stepper__dot" aria-hidden="true">${mark}</div>
+          <span class="stepper__label">${t(step.key)}<span class="sr-only"> — ${stateText[step.state]}</span></span>
+          ${step.date ? `<span class="stepper__date">${ltrDate(step.date)}</span>` : ''}
+        </li>`;
+        })
         .join('')}
-    </div>
+    </ol>
   `;
 }
 
@@ -100,7 +68,7 @@ function renderInitiativeCard(item) {
       <h2 class="initiative-card__title">${loc(item.title)}</h2>
       <p class="initiative-card__summary">${loc(item.summary)}</p>
       ${
-        item.status === 'rejected'
+        !hadSignatureCollection(item)
           ? ''
           : `<div class="initiative-card__progress">
         <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
@@ -110,7 +78,7 @@ function renderInitiativeCard(item) {
       ${
         item.status !== 'published' && publicResponseText(item)
           ? `<div class="initiative-card__response">
-        <strong>${t('officialResponseTitle')}</strong>
+        <strong>${t(item.status === 'rejected' ? 'rejectionReasonTitle' : 'officialResponseTitle')}</strong>
         <p>${publicResponseText(item)}</p>
       </div>`
           : ''

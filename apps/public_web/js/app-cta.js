@@ -1,5 +1,5 @@
 /**
- * Shared CTA helpers: app-only registration banner, store stubs, share + QR.
+ * Shared CTA helpers: store stubs, share + QR.
  */
 
 /**
@@ -10,17 +10,6 @@ function renderComingSoonStoreButtons() {
   return `
     <span class="btn btn--secondary store-btn is-disabled" role="link" aria-disabled="true">${t('storeComingSoonGooglePlay')}</span>
     <span class="btn btn--secondary store-btn is-disabled" role="link" aria-disabled="true">${t('storeComingSoonAppStore')}</span>`;
-}
-
-function renderAppOnlyRegistrationBanner() {
-  return `
-    <aside class="app-only-banner" role="note">
-      <strong>${t('appOnlyRegistrationTitle')}</strong>
-      <p>${t('appOnlyRegistrationText')}</p>
-      <div class="store-buttons">
-        <a class="btn btn--primary store-btn" href="${pagePath('/download.html')}">${t('ctaDownload')}</a>
-      </div>
-    </aside>`;
 }
 
 function renderStoreButtonsPanel() {

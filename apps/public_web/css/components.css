@@ -355,10 +355,17 @@ html[dir="rtl"] .back-link__icon {
   margin-bottom: var(--g-space-md);
 }
 
-.initiative-detail__date {
+.initiative-detail__facts,
+.initiative-detail__time-left {
+  margin: 0 0 var(--g-space-sm);
   color: var(--g-color-text-secondary);
   font-size: var(--g-type-body-small-size);
   line-height: var(--g-type-body-small-line);
+}
+
+.initiative-detail__time-left {
+  color: var(--g-color-text);
+  font-weight: 600;
 }
 
 .initiative-detail__title {
@@ -418,14 +425,18 @@ html[dir="rtl"] .back-link__icon {
 
 .stepper {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--g-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .stepper__item {
   display: grid;
   gap: 8px;
   justify-items: center;
+  align-content: start;
   text-align: center;
 }
 
@@ -445,29 +456,52 @@ html[dir="rtl"] .back-link__icon {
   box-shadow: 0 0 0 4px var(--g-color-brand-tint);
 }
 
-.stepper__label {
-  font-size: var(--g-type-caption-size);
-  color: var(--g-color-text-secondary);
-  line-height: 1.2;
-}
-
-/* Rejected decision: red marker with a cross, so it is not colour-only
-   (the cross and the label carry the meaning too). */
+/* Closing steps: a mark inside the dot, so the state is not colour-only. */
+.stepper__item--implemented .stepper__dot,
 .stepper__item--rejected .stepper__dot {
   width: 18px;
   height: 18px;
   margin-top: -2px;
   display: grid;
   place-items: center;
-  background: var(--g-status-danger-fg);
   color: var(--g-color-on-inverse);
   font-size: var(--g-type-caption-size);
   font-weight: 600;
   line-height: 1;
 }
 
+.stepper__item--implemented .stepper__dot {
+  background: var(--g-status-success-fg);
+}
+
+.stepper__item--implemented .stepper__dot svg {
+  width: 12px;
+  height: 12px;
+}
+
+.stepper__item--rejected .stepper__dot {
+  background: var(--g-status-danger-fg);
+}
+
+.stepper__date {
+  font-size: var(--g-type-caption-size);
+  color: var(--g-color-text-secondary);
+  line-height: 1.2;
+}
+
+.stepper__label {
+  font-size: var(--g-type-caption-size);
+  color: var(--g-color-text-secondary);
+  line-height: 1.2;
+}
+
 .stepper__item--rejected .stepper__label {
   color: var(--g-status-danger-fg);
+  font-weight: 600;
+}
+
+.stepper__item--implemented .stepper__label {
+  color: var(--g-status-success-fg);
   font-weight: 600;
 }
 
@@ -476,20 +510,30 @@ html[dir="rtl"] .back-link__icon {
   font-weight: 600;
 }
 
+/* Narrow screens: a vertical list, dot first, label and date beside it. */
+@media (max-width: 700px) {
+  .stepper {
+    grid-template-columns: 1fr;
+    row-gap: var(--g-space-md);
+  }
+
+  .stepper__item {
+    grid-template-columns: 18px 1fr;
+    grid-template-areas: "dot label" ". date";
+    column-gap: var(--g-space-sm);
+    row-gap: 2px;
+    justify-items: start;
+    text-align: start;
+  }
+
+  .stepper__dot { grid-area: dot; margin-top: 0; justify-self: center; }
+  .stepper__label { grid-area: label; }
+  .stepper__date { grid-area: date; }
+}
+
 @media (max-width: 900px) {
   .initiative-grid {
     grid-template-columns: 1fr;
-  }
-
-  .stepper {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: var(--g-space-md);
-  }
-}
-
-@media (max-width: 520px) {
-  .stepper {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -613,7 +657,8 @@ html[dir="rtl"] .back-link__icon {
 
 .initiative-card__cover {
   width: 100%;
-  height: 160px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--g-radius-md);
   margin-bottom: var(--g-space-sm);
@@ -723,25 +768,6 @@ html[dir="rtl"] .back-link__icon {
   word-break: break-all;
   font-size: var(--g-type-body-small-size);
   line-height: var(--g-type-body-small-line);
-}
-
-/* Informational banner (see .detail-panel--highlight). */
-.app-only-banner {
-  margin: var(--g-space-lg) 0;
-  padding: var(--g-space-lg);
-  border-radius: var(--g-radius-md);
-  border: var(--g-size-border-width) solid var(--g-color-brand);
-  background: var(--g-color-brand-tint);
-}
-
-.app-only-banner strong {
-  display: block;
-  margin-bottom: var(--g-space-xs);
-  color: var(--g-color-text);
-}
-
-.app-only-banner p {
-  margin: 0 0 var(--g-space-md);
 }
 
 .store-buttons,
