@@ -1252,6 +1252,43 @@ void main() {
       });
     }
 
+    for (final code in ['en', 'ru', 'he', 'ar']) {
+      test(
+        'requestSubmittedOn ($code): label differs from the status chip word',
+        () {
+          final l = _l(code);
+          final label = l.requestSubmittedOn('').trim();
+          final chip = l.localizedStatus('submitted');
+          expect(label.startsWith(chip), isFalse);
+        },
+      );
+    }
+
+    testWidgets('en: date line is "Date submitted", not the chip word', (
+      tester,
+    ) async {
+      final l = _l('en');
+      await _pump(
+        tester,
+        route: '/requests/complaints/c1',
+        locale: 'en',
+        width: 360,
+        complaints: [
+          Complaint(
+            id: 'c1',
+            title: _t('Broken street lamp'),
+            description: _t('d'),
+            status: 'submitted',
+            locationLabel: _t('l'),
+            submittedAt: _d(13),
+          ),
+        ],
+      );
+      expect(find.text(l.localizedStatus('submitted')), findsOneWidget);
+      expect(find.textContaining('Date submitted: '), findsOneWidget);
+      expect(find.textContaining('Submitted:'), findsNothing);
+    });
+
     testWidgets('a record without a date shows no date line at all', (
       tester,
     ) async {

@@ -420,7 +420,7 @@ class AppLocalizations {
       'statusApproved': 'Verified',
       'statusInvalid': 'Not confirmed',
       'statusSubmitted': 'Submitted',
-      'requestSubmittedOn': 'Submitted: {date}',
+      'requestSubmittedOn': 'Date submitted: {date}',
       'statusHint_submitted': 'Sent. Awaiting review by a staff member.',
       'statusHint_triage': 'Received. Staff are working out who will handle it.',
       'statusHint_review_required': 'A staff member is checking it: the place or details need to be clarified.',
