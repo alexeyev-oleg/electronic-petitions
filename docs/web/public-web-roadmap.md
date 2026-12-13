@@ -70,11 +70,19 @@ Brand: **G.E.S.H.E.R.** — terracotta `#C6643C`, graphite `#2B2B2B`.
 - tests: `tests/e2e-web/specs/home.spec.ts`
 
 ### Stage 5.3 Footer and home touch-ups (completed)
-- footer on every public page (not the staff portal): on >= 1100 px four columns in one row — brand (mark "G.", wordmark, tagline), For residents, For municipality, Legal; 2x2 on a tablet, one column on a phone; bottom line "G.E.S.H.E.R. · demo version". No e-mail subscription, no social links. A fifth link in a column (planned: accessibility statement) only lengthens that column
+- footer on every public page (not the staff portal): on >= 1100 px four columns in one row — brand (mark "G.", wordmark, tagline), For residents, For municipality, Legal; 2x2 on a tablet, one column on a phone; bottom line "G.E.S.H.E.R. · demo version". No e-mail subscription, no social links. The accessibility statement link sits in the Legal column
 - "How an initiative goes": steps pinned to the top of the block, numbers joined by a thin `border` line (follows the reading direction, vertical on a phone)
 - feed: a list (`ul`/`li`, links keep their link role); Tab onto a half-hidden card scrolls it into view (scroll-padding keeps the focus ring and the arrows clear)
 - buttons: text centred also when it wraps (`.btn`), checked at 320 px
 - tests: `tests/e2e-web/specs/footer.spec.ts`, additions to `home.spec.ts`
+
+### Stage 5.4 Accessibility of the public site (completed)
+- page `accessibility.html` "Accessibility statement" (ru, en, he, ar): reference IS 5568 = WCAG 2.0 AA, what is done, how it was checked, known limitations (no screen-reader check yet), how to report a problem, coordinator, date; unknown contacts are shown as "to be confirmed" under a warning banner; text in `js/accessibility-content.js`; linked from the footer ("Legal" column), `sitemap.xml`, page meta
+- "Skip to main content": first link on every page, hidden until focused, appears at the start edge (logical offset, works in he/ar), moves focus to `<main id="main-content" tabindex="-1">`
+- links of feed and list cards are named by the initiative title (`aria-labelledby`), the rest is the description; "Impact together" reads number and caption as one phrase; hidden `h2` "Site navigation" above the footer columns
+- the line between "How an initiative goes" steps uses `border-strong`
+- what remains before the real launch: `docs/web/before-real-launch.md`
+- tests: `tests/e2e-web/specs/accessibility.spec.ts` (skip link on all pages x 4 languages, footer link, statement structure, heading levels, accessible names, 200% zoom, axe/contrast/overflow at 1440/1024/390/320)
 
 ## Related
 

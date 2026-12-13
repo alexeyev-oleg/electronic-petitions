@@ -171,6 +171,7 @@ function renderSiteFooter() {
 
   footer.innerHTML = `
     <div class="site-footer__inner">
+      <h2 class="sr-only">${t('footerNavTitle')}</h2>
       <div class="site-footer__grid">
         <div class="site-footer__brand">
           <a class="site-footer__logo" href="${pagePath('/index.html')}">
@@ -201,6 +202,7 @@ function renderSiteFooter() {
           <ul>
             <li><a href="${pagePath('/contact.html')}">${t('navContact')}</a></li>
             <li><a href="${pagePath('/privacy.html')}">${t('navPrivacy')}</a></li>
+            <li><a href="${pagePath('/accessibility.html')}">${t('navAccessibility')}</a></li>
             <li><a href="${pagePath('/download.html')}">${t('navDownload')}</a></li>
           </ul>
         </div>
@@ -295,13 +297,39 @@ function startBrandIsolation() {
   }
 }
 
+/**
+ * "Skip to main content": the first focusable element of every page, visible only on focus.
+ * It is the first child of <body>, before the demo notice and the header.
+ */
+function renderSkipLink() {
+  let link = document.getElementById('skip-link');
+  if (!link) {
+    link = document.createElement('a');
+    link.id = 'skip-link';
+    link.className = 'skip-link';
+    link.href = '#main-content';
+    link.addEventListener('click', (event) => {
+      const main = document.getElementById('main-content');
+      if (main) {
+        event.preventDefault();
+        main.focus();
+        main.scrollIntoView();
+      }
+    });
+    document.body.insertBefore(link, document.body.firstChild);
+  }
+  link.textContent = t('skipToContent');
+}
+
 function initPublicShell() {
   initLocale();
+  renderSkipLink();
   renderSiteHeader();
   renderSiteFooter();
   startBrandIsolation();
 
   window.addEventListener('gesher:localechange', () => {
+    renderSkipLink();
     renderSiteHeader();
     renderSiteFooter();
     if (typeof window.onPublicLocaleChange === 'function') {

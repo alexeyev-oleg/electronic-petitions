@@ -952,7 +952,7 @@ html[dir="rtl"] .icon-chevron {
   inset-inline-start: 34px;
   inset-inline-end: calc(-1 * var(--g-space-sm) + 6px);
   height: 1px;
-  background: var(--g-color-border);
+  background: var(--g-color-border-strong);
 }
 
 .how-steps__label {
@@ -1074,6 +1074,10 @@ html[dir="rtl"] .icon-chevron {
   gap: var(--g-space-xs);
   padding: var(--g-space-md);
   flex: 1;
+}
+
+.feed-card__body .initiative-card__meta {
+  order: -1; /* chips above the title; the title is first in the source */
 }
 
 .feed-card__title {
@@ -1218,4 +1222,45 @@ html[dir="rtl"] .feed__arrow--prev .icon-chevron {
   .stat-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Accessibility statement (stage 5.4). */
+.statement-list {
+  margin: 0;
+  padding-inline-start: var(--g-space-lg);
+  color: var(--g-color-text-secondary);
+}
+
+.statement-list li + li {
+  margin-top: var(--g-space-xs);
+}
+
+.statement-fields {
+  display: grid;
+  gap: var(--g-space-sm);
+  margin: var(--g-space-md) 0 0;
+}
+
+.statement-fields > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--g-space-sm);
+}
+
+.statement-fields dt {
+  min-width: 8rem;
+  color: var(--g-color-text-secondary);
+}
+
+.statement-fields dd {
+  margin: 0;
+}
+
+.stat-card__body {
+  margin: 0;
+}
+
+.content-page .banner {
+  max-width: none;
 }

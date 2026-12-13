@@ -65,7 +65,7 @@ function renderInitiativeCard(item) {
         ${statusChip(item.status)}
         <span class="chip">${categoryLabel(item.category)}</span>
       </div>
-      <h2 class="initiative-card__title">${loc(item.title)}</h2>
+      <h2 class="initiative-card__title" id="card-title-${item.id}">${loc(item.title)}</h2>
       <p class="initiative-card__summary">${loc(item.summary)}</p>
       ${
         !hadSignatureCollection(item)
@@ -85,7 +85,7 @@ function renderInitiativeCard(item) {
       }
       <div class="initiative-card__footer">
         <span class="initiative-card__date">${formatDate(item.submittedAt)}</span>
-        <a class="btn btn--secondary" href="${initiativeDetailPath(item.id)}">${t('viewDetails')}</a>
+        <a class="btn btn--secondary" id="card-link-${item.id}" href="${initiativeDetailPath(item.id)}" aria-labelledby="card-link-${item.id} card-title-${item.id}">${t('viewDetails')}</a>
       </div>
     </article>
   `;

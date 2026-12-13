@@ -303,7 +303,7 @@ for (const locale of LOCALES) {
         return { bg: st.backgroundColor, h: st.height, w: st.width, content: st.content };
       });
       const probe = document.createElement('i');
-      probe.style.color = 'var(--g-color-border)';
+      probe.style.color = 'var(--g-color-border-strong)';
       document.body.append(probe);
       const border = getComputedStyle(probe).color;
       probe.remove();
@@ -314,7 +314,7 @@ for (const locale of LOCALES) {
     expect(new Set(r.nums).size, 'numbers in one row').toBe(1);
     expect(r.lines.length).toBe(4);
     for (const l of r.lines) {
-      expect(l.bg, 'line in the border colour').toBe(r.border);
+      expect(l.bg, 'line in the strong border colour').toBe(r.border);
       expect(parseFloat(l.h)).toBe(1);
       expect(parseFloat(l.w), 'the line has length').toBeGreaterThan(10);
     }

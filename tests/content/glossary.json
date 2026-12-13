@@ -89,7 +89,9 @@
       "English",
       "PDF",
       "Word",
-      "Excel"
+      "Excel",
+      "WCAG",
+      "AA"
     ]
   },
   "scriptCheck": {

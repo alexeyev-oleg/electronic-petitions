@@ -49,7 +49,7 @@ function renderStats(stats) {
   const card = (icon, value, label) => `
       <div class="stat-card">
         ${statIcon(icon)}
-        <div class="stat-card__body"><strong>${formatNumber(value)}</strong><span>${label}</span></div>
+        <p class="stat-card__body"><strong>${formatNumber(value)}</strong> <span>${label}</span></p>
       </div>`;
 
   host.innerHTML = `
@@ -90,28 +90,34 @@ function renderHowPanel() {
 function renderFeedCard(item) {
   const percent = signaturePercent(item);
   const timeLeft = collectionTimeText(item);
+  const collected = hadSignatureCollection(item);
+  // The title comes first in the source (so a screen reader names the link by it) and the chips are moved above it by CSS `order`;
+  // the link name lists the visible text in source order (WCAG 2.5.3, label in name).
+  const nameParts = [`feed-title-${item.id}`, `feed-meta-${item.id}`, collected ? `feed-sign-${item.id}` : '', timeLeft ? `feed-time-${item.id}` : '']
+    .filter(Boolean)
+    .join(' ');
   const cover = item.coverImage
     ? `<img class="initiative-card__cover" src="${mediaPath(item.coverImage)}" alt="" loading="lazy" />`
     : '';
   return `
     <li class="feed__item">
-    <a class="feed-card" href="${initiativeDetailPath(item.id)}">
+    <a class="feed-card" href="${initiativeDetailPath(item.id)}" aria-labelledby="${nameParts}">
       ${cover}
       <div class="feed-card__body">
-        <div class="initiative-card__meta">
+        <h3 class="feed-card__title" id="feed-title-${item.id}">${loc(item.title)}</h3>
+        <div class="initiative-card__meta" id="feed-meta-${item.id}">
           <span class="chip">${categoryLabel(item.category)}</span>
           ${statusChip(item.status)}
         </div>
-        <h3 class="feed-card__title">${loc(item.title)}</h3>
         ${
-          hadSignatureCollection(item)
+          collected
             ? `<div class="initiative-card__progress">
           <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
-          <span>${signaturesText(item)}</span>
+          <span id="feed-sign-${item.id}">${signaturesText(item)}</span>
         </div>`
             : ''
         }
-        ${timeLeft ? `<span class="feed-card__time-left">${timeLeft}</span>` : ''}
+        ${timeLeft ? `<span class="feed-card__time-left" id="feed-time-${item.id}">${timeLeft}</span>` : ''}
       </div>
     </a>
     </li>`;

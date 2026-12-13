@@ -21,7 +21,7 @@ const NOTE: Record<Locale, string> = {
 const COLUMNS = [
   ['initiatives.html', 'how-it-works.html', 'faq.html'],
   ['staff/index.html', 'demo-sync.html', 'about.html'],
-  ['contact.html', 'privacy.html', 'download.html'],
+  ['contact.html', 'privacy.html', 'accessibility.html', 'download.html'],
 ];
 
 async function columns(page: import('@playwright/test').Page) {

@@ -1,0 +1,23 @@
+# Before the real launch (public site)
+
+The public site is a demo. Before it is opened to real residents, close the points below. The accessibility statement (`accessibility.html`) already tells the reader which of them are still open.
+
+## Accessibility statement and legal basis
+
+Basis: Israeli Standard IS 5568 = WCAG 2.0 level AA with national changes (success criterion 2.4.10 is mandatory, 3.1.2 does not apply); the regulations require a visible accessibility statement and an accessibility coordinator. The site is checked against WCAG 2.0 AA, not 2.1 or 2.2.
+
+Open points ("to be confirmed" in the statement; text lives in `apps/public_web/js/accessibility-content.js`, four languages, search for `fields:`):
+
+1. **Accessibility coordinator**: name, phone and e-mail (3 fields in the "Accessibility coordinator" section).
+2. **Ways to report a problem**: contact e-mail and phone for accessibility requests (2 fields in "How to report a problem or ask for help").
+3. **Date of the statement**: update `date` in the same file after every change of the site's accessibility, and after the checks below.
+4. **Audit by a certified accessibility specialist** (מורשה נגישות): the site has been checked by the team with axe, a contrast scan and keyboard/zoom tests only. A certified check is needed before launch; record its date and result in the statement.
+5. **Screen-reader check**: not done yet and the statement says so under "Known limitations". Check with NVDA or JAWS (Windows) and VoiceOver (iOS/macOS) in Hebrew and Russian, then update "How it was checked" and remove the limitation.
+6. **Apps**: the resident and staff apps need their own statements (stage 6); the site statement covers the website only.
+
+When a point is closed, replace the `fields` row by real text and delete the corresponding limitation; the page then shows no "to be confirmed" chips and the warning banner should be removed (`pending-notice` in `accessibility.js`) — the test `specs/accessibility.spec.ts` must be changed with it.
+
+## Related
+
+- `docs/web/public-web-roadmap.md` (stage 5.4)
+- `tests/e2e-web/specs/accessibility.spec.ts`

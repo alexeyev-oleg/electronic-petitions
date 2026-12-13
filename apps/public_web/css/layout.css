@@ -6,6 +6,33 @@
   --content-max: 1120px;
 }
 
+/* Skip link: off-screen until it gets focus, then a button-like link at the start edge (logical offset, mirrors in RTL). */
+.skip-link {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--g-size-control-height) - var(--g-space-md));
+  inset-inline-start: var(--g-space-md);
+  z-index: 200; /* above the sticky header (100) */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--g-size-control-height);
+  padding: 0 var(--g-space-lg);
+  background: var(--g-color-action);
+  color: var(--g-color-on-action);
+  border-radius: var(--g-radius-md);
+  font-size: var(--g-type-button-size);
+  font-weight: var(--g-type-button-weight);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  inset-block-start: var(--g-space-xs);
+}
+
+/* The skip target takes focus only from the skip link; no ring around the whole page. */
+#main-content:focus {
+  outline: none;
+}
+
 /* Demo notice: a neutral note above the header on every page (stage 2.1).
    It scrolls away; the header below stays sticky. On a phone the text wraps onto two
    lines (3.5c), the "more" link stays with the last word. Not dismissible on purpose. */

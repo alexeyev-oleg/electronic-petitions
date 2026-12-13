@@ -10,6 +10,7 @@ export const PAGES = [
   'contact.html',
   'download.html',
   'privacy.html',
+  'accessibility.html',
   'demo-sync.html',
 ] as const;
 
