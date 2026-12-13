@@ -7,6 +7,7 @@ import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_list_state_view.dart';
 import '../../application/petitions_controller.dart';
 import '../widgets/petition_list_card.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class PetitionsListScreen extends ConsumerStatefulWidget {
   const PetitionsListScreen({super.key});
@@ -67,7 +68,7 @@ class _PetitionsListScreenState extends ConsumerState<PetitionsListScreen> {
         controller.searchQuery.trim().isEmpty;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.petitions)),
+      appBar: AppBar(title: ScreenTitle(l10n.petitions)),
       body: Column(
         children: [
           Padding(

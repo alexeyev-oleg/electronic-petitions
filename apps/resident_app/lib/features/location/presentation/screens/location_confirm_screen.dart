@@ -5,6 +5,7 @@ import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/models/location_confirm_payload.dart';
 import '../../../../core/widgets/app_location_map_preview.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class LocationConfirmScreen extends StatelessWidget {
   const LocationConfirmScreen({super.key, required this.payload});
@@ -16,7 +17,7 @@ class LocationConfirmScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.confirmLocationTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.confirmLocationTitle)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [

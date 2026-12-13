@@ -6,6 +6,7 @@ import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_list_state_view.dart';
 import '../../application/notifications_controller.dart';
 import '../widgets/notification_row.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class InboxScreen extends ConsumerWidget {
   const InboxScreen({super.key});
@@ -16,7 +17,7 @@ class InboxScreen extends ConsumerWidget {
     final controller = ref.watch(notificationsControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.inbox)),
+      appBar: AppBar(title: ScreenTitle(l10n.inbox)),
       body: AppListStateView(
         isLoading: controller.isLoading,
         hasLoadError: controller.hasLoadError,

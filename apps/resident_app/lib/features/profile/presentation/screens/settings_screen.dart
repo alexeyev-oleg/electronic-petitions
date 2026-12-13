@@ -25,6 +25,7 @@ import '../../application/preferences_controller.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/utils/language_names.dart';
 import '../../../../shared/repositories/secure_storage_auth_repository.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 /// Settings (opened by the gear on the profile): language, notifications,
 /// demo mode, help and sign-out. Everything that used to be the long tail of
@@ -40,7 +41,7 @@ class SettingsScreen extends ConsumerWidget {
     final environment = ref.watch(appEnvironmentProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settingsTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.settingsTitle)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [

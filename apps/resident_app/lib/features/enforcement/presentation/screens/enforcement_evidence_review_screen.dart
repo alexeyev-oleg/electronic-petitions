@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_media_gallery.dart';
 import '../../application/enforcement_controller.dart';
 import '../../application/enforcement_report_draft.dart';
 import '../../../../core/widgets/user_text.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class EnforcementEvidenceReviewScreen extends ConsumerWidget {
   const EnforcementEvidenceReviewScreen({super.key, required this.draft});
@@ -21,7 +22,7 @@ class EnforcementEvidenceReviewScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.reviewEvidence)),
+      appBar: AppBar(title: ScreenTitle(l10n.reviewEvidence)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [

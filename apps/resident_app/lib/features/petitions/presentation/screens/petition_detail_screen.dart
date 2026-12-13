@@ -20,6 +20,7 @@ import '../../application/petition_action.dart';
 import '../../application/petition_timeline.dart';
 import '../../application/petitions_controller.dart';
 import '../widgets/petition_notice_block.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class PetitionDetailScreen extends ConsumerWidget {
   const PetitionDetailScreen({super.key, required this.petitionId});
@@ -35,7 +36,7 @@ class PetitionDetailScreen extends ConsumerWidget {
 
     if (petition == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.petitions)),
+        appBar: AppBar(title: ScreenTitle(l10n.petitions)),
         body: Center(child: Text(l10n.petitionNotFound)),
       );
     }

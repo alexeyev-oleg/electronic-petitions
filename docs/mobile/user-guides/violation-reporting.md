@@ -40,6 +40,7 @@ After sending, the report is in `My requests` → `Violations`. To start a repor
 
 ## Titles and Attachments
 - The title of the form wraps onto two lines without an ellipsis only in Russian (`Создать сообщение о нарушении`); in English, Hebrew and Arabic it fits on one line (checked at 360 dp). The complaint form title fits on one line in every language.
+- Screen titles in the app bar never end with an ellipsis (since 4.7a): a long title wraps onto a second line. At 360 dp this happens only in Russian, on four screens: `Подтверждение телефона`, `Сообщение о нарушении` (the violation report card), `Создать сообщение о нарушении` and `Контакты и обратная связь`. The text is never shortened.
 - With `The location may be inaccurate` on, the hint under `Address` is shown in full, wrapped onto several lines, without an ellipsis (all four languages, 360 dp).
 - `This location seems to be outside the city` appears only when the captured point lies outside the city boundary. The `The location may be inaccurate` switch only makes the address required; it never triggers this message.
 - The delete button on an attached photo or video sits on the end edge of the tile: right in English and Russian, left in Hebrew and Arabic.

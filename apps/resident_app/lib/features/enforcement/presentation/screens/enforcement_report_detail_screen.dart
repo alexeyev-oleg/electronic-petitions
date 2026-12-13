@@ -8,6 +8,7 @@ import '../../../../core/widgets/app_media_gallery.dart';
 import '../../../../core/widgets/request_status_block.dart';
 import '../../application/enforcement_controller.dart';
 import '../../../../core/widgets/user_text.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class EnforcementReportDetailScreen extends ConsumerWidget {
   const EnforcementReportDetailScreen({super.key, required this.reportId});
@@ -22,13 +23,13 @@ class EnforcementReportDetailScreen extends ConsumerWidget {
 
     if (report == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.enforcement)),
+        appBar: AppBar(title: ScreenTitle(l10n.enforcement)),
         body: Center(child: Text(l10n.enforcementReportNotFound)),
       );
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.enforcementReportDetail)),
+      appBar: AppBar(title: ScreenTitle(l10n.enforcementReportDetail)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [

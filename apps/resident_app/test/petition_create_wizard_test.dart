@@ -650,6 +650,133 @@ void main() {
     });
   }
 
+  // Stage 4.7a v2: an opened draft shows its text in the interface language.
+  for (final entry in {
+    'ru': [
+      'Велопарковки в центре города',
+      'Поставить надёжные велопарковки у библиотек, поликлиник и других общественных зданий.',
+    ],
+    'he': [
+      'חניות אופניים במרכז העיר',
+      'להציב חניות אופניים בטוחות ליד ספריות, מרפאות ומבני ציבור אחרים.',
+    ],
+    'ar': [
+      'مواقف دراجات في وسط المدينة',
+      'وضع مواقف آمنة للدراجات قرب المكتبات والعيادات والمباني العامة الأخرى.',
+    ],
+  }.entries) {
+    testWidgets('seed draft opens in the wizard in ${entry.key}', (
+      tester,
+    ) async {
+      await _pumpWizard(
+        tester,
+        locale: entry.key,
+        location: '/petitions/create?draft=p4',
+      );
+      expect(find.byType(PetitionCreateScreen), findsOneWidget);
+      final fields = find.byType(TextField);
+      expect(
+        tester.widget<TextField>(fields.at(0)).controller!.text,
+        entry.value[0],
+      );
+      expect(
+        tester.widget<TextField>(fields.at(1)).controller!.text,
+        entry.value[1],
+      );
+    });
+
+    testWidgets('own draft comes back as typed in ${entry.key}', (
+      tester,
+    ) async {
+      final l = _l(entry.key);
+      final app = await _pumpWizard(tester, locale: entry.key);
+      await _fillStep1(tester, l);
+      await tester.tap(find.byType(BackButton));
+      await _settle(tester);
+      await _tapText(tester, l.wizDraftSave);
+      for (var i = 0; i < 50; i++) {
+        if (_controller(app).myPetitions.any(
+          (p) => p.title.resolve('und') == 'Новая лавочка у школы',
+        )) {
+          break;
+        }
+        await _settle(tester);
+      }
+      final draft = _controller(app).myPetitions.firstWhere(
+        (p) => p.title.resolve('und') == 'Новая лавочка у школы',
+      );
+      app.router.go('/petitions/create?draft=${draft.id}');
+      await _settle(tester);
+      final fields = find.byType(TextField);
+      expect(
+        tester.widget<TextField>(fields.at(0)).controller!.text,
+        'Новая лавочка у школы',
+      );
+      expect(
+        tester.widget<TextField>(fields.at(1)).controller!.text,
+        'Нужна лавочка у входа.',
+      );
+    });
+  }
+
+  // Stage 4.7a: a draft opened from the "Initiatives" tab (filter "Drafts")
+  // behaves like one opened from "Requests".
+  for (final step in [1, 3]) {
+    testWidgets('draft from the Initiatives tab opens on step ${step + 1}', (
+      tester,
+    ) async {
+      final l = _l('ru');
+      final app = await _pumpWizard(tester);
+      await goToStep(tester, l, step);
+      await tester.tap(find.byType(BackButton));
+      await _settle(tester);
+      await _tapText(tester, l.wizDraftSave);
+      for (var i = 0; i < 50; i++) {
+        if (_controller(app).myPetitions.any((p) => p.isDraft)) {
+          break;
+        }
+        await _settle(tester);
+      }
+      expect(find.byType(PetitionCreateScreen), findsNothing);
+
+      app.router.go('/petitions');
+      await _settle(tester);
+      // The chip sits behind the edge of the row: scroll it into view first.
+      await tester.ensureVisible(find.text(l.filterDraft));
+      await tester.pump();
+      await tester.tap(find.text(l.filterDraft));
+      await _settle(tester);
+      expect(find.text('Освещение в районном парке'), findsNothing);
+      await _tapText(tester, 'Новая лавочка у школы');
+      expect(find.byType(PetitionCreateScreen), findsOneWidget);
+      expect(find.text(marker(l, step)), findsWidgets);
+
+      // The arrow leaves with the draft dialog; "Continue" stays in the wizard.
+      await tester.tap(find.byType(BackButton));
+      await _settle(tester);
+      expect(find.text(l.wizDraftTitle), findsOneWidget);
+      await _tapText(tester, l.wizDraftContinue);
+      expect(find.text(marker(l, step)), findsWidgets);
+
+      // The system back goes one step back, not out of the wizard.
+      await tester.binding.handlePopRoute();
+      await _settle(tester);
+      expect(find.byType(PetitionCreateScreen), findsOneWidget);
+      expect(find.text(marker(l, step - 1)), findsWidgets);
+
+      // Back on the first step, the arrow saves and returns to the list.
+      for (var i = step - 1; i > 0; i--) {
+        await tester.binding.handlePopRoute();
+        await _settle(tester);
+      }
+      await tester.tap(find.byType(BackButton));
+      await _settle(tester);
+      await _tapText(tester, l.wizDraftSave);
+      expect(find.byType(PetitionCreateScreen), findsNothing);
+      expect(find.text(l.petitions), findsWidgets);
+    });
+  }
+
   testWidgets('system back: one step back on steps 2-4, the dialog on step 1', (
     tester,
   ) async {

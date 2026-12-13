@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_feature_tile.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key});
@@ -13,9 +14,7 @@ class HelpScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.helpAndSupport),
-      ),
+      appBar: AppBar(title: ScreenTitle(l10n.helpAndSupport)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [

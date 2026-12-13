@@ -19,6 +19,7 @@ import '../../application/petitions_controller.dart';
 import '../widgets/create_picker_sheet.dart';
 import '../widgets/create_step_indicator.dart';
 import '../widgets/petition_review_card.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 enum _DraftChoice { save, delete, keep }
 
@@ -69,8 +70,6 @@ class _PetitionCreateScreenState extends ConsumerState<PetitionCreateScreen> {
         ? null
         : ref.read(petitionsControllerProvider).findById(_draftId!);
     if (draft != null) {
-      _titleController.text = draft.title.resolve('und');
-      _summaryController.text = draft.summary.resolve('und');
       _addressController.text = draft.address ?? '';
       _category = draft.category;
       _district = draft.district;
@@ -91,6 +90,23 @@ class _PetitionCreateScreenState extends ConsumerState<PetitionCreateScreen> {
           setState(() => _attempted.add(0));
         }
       });
+    }
+  }
+
+  bool _draftTextLoaded = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // The text of an opened draft: in the interface language, the same
+    // resolve and fallback as the list and the card show. What the resident
+    // typed is stored as one user text and comes back as typed.
+    if (_draftTextLoaded || _draftId == null) return;
+    _draftTextLoaded = true;
+    final draft = ref.read(petitionsControllerProvider).findById(_draftId!);
+    if (draft != null) {
+      _titleController.text = draft.title.of(context);
+      _summaryController.text = draft.summary.of(context);
     }
   }
 
@@ -394,7 +410,7 @@ class _PetitionCreateScreenState extends ConsumerState<PetitionCreateScreen> {
           // The arrow leaves the wizard from any step; "Back" below and the
           // system back go one step back.
           leading: BackButton(onPressed: _leave),
-          title: Text(l10n.createPetition),
+          title: ScreenTitle(l10n.createPetition),
         ),
         body: Column(
           children: [
@@ -631,9 +647,7 @@ class _PetitionCreateScreenState extends ConsumerState<PetitionCreateScreen> {
         ),
         if (device != null) ...[
           const SizedBox(height: DsSpacing.sm),
-          Text(
-            geoCapturedLine(l10n, accuracyMeters: device.accuracyMeters),
-          ),
+          Text(geoCapturedLine(l10n, accuracyMeters: device.accuracyMeters)),
           // Red only while the address is still missing.
           if (device.geoMismatch && _addressController.text.trim().isEmpty) ...[
             const SizedBox(height: DsSpacing.sm),

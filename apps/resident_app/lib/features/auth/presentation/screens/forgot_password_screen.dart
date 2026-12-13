@@ -4,6 +4,7 @@ import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_section_card.dart';
 import '../../application/auth_validators.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -28,9 +29,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.forgotPassword),
-      ),
+      appBar: AppBar(title: ScreenTitle(l10n.forgotPassword)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: DsSize.formMaxWidth),

@@ -12,6 +12,7 @@ import '../../../../core/services/location_capture_service.dart';
 import '../../../../core/services/media_picker_service.dart';
 import '../../../../core/widgets/app_media_attachment_editor.dart';
 import '../../application/complaints_controller.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class ComplaintCreateScreen extends ConsumerStatefulWidget {
   const ComplaintCreateScreen({super.key});
@@ -128,9 +129,8 @@ class _ComplaintCreateScreenState extends ConsumerState<ComplaintCreateScreen> {
         : _deviceLocation?.coordinatesLabel ?? '';
 
     if (locationLabel.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
       return null;
     }
 
@@ -142,15 +142,7 @@ class _ComplaintCreateScreenState extends ConsumerState<ComplaintCreateScreen> {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        // Long titles wrap onto a second line, no ellipsis.
-        title: Text(
-          l10n.createComplaint,
-          maxLines: 2,
-          softWrap: true,
-          overflow: TextOverflow.visible,
-        ),
-      ),
+      appBar: AppBar(title: ScreenTitle(l10n.createComplaint)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [

@@ -14,6 +14,7 @@ import '../../../enforcement/application/enforcement_controller.dart';
 import '../../../petitions/application/petitions_controller.dart';
 import '../../../shell/presentation/create_sheet.dart';
 import '../../application/request_item.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 /// The "My requests" tab: every initiative, complaint and violation report of
 /// the resident in one list, newest change first, with filter chips.
@@ -53,7 +54,7 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
     final empty = _emptyOf(context, _filter);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.myRequestsTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.myRequestsTitle)),
       body: Column(
         children: [
           SizedBox(

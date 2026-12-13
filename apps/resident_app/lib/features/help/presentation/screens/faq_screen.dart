@@ -4,6 +4,7 @@ import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/content/shared_faq_bridge.dart';
 import '../../../../core/widgets/app_section_card.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class FaqScreen extends StatelessWidget {
   const FaqScreen({super.key});
@@ -14,9 +15,7 @@ class FaqScreen extends StatelessWidget {
     final locale = Localizations.localeOf(context).languageCode;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.helpFaq),
-      ),
+      appBar: AppBar(title: ScreenTitle(l10n.helpFaq)),
       body: FutureBuilder<List<FaqEntry>>(
         future: SharedFaqBridge.loadForLocale(locale),
         builder: (context, snapshot) {

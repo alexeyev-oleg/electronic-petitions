@@ -16,6 +16,7 @@ import '../../../notifications/application/notifications_controller.dart';
 import '../../../notifications/presentation/widgets/notification_row.dart';
 import '../../../petitions/application/petition_action.dart';
 import '../../../petitions/application/petitions_controller.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 /// Profile: who the resident is, how far the checks are, three counters and
 /// the latest notifications. Language, demo tools, help and sign-out live on
@@ -30,7 +31,7 @@ class ProfileScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.profile),
+        title: ScreenTitle(l10n.profile),
         actions: [
           IconButton(
             onPressed: () => context.push('/profile/settings'),

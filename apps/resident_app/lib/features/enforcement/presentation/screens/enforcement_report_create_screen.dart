@@ -12,6 +12,7 @@ import '../../../../core/services/location_capture_service.dart';
 import '../../../../core/services/media_picker_service.dart';
 import '../../../../core/widgets/app_media_attachment_editor.dart';
 import '../../application/enforcement_report_draft.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class EnforcementReportCreateScreen extends ConsumerStatefulWidget {
   const EnforcementReportCreateScreen({super.key});
@@ -134,9 +135,8 @@ class _EnforcementReportCreateScreenState
         : _deviceLocation?.coordinatesLabel ?? '';
 
     if (locationLabel.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.captureLocationFailed)));
       return null;
     }
 
@@ -148,15 +148,7 @@ class _EnforcementReportCreateScreenState
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        // Long titles wrap onto a second line, no ellipsis.
-        title: Text(
-          l10n.createEnforcementReport,
-          maxLines: 2,
-          softWrap: true,
-          overflow: TextOverflow.visible,
-        ),
-      ),
+      appBar: AppBar(title: ScreenTitle(l10n.createEnforcementReport)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [

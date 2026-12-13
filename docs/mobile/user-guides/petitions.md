@@ -22,6 +22,7 @@ In the current resident app stage, the petitions section lets you:
 2. Use the search field to find petitions by title or summary. The `Find an initiative` field on `Home` opens this tab with the cursor in the search field.
 3. Tap a filter chip: `All`, `Published`, `Under review`, `Draft` or `Supported by me`.
 4. Tap a petition to open its details.
+5. A draft opens in the creation wizard on the step where it was saved. Its title and description are shown in the interface language, as in the list (since 4.7a; before, a demo draft always opened in English). A draft the resident typed is shown exactly as typed, in every language.
 
 The header of `Initiatives` has no buttons: `+` in the bottom menu creates an initiative, and your own initiatives are in `My requests`.
 

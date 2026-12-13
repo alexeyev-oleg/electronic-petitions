@@ -10,6 +10,7 @@ import '../../application/petition.dart';
 import '../../application/petition_timeline.dart';
 import '../../application/petitions_controller.dart';
 import '../widgets/petition_notice_block.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 /// "Initiative status": a vertical five-step scale and, under it, what the
 /// current step means in plain words.
@@ -27,7 +28,7 @@ class PetitionStatusScreen extends ConsumerWidget {
 
     if (petition == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.petitionStatusTitle)),
+        appBar: AppBar(title: ScreenTitle(l10n.petitionStatusTitle)),
         body: Center(child: Text(l10n.petitionNotFound)),
       );
     }
@@ -38,7 +39,7 @@ class PetitionStatusScreen extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.petitionStatusTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.petitionStatusTitle)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
@@ -217,9 +218,8 @@ class _StepRow extends StatelessWidget {
                     if (date != null)
                       Text(
                         ltrIsolate(date),
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: DsColors.textSecondary,
-                        ),
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: DsColors.textSecondary),
                       ),
                   ],
                 ),

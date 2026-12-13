@@ -6,6 +6,7 @@ import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/constants/app_links.dart';
 import '../../../../core/widgets/app_section_card.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class ContactFeedbackScreen extends StatefulWidget {
   const ContactFeedbackScreen({super.key});
@@ -56,7 +57,7 @@ class _ContactFeedbackScreenState extends State<ContactFeedbackScreen> {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.contactFeedbackTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.contactFeedbackTitle)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
@@ -134,9 +135,8 @@ class _ContactFeedbackScreenState extends State<ContactFeedbackScreen> {
             const SizedBox(height: DsSpacing.sm),
             Text(
               l10n.contactSuccess,
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                color: Theme.of(context).colorScheme.primary,
-              ),
+              style: Theme.of(context).textTheme.titleSmall
+                  ?.copyWith(color: Theme.of(context).colorScheme.primary),
             ),
           ],
           const SizedBox(height: DsSpacing.md),

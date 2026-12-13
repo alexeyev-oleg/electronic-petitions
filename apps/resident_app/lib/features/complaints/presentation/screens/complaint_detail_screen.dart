@@ -8,6 +8,7 @@ import '../../../../core/widgets/app_media_gallery.dart';
 import '../../../../core/widgets/request_status_block.dart';
 import '../../application/complaints_controller.dart';
 import '../../../../core/widgets/user_text.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class ComplaintDetailScreen extends ConsumerWidget {
   const ComplaintDetailScreen({super.key, required this.complaintId});
@@ -22,13 +23,13 @@ class ComplaintDetailScreen extends ConsumerWidget {
 
     if (complaint == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.complaints)),
+        appBar: AppBar(title: ScreenTitle(l10n.complaints)),
         body: Center(child: Text(l10n.complaintNotFound)),
       );
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.complaintDetail)),
+      appBar: AppBar(title: ScreenTitle(l10n.complaintDetail)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [

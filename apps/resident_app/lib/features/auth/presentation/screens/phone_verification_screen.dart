@@ -11,6 +11,7 @@ import '../../application/auth_controller.dart';
 import '../../application/auth_validators.dart';
 import '../../../../core/utils/bidi.dart';
 import '../../../../app/environment/app_environment.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class PhoneVerificationScreen extends ConsumerStatefulWidget {
   const PhoneVerificationScreen({super.key});
@@ -42,7 +43,7 @@ class _PhoneVerificationScreenState
     final user = auth.currentUser;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.phoneVerificationTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.phoneVerificationTitle)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
@@ -186,9 +187,8 @@ class _PhoneVerificationScreenState
   void _showError() {
     final code = ref.read(authControllerProvider).errorMessage;
     final l10n = AppLocalizations.of(context);
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(_messageForCode(code, l10n))));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(_messageForCode(code, l10n))));
   }
 
   String _messageForCode(String? code, AppLocalizations l10n) {

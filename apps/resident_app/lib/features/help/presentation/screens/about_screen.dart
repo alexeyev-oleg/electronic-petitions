@@ -6,6 +6,7 @@ import '../../../../core/widgets/app_brand_header.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_section_card.dart';
 import '../../../../core/widgets/app_version_line.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -15,19 +16,14 @@ class AboutScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.aboutApp),
-      ),
+      appBar: AppBar(title: ScreenTitle(l10n.aboutApp)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           AppSectionCard(
             child: Column(
               children: [
-                AppBrandHeader(
-                  subtitle: l10n.brandTagline,
-                  compact: true,
-                ),
+                AppBrandHeader(subtitle: l10n.brandTagline, compact: true),
                 const SizedBox(height: DsSpacing.md),
                 Text(
                   l10n.aboutDescription,

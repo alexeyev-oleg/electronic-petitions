@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_status_chip.dart';
 import '../../../../shared/models/kyc_status.dart';
 import '../../application/auth_controller.dart';
 import '../../application/auth_validators.dart';
+import '../../../../core/widgets/screen_title.dart';
 
 class KycVerificationScreen extends ConsumerStatefulWidget {
   const KycVerificationScreen({super.key});
@@ -44,7 +45,7 @@ class _KycVerificationScreenState extends ConsumerState<KycVerificationScreen> {
         kycStatus == KycStatus.manualReview;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.kycVerificationTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.kycVerificationTitle)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
