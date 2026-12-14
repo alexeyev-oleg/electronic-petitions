@@ -11,6 +11,7 @@ import 'package:resident_app/app/localization/app_localizations.dart';
 import 'package:resident_app/app/theme/app_theme.dart';
 import 'package:resident_app/features/auth/application/auth_controller.dart';
 import 'package:resident_app/features/auth/presentation/screens/auth_gate_screen.dart';
+import 'package:resident_app/features/help/presentation/screens/accessibility_statement_screen.dart';
 import 'package:resident_app/features/help/presentation/screens/help_screen.dart';
 import 'package:resident_app/features/home/presentation/screens/home_screen.dart';
 import 'package:resident_app/features/petitions/presentation/screens/petition_detail_screen.dart';
@@ -35,6 +36,10 @@ final _screens = <_Screen>[
   _Screen('petitions list', () => const PetitionsListScreen()),
   _Screen('petition card', () => const PetitionDetailScreen(petitionId: 'p2')),
   _Screen('help', () => const HelpScreen()),
+  _Screen(
+    'accessibility statement',
+    () => const AccessibilityStatementScreen(),
+  ),
 ];
 
 /// The mock seed loads through real async I/O and shows a spinner meanwhile.

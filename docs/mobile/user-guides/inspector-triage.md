@@ -21,7 +21,7 @@ In the current inspector app mock build, staff can:
 3. Enter password: `inspector123`
 4. Tap **Sign in**.
 
-Session persists on device until **Sign out** (the **⋮** menu in the top bar of the home screen). Help and FAQ: the **?** icon next to the language button.
+Session persists on device until **Sign out** (the **⋮** menu in the top bar of the home screen). Help and FAQ: the **?** icon next to the language button. At the bottom of the help screen is `Accessibility statement` (what was done and checked, known limits, how to report a problem, the accessibility coordinator; a link opens the statement of the website in the browser).
 
 ## Open the Triage Queue
 1. From the inspector home screen, tap **Open triage queue**.

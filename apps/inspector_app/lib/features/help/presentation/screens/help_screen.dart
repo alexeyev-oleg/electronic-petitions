@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/app_feature_tile.dart';
 import '../../../../core/widgets/app_version_line.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
 import '../widgets/demo_mode_section.dart';
@@ -66,6 +68,11 @@ class HelpScreen extends ConsumerWidget {
               ),
             );
           }),
+          AppFeatureTile(
+            title: l10n.a11yStmtTitle,
+            icon: Icons.accessibility_new,
+            onTap: () => context.push('/help/accessibility'),
+          ),
           const SizedBox(height: DsSpacing.md),
           const AppVersionLine(),
         ],

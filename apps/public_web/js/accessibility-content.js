@@ -38,7 +38,7 @@ const ACCESSIBILITY_CONTENT = {
         items: [
           'Это демонстрационная версия с вымышленными данными.',
           'Экранным чтецом сайт ещё не проверяли.',
-          'Портал сотрудников и мобильные приложения в это заявление не входят; у приложений будет своё заявление.',
+          'Портал сотрудников в это заявление не входит. У приложений жителя и инспектора есть свои заявления внутри приложений.',
         ],
       },
       {
@@ -53,7 +53,7 @@ const ACCESSIBILITY_CONTENT = {
         title: 'Координатор доступности',
         fields: ['Имя', 'Телефон', 'Эл. почта'],
       },
-      { title: 'Дата обновления заявления', date: '2026-12-13' },
+      { title: 'Дата обновления заявления', date: '2026-12-14' },
     ],
   },
   en: {
@@ -88,7 +88,7 @@ const ACCESSIBILITY_CONTENT = {
         items: [
           'This is a demo version with made-up data.',
           'The site has not yet been checked with a screen reader.',
-          'The staff portal and the mobile apps are not covered by this statement; the apps will have their own.',
+          'The staff portal is not covered by this statement. The resident app and the inspector app have their own statements inside the apps.',
         ],
       },
       {
@@ -103,7 +103,7 @@ const ACCESSIBILITY_CONTENT = {
         title: 'Accessibility coordinator',
         fields: ['Name', 'Phone', 'Email'],
       },
-      { title: 'Date of this statement', date: '2026-12-13' },
+      { title: 'Date of this statement', date: '2026-12-14' },
     ],
   },
   he: {
@@ -138,7 +138,7 @@ const ACCESSIBILITY_CONTENT = {
         items: [
           'זוהי גרסת הדגמה עם נתונים בדויים.',
           'האתר עדיין לא נבדק עם קורא מסך.',
-          'פורטל העובדים והאפליקציות לנייד אינם כלולים בהצהרה זו; לאפליקציות תהיה הצהרה משלהן.',
+          'פורטל העובדים אינו כלול בהצהרה זו. לאפליקציית התושבים ולאפליקציית הפקחים יש הצהרות משלהן בתוך האפליקציות.',
         ],
       },
       {
@@ -153,7 +153,7 @@ const ACCESSIBILITY_CONTENT = {
         title: 'רכז נגישות',
         fields: ['שם', 'טלפון', 'דוא״ל'],
       },
-      { title: 'תאריך עדכון ההצהרה', date: '2026-12-13' },
+      { title: 'תאריך עדכון ההצהרה', date: '2026-12-14' },
     ],
   },
   ar: {
@@ -188,7 +188,7 @@ const ACCESSIBILITY_CONTENT = {
         items: [
           'هذه نسخة تجريبية ببيانات وهمية.',
           'لم يُفحص الموقع بعد بقارئ شاشة.',
-          'بوابة الموظفين وتطبيقات الهاتف غير مشمولة بهذا البيان؛ وسيكون للتطبيقات بيانها الخاص.',
+          'بوابة الموظفين غير مشمولة بهذا البيان. ولتطبيق السكان وتطبيق المفتشين بيانان خاصان داخل التطبيقين.',
         ],
       },
       {
@@ -203,7 +203,7 @@ const ACCESSIBILITY_CONTENT = {
         title: 'منسّق إمكانية الوصول',
         fields: ['الاسم', 'الهاتف', 'البريد الإلكتروني'],
       },
-      { title: 'تاريخ تحديث البيان', date: '2026-12-13' },
+      { title: 'تاريخ تحديث البيان', date: '2026-12-14' },
     ],
   },
 };

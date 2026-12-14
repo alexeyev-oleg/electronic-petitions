@@ -13,7 +13,7 @@ The gear in the top corner opens `Settings`.
 - `Language`: English, Hebrew, Russian, Arabic. The app switches at once, right-to-left included.
 - `Notification preferences`: email and push switches (UI-level in the beta).
 - `Demo mode` (demo build only): sample login code, the simulated list load error, import and export of the demo data.
-- `Help and support`, `FAQ`, `About the app`, `Contact & feedback` (the site address at the bottom, shown on one line without `https://` and without the closing slash, is a link to the full address that opens in the browser, like `Open the site` in onboarding).
+- `Help and support`, `FAQ`, `About the app`, `Accessibility statement` (what was done and checked for accessibility, the known limits, how to report a problem and the accessibility coordinator; contacts not known yet are marked `to be confirmed`; a link at the bottom opens the statement of the website in the browser), `Contact & feedback` (the site address at the bottom, shown on one line without `https://` and without the closing slash, is a link to the full address that opens in the browser, like `Open the site` in onboarding).
 - `Log out` at the bottom.
 
 ## My requests

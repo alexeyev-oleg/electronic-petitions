@@ -11,6 +11,7 @@ import 'package:inspector_app/app/localization/app_localizations.dart';
 import 'package:inspector_app/app/theme/app_theme.dart';
 import 'package:inspector_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:inspector_app/features/dispatch/presentation/screens/dispatch_task_detail_screen.dart';
+import 'package:inspector_app/features/help/presentation/screens/accessibility_statement_screen.dart';
 import 'package:inspector_app/features/help/presentation/screens/help_screen.dart';
 import 'package:inspector_app/features/home/presentation/screens/home_screen.dart';
 import 'package:inspector_app/features/triage/application/inspector_triage_action.dart';
@@ -42,6 +43,10 @@ final _screens = <_Screen>[
     dispatch: true,
   ),
   _Screen('help', () => const HelpScreen()),
+  _Screen(
+    'accessibility statement',
+    () => const AccessibilityStatementScreen(),
+  ),
 ];
 
 Future<void> _settle(WidgetTester tester) async {

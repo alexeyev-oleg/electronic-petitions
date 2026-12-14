@@ -71,6 +71,7 @@ Exit criteria:
 Exit criteria:
 - inspector home is demo-ready without extra narration
 - FAQ covers OTP, triage, dispatch, and snapshot import
+- Accessibility statement at the bottom of the help screen (stage 6.1, 14.12.2026), four languages; details to be confirmed are marked
 
 ## Backlog (not scheduled, recorded 06.12.2026)
 

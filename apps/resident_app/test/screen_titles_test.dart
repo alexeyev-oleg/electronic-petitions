@@ -38,6 +38,7 @@ Map<String, String Function(AppLocalizations)> get _titles => {
   'faq': (l) => l.helpFaq,
   'about': (l) => l.aboutApp,
   'help': (l) => l.helpAndSupport,
+  'accessibility statement': (l) => l.a11yStmtTitle,
 };
 
 Future<void> _loadRubik() async {

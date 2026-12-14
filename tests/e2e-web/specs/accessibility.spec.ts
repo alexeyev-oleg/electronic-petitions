@@ -123,7 +123,7 @@ for (const locale of LOCALES) {
     expect(r.title).toContain(TITLE[locale]);
     expect(r.desc.length).toBeGreaterThan(20);
     expect(r.canonical).toContain('accessibility.html');
-    expect(r.date).toMatch(/13[./]12[./]2026/);
+    expect(r.date).toMatch(/14[./]12[./]2026/);
     expect(r.forms, 'the page promises no working form').toBe(0);
   });
 

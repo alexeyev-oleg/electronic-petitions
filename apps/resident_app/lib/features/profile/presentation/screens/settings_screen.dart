@@ -128,6 +128,12 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
+            title: l10n.a11yStmtTitle,
+            icon: Icons.accessibility_new,
+            onTap: () => context.push('/profile/help/accessibility'),
+          ),
+          const SizedBox(height: DsSpacing.sm),
+          AppFeatureTile(
             title: l10n.contactFeedbackTitle,
             icon: Icons.mail_outline,
             onTap: () => context.push('/profile/help/contact'),

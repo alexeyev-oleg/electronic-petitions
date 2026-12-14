@@ -15,6 +15,7 @@ import '../../features/enforcement/presentation/screens/enforcement_report_creat
 import '../../features/enforcement/presentation/screens/enforcement_report_detail_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/help/presentation/screens/about_screen.dart';
+import '../../features/help/presentation/screens/accessibility_statement_screen.dart';
 import '../../features/help/presentation/screens/contact_feedback_screen.dart';
 import '../../features/help/presentation/screens/faq_screen.dart';
 import '../../features/help/presentation/screens/help_screen.dart';
@@ -228,6 +229,11 @@ GoRouter buildAppRouter({
                       GoRoute(
                         path: 'faq',
                         builder: (context, state) => const FaqScreen(),
+                      ),
+                      GoRoute(
+                        path: 'accessibility',
+                        builder: (context, state) =>
+                            const AccessibilityStatementScreen(),
                       ),
                       GoRoute(
                         path: 'about',

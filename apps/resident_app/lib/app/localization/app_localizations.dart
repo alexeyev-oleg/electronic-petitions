@@ -31,6 +31,33 @@ class AppLocalizations {
 
   static const _localizedValues = <String, Map<String, String>>{
     'en': {
+      'a11yStmtTitle': 'Accessibility statement',
+      'a11yStmtPending': 'to be confirmed',
+      'a11yStmtNotice': 'To be confirmed: the accessibility coordinator’s details and ways to get in touch. They must be filled in before the real launch.',
+      'a11yStmtSecDone': 'What is done',
+      'a11yStmtSecChecked': 'How it was checked',
+      'a11yStmtSecLimits': 'Known limitations',
+      'a11yStmtSecReport': 'How to report a problem or ask for help',
+      'a11yStmtReport': 'If something in the app is not accessible, you can write or call us, ask us to fix the inaccessible part, or ask for the information in another way. The contact details will be given before the real launch.',
+      'a11yStmtFieldEmail': 'Email',
+      'a11yStmtFieldPhone': 'Phone',
+      'a11yStmtFieldName': 'Name',
+      'a11yStmtSecCoord': 'Accessibility coordinator',
+      'a11yStmtSecDate': 'Date of this statement',
+      'a11yStmtDate': '14.12.2026',
+      'a11yStmtSiteLead': 'The accessibility statement of the G.E.S.H.E.R. website opens in the browser.',
+      'a11yStmtSiteAction': 'Open the statement on the website',
+      'a11yStmtLim1': 'This is a demo version with made-up data.',
+      'a11yStmtLim3': 'The app exists only for Android; there is no iOS version yet.',
+      'a11yStmtIntro': 'This is a demo version of the G.E.S.H.E.R. resident app with made-up data. We want everyone to be able to use the app and follow the Israeli standard IS 5568, level AA (based on WCAG 2.0), which applies to apps as far as it is applicable. This statement describes what is already done, how it was checked and what is still missing.',
+      'a11yStmtChecked': 'Automated tests (text contrast, size and labels of tappable elements on the main screens, four languages) and a manual check on an Android emulator.',
+      'a11yStmtLim2': 'The app has not yet been checked with a screen reader.',
+      'a11yStmtLim4': 'A large system font has not been checked separately.',
+      'a11yStmtLim5': 'The website and the staff web portal are not covered by this statement; the website has its own.',
+      'a11yStmtDone1': 'Text contrast on the main screens (sign-in, home, initiative list and card, help) is checked by automated tests in four languages.',
+      'a11yStmtDone2': 'Tappable elements on these screens are at least 48 × 48 dp and have a text label (checked by automated tests).',
+      'a11yStmtDone3': 'The interface is in four languages (Russian, English, Hebrew, Arabic); the language is chosen in Settings. Hebrew and Arabic read right to left and the arrows are mirrored.',
+      'a11yStmtDone4': 'Screen titles wrap onto a second line and are never cut off; the bottom menu labels fit at a width of 360 dp (checked by automated tests).',
       'brandTagline': 'Your voice. Your city.',
       'signIn': 'Sign in',
       'signUp': 'Create account',
@@ -440,6 +467,33 @@ class AppLocalizations {
       'statusValidatedNoAction': 'Closed, no action',
     },
     'he': {
+      'a11yStmtTitle': 'הצהרת נגישות',
+      'a11yStmtPending': 'להשלמה',
+      'a11yStmtNotice': 'להשלמה: פרטי רכז הנגישות ודרכי הקשר. יש להשלים אותם לפני ההשקה האמיתית.',
+      'a11yStmtSecDone': 'מה נעשה',
+      'a11yStmtSecChecked': 'איך בדקנו',
+      'a11yStmtSecLimits': 'מגבלות ידועות',
+      'a11yStmtSecReport': 'דיווח על בעיית נגישות וקבלת עזרה',
+      'a11yStmtReport': 'אם משהו באפליקציה אינו נגיש, אפשר לפנות אלינו בכתב או בטלפון, לבקש לתקן את הרכיב הלא נגיש או לבקש את המידע בדרך אחרת. דרכי הקשר ייקבעו לפני ההשקה האמיתית.',
+      'a11yStmtFieldEmail': 'דוא״ל',
+      'a11yStmtFieldPhone': 'טלפון',
+      'a11yStmtFieldName': 'שם',
+      'a11yStmtSecCoord': 'רכז נגישות',
+      'a11yStmtSecDate': 'תאריך עדכון ההצהרה',
+      'a11yStmtDate': '14.12.2026',
+      'a11yStmtSiteLead': 'הצהרת הנגישות של אתר G.E.S.H.E.R. נפתחת בדפדפן.',
+      'a11yStmtSiteAction': 'פתיחת ההצהרה באתר',
+      'a11yStmtLim1': 'זוהי גרסת הדגמה עם נתונים בדויים.',
+      'a11yStmtLim3': 'האפליקציה קיימת רק ל-Android; גרסה ל-iOS עדיין אין.',
+      'a11yStmtIntro': 'זוהי גרסת הדגמה של אפליקציית התושבים של G.E.S.H.E.R. עם נתונים בדויים. אנו שואפים שכולם יוכלו להשתמש באפליקציה, ופועלים לפי התקן הישראלי ת״י 5568, רמה AA (המבוסס על WCAG 2.0), החל על אפליקציות ככל שהוא ישים. כאן מתואר מה כבר נעשה, איך זה נבדק ומה עדיין חסר.',
+      'a11yStmtChecked': 'בדיקות אוטומטיות (ניגודיות טקסט, גודל ותוויות של רכיבים לחיצים במסכים הראשיים, ארבע שפות) ובדיקה ידנית באמולטור של Android.',
+      'a11yStmtLim2': 'האפליקציה עדיין לא נבדקה עם קורא מסך.',
+      'a11yStmtLim4': 'גופן מערכת גדול לא נבדק בנפרד.',
+      'a11yStmtLim5': 'האתר ופורטל העובדים אינם כלולים בהצהרה זו; לאתר יש הצהרה משלו.',
+      'a11yStmtDone1': 'ניגודיות הטקסט במסכים הראשיים (כניסה, מסך הבית, רשימת היוזמות וכרטיס יוזמה, עזרה) נבדקת בבדיקות אוטומטיות בארבע שפות.',
+      'a11yStmtDone2': 'רכיבים שאפשר ללחוץ עליהם במסכים אלה אינם קטנים מ-48 × 48 פיקסלים לוגיים ויש להם תווית טקסט (נבדק בבדיקות אוטומטיות).',
+      'a11yStmtDone3': 'הממשק בארבע שפות (רוסית, אנגלית, עברית וערבית); השפה נבחרת בהגדרות. עברית וערבית נקראות מימין לשמאל והחצים מתהפכים.',
+      'a11yStmtDone4': 'כותרות המסכים עוברות לשורה שנייה ואינן נחתכות, ותוויות התפריט התחתון נכנסות ברוחב של 360 פיקסלים לוגיים (נבדק בבדיקות אוטומטיות).',
       'brandTagline': 'הקול שלך. העיר שלך.',
       'signIn': 'התחברות',
       'signUp': 'יצירת חשבון',
@@ -828,6 +882,33 @@ class AppLocalizations {
       'statusValidatedNoAction': 'נסגר ללא צעדים',
     },
     'ru': {
+      'a11yStmtTitle': 'Заявление о доступности',
+      'a11yStmtPending': 'уточняется',
+      'a11yStmtNotice': 'Уточняется: контакты координатора доступности и способы связи. Их нужно заполнить до настоящего запуска.',
+      'a11yStmtSecDone': 'Что сделано',
+      'a11yStmtSecChecked': 'Как проверяли',
+      'a11yStmtSecLimits': 'Известные ограничения',
+      'a11yStmtSecReport': 'Как сообщить о проблеме или попросить помощь',
+      'a11yStmtReport': 'Если что-то в приложении недоступно, вы можете написать или позвонить нам, попросить исправить недоступное или получить информацию другим способом. Способы связи будут указаны до настоящего запуска.',
+      'a11yStmtFieldEmail': 'Эл. почта',
+      'a11yStmtFieldPhone': 'Телефон',
+      'a11yStmtFieldName': 'Имя',
+      'a11yStmtSecCoord': 'Координатор доступности',
+      'a11yStmtSecDate': 'Дата обновления заявления',
+      'a11yStmtDate': '14.12.2026',
+      'a11yStmtSiteLead': 'Заявление о доступности сайта G.E.S.H.E.R. открывается в браузере.',
+      'a11yStmtSiteAction': 'Открыть заявление на сайте',
+      'a11yStmtLim1': 'Это демонстрационная версия с вымышленными данными.',
+      'a11yStmtLim3': 'Приложение есть только для Android; версии для iOS пока нет.',
+      'a11yStmtIntro': 'Это демонстрационная версия приложения жителя G.E.S.H.E.R. с вымышленными данными. Мы стремимся, чтобы приложением могли пользоваться все, и ориентируемся на израильский стандарт № 5568, уровень AA (он основан на WCAG 2.0); к приложениям он применяется в той мере, в какой это возможно. Здесь описано, что уже сделано, как это проверяли и чего ещё нет.',
+      'a11yStmtChecked': 'Автоматические тесты (контраст текста, размер и подписи нажимаемых элементов на основных экранах, четыре языка) и ручная проверка на эмуляторе Android.',
+      'a11yStmtLim2': 'Экранным чтецом приложение ещё не проверяли.',
+      'a11yStmtLim4': 'Крупный системный шрифт отдельно не проверяли.',
+      'a11yStmtLim5': 'Сайт и веб-портал сотрудников в это заявление не входят; у сайта есть своё заявление.',
+      'a11yStmtDone1': 'Контраст текста на основных экранах (вход, главная, список и карточка инициативы, справка) проверяется автотестами на четырёх языках.',
+      'a11yStmtDone2': 'Нажимаемые элементы на этих экранах не меньше 48 × 48 условных пикселей и имеют текстовую подпись (проверяется автотестами).',
+      'a11yStmtDone3': 'Интерфейс на четырёх языках (русский, английский, иврит, арабский); язык выбирается в настройках. Иврит и арабский читаются справа налево, стрелки в них зеркальны.',
+      'a11yStmtDone4': 'Заголовки экранов переносятся на вторую строку и не обрезаются, подписи нижнего меню помещаются при ширине 360 условных пикселей (проверяется автотестами).',
       'brandTagline': 'Ваш голос. Ваш город.',
       'signIn': 'Войти',
       'signUp': 'Создать аккаунт',
@@ -1234,6 +1315,33 @@ class AppLocalizations {
       'statusValidatedNoAction': 'Закрыто без мер',
     },
     'ar': {
+      'a11yStmtTitle': 'بيان إمكانية الوصول',
+      'a11yStmtPending': 'قيد التحديد',
+      'a11yStmtNotice': 'قيد التحديد: بيانات منسّق إمكانية الوصول ووسائل التواصل. يجب استكمالها قبل الإطلاق الفعلي.',
+      'a11yStmtSecDone': 'ما أُنجز',
+      'a11yStmtSecChecked': 'كيف جرى الفحص',
+      'a11yStmtSecLimits': 'قيود معروفة',
+      'a11yStmtSecReport': 'الإبلاغ عن مشكلة وطلب المساعدة',
+      'a11yStmtReport': 'إذا تعذّر استخدام جزء من التطبيق، يمكنك مراسلتنا أو الاتصال بنا، أو طلب إصلاح الجزء غير المتاح، أو طلب المعلومة بطريقة أخرى. ستُحدَّد وسائل التواصل قبل الإطلاق الفعلي.',
+      'a11yStmtFieldEmail': 'البريد الإلكتروني',
+      'a11yStmtFieldPhone': 'الهاتف',
+      'a11yStmtFieldName': 'الاسم',
+      'a11yStmtSecCoord': 'منسّق إمكانية الوصول',
+      'a11yStmtSecDate': 'تاريخ تحديث البيان',
+      'a11yStmtDate': '14.12.2026',
+      'a11yStmtSiteLead': 'يُفتح بيان إمكانية الوصول لموقع G.E.S.H.E.R. في المتصفح.',
+      'a11yStmtSiteAction': 'فتح البيان في الموقع',
+      'a11yStmtLim1': 'هذه نسخة تجريبية ببيانات وهمية.',
+      'a11yStmtLim3': 'التطبيق متوفر لنظام Android فقط؛ ولا توجد نسخة لنظام iOS بعد.',
+      'a11yStmtIntro': 'هذه نسخة تجريبية من تطبيق السكان G.E.S.H.E.R. ببيانات وهمية. نسعى لأن يتمكن الجميع من استخدام التطبيق، ونعتمد المعيار الإسرائيلي رقم 5568 بمستوى AA (المبني على WCAG 2.0)، وهو يُطبَّق على التطبيقات بقدر ما ينطبق. يوضح هذا البيان ما أُنجز وكيف جرى الفحص وما ينقص بعد.',
+      'a11yStmtChecked': 'اختبارات آلية (تباين النص وحجم وتسميات العناصر القابلة للّمس في الشاشات الرئيسية، بأربع لغات) وفحص يدوي على محاكي Android.',
+      'a11yStmtLim2': 'لم يُفحص التطبيق بعد بقارئ شاشة.',
+      'a11yStmtLim4': 'لم يُفحص الخط الكبير للنظام بشكل منفصل.',
+      'a11yStmtLim5': 'الموقع وبوابة الموظفين غير مشمولين بهذا البيان؛ وللموقع بيانه الخاص.',
+      'a11yStmtDone1': 'تباين النص في الشاشات الرئيسية (الدخول، الرئيسية، قائمة المبادرات وبطاقة المبادرة، المساعدة) يُفحص بالاختبارات الآلية بأربع لغات.',
+      'a11yStmtDone2': 'العناصر القابلة للّمس في هذه الشاشات لا تقل عن 48 × 48 بكسلًا منطقيًا ولها تسمية نصية (يُفحص بالاختبارات الآلية).',
+      'a11yStmtDone3': 'الواجهة بأربع لغات (الروسية والإنجليزية والعبرية والعربية)؛ وتُختار اللغة من الإعدادات. العبرية والعربية تُقرآن من اليمين إلى اليسار والأسهم معكوسة.',
+      'a11yStmtDone4': 'عناوين الشاشات تنتقل إلى سطر ثانٍ ولا تُقطع، وتسميات القائمة السفلية تتسع عند عرض 360 بكسلًا منطقيًا (يُفحص بالاختبارات الآلية).',
       'brandTagline': 'صوتك. مدينتك.',
       'signIn': 'تسجيل الدخول',
       'signUp': 'إنشاء حساب',
@@ -1632,6 +1740,35 @@ class AppLocalizations {
       'statusValidatedNoAction': 'أُغلق دون إجراء',
     },
   };
+
+  // Accessibility statement (stage 6.1).
+  String get a11yStmtTitle => _text('a11yStmtTitle');
+  String get a11yStmtPending => _text('a11yStmtPending');
+  String get a11yStmtNotice => _text('a11yStmtNotice');
+  String get a11yStmtSecDone => _text('a11yStmtSecDone');
+  String get a11yStmtSecChecked => _text('a11yStmtSecChecked');
+  String get a11yStmtSecLimits => _text('a11yStmtSecLimits');
+  String get a11yStmtSecReport => _text('a11yStmtSecReport');
+  String get a11yStmtReport => _text('a11yStmtReport');
+  String get a11yStmtFieldEmail => _text('a11yStmtFieldEmail');
+  String get a11yStmtFieldPhone => _text('a11yStmtFieldPhone');
+  String get a11yStmtFieldName => _text('a11yStmtFieldName');
+  String get a11yStmtSecCoord => _text('a11yStmtSecCoord');
+  String get a11yStmtSecDate => _text('a11yStmtSecDate');
+  String get a11yStmtDate => _text('a11yStmtDate');
+  String get a11yStmtSiteLead => _text('a11yStmtSiteLead');
+  String get a11yStmtSiteAction => _text('a11yStmtSiteAction');
+  String get a11yStmtLim1 => _text('a11yStmtLim1');
+  String get a11yStmtLim3 => _text('a11yStmtLim3');
+  String get a11yStmtIntro => _text('a11yStmtIntro');
+  String get a11yStmtChecked => _text('a11yStmtChecked');
+  String get a11yStmtLim2 => _text('a11yStmtLim2');
+  String get a11yStmtLim4 => _text('a11yStmtLim4');
+  String get a11yStmtLim5 => _text('a11yStmtLim5');
+  String get a11yStmtDone1 => _text('a11yStmtDone1');
+  String get a11yStmtDone2 => _text('a11yStmtDone2');
+  String get a11yStmtDone3 => _text('a11yStmtDone3');
+  String get a11yStmtDone4 => _text('a11yStmtDone4');
 
   String _text(String key) {
     final value =
