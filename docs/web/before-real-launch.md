@@ -1,6 +1,6 @@
 # Before the real launch (public site)
 
-The public site is a demo. Before it is opened to real residents, close the points below. The accessibility statement (`accessibility.html`) already tells the reader which of them are still open.
+The public site is a demo. Before it is opened to real residents, close the points below (accessibility, privacy). The accessibility statement (`accessibility.html`) already tells the reader which of the accessibility points are still open.
 
 ## Accessibility statement and legal basis
 
@@ -16,6 +16,10 @@ Open points ("to be confirmed" in the statement; text lives in `apps/public_web/
 6. **Apps**: the resident and staff apps need their own statements (stage 6); the site statement covers the website only.
 
 When a point is closed, replace the `fields` row by real text and delete the corresponding limitation; the page then shows no "to be confirmed" chips and the warning banner should be removed (`pending-notice` in `accessibility.js`) — the test `specs/accessibility.spec.ts` must be changed with it.
+
+## Privacy
+
+1. **QR code on the initiative page**: "Show QR code" loads the picture from an external service (`api.qrserver.com`, built in `apps/public_web/js/app-cta.js`), so the address of the initiative page is sent to a third party when the button is used. `privacy.html` does not mention it. Before launch either draw the QR code on the site itself (no external request), or name the service and what it receives in the privacy policy.
 
 ## Related
 
