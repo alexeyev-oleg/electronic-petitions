@@ -111,14 +111,16 @@ function renderQueueTiles(container, role) {
   container.innerHTML = `
     <div class="kpi-grid">
       ${tiles
-        .map(
-          (tile) => `
+        .map((tile) => {
+          const count = countListRows(tile.module, tile.filter);
+          // The caption agrees with the number ("1 инициатива", "2 инициативы", "5 инициатив").
+          return `
         <a class="kpi-card kpi-card--link" href="${listHref(tile.module, tile.filter)}" data-tile-module="${tile.module}" data-tile-filter="${tile.filter}">
-          <strong>${formatNumber(countListRows(tile.module, tile.filter))}</strong>
-          <span>${glueShortWords(t(tile.labelKey))}</span>
+          <strong>${formatNumber(count)}</strong>
+          <span>${glueShortWords(tPlural(tile.labelKey, count))}</span>
           ${ARROW_ICON}
-        </a>`,
-        )
+        </a>`;
+        })
         .join('')}
     </div>
     <p class="kpi-meta">${t('kpiDemoNote')}</p>

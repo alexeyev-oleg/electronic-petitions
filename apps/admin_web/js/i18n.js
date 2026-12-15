@@ -221,10 +221,10 @@
       ar: 'آخر الإجراءات',
     },
     kpiAddressCheck: {
-      ru: 'Ждут проверки адреса',
-      en: 'Need an address check',
-      he: 'ממתינים לבדיקת כתובת',
-      ar: 'بانتظار مراجعة العنوان',
+      ru: { one: 'Ждёт проверки адреса', few: 'Ждут проверки адреса', many: 'Ждут проверки адреса' },
+      en: { one: 'Needs an address check', other: 'Need an address check' },
+      he: { one: 'ממתין לבדיקת כתובת', two: 'ממתינים לבדיקת כתובת', other: 'ממתינים לבדיקת כתובת' },
+      ar: { zero: 'بانتظار مراجعة العنوان', one: 'بانتظار مراجعة العنوان', two: 'بانتظار مراجعة العنوان', few: 'بانتظار مراجعة العنوان', many: 'بانتظار مراجعة العنوان', other: 'بانتظار مراجعة العنوان' },
     },
     backToPetitions: {
       ru: 'К списку инициатив',
@@ -319,30 +319,40 @@
 
     // ---- Queue figures ----
     kpiPetitionsReview: {
-      ru: 'Инициатив на проверке',
-      en: 'Initiatives under review',
-      he: 'יוזמות בבדיקה',
-      ar: 'مبادرات قيد المراجعة',
+      ru: { one: 'Инициатива на проверке', few: 'Инициативы на проверке', many: 'Инициатив на проверке' },
+      en: { one: 'Initiative under review', other: 'Initiatives under review' },
+      he: { one: 'יוזמה בבדיקה', two: 'יוזמות בבדיקה', other: 'יוזמות בבדיקה' },
+      ar: { zero: 'مبادرات قيد المراجعة', one: 'مبادرة قيد المراجعة', two: 'مبادرتان قيد المراجعة', few: 'مبادرات قيد المراجعة', many: 'مبادرة قيد المراجعة', other: 'مبادرة قيد المراجعة' },
     },
-    kpiDrafts: { ru: 'Черновиков', en: 'Drafts', he: 'טיוטות', ar: 'مسودات' },
-    kpiNewComplaints: { ru: 'Новых жалоб', en: 'New complaints', he: 'תלונות חדשות', ar: 'شكاوى جديدة' },
+    kpiDrafts: {
+      ru: { one: 'Черновик', few: 'Черновика', many: 'Черновиков' },
+      en: { one: 'Draft', other: 'Drafts' },
+      he: { one: 'טיוטה', two: 'טיוטות', other: 'טיוטות' },
+      ar: { zero: 'مسودات', one: 'مسودة', two: 'مسودتان', few: 'مسودات', many: 'مسودة', other: 'مسودة' },
+    },
+    kpiNewComplaints: {
+      ru: { one: 'Новая жалоба', few: 'Новые жалобы', many: 'Новых жалоб' },
+      en: { one: 'New complaint', other: 'New complaints' },
+      he: { one: 'תלונה חדשה', two: 'תלונות חדשות', other: 'תלונות חדשות' },
+      ar: { zero: 'شكاوى جديدة', one: 'شكوى جديدة', two: 'شكويان جديدتان', few: 'شكاوى جديدة', many: 'شكوى جديدة', other: 'شكوى جديدة' },
+    },
     kpiComplaintsInProgress: {
-      ru: 'Жалоб в работе',
-      en: 'Complaints in progress',
-      he: 'תלונות בטיפול',
-      ar: 'شكاوى قيد المعالجة',
+      ru: { one: 'Жалоба в работе', few: 'Жалобы в работе', many: 'Жалоб в работе' },
+      en: { one: 'Complaint in progress', other: 'Complaints in progress' },
+      he: { one: 'תלונה בטיפול', two: 'תלונות בטיפול', other: 'תלונות בטיפול' },
+      ar: { zero: 'شكاوى قيد المعالجة', one: 'شكوى قيد المعالجة', two: 'شكويان قيد المعالجة', few: 'شكاوى قيد المعالجة', many: 'شكوى قيد المعالجة', other: 'شكوى قيد المعالجة' },
     },
     kpiNewViolations: {
-      ru: 'Новых сообщений о нарушениях',
-      en: 'New violation reports',
-      he: 'דיווחים חדשים על הפרות',
-      ar: 'بلاغات مخالفات جديدة',
+      ru: { one: 'Новое сообщение о нарушении', few: 'Новых сообщения о нарушениях', many: 'Новых сообщений о нарушениях' },
+      en: { one: 'New violation report', other: 'New violation reports' },
+      he: { one: 'דיווח חדש על הפרה', two: 'דיווחים חדשים על הפרות', other: 'דיווחים חדשים על הפרות' },
+      ar: { zero: 'بلاغات مخالفات جديدة', one: 'بلاغ مخالفة جديد', two: 'بلاغا مخالفة جديدان', few: 'بلاغات مخالفات جديدة', many: 'بلاغ مخالفة جديد', other: 'بلاغ مخالفة جديد' },
     },
     kpiAwaitingVisit: {
-      ru: 'Ждут выезда',
-      en: 'Waiting for a visit',
-      he: 'ממתינים לביקור',
-      ar: 'بانتظار زيارة',
+      ru: { one: 'Ждёт выезда', few: 'Ждут выезда', many: 'Ждут выезда' },
+      en: { one: 'Waiting for a visit', other: 'Waiting for a visit' },
+      he: { one: 'ממתין לביקור', two: 'ממתינים לביקור', other: 'ממתינים לביקור' },
+      ar: { zero: 'بانتظار زيارة', one: 'بانتظار زيارة', two: 'بانتظار زيارة', few: 'بانتظار زيارة', many: 'بانتظار زيارة', other: 'بانتظار زيارة' },
     },
     kpiDemoNote: { ru: 'Демонстрационные данные', en: 'Demo data', he: 'נתוני הדגמה', ar: 'بيانات تجريبية' },
 
@@ -1271,6 +1281,27 @@
     return interpolate(entry[_locale] || entry.en || entry.ru || key, params);
   }
 
+  /**
+   * Text that depends on a number (queue tiles): an entry whose language value is {category: text},
+   * the categories of Intl.PluralRules for that language (ru: one/few/many, he: one/two/other,
+   * ar: zero/one/two/few/many/other, en: one/other). A category with no text falls back to "other".
+   */
+  function tPlural(key, count) {
+    const entry = S[key];
+    const forms = entry && entry[_locale];
+    if (!forms || typeof forms === 'string') {
+      return t(key);
+    }
+    const category = new Intl.PluralRules(INTL[_locale]).select(Number(count) || 0);
+    return forms[category] || forms.other || forms.many || Object.values(forms)[0];
+  }
+
+  /** The forms of a number-dependent text in one language ({category: text}); null for a plain text. */
+  function pluralForms(key, id) {
+    const forms = S[key] && S[key][id];
+    return forms && typeof forms === 'object' ? { ...forms } : null;
+  }
+
   /** The same text in every language, for data the portal writes (notes, audit entries). */
   function text4(key, params) {
     const entry = S[key];
@@ -1465,9 +1496,11 @@
     applyStatic,
     redrawKeepingFields,
     personalLocale,
+    pluralForms,
     init,
   };
   global.t = t;
+  global.tPlural = tPlural;
   global.text4 = text4;
   global.loc = loc;
   global.formatDate = formatDate;

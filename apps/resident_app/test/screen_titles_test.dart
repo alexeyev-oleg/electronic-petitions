@@ -113,6 +113,20 @@ void main() {
                     (paragraph.text.style?.height ?? 1.2))
                 .round();
         if (lines > 1) twoLines.add('${entry.key} / $code');
+        // The title block stays inside the 56 dp bar with at least 2 dp to spare on both
+        // sides: a two-line title used to be 60 dp high and touched the bar edges.
+        final bar = tester.getRect(find.byType(AppBar));
+        final box = tester.getRect(finder);
+        expect(
+          box.top - bar.top,
+          greaterThanOrEqualTo(2),
+          reason: '${entry.key} ($code): title touches the top of the bar',
+        );
+        expect(
+          bar.bottom - box.bottom,
+          greaterThanOrEqualTo(2),
+          reason: '${entry.key} ($code): title touches the bottom of the bar',
+        );
       });
     }
   }

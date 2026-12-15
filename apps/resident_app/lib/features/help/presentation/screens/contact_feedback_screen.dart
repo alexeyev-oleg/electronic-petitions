@@ -154,16 +154,13 @@ class _ContactFeedbackScreenState extends State<ContactFeedbackScreen> {
                 mode: LaunchMode.externalApplication,
               ),
               icon: const Icon(Icons.open_in_new, size: 18),
-              // An address reads left to right in every interface language.
-              // One line, never broken at a slash: it shrinks when the
-              // screen is narrow.
-              label: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  AppLinks.publicWebDisplay,
-                  textDirection: TextDirection.ltr,
-                  softWrap: false,
-                ),
+              // An address reads left to right in every interface language. It is
+              // shown at the normal size; on a narrow screen it wraps onto a second line
+              // (Flutter breaks it at the hyphen) and is never scaled down to an unreadable
+              // size.
+              label: Text(
+                AppLinks.publicWebDisplay,
+                textDirection: TextDirection.ltr,
               ),
             ),
           ),

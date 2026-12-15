@@ -5,7 +5,8 @@
  *    the button opens a panel with the sections, the name and role, the language switch and "Sign out".
  *
  * The menu panel is a modal dialog: focus moves inside and stays there, Esc and the close button
- * shut it and give the focus back to the menu button, the page behind does not scroll.
+ * shut it and give the focus back to the menu button, the page behind does not scroll;
+ * focus that lands outside the panel (focusin) is brought back inside.
  * Needs i18n.js, auth.js (roleLabel, modulesForRole) and ui.js (renderLogo).
  */
 (function (global) {
@@ -70,22 +71,38 @@
     }
   }
 
-  /** Tab goes round inside the open panel. */
+  /**
+   * Tab goes round inside the open panel. The next control is chosen here, not by the browser:
+   * WebKit skips links on Tab (and lets focus fall to the page behind after the last field), so
+   * the browser's own order cannot be trusted to stay inside.
+   */
   function trapTab(event) {
     const items = Array.from(_panel.querySelectorAll(FOCUSABLE)).filter((el) => el.offsetParent !== null);
     if (items.length === 0) {
       return;
     }
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (!_panel.contains(document.activeElement)) {
-      event.preventDefault();
-      first.focus();
-    } else if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
+    event.preventDefault();
+    const at = items.indexOf(document.activeElement);
+    let next;
+    if (at === -1) {
+      next = event.shiftKey ? items[items.length - 1] : items[0];
+    } else {
+      next = items[(at + (event.shiftKey ? -1 : 1) + items.length) % items.length];
+    }
+    next.focus();
+  }
+
+  /**
+   * Focus that lands outside the open panel (WebKit does not Tab to links, a script or a
+   * screen reader can focus anything) is brought back to the first control of the panel.
+   * Tab is handled in trapTab; this covers every other way focus can leave.
+   */
+  function keepFocusInside(event) {
+    if (!isOpen() || _panel.contains(event.target)) {
+      return;
+    }
+    const first = _panel.querySelector('[data-menu-close]');
+    if (first) {
       first.focus();
     }
   }
@@ -146,6 +163,7 @@
       }
     });
     document.addEventListener('keydown', onKeydown);
+    document.addEventListener('focusin', keepFocusInside);
     // Back on a wide screen: nothing is left open behind the sidebar.
     window.matchMedia('(min-width: 961px)').addEventListener('change', (query) => {
       if (query.matches) {

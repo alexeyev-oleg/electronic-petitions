@@ -385,6 +385,32 @@ test.describe('phone layout', () => {
     });
   }
 
+  // The mechanism behind the trap: focus that lands outside the open panel (WebKit does not Tab to
+  // links, so Tab cannot be the only guard) is brought back inside. Checked with focus() calls,
+  // which do not depend on how the browser treats Tab.
+  test('focus moved outside the open menu is brought back inside; closed menu lets it go', async ({ browser }) => {
+    const { context, page } = await signedIn(browser, 'ru', 'admin@gesher.mock', 390);
+    const inside = () => page.evaluate(() => !!document.activeElement?.closest('#nav-drawer-panel'));
+    await page.locator('#menu-btn').click();
+    await expect(page.locator('#nav-drawer')).toBeVisible();
+    for (const target of ['#menu-btn', '#mobile-bar-title', 'body', '#view-overview a, #view-overview button']) {
+      await page.evaluate((selector) => {
+        const el = document.querySelector<HTMLElement>(selector);
+        if (el) {
+          el.setAttribute('tabindex', el.getAttribute('tabindex') ?? '-1');
+          el.focus();
+        }
+      }, target);
+      expect(await inside(), `focus() on ${target} is returned to the panel`).toBe(true);
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#nav-drawer')).toBeHidden();
+    await expect(page.locator('#menu-btn')).toBeFocused();
+    await page.evaluate(() => document.querySelector<HTMLElement>('#mobile-bar-title')!.focus());
+    expect(await inside(), 'with the menu closed focus stays where it was put').toBe(false);
+    await context.close();
+  });
+
   test('the language is switched inside the menu; the menu stays open and the page changes', async ({ browser }) => {
     const { context, page } = await signedIn(browser, 'ru', 'admin@gesher.mock', 390);
     await page.locator('#menu-btn').click();

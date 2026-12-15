@@ -1,6 +1,7 @@
 // Stage 6.2: every screen title of the inspector app fits the app bar at 360 dp in two
 // lines at most, with no ellipsis and without shortening the text (like the resident
-// app). Real screens, real app bars, all four languages.
+// app). Real screens, real app bars, all four languages. Stage 6.7: the screen is shown
+// with its back arrow like on a phone, and the title block keeps 2 dp to spare in the bar.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -130,6 +131,11 @@ void main() {
             ),
           ),
         );
+        // The router has to have shown the first page before the screen is pushed on top
+        // of it; otherwise the screen is the only page, has no back arrow, and its title
+        // gets 72 dp more room than on a real phone (the 6.7 test missed the clipped
+        // two-line titles of the inspector for exactly this reason).
+        await tester.pump(const Duration(milliseconds: 100));
         router.push('/screen');
         for (var i = 0; i < 6; i++) {
           await tester.runAsync(
@@ -143,6 +149,11 @@ void main() {
           tester.takeException(),
           isNull,
           reason: '${screen.name} ($code) overflows at 360 dp',
+        );
+        expect(
+          find.byType(BackButton),
+          findsOneWidget,
+          reason: '${screen.name} ($code): measured without the back arrow',
         );
         final finder = find.descendant(
           of: find.byType(AppBar),
@@ -165,6 +176,20 @@ void main() {
                     (paragraph.text.style?.height ?? 1.2))
                 .round();
         expect(lines, lessThanOrEqualTo(2));
+        // The title block stays inside the 56 dp bar with at least 2 dp to spare on both
+        // sides: a two-line title used to be 60 dp high and touched the bar edges.
+        final bar = tester.getRect(find.byType(AppBar));
+        final box = tester.getRect(text);
+        expect(
+          box.top - bar.top,
+          greaterThanOrEqualTo(2),
+          reason: '${screen.name} ($code): title touches the top of the bar',
+        );
+        expect(
+          bar.bottom - box.bottom,
+          greaterThanOrEqualTo(2),
+          reason: '${screen.name} ($code): title touches the bottom of the bar',
+        );
       });
     }
   }

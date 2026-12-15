@@ -1,6 +1,6 @@
-# Before the real launch (public site)
+# Before the real launch (public site, staff portal, apps)
 
-The public site is a demo. Before it is opened to real residents, close the points below (accessibility, privacy). The accessibility statement (`accessibility.html`) already tells the reader which of the accessibility points are still open.
+The public site, the staff portal and both apps are a demo. Before they are opened to real residents and staff, close the points below (accessibility, privacy; the sections "Staff portal" and "Inspector app" cover those two). The accessibility statement (`accessibility.html`) already tells the reader which of the accessibility points are still open.
 
 ## Accessibility statement and legal basis
 
@@ -20,7 +20,7 @@ When a point is closed, replace the `fields` row by real text and delete the cor
 ## Staff portal
 
 1. **Hebrew and Arabic**: the portal wording (apps/admin_web/js/i18n.js) and the four-language demo data are machine-produced. Native speakers must read them before the pilot; change the glossary (`docs/content/glossary.md`) first, then the dictionary.
-2. **Accessibility statement**: the staff portal has none yet; it must be written in four languages, together with the checks in point 6 above.
+2. **Accessibility statement**: the staff portal has none yet; it must be written in four languages, together with the certified audit and the screen-reader check (points 4 and 5 of "Accessibility statement and legal basis").
 3. **Link «Открыть на карте» (Google Maps)**: on the complaint and violation cards the link opens `https://www.google.com/maps/search/?api=1&query=<lat>,<lon>` in a new tab. The coordinates of the report are passed to Google when the staff member presses it (nothing is loaded before). Say so in the staff privacy notice, or replace the link by the city's own map.
 
 ## Inspector app

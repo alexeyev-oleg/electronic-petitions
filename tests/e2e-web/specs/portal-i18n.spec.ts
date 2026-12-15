@@ -356,3 +356,101 @@ test.describe('no sideways scroll', () => {
     expect(worse).toEqual([]);
   });
 });
+
+// ---------------------------------------------------------------------------------------------
+// Queue tiles of the overview: the caption agrees with the number in every language
+// ("1 инициатива", "2 инициативы", "5 инициатив"), not only in Russian.
+test.describe('plural forms of the overview tiles', () => {
+  const KEYS = [
+    'kpiPetitionsReview',
+    'kpiDrafts',
+    'kpiNewComplaints',
+    'kpiComplaintsInProgress',
+    'kpiNewViolations',
+    'kpiAwaitingVisit',
+    'kpiAddressCheck',
+  ];
+
+  for (const locale of PORTAL_LOCALES) {
+    test(`${locale}: every form Intl.PluralRules gives for 0..110 has its own text`, async ({ browser }) => {
+      const { context, page } = await open(browser, locale, 'admin@gesher.mock');
+      const found = await page.evaluate(
+        ([id, keys]) => {
+          const intl = { ru: 'ru-RU', en: 'en-GB', he: 'he-IL', ar: 'ar-u-nu-latn' }[id as string]!;
+          const rules = new Intl.PluralRules(intl);
+          const categories = new Set<string>();
+          for (let n = 0; n <= 110; n += 1) categories.add(rules.select(n));
+          const forms = Object.fromEntries((keys as string[]).map((k) => [k, (window as any).GesherI18n.pluralForms(k, id)]));
+          return { categories: [...categories].sort(), forms };
+        },
+        [locale, KEYS] as const,
+      );
+      expect(found.categories.length).toBeGreaterThan(1);
+      const missing: string[] = [];
+      for (const key of KEYS) {
+        const forms = found.forms[key] as Record<string, string> | null;
+        if (!forms) {
+          missing.push(`${key}: no forms`);
+          continue;
+        }
+        for (const category of found.categories) {
+          if (!forms[category]?.trim()) missing.push(`${key}: no "${category}"`);
+        }
+      }
+      expect(missing).toEqual([]);
+      await context.close();
+    });
+  }
+
+  test('ru: the caption follows the number (1, 2, 5, 11, 21, 22, 25, 101)', async ({ browser }) => {
+    const { context, page } = await open(browser, 'ru', 'admin@gesher.mock');
+    const texts = await page.evaluate(() => {
+      const out: Record<number, string> = {};
+      for (const n of [0, 1, 2, 4, 5, 11, 12, 21, 22, 25, 101]) out[n] = (window as any).tPlural('kpiPetitionsReview', n);
+      return out;
+    });
+    expect(texts).toEqual({
+      0: 'Инициатив на проверке',
+      1: 'Инициатива на проверке',
+      2: 'Инициативы на проверке',
+      4: 'Инициативы на проверке',
+      5: 'Инициатив на проверке',
+      11: 'Инициатив на проверке',
+      12: 'Инициатив на проверке',
+      21: 'Инициатива на проверке',
+      22: 'Инициативы на проверке',
+      25: 'Инициатив на проверке',
+      101: 'Инициатива на проверке',
+    });
+    await context.close();
+  });
+
+  for (const locale of PORTAL_LOCALES) {
+    test(`${locale}: each drawn tile shows the caption of its own number, the link name is "number caption"`, async ({ browser }) => {
+      for (const email of ['admin@gesher.mock', 'moderator@gesher.mock', 'supervisor@gesher.mock']) {
+        const { context, page } = await open(browser, locale, email);
+        const wrong = await page.evaluate(([id, keys]) => {
+          const intl = { ru: 'ru-RU', en: 'en-GB', he: 'he-IL', ar: 'ar-u-nu-latn' }[id as string]!;
+          const rules = new Intl.PluralRules(intl);
+          const api = (window as any).GesherI18n;
+          const bad: string[] = [];
+          const tiles = [...document.querySelectorAll<HTMLAnchorElement>('#kpi-panel a.kpi-card')];
+          for (const tile of tiles) {
+            const raw = tile.querySelector('strong')!.textContent!.trim();
+            const number = Number(raw.replace(/\D/g, ''));
+            const caption = tile.querySelector('span')!.textContent!.replace(/ /g, ' ').trim();
+            const expected = (keys as string[]).map((k) => api.pluralForms(k, id)[rules.select(number)]);
+            if (!expected.includes(caption)) bad.push(`${raw} ${caption}`);
+            // The name read aloud is the content of the link: the number first, then its caption.
+            const name = tile.textContent!.replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+            if (!name.startsWith(raw) || !name.includes(caption)) bad.push(`name "${name}"`);
+          }
+          return { bad, count: tiles.length };
+        }, [locale, KEYS] as const);
+        expect(wrong.count, email).toBeGreaterThan(0);
+        expect(wrong.bad, `${locale} ${email}`).toEqual([]);
+        await context.close();
+      }
+    });
+  }
+});

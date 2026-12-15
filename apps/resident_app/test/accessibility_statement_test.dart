@@ -2,12 +2,14 @@
 // Settings menu, shows every section and the "to be confirmed" chips in all four
 // languages at 360 dp without overflow, and every text exists in every language.
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:resident_app/app/localization/app_localizations.dart';
 import 'package:resident_app/app/theme/app_theme.dart';
+import 'package:resident_app/core/constants/app_links.dart';
 import 'package:resident_app/features/help/presentation/screens/accessibility_statement_screen.dart';
 import 'package:resident_app/features/profile/presentation/screens/settings_screen.dart';
 import 'package:resident_app/shared/repositories/auth_repository_provider.dart';
@@ -165,6 +167,40 @@ void main() {
       final l10n = AppLocalizations(Locale(code));
       // 2 contact fields + 3 coordinator fields
       expect(find.widgetWithText(Chip, l10n.a11yStmtPending), findsNWidgets(5));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('the site link shows the address at a readable size ($code)', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        code,
+        () => const AccessibilityStatementScreen(),
+        height: 6000,
+      );
+      final shown = AppLinks.accessibilityStatementDisplay;
+      final button = find.widgetWithText(TextButton, shown);
+      expect(button, findsOneWidget);
+      expect(
+        find.ancestor(of: find.text(shown), matching: find.byType(FittedBox)),
+        findsNothing,
+        reason: 'the address is not scaled down to fit one line',
+      );
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find.byWidgetPredicate(
+          (w) => w is RichText && w.text.toPlainText() == shown,
+        ),
+      );
+      expect(paragraph.text.toPlainText(), shown);
+      expect(paragraph.didExceedMaxLines, isFalse);
+      expect(paragraph.text.style?.fontSize ?? 14, greaterThanOrEqualTo(12));
+      expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
+      expect(tester.getRect(find.text(shown)).right, lessThanOrEqualTo(360));
+      expect(
+        tester.widget<Text>(find.text(shown)).textDirection,
+        TextDirection.ltr,
+      );
       expect(tester.takeException(), isNull);
     });
   }

@@ -103,9 +103,8 @@ class _PendingNotice extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: DsStatus.review.fg),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: DsStatus.review.fg),
             ),
           ),
         ],
@@ -220,15 +219,14 @@ class _SiteLink extends StatelessWidget {
               mode: LaunchMode.externalApplication,
             ),
             icon: const Icon(Icons.open_in_new, size: 18),
-            // An address reads left to right in every language; one line.
-            label: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                AppLinks.accessibilityStatementDisplay,
-                textDirection: TextDirection.ltr,
-                softWrap: false,
-                semanticsLabel: l10n.a11yStmtSiteAction,
-              ),
+            // An address reads left to right in every interface language. It is
+            // shown at the normal size; on a narrow screen it wraps onto a second line
+            // (Flutter breaks it at the hyphen) and is never scaled down to an unreadable
+            // size.
+            label: Text(
+              AppLinks.accessibilityStatementDisplay,
+              textDirection: TextDirection.ltr,
+              semanticsLabel: l10n.a11yStmtSiteAction,
             ),
           ),
         ),

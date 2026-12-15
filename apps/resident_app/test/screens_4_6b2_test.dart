@@ -203,7 +203,7 @@ void main() {
       );
     });
 
-    testWidgets('contacts ($code, 360 dp): the site address is a link', (
+    testWidgets('contacts ($code, 360 dp): the site address is a readable link', (
       tester,
     ) async {
       await _pump(tester, const ContactFeedbackScreen(), code);
@@ -216,22 +216,26 @@ void main() {
       expect(shown.endsWith('/'), isFalse);
       final label = find.widgetWithText(TextButton, shown);
       expect(label, findsOneWidget);
-      // The whole address sits on one line at 360 dp, read left to right.
+      // Read left to right, at the normal size: never scaled down to fit one line
+      // (a FittedBox made the address unreadably small); on a narrow screen it wraps.
       final text = tester.widget<Text>(
         find.descendant(of: label, matching: find.text(shown)),
       );
       expect(text.textDirection, TextDirection.ltr);
-      final paragraph = tester.renderObject<RenderParagraph>(find.text(shown));
       expect(
-        paragraph
-            .getBoxesForSelection(
-              TextSelection(baseOffset: 0, extentOffset: shown.length),
-            )
-            .map((b) => b.top)
-            .toSet()
-            .length,
-        1,
+        find.ancestor(of: find.text(shown), matching: find.byType(FittedBox)),
+        findsNothing,
       );
+      final paragraph = tester.renderObject<RenderParagraph>(find.text(shown));
+      expect(paragraph.text.toPlainText(), shown);
+      expect(paragraph.didExceedMaxLines, isFalse);
+      expect(
+        paragraph.text.style?.fontSize ?? 14,
+        greaterThanOrEqualTo(12),
+        reason: 'the address is drawn at a readable size',
+      );
+      expect(tester.getSize(label).height, greaterThanOrEqualTo(48));
+      expect(tester.getRect(find.text(shown)).right, lessThanOrEqualTo(360));
     });
 
     testWidgets('attachment tiles ($code, 360 dp): one look in every form', (
