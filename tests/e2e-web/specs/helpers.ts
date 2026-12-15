@@ -108,10 +108,46 @@ export function staffLocaleState(locale: Locale) {
   };
 }
 
-/** Opens a section of the staff workspace by its address (the sidebar is not there on a phone). */
+/**
+ * Opens a section of the staff workspace by its address (the sidebar is not there on a phone).
+ * Returns when the portal has drawn the section: the menu link of that section is the current page.
+ * The sidebar link and the phone menu link both carry it; whichever exists is enough.
+ */
 export async function openPortalSection(page: Page, section: string) {
   await page.evaluate((id) => {
     window.location.hash = id;
   }, section);
-  await page.waitForTimeout(200);
+  await page
+    .locator(`[aria-current="page"][data-module="${section}"], [aria-current="page"][data-drawer-module="${section}"]`)
+    .first()
+    .waitFor({ state: 'attached' });
+}
+
+/**
+ * Returns when the page has stopped changing by itself: the fonts are loaded and no CSS transition
+ * or animation is running. Use it before measuring colours, positions or sizes instead of a pause.
+ */
+export async function settled(page: Page) {
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' && a.playState !== 'pending'));
+}
+
+/** Returns when the element has stopped scrolling horizontally (the same position for 5 frames in a row). */
+export async function scrollSettled(page: Page, selector: string) {
+  await page.evaluate(
+    (sel) =>
+      new Promise<void>((resolve) => {
+        const el = document.querySelector(sel)!;
+        let last = Number.NaN;
+        let still = 0;
+        const tick = () => {
+          still = el.scrollLeft === last ? still + 1 : 0;
+          last = el.scrollLeft;
+          if (still >= 5) resolve();
+          else requestAnimationFrame(tick);
+        };
+        tick();
+      }),
+    selector,
+  );
 }

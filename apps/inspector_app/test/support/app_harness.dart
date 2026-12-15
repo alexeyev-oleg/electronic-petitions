@@ -18,6 +18,7 @@ import 'package:inspector_app/features/triage/presentation/screens/triage_queue_
 import 'package:inspector_app/features/triage/presentation/screens/triage_report_detail_screen.dart';
 import 'package:inspector_app/shared/providers/shared_preferences_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'queues_ready.dart';
 
 const testLocales = ['ru', 'en', 'he', 'ar'];
 
@@ -91,8 +92,7 @@ Future<TestApp> startApp(WidgetTester tester, String code) async {
       email: MockInspectorCredentials.email,
       password: MockInspectorCredentials.password,
     );
-    container.read(triageControllerProvider);
-    await Future<void>.delayed(const Duration(milliseconds: 800));
+    await awaitQueuesLoaded(container);
   });
   final router = GoRouter(
     routes: [

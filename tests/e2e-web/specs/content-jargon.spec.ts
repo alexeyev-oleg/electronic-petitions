@@ -80,7 +80,7 @@ test.describe('jargon portal', () => {
       expect(modules.length, 'role sees at least one module').toBeGreaterThan(0);
       for (const id of modules) {
         await page.click(`[data-module="${id}"]`);
-        await page.waitForTimeout(300);
+        await page.locator(`[data-module="${id}"][aria-current="page"]`).waitFor();
         const hits = findJargon(await visibleText(page, portalExclude()), 'ru');
         if (hits.length) problems.push(`${user.role} › ${id}:\n${report(hits)}`);
       }

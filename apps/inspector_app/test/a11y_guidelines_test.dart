@@ -16,11 +16,11 @@ import 'package:inspector_app/features/help/presentation/screens/accessibility_s
 import 'package:inspector_app/features/help/presentation/screens/help_screen.dart';
 import 'package:inspector_app/features/home/presentation/screens/home_screen.dart';
 import 'package:inspector_app/features/triage/application/inspector_triage_action.dart';
-import 'package:inspector_app/features/triage/application/triage_controller.dart';
 import 'package:inspector_app/features/triage/presentation/screens/triage_queue_screen.dart';
 import 'package:inspector_app/features/triage/presentation/screens/triage_report_detail_screen.dart';
 import 'package:inspector_app/shared/providers/shared_preferences_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'support/queues_ready.dart';
 
 const _locales = ['ru', 'en', 'he', 'ar'];
 
@@ -82,8 +82,7 @@ void main() {
         addTearDown(container.dispose);
         // The queue provider loads the mock seed itself (real async): wait for it.
         await tester.runAsync(() async {
-          final triage = container.read(triageControllerProvider);
-          await Future<void>.delayed(const Duration(milliseconds: 800));
+          final triage = await awaitQueuesLoaded(container);
           if (screen.dispatch) {
             await triage.applyAction(
               reportId: 'e1',

@@ -2,7 +2,7 @@
 // 48px fields with borderStrong, scrim under modals, no inline styles, no horizontal scroll.
 import { expect, test, type Page } from '@playwright/test';
 import { oddFontWeights, textContrastProblems } from './contrast-scan';
-import { openPortalSection, staffLocaleState } from './helpers';
+import { openPortalSection, settled, staffLocaleState } from './helpers';
 
 const STAFF = '/staff';
 
@@ -44,7 +44,7 @@ for (const width of [1440, 390]) {
           await shot.open(page);
         }
         await page.waitForLoadState('networkidle');
-        await page.waitForTimeout(200);
+        await settled(page);
 
         expect(await textContrastProblems(page), 'texts below AA contrast').toEqual([]);
         expect(await oddFontWeights(page), 'text outside 400/500/600').toEqual([]);

@@ -16,9 +16,9 @@ import 'package:inspector_app/core/widgets/app_status_chip.dart';
 import 'package:inspector_app/features/dispatch/presentation/screens/dispatch_task_detail_screen.dart';
 import 'package:inspector_app/features/triage/presentation/screens/triage_report_detail_screen.dart';
 import 'package:inspector_app/features/triage/application/inspector_triage_action.dart';
-import 'package:inspector_app/features/triage/application/triage_controller.dart';
 import 'package:inspector_app/shared/providers/shared_preferences_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'support/queues_ready.dart';
 
 const _codes = ['en', 'he', 'ru', 'ar'];
 
@@ -128,8 +128,7 @@ void main() {
           addTearDown(container.dispose);
           // The provider loads the queue itself (real async); let it finish first.
           await tester.runAsync(() async {
-            final triage = container.read(triageControllerProvider);
-            await Future<void>.delayed(const Duration(milliseconds: 800));
+            final triage = await awaitQueuesLoaded(container);
             if (dispatch) {
               // move a seed report into the dispatch queue
               await triage.applyAction(

@@ -9,7 +9,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { textContrastProblems } from './contrast-scan';
-import { LOCALES, RTL_LOCALES, measureOverflow, openPage, type Locale } from './helpers';
+import { LOCALES, RTL_LOCALES, measureOverflow, openPage, scrollSettled, type Locale } from './helpers';
 
 const TITLE: Record<Locale, string> = {
   ru: 'Ваш голос. Ваш город.',
@@ -267,7 +267,7 @@ for (const locale of LOCALES) {
     await page.locator('.feed-card').first().focus();
     for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
     await expect(fourth).toBeFocused();
-    await page.waitForTimeout(500);
+    await scrollSettled(page, '.feed__track');
     const r = await page.evaluate(() => {
       const track = document.querySelector('.feed__track')!.getBoundingClientRect();
       const card = (document.activeElement as HTMLElement).getBoundingClientRect();

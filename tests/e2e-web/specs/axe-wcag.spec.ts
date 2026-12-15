@@ -4,7 +4,7 @@
 // axe's own message (for color-contrast: both colours and the ratio); see docs/design/style.md.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { LOCALES, PAGES, openPage, openPortalSection, staffLocaleState } from './helpers';
+import { LOCALES, PAGES, openPage, openPortalSection, settled, staffLocaleState } from './helpers';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const WIDTHS = [390, 1280] as const;
@@ -72,7 +72,7 @@ for (const width of WIDTHS) {
           await view.open(page);
         }
         await page.waitForLoadState('networkidle');
-        await page.waitForTimeout(200);
+        await settled(page);
         const found = await violations(page);
         await context.close();
         expect(found, `axe violations on portal "${view.name}" (ru, ${width}px)`).toEqual([]);

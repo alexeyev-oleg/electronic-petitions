@@ -17,10 +17,17 @@ concurrency:
   # cancelling a run there could tear down a deployment to Pages that is already going.
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+# Every job has a timeout (the default is 360 minutes: a hung shard would hold "deploy" for six hours).
+# The values are about three times the expected time of the job, taken from local measurements:
+# resident Flutter shard 225-271 s plus about 3 min of Flutter setup, pub get and analyze (about 8 min);
+# e2e shard about 3-4 min of tests plus about 1.5 min of install (about 5 min, 983 tests took about
+# 9 min with 4 workers); the static checks, the Pages smoke test and the merge job take 1-3 min.
+# After the first run on GitHub the numbers are checked against the real times.
 jobs:
   static-checks:
     name: Static checks
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -50,6 +57,7 @@ jobs:
   pages-smoke:
     name: Pages smoke
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -64,6 +72,7 @@ jobs:
   flutter:
     name: Flutter (${{ matrix.app }}, shard ${{ matrix.shard }} of ${{ matrix.total }})
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -107,6 +116,7 @@ jobs:
     needs: flutter
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Every Flutter shard succeeded
         run: |
@@ -119,6 +129,7 @@ jobs:
   e2e-shards:
     name: Web e2e shard ${{ matrix.shard }} of 4
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -177,6 +188,7 @@ jobs:
     needs: e2e-shards
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -229,6 +241,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       pages: write

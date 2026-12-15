@@ -5,7 +5,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { Browser, expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { findForeignScript, findJargon, portalExclude, report, visibleText } from './content-helpers';
-import { openPortalSection, STAFF_LOCALE_KEY, type Locale } from './helpers';
+import { openPortalSection, settled, STAFF_LOCALE_KEY, type Locale } from './helpers';
 
 const STAFF = '/staff';
 
@@ -41,10 +41,6 @@ async function open(browser: Browser, locale: Locale | null, email: string | nul
 
 type View = { name: string; open: (p: Page) => Promise<void> };
 const go = (path: string) => async (p: Page) => void (await p.goto(`${STAFF}/${path}`, { waitUntil: 'networkidle' }));
-const click = (selector: string) => async (p: Page) => {
-  await p.click(selector);
-  await p.waitForTimeout(150);
-};
 const section = (id: string) => async (p: Page) => openPortalSection(p, id);
 
 /** Every page of the portal for the administrator (it sees all modules). */
@@ -91,7 +87,7 @@ async function eachView(session: Session, views: View[], check: (name: string) =
   for (const view of views) {
     await view.open(session.page);
     await session.page.waitForLoadState('networkidle');
-    await session.page.waitForTimeout(150);
+    await settled(session.page);
     await check(view.name);
   }
 }

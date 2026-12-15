@@ -23,11 +23,11 @@ import 'package:inspector_app/features/dispatch/presentation/screens/dispatch_ta
 import 'package:inspector_app/features/help/presentation/screens/accessibility_statement_screen.dart';
 import 'package:inspector_app/features/help/presentation/screens/help_screen.dart';
 import 'package:inspector_app/features/home/presentation/screens/home_screen.dart';
-import 'package:inspector_app/features/triage/application/triage_controller.dart';
 import 'package:inspector_app/features/triage/presentation/screens/triage_queue_screen.dart';
 import 'package:inspector_app/features/triage/presentation/screens/triage_report_detail_screen.dart';
 import 'package:inspector_app/shared/providers/shared_preferences_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'support/queues_ready.dart';
 
 const _langs = ['ru', 'en', 'he', 'ar'];
 
@@ -102,9 +102,8 @@ void main() {
               password: MockInspectorCredentials.password,
             );
           }
-          container.read(triageControllerProvider);
           container.read(dispatchControllerProvider);
-          await Future<void>.delayed(const Duration(milliseconds: 800));
+          await awaitQueuesLoaded(container);
         });
         final title = screen.title(AppLocalizations(Locale(code)));
         final router = GoRouter(

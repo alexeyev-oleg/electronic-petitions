@@ -9,7 +9,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { textContrastProblems } from './contrast-scan';
-import { LOCALES, PAGES, RTL_LOCALES, measureOverflow, openPage, type Locale } from './helpers';
+import { LOCALES, PAGES, RTL_LOCALES, measureOverflow, openPage, settled, type Locale } from './helpers';
 
 const SKIP: Record<Locale, string> = {
   ru: 'Перейти к содержимому',
@@ -40,7 +40,8 @@ for (const locale of LOCALES) {
       const { context, page } = await openPage(browser, path, locale, 1280);
       await page.waitForSelector('#skip-link');
       await page.keyboard.press('Tab');
-      await page.waitForTimeout(400); // the link slides in
+      await expect(page.locator('#skip-link')).toBeFocused();
+      await settled(page); // the link slides in
       const f = await page.evaluate(() => {
         const a = document.activeElement as HTMLElement;
         const r = a.getBoundingClientRect();
