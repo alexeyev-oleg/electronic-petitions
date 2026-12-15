@@ -10,7 +10,8 @@ export default defineConfig({
   workers: Number(process.env.WORKERS || (process.env.CI ? 2 : 4)),
   forbidOnly: !!process.env.CI,
   retries: 0,
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['list'], ['html', { open: 'never' }]],
+  // CI shards override this with --reporter=blob and merge the blobs into one HTML report.
+  reporter: [['list'], ['html', { open: 'never' }]],
   outputDir: process.env.SITE_OUT ? `test-results/${SITE_OUT}` : 'test-results',
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
