@@ -6,7 +6,8 @@ import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/screen_title.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_inspector_action_sheet.dart';
-import '../../../../core/widgets/app_media_gallery.dart';
+import '../../../../core/widgets/report_photo.dart';
+import '../../../../core/widgets/route_button.dart';
 import '../../../../core/widgets/app_status_chip.dart';
 import '../../application/inspector_triage_action.dart';
 import '../../application/triage_controller.dart';
@@ -59,10 +60,26 @@ class _TriageReportDetailScreenState
             alignment: AlignmentDirectional.centerStart,
             child: AppStatusChip(status: report.status),
           ),
+          if (report.hasPhoto) ...[
+            const SizedBox(height: DsSpacing.md),
+            ReportPhotoBlock(
+              assetPath: report.coverImage!,
+              reportTitle: report.title.of(context),
+            ),
+          ],
           const SizedBox(height: DsSpacing.md),
           Text(report.description.of(context)),
           const SizedBox(height: DsSpacing.md),
-          Text('${l10n.locationLabel}: ${report.locationLabel.of(context)}'),
+          ReportAddressCard(
+            address: report.locationLabel.of(context),
+            coordinates: report.hasCoordinates
+                ? ltrIsolate(
+                    '${report.latitude!.toStringAsFixed(3)}, ${report.longitude!.toStringAsFixed(3)}',
+                  )
+                : null,
+            latitude: report.latitude,
+            longitude: report.longitude,
+          ),
           const SizedBox(height: DsSpacing.sm),
           Text('${l10n.trustLevelLabel}: ${l10n.trustValue(report.trustLabel)}'),
           const SizedBox(height: DsSpacing.sm),
@@ -71,19 +88,9 @@ class _TriageReportDetailScreenState
             const SizedBox(height: DsSpacing.sm),
             Text('${l10n.actionNoteLabel}: ${report.actionNote!.of(context)}'),
           ],
-          if (report.latitude != null && report.longitude != null) ...[
-            const SizedBox(height: DsSpacing.sm),
-            Text(
-              '${l10n.coordinatesLabel}: ${ltrIsolate('${report.latitude!.toStringAsFixed(3)}, ${report.longitude!.toStringAsFixed(3)}')}',
-            ),
-          ],
           if (report.geoMismatch) ...[
             const SizedBox(height: DsSpacing.md),
             AppInfoBanner(message: l10n.geoMismatchNotice),
-          ],
-          if (report.hasMedia) ...[
-            const SizedBox(height: DsSpacing.md),
-            AppMediaGallery(attachments: report.mediaAttachments),
           ],
           if (report.isClosed) ...[
             const SizedBox(height: DsSpacing.lg),
@@ -162,33 +169,10 @@ class _TriageReportDetailScreenState
   }
 
   Future<void> _mergeCase(BuildContext context, AppLocalizations l10n) async {
-    final caseController = TextEditingController(text: 'existing-case-104');
     final caseId = await showDialog<String>(
       context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: Text(l10n.mergeCaseDialogTitle),
-          content: TextField(
-            controller: caseController,
-            decoration: InputDecoration(
-              labelText: l10n.mergeCaseIdLabel,
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(l10n.cancelAction),
-            ),
-            FilledButton(
-              onPressed: () =>
-                  Navigator.of(dialogContext).pop(caseController.text.trim()),
-              child: Text(l10n.confirmSensitiveAction),
-            ),
-          ],
-        );
-      },
+      builder: (_) => const _MergeCaseDialog(),
     );
-    caseController.dispose();
 
     if (!mounted || caseId == null || caseId.isEmpty) {
       return;
@@ -234,6 +218,68 @@ class _TriageReportDetailScreenState
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(l10n.actionAppliedNotice)),
+    );
+  }
+}
+
+/// The number of the report to merge with. The field is empty (no technical text is filled in),
+/// the hint shows an example, and an empty field is refused inside the dialog.
+class _MergeCaseDialog extends StatefulWidget {
+  const _MergeCaseDialog();
+
+  @override
+  State<_MergeCaseDialog> createState() => _MergeCaseDialogState();
+}
+
+class _MergeCaseDialogState extends State<_MergeCaseDialog> {
+  final _controller = TextEditingController();
+  String? _error;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit(AppLocalizations l10n) {
+    final value = _controller.text.trim();
+    if (value.isEmpty) {
+      setState(() => _error = l10n.mergeCaseIdRequired);
+      return;
+    }
+    Navigator.of(context).pop(value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.mergeCaseDialogTitle),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        decoration: InputDecoration(
+          labelText: l10n.mergeCaseIdLabel,
+          hintText: l10n.mergeCaseIdHint,
+          errorText: _error,
+        ),
+        onChanged: (_) {
+          if (_error != null) {
+            setState(() => _error = null);
+          }
+        },
+        onSubmitted: (_) => _submit(l10n),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancelAction),
+        ),
+        FilledButton(
+          onPressed: () => _submit(l10n),
+          child: Text(l10n.confirmSensitiveAction),
+        ),
+      ],
     );
   }
 }

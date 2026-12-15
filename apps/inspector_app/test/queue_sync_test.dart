@@ -47,22 +47,13 @@ class _App {
     await _settle(tester);
   }
 
-  /// A number on a home tile.
-  int tile(String label) {
-    final column = find
-        .ancestor(of: find.text(label), matching: find.byType(Column))
-        .first;
-    final text = tester
-        .widget<Text>(
-          find.descendant(of: column, matching: find.byType(Text)).first,
-        )
-        .data!;
-    return int.parse(text);
-  }
+  /// A number on a home tile: newReports, lowTrust, assigned, completed.
+  int tile(String id) => int.parse(
+    tester.widget<Text>(find.byKey(ValueKey('home-tile-$id-value'))).data!,
+  );
 
-  /// The number in a home list row: "Field visits · 2" or "New reports · N reports".
-  Finder row(String title) =>
-      find.textContaining('$title · ', findRichText: true);
+  /// A link row on the home screen: triage ("New reports") or dispatch ("My field visits").
+  Finder row(String id) => find.byKey(ValueKey('home-row-$id'));
 
   Future<void> tap(Finder finder) async {
     await tester.tap(finder.first);
@@ -156,14 +147,14 @@ void main() {
   for (final code in _locales) {
     testWidgets(
       'visits opened first, then "Schedule field visit" from the report card: '
-      'tile, "Field visits · N" and the rows agree ($code)',
+      'tile, the "My field visits" line and the rows agree ($code)',
       (tester) async {
         final app = await _start(tester, code);
         final l10n = app.l10n;
 
         // Demo data: one visit. Open the visits list and come back (this is what v1 got wrong).
-        expect(app.tile(l10n.kpiDispatchActive), 1);
-        await app.tap(app.row(l10n.dispatchQueueTitle));
+        expect(app.tile('assigned'), 1);
+        await app.tap(app.row('dispatch'));
         expect(app.cards, 1, reason: 'one visit in the demo data');
         await app.back();
 
@@ -172,34 +163,31 @@ void main() {
         await app.act(l10n.dispatchTaskAction);
         await app.back();
 
-        expect(app.tile(l10n.kpiDispatchActive), 2);
-        expect(app.row(l10n.dispatchQueueTitle), findsOneWidget);
+        expect(app.tile('assigned'), 2);
+        expect(app.row('dispatch'), findsOneWidget);
         expect(
-          find.textContaining(
-            '${l10n.dispatchQueueTitle} · 2',
-            findRichText: true,
-          ),
+          find.text(l10n.myDispatchSummary(assigned: 2, onSite: 0)),
           findsOneWidget,
         );
 
         // The list shows as many rows as the tile and the line say.
-        await app.tap(app.row(l10n.dispatchQueueTitle));
+        await app.tap(app.row('dispatch'));
         expect(
           app.cards,
           2,
           reason: 'rows of the visits list = tile "Active visits"',
         );
-        expect(find.text(l10n.queueCountLabel(2)), findsOneWidget);
+        expect(find.text(l10n.dispatchCountLabel(2)), findsOneWidget);
         await app.back();
 
         // A second visit: 3 everywhere.
         await app.open('/triage/e2');
         await app.act(l10n.dispatchTaskAction);
         await app.back();
-        expect(app.tile(l10n.kpiDispatchActive), 3);
-        await app.tap(app.row(l10n.dispatchQueueTitle));
+        expect(app.tile('assigned'), 3);
+        await app.tap(app.row('dispatch'));
         expect(app.cards, 3);
-        expect(find.text(l10n.queueCountLabel(3)), findsOneWidget);
+        expect(find.text(l10n.dispatchCountLabel(3)), findsOneWidget);
         await app.back();
       },
     );
@@ -212,18 +200,18 @@ void main() {
         final l10n = app.l10n;
 
         // Open both lists first, so both exist before the actions.
-        await app.tap(app.row(l10n.dispatchQueueTitle));
+        await app.tap(app.row('dispatch'));
         await app.back();
-        await app.tap(app.row(l10n.triageQueueTitle));
+        await app.tap(app.row('triage'));
         expect(app.cards, 3);
         await app.back();
-        expect(app.tile(l10n.kpiTriageOpen), 3);
+        expect(app.tile('newReports'), 3);
 
         await app.open('/triage/e1');
         await app.act(l10n.markInvalidAction);
         await app.back();
-        expect(app.tile(l10n.kpiTriageOpen), 2);
-        await app.tap(app.row(l10n.triageQueueTitle));
+        expect(app.tile('newReports'), 2);
+        await app.tap(app.row('triage'));
         expect(app.cards, 2, reason: '"not confirmed" leaves the queue');
         expect(find.text(l10n.queueCountLabel(2)), findsOneWidget);
         await app.back();
@@ -232,19 +220,21 @@ void main() {
         await app.open('/triage/e3');
         await tester.tap(find.text(l10n.mergeCaseAction));
         await _settle(tester);
+        await tester.enterText(find.byType(TextField).last, '104');
+        await tester.pump();
         await tester.tap(find.text(l10n.confirmSensitiveAction).last);
         await _settle(tester);
         await app.confirmWithCode();
         await app.back();
-        expect(app.tile(l10n.kpiTriageOpen), 1);
-        await app.tap(app.row(l10n.triageQueueTitle));
+        expect(app.tile('newReports'), 1);
+        await app.tap(app.row('triage'));
         expect(app.cards, 1);
         expect(find.text(l10n.queueCountLabel(1)), findsOneWidget);
         await app.back();
 
         // The visits list did not change: still the one visit.
-        expect(app.tile(l10n.kpiDispatchActive), 1);
-        await app.tap(app.row(l10n.dispatchQueueTitle));
+        expect(app.tile('assigned'), 1);
+        await app.tap(app.row('dispatch'));
         expect(app.cards, 1);
       },
     );

@@ -6,7 +6,8 @@ import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/screen_title.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_inspector_action_sheet.dart';
-import '../../../../core/widgets/app_media_gallery.dart';
+import '../../../../core/widgets/report_photo.dart';
+import '../../../../core/widgets/route_button.dart';
 import '../../../../core/widgets/app_status_chip.dart';
 import '../../../triage/application/inspector_triage_action.dart';
 import '../../../triage/application/triage_controller.dart';
@@ -61,10 +62,26 @@ class _DispatchTaskDetailScreenState extends ConsumerState<DispatchTaskDetailScr
             alignment: AlignmentDirectional.centerStart,
             child: AppStatusChip(status: report.status),
           ),
+          if (report.hasPhoto) ...[
+            const SizedBox(height: DsSpacing.md),
+            ReportPhotoBlock(
+              assetPath: report.coverImage!,
+              reportTitle: report.title.of(context),
+            ),
+          ],
           const SizedBox(height: DsSpacing.md),
           Text(report.description.of(context)),
           const SizedBox(height: DsSpacing.md),
-          Text('${l10n.locationLabel}: ${report.locationLabel.of(context)}'),
+          ReportAddressCard(
+            address: report.locationLabel.of(context),
+            coordinates: report.hasCoordinates
+                ? ltrIsolate(
+                    '${report.latitude!.toStringAsFixed(3)}, ${report.longitude!.toStringAsFixed(3)}',
+                  )
+                : null,
+            latitude: report.latitude,
+            longitude: report.longitude,
+          ),
           const SizedBox(height: DsSpacing.sm),
           Text('${l10n.trustLevelLabel}: ${l10n.trustValue(report.trustLabel)}'),
           const SizedBox(height: DsSpacing.sm),
@@ -78,19 +95,9 @@ class _DispatchTaskDetailScreenState extends ConsumerState<DispatchTaskDetailScr
             const SizedBox(height: DsSpacing.sm),
             Text('${l10n.oversightNoteLabel}: ${report.oversightNote!.of(context)}'),
           ],
-          if (report.latitude != null && report.longitude != null) ...[
-            const SizedBox(height: DsSpacing.sm),
-            Text(
-              '${l10n.coordinatesLabel}: ${ltrIsolate('${report.latitude!.toStringAsFixed(3)}, ${report.longitude!.toStringAsFixed(3)}')}',
-            ),
-          ],
           if (report.geoMismatch) ...[
             const SizedBox(height: DsSpacing.md),
             AppInfoBanner(message: l10n.geoMismatchNotice),
-          ],
-          if (report.hasMedia) ...[
-            const SizedBox(height: DsSpacing.md),
-            AppMediaGallery(attachments: report.mediaAttachments),
           ],
           if (report.isClosed) ...[
             const SizedBox(height: DsSpacing.lg),

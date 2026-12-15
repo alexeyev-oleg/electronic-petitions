@@ -7,23 +7,23 @@ import '../../triage/application/triage_report.dart';
 /// - [triageOpen]: "New reports", filter "All" (open reports only: a report
 ///   sent to a field visit or closed as "not confirmed" has left the queue);
 /// - [lowTrust]: "New reports", filter "Location not confirmed";
-/// - [dispatchActive]: "Field visits", filters "Assigned" + "On site";
-/// - [dispatchCompleted]: "Field visits", filter "Completed";
-/// - [dispatchTotal]: "Field visits", filter "All".
+/// - [dispatchAssigned]: "Field visits", filter "Assigned";
+/// - [dispatchInField]: "Field visits", filter "On site";
+/// - [dispatchCompleted]: "Field visits", filter "Completed".
 class InspectorQueueStats {
   const InspectorQueueStats({
     required this.triageOpen,
     required this.lowTrust,
-    required this.dispatchActive,
+    required this.dispatchAssigned,
+    required this.dispatchInField,
     required this.dispatchCompleted,
-    required this.dispatchTotal,
   });
 
   final int triageOpen;
   final int lowTrust;
-  final int dispatchActive;
+  final int dispatchAssigned;
+  final int dispatchInField;
   final int dispatchCompleted;
-  final int dispatchTotal;
 
   factory InspectorQueueStats.fromReports(List<TriageReport> reports) {
     int triage(TriageTrustFilter trust) => TriageController.rowsFor(
@@ -37,11 +37,9 @@ class InspectorQueueStats {
     return InspectorQueueStats(
       triageOpen: triage(TriageTrustFilter.all),
       lowTrust: triage(TriageTrustFilter.lowGeoConfidence),
-      dispatchActive:
-          dispatch(DispatchStatusFilter.assigned) +
-          dispatch(DispatchStatusFilter.inField),
+      dispatchAssigned: dispatch(DispatchStatusFilter.assigned),
+      dispatchInField: dispatch(DispatchStatusFilter.inField),
       dispatchCompleted: dispatch(DispatchStatusFilter.completed),
-      dispatchTotal: dispatch(DispatchStatusFilter.all),
     );
   }
 }

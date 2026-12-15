@@ -6,6 +6,10 @@ import '../../triage/application/triage_report.dart';
 
 enum DispatchStatusFilter { all, assigned, inField, completed }
 
+// `ref.read` is safe only while the triage controller is never re-created: nothing in lib calls
+// `invalidate` / `refresh` on it. If a session reset by `invalidate` ever appears, switch this
+// provider to `ref.watch(triageControllerProvider)`, or the visits list would keep listening
+// to the old controller and show stale rows.
 final dispatchControllerProvider = ChangeNotifierProvider<DispatchController>(
   (ref) => DispatchController(triage: ref.read(triageControllerProvider)),
 );

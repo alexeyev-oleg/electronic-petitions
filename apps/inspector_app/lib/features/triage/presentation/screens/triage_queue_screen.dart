@@ -123,9 +123,6 @@ class TriageQueueScreen extends ConsumerWidget {
                     subtitle:
                         '${report.locationLabel.of(context)} · ${l10n.trustValue(report.trustLabel)}',
                     status: report.status,
-                    trailing: report.hasMedia
-                        ? const Icon(Icons.perm_media_outlined)
-                        : null,
                     onTap: () => context.push('/triage/${report.id}'),
                   );
                 },

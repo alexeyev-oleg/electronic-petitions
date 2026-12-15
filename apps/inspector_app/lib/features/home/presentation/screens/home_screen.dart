@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_feature_tile.dart';
 import '../../../../core/widgets/app_glyph_badge.dart';
 import '../../../../core/widgets/language_menu_button.dart';
 import '../../../auth/application/auth_controller.dart';
+import '../../../dispatch/application/dispatch_controller.dart';
 import '../../../triage/application/triage_controller.dart';
 import '../../application/inspector_queue_stats.dart';
 import '../../../../core/utils/bidi.dart';
@@ -81,7 +82,26 @@ class HomeScreen extends ConsumerWidget {
           const SizedBox(height: DsSpacing.sm),
           Text(l10n.inspectorHomeSubtitle),
           const SizedBox(height: DsSpacing.md),
-          _KpiSection(stats: stats, l10n: l10n),
+          _HomeTiles(stats: stats),
+          const SizedBox(height: DsSpacing.md),
+          AppFeatureTile(
+            key: const ValueKey('home-row-triage'),
+            title: l10n.triageQueueTitle,
+            subtitle: l10n.newReportsWaiting(stats.triageOpen),
+            icon: Icons.inbox_outlined,
+            onTap: () => _openTriage(context, ref),
+          ),
+          const SizedBox(height: DsSpacing.sm),
+          AppFeatureTile(
+            key: const ValueKey('home-row-dispatch'),
+            title: l10n.myDispatchTitle,
+            subtitle: l10n.myDispatchSummary(
+              assigned: stats.dispatchAssigned,
+              onSite: stats.dispatchInField,
+            ),
+            icon: Icons.directions_walk_outlined,
+            onTap: () => _openDispatch(context, ref, DispatchStatusFilter.all),
+          ),
           const SizedBox(height: DsSpacing.md),
           Card(
             child: ListTile(
@@ -90,101 +110,156 @@ class HomeScreen extends ConsumerWidget {
               subtitle: Text(ltrIsolate(user.badgeId)),
             ),
           ),
-          const SizedBox(height: DsSpacing.sm),
-          AppFeatureTile(
-            title: l10n.openTriageQueueAction,
-            subtitle:
-                '${l10n.triageQueueTitle} · ${l10n.queueCountLabel(stats.triageOpen)}',
-            icon: Icons.inbox_outlined,
-            onTap: () => context.push('/triage'),
-          ),
-          const SizedBox(height: DsSpacing.sm),
-          AppFeatureTile(
-            title: l10n.openDispatchQueueAction,
-            subtitle: '${l10n.dispatchQueueTitle} · ${stats.dispatchTotal}',
-            icon: Icons.directions_walk_outlined,
-            onTap: () => context.push('/dispatch'),
-          ),
         ],
       ),
     );
   }
 }
 
-class _KpiSection extends StatelessWidget {
-  const _KpiSection({
-    required this.stats,
-    required this.l10n,
-  });
+/// Every way into a list sets the filters first, so the rows are the ones the number counted.
+void _openTriage(
+  BuildContext context,
+  WidgetRef ref, {
+  TriageTrustFilter trust = TriageTrustFilter.all,
+}) {
+  final triage = ref.read(triageControllerProvider);
+  triage.setStatusFilter(TriageStatusFilter.all);
+  triage.setTrustFilter(trust);
+  context.push('/triage');
+}
+
+void _openDispatch(
+  BuildContext context,
+  WidgetRef ref,
+  DispatchStatusFilter filter,
+) {
+  ref.read(dispatchControllerProvider).setStatusFilter(filter);
+  context.push('/dispatch');
+}
+
+/// Four tiles of one width (2 x 2). Each opens its list with the filter it counts.
+class _HomeTiles extends ConsumerWidget {
+  const _HomeTiles({required this.stats});
 
   final InspectorQueueStats stats;
-  final AppLocalizations l10n;
 
   @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(DsSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.kpiSectionTitle,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: DsSpacing.sm),
-            Wrap(
-              spacing: DsSpacing.sm,
-              runSpacing: DsSpacing.sm,
-              children: [
-                _KpiChip(label: l10n.kpiTriageOpen, value: stats.triageOpen),
-                _KpiChip(label: l10n.kpiLowTrust, value: stats.lowTrust),
-                _KpiChip(
-                  label: l10n.kpiDispatchActive,
-                  value: stats.dispatchActive,
-                ),
-                _KpiChip(
-                  label: l10n.kpiDispatchDone,
-                  value: stats.dispatchCompleted,
-                ),
-              ],
-            ),
-          ],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final tiles = [
+      _HomeTile(
+        id: 'newReports',
+        label: l10n.kpiTriageOpen,
+        value: stats.triageOpen,
+        onTap: () => _openTriage(context, ref),
+      ),
+      _HomeTile(
+        id: 'lowTrust',
+        label: l10n.kpiLowTrust,
+        value: stats.lowTrust,
+        onTap: () => _openTriage(
+          context,
+          ref,
+          trust: TriageTrustFilter.lowGeoConfidence,
         ),
       ),
+      _HomeTile(
+        id: 'assigned',
+        label: l10n.kpiDispatchAssigned,
+        value: stats.dispatchAssigned,
+        onTap: () =>
+            _openDispatch(context, ref, DispatchStatusFilter.assigned),
+      ),
+      _HomeTile(
+        id: 'completed',
+        label: l10n.kpiDispatchDone,
+        value: stats.dispatchCompleted,
+        onTap: () =>
+            _openDispatch(context, ref, DispatchStatusFilter.completed),
+      ),
+    ];
+    return Column(
+      children: [
+        for (var row = 0; row < tiles.length; row += 2) ...[
+          if (row > 0) const SizedBox(height: DsSpacing.sm),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: tiles[row]),
+                const SizedBox(width: DsSpacing.sm),
+                Expanded(child: tiles[row + 1]),
+              ],
+            ),
+          ),
+        ],
+      ],
     );
   }
 }
 
-class _KpiChip extends StatelessWidget {
-  const _KpiChip({
+class _HomeTile extends StatelessWidget {
+  const _HomeTile({
+    required this.id,
     required this.label,
     required this.value,
+    required this.onTap,
   });
 
+  final String id;
   final String label;
   final int value;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: DsSpacing.md,
-        vertical: DsSpacing.sm,
-      ),
-      decoration: BoxDecoration(
-        color: DsColors.brandTint,
-        borderRadius: BorderRadius.circular(DsRadius.md),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '$value',
-            style: Theme.of(context).textTheme.titleLarge,
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      // Name: the number and the caption, as one phrase.
+      label: '$value, $label',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Card(
+        margin: EdgeInsets.zero,
+        child: InkWell(
+          key: ValueKey('home-tile-$id'),
+          borderRadius: BorderRadius.circular(DsRadius.lg),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 96),
+            child: Padding(
+              padding: const EdgeInsets.all(DsSpacing.md),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          '$value',
+                          key: ValueKey('home-tile-$id-value'),
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            color: DsColors.action,
+                          ),
+                        ),
+                        const SizedBox(height: DsSpacing.xs),
+                        Text(label, style: theme.textTheme.bodySmall),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.chevron_right,
+                    size: 20,
+                    color: DsColors.textSecondary,
+                  ),
+                ],
+              ),
+            ),
           ),
-          Text(label, style: Theme.of(context).textTheme.bodySmall),
-        ],
+        ),
       ),
     );
   }

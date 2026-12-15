@@ -11,6 +11,7 @@ class AppListItemCard extends StatelessWidget {
     required this.status,
     required this.onTap,
     this.trailing,
+    this.footerAction,
   });
 
   final String title;
@@ -18,6 +19,9 @@ class AppListItemCard extends StatelessWidget {
   final String status;
   final VoidCallback onTap;
   final Widget? trailing;
+
+  /// Link at the end of the status line (the "Route" link of a field visit).
+  final Widget? footerAction;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +44,19 @@ class AppListItemCard extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     const SizedBox(height: DsSpacing.sm),
-                    AppStatusChip(status: status),
+                    if (footerAction == null)
+                      AppStatusChip(status: status)
+                    else
+                      // Wrap, not Row: at 360 dp a long status and the link do not
+                      // fit side by side, so the link goes to the next line.
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: DsSpacing.sm,
+                        children: [
+                          AppStatusChip(status: status),
+                          footerAction!,
+                        ],
+                      ),
                   ],
                 ),
               ),

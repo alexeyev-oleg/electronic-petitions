@@ -1,4 +1,3 @@
-import '../../core/models/media_attachment.dart';
 import '../../features/triage/application/triage_report.dart';
 import '../models/localized_text.dart';
 
@@ -31,16 +30,7 @@ class MockSeedData {
         geoMismatch: false,
         trustLabel: 'standard',
         submittedAt: DateTime.utc(2026, 11, 15, 9),
-        mediaAttachments: [
-          MediaAttachment(
-            path: 'mock://enforcement/e1/photo-1.jpg',
-            kind: MediaKind.photo,
-          ),
-          MediaAttachment(
-            path: 'mock://enforcement/e1/video-1.mp4',
-            kind: MediaKind.video,
-          ),
-        ],
+        coverImage: 'assets/mock/media/e1-sidewalk-parking.png',
       ),
       TriageReport(
         id: 'e2',
@@ -66,12 +56,6 @@ class MockSeedData {
         geoMismatch: true,
         trustLabel: 'low_geo_confidence',
         submittedAt: DateTime.utc(2026, 11, 14, 9),
-        mediaAttachments: [
-          MediaAttachment(
-            path: 'mock://enforcement/e2/photo-1.jpg',
-            kind: MediaKind.photo,
-          ),
-        ],
       ),
       TriageReport(
         id: 'e3',

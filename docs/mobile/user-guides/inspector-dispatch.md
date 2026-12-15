@@ -21,15 +21,15 @@ Demo report: **`e4`** — illegal sidewalk trading.
 
 ## Open dispatch queue
 
-1. Home → **Open field dispatch queue** (or **Полевые задачи**).
-2. Use filters:
+1. Home → the row **My field visits** (all visits), or a tile: **Visit scheduled** opens the filter "Assigned", **Visits completed** the filter "Completed".
+2. The line above the list says "Field visits: N", N is the number of rows under the chosen filter. Each filter chip carries the number of its rows. A visit whose report has coordinates has a **Route** link in its card. Filters:
    - **Assigned** — `dispatch_task` (e.g. `e4`)
    - **In field** — `field_in_progress`
    - **Completed** — `validated_*`
 
 ## Field task detail
 
-Shows location, trust level, action note, and **supervisor note** (`oversightNote` from seed).
+Shows the photo (when the report has one), the address card with the **Route** button (only with coordinates), trust level, action note, and **supervisor note** (`oversightNote` from seed).
 
 ### Actions (OTP required)
 

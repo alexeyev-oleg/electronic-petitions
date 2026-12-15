@@ -19,6 +19,15 @@ class SharedSeedBridge {
     return root['version'] as String? ?? '0.0.0';
   }
 
+  /// Seed: `media/e1-sidewalk-parking.png` → the asset `assets/mock/media/e1-sidewalk-parking.png`
+  /// (copied from shared/mock/media by scripts/sync-mobile-seed.sh).
+  static String? _assetPath(String? coverImage) {
+    if (coverImage == null || coverImage.isEmpty) {
+      return null;
+    }
+    return 'assets/mock/$coverImage';
+  }
+
   static List<TriageReport> toTriageReports(Map<String, dynamic> root) {
     final items = root['enforcement'] as List<dynamic>? ?? const [];
     return items.map((item) {
@@ -34,6 +43,7 @@ class SharedSeedBridge {
         submittedAt: parseSeedDate(json['submittedAt']),
         latitude: (json['latitude'] as num?)?.toDouble(),
         longitude: (json['longitude'] as num?)?.toDouble(),
+        coverImage: _assetPath(json['coverImage'] as String?),
         actionNote: LocalizedText.fromJsonOrNull(json['actionNote']),
         oversightNote: LocalizedText.fromJsonOrNull(json['oversightNote']),
       );

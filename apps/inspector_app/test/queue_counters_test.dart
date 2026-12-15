@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:inspector_app/app/localization/app_localizations.dart';
 import 'package:inspector_app/app/theme/app_theme.dart';
+import 'package:inspector_app/core/utils/bidi.dart';
 import 'package:inspector_app/features/auth/application/auth_controller.dart';
 import 'package:inspector_app/features/auth/application/mock_inspector_auth_repository.dart';
 import 'package:inspector_app/features/dispatch/application/dispatch_controller.dart';
@@ -73,14 +74,14 @@ void _expectTilesEqualRows(ProviderContainer c) {
     stats.lowTrust,
     triage(TriageStatusFilter.all, TriageTrustFilter.lowGeoConfidence),
   );
-  expect(
-    stats.dispatchActive,
-    dispatch(DispatchStatusFilter.assigned) +
-        dispatch(DispatchStatusFilter.inField),
-  );
+  expect(stats.dispatchAssigned, dispatch(DispatchStatusFilter.assigned));
+  expect(stats.dispatchInField, dispatch(DispatchStatusFilter.inField));
   expect(stats.dispatchCompleted, dispatch(DispatchStatusFilter.completed));
-  expect(stats.dispatchTotal, dispatch(DispatchStatusFilter.all));
-  expect(stats.dispatchTotal, stats.dispatchActive + stats.dispatchCompleted);
+  expect(
+    dispatch(DispatchStatusFilter.all),
+    stats.dispatchAssigned + stats.dispatchInField + stats.dispatchCompleted,
+    reason: 'the filters of the visits list add up to "All"',
+  );
   // nothing is in the queue and in the visits at once, closed reports are in neither
   final queue = ids(
     TriageController.rowsFor(
@@ -143,16 +144,13 @@ Future<void> _pump(
   await tester.pump(const Duration(milliseconds: 300));
 }
 
-String _tile(WidgetTester tester, String label) {
-  final column = find
-      .ancestor(of: find.text(label), matching: find.byType(Column))
-      .first;
-  return (tester
-      .widget<Text>(
-        find.descendant(of: column, matching: find.byType(Text)).first,
-      )
-      .data)!;
-}
+String _tile(WidgetTester tester, String id) =>
+    tester.widget<Text>(find.byKey(ValueKey('home-tile-$id-value'))).data!;
+
+int _visits(ProviderContainer c) => DispatchController.rowsFor(
+  c.read(triageControllerProvider).reports,
+  DispatchStatusFilter.all,
+).length;
 
 Future<void> _expectHomeMatchesLists(
   WidgetTester tester,
@@ -162,22 +160,21 @@ Future<void> _expectHomeMatchesLists(
   final l10n = AppLocalizations(Locale(code));
   final stats = _stats(c);
   await _pump(tester, c, code, () => const HomeScreen());
-  expect(_tile(tester, l10n.kpiTriageOpen), '${stats.triageOpen}');
-  expect(_tile(tester, l10n.kpiLowTrust), '${stats.lowTrust}');
-  expect(_tile(tester, l10n.kpiDispatchActive), '${stats.dispatchActive}');
-  expect(_tile(tester, l10n.kpiDispatchDone), '${stats.dispatchCompleted}');
+  expect(_tile(tester, 'newReports'), '${stats.triageOpen}');
+  expect(_tile(tester, 'lowTrust'), '${stats.lowTrust}');
+  expect(_tile(tester, 'assigned'), '${stats.dispatchAssigned}');
+  expect(_tile(tester, 'completed'), '${stats.dispatchCompleted}');
   expect(
-    find.textContaining(
-      '${l10n.dispatchQueueTitle} · ${stats.dispatchTotal}',
-      findRichText: true,
+    find.text(
+      l10n.myDispatchSummary(
+        assigned: stats.dispatchAssigned,
+        onSite: stats.dispatchInField,
+      ),
     ),
     findsOneWidget,
   );
   expect(
-    find.textContaining(
-      '${l10n.triageQueueTitle} · ${l10n.queueCountLabel(stats.triageOpen)}',
-      findRichText: true,
-    ),
+    find.text(l10n.newReportsWaiting(stats.triageOpen)),
     findsOneWidget,
   );
 
@@ -217,9 +214,26 @@ Future<void> _expectHomeMatchesLists(
     await tester.pump();
     final rows = DispatchController.rowsFor(dispatch.reports, filter).length;
     expect(
-      find.text(l10n.queueCountLabel(rows)),
+      find.text(l10n.dispatchCountLabel(rows)),
       findsOneWidget,
       reason: '$filter',
+    );
+    expect(
+      find.byType(Card),
+      findsNWidgets(rows),
+      reason: 'rows of $filter',
+    );
+  }
+  // every filter chip carries the number of rows under it
+  for (final filter in DispatchStatusFilter.values) {
+    final chip = tester.widget<FilterChip>(
+      find.byKey(ValueKey('dispatch-filter-${filter.name}')),
+    );
+    final rows = DispatchController.rowsFor(dispatch.reports, filter).length;
+    expect(
+      ((chip.label as Text).data)!.endsWith(ltrIsolate('$rows')),
+      isTrue,
+      reason: 'chip $filter shows $rows',
     );
   }
   dispatch.setStatusFilter(DispatchStatusFilter.all);
@@ -227,7 +241,7 @@ Future<void> _expectHomeMatchesLists(
 
 void main() {
   testWidgets(
-    'fresh demo data: 3 new, 1 location not confirmed, 1 visit, 0 done',
+    'fresh demo data: 3 new, 1 location not confirmed, 1 visit, 0 on site, 0 done',
     (tester) async {
       final c = await _container(tester);
       final s = _stats(c);
@@ -235,11 +249,12 @@ void main() {
         [
           s.triageOpen,
           s.lowTrust,
-          s.dispatchActive,
+          s.dispatchAssigned,
+          s.dispatchInField,
           s.dispatchCompleted,
-          s.dispatchTotal,
+          _visits(c),
         ],
-        [3, 1, 1, 0, 1],
+        [3, 1, 1, 0, 0, 1],
       );
       // the new reports list shows the same 3, not 4: the report that is already a visit is not in it
       expect(c.read(triageControllerProvider).filteredReports.length, 3);
@@ -266,12 +281,12 @@ void main() {
       await _act(tester, c, 'e3', InspectorTriageAction.dispatchTask);
       _expectTilesEqualRows(c);
       expect(_stats(c).triageOpen, 1);
-      expect(_stats(c).dispatchActive, 2);
+      expect(_stats(c).dispatchAssigned, 2);
 
       await _act(tester, c, 'e4', InspectorTriageAction.validateWarning);
       _expectTilesEqualRows(c);
       expect(_stats(c).dispatchCompleted, 1);
-      expect(_stats(c).dispatchTotal, 2);
+      expect(_visits(c), 2);
 
       await _act(tester, c, 'e2', InspectorTriageAction.markInvalid);
       _expectTilesEqualRows(c);

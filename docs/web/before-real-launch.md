@@ -23,6 +23,10 @@ When a point is closed, replace the `fields` row by real text and delete the cor
 2. **Accessibility statement**: the staff portal has none yet; it must be written in four languages, together with the checks in point 6 above.
 3. **Link «Открыть на карте» (Google Maps)**: on the complaint and violation cards the link opens `https://www.google.com/maps/search/?api=1&query=<lat>,<lon>` in a new tab. The coordinates of the report are passed to Google when the staff member presses it (nothing is loaded before). Say so in the staff privacy notice, or replace the link by the city's own map.
 
+## Inspector app
+
+1. **"Route" button**: it passes the coordinates of the chosen report to the navigation app the inspector picks, only when the inspector presses it. The fallback is Google Maps in the browser (`https://www.google.com/maps/search/?api=1&query=<lat>,<lon>`), so Google receives the coordinates in that case. Say so in the privacy notice for staff, or drop the fallback.
+
 ## Privacy
 
 1. **QR code on the initiative page**: "Show QR code" loads the picture from an external service (`api.qrserver.com`, built in `apps/public_web/js/app-cta.js`), so the address of the initiative page is sent to a third party when the button is used. `privacy.html` does not mention it. Before launch either draw the QR code on the site itself (no external request), or name the service and what it receives in the privacy policy.

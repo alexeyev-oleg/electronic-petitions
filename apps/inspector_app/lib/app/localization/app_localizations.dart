@@ -60,8 +60,6 @@ class AppLocalizations {
       'inspectorHomeSubtitle':
           'Review violation reports and record the outcome of field visits.',
       'badgeIdLabel': 'Badge number',
-      'openTriageQueueAction': 'Open new reports',
-      'openDispatchQueueAction': 'Open field visits',
       'dispatchQueueTitle': 'Field visits',
       'dispatchTaskDetail': 'Field visit details',
       'dispatchTaskNotFound': 'Field visit not found.',
@@ -90,8 +88,6 @@ class AppLocalizations {
       'submittedAtLabel': 'Submitted',
       'geoMismatchNotice':
           'The photo location doesn\'t match the address. Check the address manually.',
-      'evidenceSectionTitle': 'Evidence',
-      'videoLabel': 'Video',
       'queueCountLabel': 'Reports in queue: {count}',
       'inspectorActionsTitle': 'Inspector actions',
       'markInvalidAction': 'Mark as not confirmed',
@@ -119,11 +115,26 @@ class AppLocalizations {
       'mergeCaseNote': 'Merged with report {caseId}',
       'helpTitle': 'Help & FAQ',
       'openHelpAction': 'Help & FAQ',
-      'kpiSectionTitle': 'Queue overview',
-      'kpiTriageOpen': 'New',
+      'kpiTriageOpen': 'New reports',
+      'myDispatchTitle': 'My field visits',
+      'newReportsWaitingOne': '{count} waiting for review',
+      'newReportsWaitingMany': '{count} waiting for review',
+      'myDispatchSummaryOne': '{assigned} assigned, {onSite} on site',
+      'myDispatchSummaryMany': '{assigned} assigned, {onSite} on site',
+      'dispatchCountLabel': 'Field visits: {count}',
+      'addressLabel': 'Address',
+      'routeAction': 'Directions',
+      'routeToAddress': 'Directions to {address}',
+      'routeFailed': 'Could not open the route. Install a maps app and try again.',
+      'photoHeading': 'Photo',
+      'photoAlt': 'Photo for the report "{title}"',
+      'photoOpenHint': 'Open full screen',
+      'photoClose': 'Close',
+      'mergeCaseIdHint': 'For example, 104',
+      'mergeCaseIdRequired': 'Enter the report number.',
       'kpiLowTrust': 'Location not confirmed',
-      'kpiDispatchActive': 'Active field visits',
-      'kpiDispatchDone': 'Completed visits',
+      'kpiDispatchAssigned': 'Visit scheduled',
+      'kpiDispatchDone': 'Visits completed',
       'faqQuestionOtp': 'Which verification code do I enter?',
       'faqAnswerOtp': 'In the demo version the code is always 123456.',
       'faqQuestionTriage': 'What is “New reports”?',
@@ -206,8 +217,6 @@ class AppLocalizations {
       'inspectorHomeSubtitle':
           'בדיקת דיווחים על הפרות ותיעוד תוצאות הביקורים בשטח.',
       'badgeIdLabel': 'מספר תג',
-      'openTriageQueueAction': 'פתיחת דיווחים חדשים',
-      'openDispatchQueueAction': 'פתיחת ביקורים בשטח',
       'dispatchQueueTitle': 'ביקורים בשטח',
       'dispatchTaskDetail': 'פרטי הביקור בשטח',
       'dispatchTaskNotFound': 'הביקור בשטח לא נמצא.',
@@ -236,8 +245,6 @@ class AppLocalizations {
       'submittedAtLabel': 'הוגש',
       'geoMismatchNotice':
           'מיקום הצילום לא תואם לכתובת. יש לבדוק את הכתובת ידנית.',
-      'evidenceSectionTitle': 'ראיות',
-      'videoLabel': 'וידאו',
       'queueCountLabel': 'דיווחים בתור: {count}',
       'inspectorActionsTitle': 'פעולות הפקח',
       'markInvalidAction': 'סימון: לא אושר',
@@ -263,11 +270,26 @@ class AppLocalizations {
       'mergeCaseNote': 'אוחד עם הדיווח {caseId}',
       'helpTitle': 'עזרה ושאלות',
       'openHelpAction': 'עזרה',
-      'kpiSectionTitle': 'סקירת תורים',
-      'kpiTriageOpen': 'חדשים',
+      'kpiTriageOpen': 'דיווחים חדשים',
+      'myDispatchTitle': 'הביקורים שלי בשטח',
+      'newReportsWaitingOne': '{count} ממתין לבדיקה',
+      'newReportsWaitingMany': '{count} ממתינים לבדיקה',
+      'myDispatchSummaryOne': '{assigned} הוקצה, {onSite} בשטח',
+      'myDispatchSummaryMany': '{assigned} הוקצו, {onSite} בשטח',
+      'dispatchCountLabel': 'ביקורים בשטח: {count}',
+      'addressLabel': 'כתובת',
+      'routeAction': 'ניווט',
+      'routeToAddress': 'ניווט אל {address}',
+      'routeFailed': 'לא ניתן לפתוח את המסלול. התקינו אפליקציית מפות ונסו שוב.',
+      'photoHeading': 'תמונה',
+      'photoAlt': 'תמונה לדיווח "{title}"',
+      'photoOpenHint': 'פתיחה במסך מלא',
+      'photoClose': 'סגירה',
+      'mergeCaseIdHint': 'לדוגמה, 104',
+      'mergeCaseIdRequired': 'הזינו את מספר הדיווח.',
       'kpiLowTrust': 'המיקום לא אומת',
-      'kpiDispatchActive': 'ביקורים פעילים בשטח',
-      'kpiDispatchDone': 'ביקורים שהסתיימו',
+      'kpiDispatchAssigned': 'ביקור בשטח נקבע',
+      'kpiDispatchDone': 'ביקורים שהושלמו',
       'faqQuestionOtp': 'איזה קוד אימות להזין?',
       'faqAnswerOtp': 'בגרסת ההדגמה הקוד הוא תמיד 123456.',
       'faqQuestionTriage': 'מה זה „דיווחים חדשים“?',
@@ -350,8 +372,6 @@ class AppLocalizations {
       'inspectorHomeSubtitle':
           'Проверяйте сообщения о нарушениях и фиксируйте результат выезда.',
       'badgeIdLabel': 'Номер жетона',
-      'openTriageQueueAction': 'Открыть новые сообщения',
-      'openDispatchQueueAction': 'Открыть выезды',
       'dispatchQueueTitle': 'Выезды',
       'dispatchTaskDetail': 'Детали выезда',
       'dispatchTaskNotFound': 'Выезд не найден.',
@@ -380,8 +400,6 @@ class AppLocalizations {
       'submittedAtLabel': 'Подано',
       'geoMismatchNotice':
           'Место съёмки не совпадает с указанным адресом. Проверьте адрес вручную.',
-      'evidenceSectionTitle': 'Доказательства',
-      'videoLabel': 'Видео',
       'queueCountLabel': 'Сообщений в очереди: {count}',
       'inspectorActionsTitle': 'Действия инспектора',
       'markInvalidAction': 'Отметить: не подтвердилось',
@@ -409,11 +427,26 @@ class AppLocalizations {
       'mergeCaseNote': 'Объединено с сообщением {caseId}',
       'helpTitle': 'Справка и FAQ',
       'openHelpAction': 'Справка',
-      'kpiSectionTitle': 'Обзор очередей',
-      'kpiTriageOpen': 'Новые',
+      'kpiTriageOpen': 'Новые сообщения',
+      'myDispatchTitle': 'Мои выезды',
+      'newReportsWaitingOne': '{count} ждёт проверки',
+      'newReportsWaitingMany': '{count} ждут проверки',
+      'myDispatchSummaryOne': '{assigned} назначен, {onSite} на месте',
+      'myDispatchSummaryMany': '{assigned} назначено, {onSite} на месте',
+      'dispatchCountLabel': 'Выездов: {count}',
+      'addressLabel': 'Адрес',
+      'routeAction': 'Маршрут',
+      'routeToAddress': 'Маршрут: {address}',
+      'routeFailed': 'Не удалось открыть маршрут. Установите приложение с картами и попробуйте ещё раз.',
+      'photoHeading': 'Фото',
+      'photoAlt': 'Фото к сообщению «{title}»',
+      'photoOpenHint': 'Открыть на весь экран',
+      'photoClose': 'Закрыть',
+      'mergeCaseIdHint': 'Например, 104',
+      'mergeCaseIdRequired': 'Введите номер сообщения.',
       'kpiLowTrust': 'Место не подтверждено',
-      'kpiDispatchActive': 'Активные выезды',
-      'kpiDispatchDone': 'Завершённые выезды',
+      'kpiDispatchAssigned': 'Выезд назначен',
+      'kpiDispatchDone': 'Выездов завершено',
       'faqQuestionOtp': 'Какой код подтверждения вводить?',
       'faqAnswerOtp': 'В демонстрационной версии код всегда 123456.',
       'faqQuestionTriage': 'Что такое «Новые сообщения»?',
@@ -498,8 +531,6 @@ class AppLocalizations {
       'inspectorHomeSubtitle':
           'مراجعة بلاغات المخالفات وتسجيل نتائج الزيارات الميدانية.',
       'badgeIdLabel': 'رقم الشارة',
-      'openTriageQueueAction': 'فتح البلاغات الجديدة',
-      'openDispatchQueueAction': 'فتح الزيارات الميدانية',
       'dispatchQueueTitle': 'الزيارات الميدانية',
       'dispatchTaskDetail': 'تفاصيل الزيارة الميدانية',
       'dispatchTaskNotFound': 'لم يتم العثور على الزيارة الميدانية.',
@@ -528,8 +559,6 @@ class AppLocalizations {
       'submittedAtLabel': 'تاريخ الإرسال',
       'geoMismatchNotice':
           'موقع التصوير لا يطابق العنوان. تحقّق من العنوان يدويًا.',
-      'evidenceSectionTitle': 'الأدلة',
-      'videoLabel': 'فيديو',
       'queueCountLabel': 'البلاغات في الطابور: {count}',
       'inspectorActionsTitle': 'إجراءات المفتش',
       'markInvalidAction': 'وضع علامة: لم يتم التأكيد',
@@ -555,10 +584,25 @@ class AppLocalizations {
       'mergeCaseNote': 'دُمج مع البلاغ {caseId}',
       'helpTitle': 'المساعدة والأسئلة',
       'openHelpAction': 'مساعدة',
-      'kpiSectionTitle': 'نظرة على الطوابير',
-      'kpiTriageOpen': 'جديدة',
+      'kpiTriageOpen': 'بلاغات جديدة',
+      'myDispatchTitle': 'زياراتي الميدانية',
+      'newReportsWaitingOne': '{count} بانتظار المراجعة',
+      'newReportsWaitingMany': '{count} بانتظار المراجعة',
+      'myDispatchSummaryOne': '{assigned} معيّنة، {onSite} في الموقع',
+      'myDispatchSummaryMany': '{assigned} معيّنة، {onSite} في الموقع',
+      'dispatchCountLabel': 'الزيارات الميدانية: {count}',
+      'addressLabel': 'العنوان',
+      'routeAction': 'المسار',
+      'routeToAddress': 'المسار إلى {address}',
+      'routeFailed': 'تعذّر فتح المسار. ثبّت تطبيق خرائط وحاول مرة أخرى.',
+      'photoHeading': 'صورة',
+      'photoAlt': 'صورة للبلاغ "{title}"',
+      'photoOpenHint': 'فتح بملء الشاشة',
+      'photoClose': 'إغلاق',
+      'mergeCaseIdHint': 'مثلًا 104',
+      'mergeCaseIdRequired': 'أدخل رقم البلاغ.',
       'kpiLowTrust': 'الموقع غير مؤكد',
-      'kpiDispatchActive': 'زيارات ميدانية نشطة',
+      'kpiDispatchAssigned': 'تم تحديد زيارة',
       'kpiDispatchDone': 'زيارات مكتملة',
       'faqQuestionOtp': 'ما رمز التحقق الذي أُدخله؟',
       'faqAnswerOtp': 'في النسخة التجريبية الرمز دائمًا 123456.',
@@ -660,8 +704,6 @@ class AppLocalizations {
   String get inspectorHomeTitle => _text('inspectorHomeTitle');
   String get inspectorHomeSubtitle => _text('inspectorHomeSubtitle');
   String get badgeIdLabel => _text('badgeIdLabel');
-  String get openTriageQueueAction => _text('openTriageQueueAction');
-  String get openDispatchQueueAction => _text('openDispatchQueueAction');
   String get dispatchQueueTitle => _text('dispatchQueueTitle');
   String get dispatchTaskDetail => _text('dispatchTaskDetail');
   String get dispatchTaskNotFound => _text('dispatchTaskNotFound');
@@ -689,8 +731,49 @@ class AppLocalizations {
   String get coordinatesLabel => _text('coordinatesLabel');
   String get submittedAtLabel => _text('submittedAtLabel');
   String get geoMismatchNotice => _text('geoMismatchNotice');
-  String get evidenceSectionTitle => _text('evidenceSectionTitle');
-  String get videoLabel => _text('videoLabel');
+
+  String get myDispatchTitle => _text('myDispatchTitle');
+  String get addressLabel => _text('addressLabel');
+  String get routeAction => _text('routeAction');
+  String get routeFailed => _text('routeFailed');
+  String get photoHeading => _text('photoHeading');
+  String get photoOpenHint => _text('photoOpenHint');
+  String get photoClose => _text('photoClose');
+  String get mergeCaseIdHint => _text('mergeCaseIdHint');
+  String get mergeCaseIdRequired => _text('mergeCaseIdRequired');
+
+  String dispatchCountLabel(int count) =>
+      _text('dispatchCountLabel').replaceAll('{count}', '$count');
+
+  String routeToAddress(String address) =>
+      _text('routeToAddress').replaceAll('{address}', address);
+
+  String photoAlt(String title) =>
+      _text('photoAlt').replaceAll('{title}', title);
+
+  /// Singular form: Russian "1, 21, 31 … but not 11" ("ждёт"); Hebrew exactly 1;
+  /// English and Arabic have one wording for every number.
+  bool _isOne(int n) {
+    switch (locale.languageCode) {
+      case 'ru':
+        return n % 10 == 1 && n % 100 != 11;
+      case 'he':
+        return n == 1;
+      default:
+        return false;
+    }
+  }
+
+  /// "3 waiting for review" (home row "New reports").
+  String newReportsWaiting(int count) =>
+      _text(_isOne(count) ? 'newReportsWaitingOne' : 'newReportsWaitingMany')
+          .replaceAll('{count}', '$count');
+
+  /// "1 assigned, 0 on site" (home row "My field visits"): the verb agrees with the first number.
+  String myDispatchSummary({required int assigned, required int onSite}) =>
+      _text(
+        _isOne(assigned) ? 'myDispatchSummaryOne' : 'myDispatchSummaryMany',
+      ).replaceAll('{assigned}', '$assigned').replaceAll('{onSite}', '$onSite');
 
   String queueCountLabel(int count) =>
       _text('queueCountLabel').replaceAll('{count}', '$count');
@@ -799,10 +882,9 @@ class AppLocalizations {
   String get mergeCaseIdLabel => _text('mergeCaseIdLabel');
   String get helpTitle => _text('helpTitle');
   String get openHelpAction => _text('openHelpAction');
-  String get kpiSectionTitle => _text('kpiSectionTitle');
   String get kpiTriageOpen => _text('kpiTriageOpen');
   String get kpiLowTrust => _text('kpiLowTrust');
-  String get kpiDispatchActive => _text('kpiDispatchActive');
+  String get kpiDispatchAssigned => _text('kpiDispatchAssigned');
   String get kpiDispatchDone => _text('kpiDispatchDone');
   String get faqQuestionOtp => _text('faqQuestionOtp');
   String get faqAnswerOtp => _text('faqAnswerOtp');

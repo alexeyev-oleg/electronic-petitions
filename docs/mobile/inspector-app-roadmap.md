@@ -73,11 +73,31 @@ Exit criteria:
 - FAQ covers OTP, triage, dispatch, and snapshot import
 - Accessibility statement at the bottom of the help screen (stage 6.1, 14.12.2026), four languages; details to be confirmed are marked
 
+### Stage 6.6: inspector app per mockup (15.12.2026)
+- home: four tiles of one width (2 x 2), each opens its list with the filter it counts (number = rows of that list);
+  two link rows: "New reports: N waiting for review" and "My field visits: N assigned, M on site" with the correct
+  verb form in ru and he; the tiles have the name "number, caption" and are at least 96 dp tall
+- report card: photo block only when the demo data has a cover image (only `e1`; tap = full screen with a close
+  button, description in four languages); the address in its own card with the "Route" button, only when the
+  report has coordinates (`e2` has none)
+- "Route": one button. It hands `geo:<lat>,<lon>?q=<lat>,<lon>(<address>)` to the system, Android offers the
+  installed navigation apps (Waze, Google Maps, Moovit ...); no separate Waze button. If no app opened the geo
+  link, the web map `https://www.google.com/maps/search/?api=1&query=<lat>,<lon>` opens; if that failed too,
+  a message in the snack bar. Android `<queries>` has the `geo` scheme. Nothing is sent before the press.
+  (This replaces the Waze backlog idea below.)
+- field visits list: "Field visits: N" instead of "Reports in queue: N", filter chips with numbers, a "Route"
+  link in the card of a visit with coordinates
+- merge window: no ready-made technical text; the hint shows an example ("For example, 104"); an empty
+  field is refused inside the window
+- `pubspec.yaml` packs only the picture the app shows (`e1`, 34 KB), not the whole `assets/mock/media/` (548 KB); a new `coverImage` of an enforcement report needs its line in `pubspec.yaml` (a test checks it)
+- the photo gallery with video placeholders (`mock://` attachments) is removed: the demo data has no real
+  attachments; `coverImage` is the only picture
+
 ## Backlog (not scheduled, recorded 06.12.2026)
 
 Ideas the owner asked to keep; none has a stage or a date yet.
 
-### Navigate to the incident in Waze
+### Navigate to the incident in Waze (done in stage 6.6 as the "Route" button, see above)
 - on the field task detail (and, if it fits, on the triage report detail) a real
   button "Navigate" (not a text link): one tap opens Waze and starts the route to the
   incident location, no extra confirmation step (owner's wish, 06.12.2026)

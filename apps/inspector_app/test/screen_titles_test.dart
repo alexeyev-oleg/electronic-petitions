@@ -137,6 +137,13 @@ void main() {
           );
           await tester.pump(const Duration(milliseconds: 200));
         }
+        // New in 6.6 (photo, address card with "Route", "Route" link in the visits list):
+        // nothing overflows at 360 dp.
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: '${screen.name} ($code) overflows at 360 dp',
+        );
         final finder = find.descendant(
           of: find.byType(AppBar),
           matching: find.byType(ScreenTitle),

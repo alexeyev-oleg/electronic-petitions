@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:inspector_app/app/localization/app_localizations.dart';
 import 'package:inspector_app/app/theme/app_theme.dart';
 import 'package:inspector_app/features/auth/presentation/screens/login_screen.dart';
+import 'package:inspector_app/features/dispatch/presentation/screens/dispatch_queue_screen.dart';
 import 'package:inspector_app/features/dispatch/presentation/screens/dispatch_task_detail_screen.dart';
 import 'package:inspector_app/features/help/presentation/screens/accessibility_statement_screen.dart';
 import 'package:inspector_app/features/help/presentation/screens/help_screen.dart';
@@ -40,6 +41,11 @@ final _screens = <_Screen>[
   _Screen(
     'field task card',
     () => const DispatchTaskDetailScreen(taskId: 'e1'),
+    dispatch: true,
+  ),
+  _Screen(
+    'field visits list',
+    () => const DispatchQueueScreen(),
     dispatch: true,
   ),
   _Screen('help', () => const HelpScreen()),

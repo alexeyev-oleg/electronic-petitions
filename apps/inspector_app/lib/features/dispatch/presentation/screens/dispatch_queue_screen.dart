@@ -6,7 +6,9 @@ import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/screen_title.dart';
 import '../../../../core/widgets/app_list_item_card.dart';
+import '../../../../core/utils/bidi.dart';
 import '../../../../core/widgets/app_list_state_view.dart';
+import '../../../../core/widgets/route_button.dart';
 import '../../application/dispatch_controller.dart';
 
 class DispatchQueueScreen extends ConsumerWidget {
@@ -33,7 +35,7 @@ class DispatchQueueScreen extends ConsumerWidget {
               DsSpacing.xs,
             ),
             child: Text(
-              l10n.queueCountLabel(reports.length),
+              l10n.dispatchCountLabel(reports.length),
               style: Theme.of(context).textTheme.labelLarge,
             ),
           ),
@@ -43,38 +45,26 @@ class DispatchQueueScreen extends ConsumerWidget {
               spacing: DsSpacing.xs,
               runSpacing: DsSpacing.xs,
               children: [
-                FilterChip(
-                  label: Text(l10n.filterAll),
-                  selected:
-                      controller.statusFilter == DispatchStatusFilter.all,
-                  onSelected: (_) => ref
-                      .read(dispatchControllerProvider)
-                      .setStatusFilter(DispatchStatusFilter.all),
-                ),
-                FilterChip(
-                  label: Text(l10n.filterDispatchAssigned),
-                  selected: controller.statusFilter ==
-                      DispatchStatusFilter.assigned,
-                  onSelected: (_) => ref
-                      .read(dispatchControllerProvider)
-                      .setStatusFilter(DispatchStatusFilter.assigned),
-                ),
-                FilterChip(
-                  label: Text(l10n.filterDispatchInField),
-                  selected:
-                      controller.statusFilter == DispatchStatusFilter.inField,
-                  onSelected: (_) => ref
-                      .read(dispatchControllerProvider)
-                      .setStatusFilter(DispatchStatusFilter.inField),
-                ),
-                FilterChip(
-                  label: Text(l10n.filterDispatchCompleted),
-                  selected: controller.statusFilter ==
-                      DispatchStatusFilter.completed,
-                  onSelected: (_) => ref
-                      .read(dispatchControllerProvider)
-                      .setStatusFilter(DispatchStatusFilter.completed),
-                ),
+                for (final entry in [
+                  (DispatchStatusFilter.all, l10n.filterAll),
+                  (DispatchStatusFilter.assigned, l10n.filterDispatchAssigned),
+                  (DispatchStatusFilter.inField, l10n.filterDispatchInField),
+                  (
+                    DispatchStatusFilter.completed,
+                    l10n.filterDispatchCompleted,
+                  ),
+                ])
+                  FilterChip(
+                    key: ValueKey('dispatch-filter-${entry.$1.name}'),
+                    // The number is the number of rows under this filter.
+                    label: Text(
+                      '${entry.$2} ${ltrIsolate('${DispatchController.rowsFor(controller.reports, entry.$1).length}')}',
+                    ),
+                    selected: controller.statusFilter == entry.$1,
+                    onSelected: (_) => ref
+                        .read(dispatchControllerProvider)
+                        .setStatusFilter(entry.$1),
+                  ),
               ],
             ),
           ),
@@ -98,8 +88,12 @@ class DispatchQueueScreen extends ConsumerWidget {
                     subtitle:
                         '${report.locationLabel.of(context)} · ${l10n.trustValue(report.trustLabel)}',
                     status: report.status,
-                    trailing: report.hasMedia
-                        ? const Icon(Icons.perm_media_outlined)
+                    footerAction: report.hasCoordinates
+                        ? RouteLink(
+                            latitude: report.latitude!,
+                            longitude: report.longitude!,
+                            address: report.locationLabel.of(context),
+                          )
                         : null,
                     onTap: () => context.push('/dispatch/${report.id}'),
                   );

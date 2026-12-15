@@ -23,6 +23,9 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  # The "Route" test replaces the url_launcher platform with a stub.
+  plugin_platform_interface: ^2.1.8
+  url_launcher_platform_interface: ^2.3.2
   flutter_launcher_icons: ^0.14.3
 
 flutter:
@@ -31,6 +34,9 @@ flutter:
     - assets/l10n/
     - assets/brand/
     - assets/mock/seed.json
+    # Only the pictures the inspector app shows (a coverImage of an enforcement report in seed.json).
+    # sync-mobile-seed.sh copies all demo pictures here, but only these are packed into the APK.
+    - assets/mock/media/e1-sidewalk-parking.png
     - assets/fonts/rubik/OFL.txt
   fonts:
     - family: Rubik
