@@ -34,11 +34,12 @@ git push -u origin main
 echo "==> Enabling GitHub Pages (GitHub Actions)"
 gh api -X PUT "repos/${REPO}/pages" -f build_type=workflow >/dev/null 2>&1 || true
 
-echo "==> Triggering deploy workflow"
-gh workflow run deploy-github-pages.yml --ref main 2>/dev/null || true
+# The push above starts "Quality gates"; its last job deploys the site once every check is green.
+# Nothing to trigger here. If the first run reached "deploy" before Pages was enabled and failed,
+# re-run it: gh workflow run quality.yml --ref main
 
 echo ""
 echo "Repo:  https://github.com/${REPO}"
 echo "Pages: https://alexeyev-oleg.github.io/electronic-petitions/"
 echo "Staff: https://alexeyev-oleg.github.io/electronic-petitions/staff/"
-gh run list --workflow=deploy-github-pages.yml --limit 3 2>/dev/null || true
+gh run list --workflow=quality.yml --limit 3 2>/dev/null || true

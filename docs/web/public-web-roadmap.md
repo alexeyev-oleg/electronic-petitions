@@ -28,7 +28,7 @@ Brand: **G.E.S.H.E.R.** — terracotta `#C6643C`, graphite `#2B2B2B`.
 - how it works (petitions / complaints / violations flows)
 - FAQ with mock beta guidance
 - combined GitHub Pages deploy: public `/`, staff `/staff/`
-- `scripts/prepare-github-pages.sh`, `deploy-github-pages.yml`
+- `scripts/prepare-github-pages.sh`, `deploy-github-pages.yml` (since 15.12.2026 the `deploy` job in `quality.yml`)
 
 ### `W2.3` Demo platform (completed)
 - `demo-sync.html` — import/export guide for mock rehearsals

@@ -5,7 +5,7 @@ Pre-flight list before a municipality presentation.
 
 ## 1 day before
 
-- [ ] GitHub Pages deploy green (Actions: Deploy + Quality gates)
+- [ ] GitHub Pages deploy green (Actions: Quality gates, last job "Deploy to GitHub Pages")
 - [ ] Public site opens: https://alexeyev-oleg.github.io/electronic-petitions/
 - [ ] Staff portal opens: https://alexeyev-oleg.github.io/electronic-petitions/staff/
 - [ ] Demo sync page: …/demo-sync.html shows seed `1.6.2`

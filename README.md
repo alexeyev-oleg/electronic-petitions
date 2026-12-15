@@ -131,11 +131,11 @@ Cross-client alignment uses **shared seed version** (`1.6.2`) and optional **JSO
 
 ## Deploy to GitHub Pages
 
-Push to `main` triggers `.github/workflows/deploy-github-pages.yml`, or run locally:
+Push to `main` runs the checks in `.github/workflows/quality.yml`; the last job, `deploy`, publishes the site only if all of them are green. To build the site locally:
 
 ```bash
 ./scripts/prepare-github-pages.sh
-./scripts/publish-to-github.sh   # requires gh auth
+./scripts/publish-to-github.sh   # requires gh auth; pushes main, the checks and the deploy then run on GitHub
 ```
 
 ## CI

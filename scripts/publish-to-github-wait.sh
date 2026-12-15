@@ -33,8 +33,10 @@ git remote get-url origin >/dev/null 2>&1 || git remote add origin "https://gith
 git push -u origin main
 
 gh api -X PUT "repos/${REPO}/pages" -f build_type=workflow >/dev/null 2>&1 || true
-gh workflow run deploy-github-pages.yml --ref main 2>/dev/null || true
+# The push above starts "Quality gates"; its last job deploys the site once every check is green.
+# This script does not wait for that run. If the first run reached "deploy" before Pages was
+# enabled and failed, re-run it: gh workflow run quality.yml --ref main
 
 echo "DONE repo=https://github.com/${REPO}"
 echo "PAGES=https://alexeyev-oleg.github.io/electronic-petitions/"
-gh run list --workflow=deploy-github-pages.yml --limit 1 2>/dev/null || true
+gh run list --workflow=quality.yml --limit 1 2>/dev/null || true

@@ -9,7 +9,9 @@ Combined static site deployed from `dist/gh-pages/`:
 | `/` | Public citizen site (`apps/public_web/`) |
 | `/staff/` | Staff portal (`apps/admin_web/`) |
 
-Workflow: `.github/workflows/deploy-github-pages.yml`
+Workflow: `.github/workflows/quality.yml`, job `deploy` (corrected 15.12.2026, stage 7.1: the separate file `deploy-github-pages.yml` was deleted).
+
+The site is published only after the checks of the same run are green: `deploy` has `needs` on all other jobs, runs on a push to `main` or a manual run from `main`, and is skipped when any check fails (the previous version stays online). It builds from the commit that was checked. See `docs/ci.md`.
 
 ## One-time GitHub setup
 
@@ -26,7 +28,7 @@ basePath: '/electronic-petitions',
 basePath: '/electronic-petitions/staff',
 ```
 
-5. Push to `main`. The deploy workflow runs automatically.
+5. Push to `main`. The **Quality gates** workflow runs the checks and then the `deploy` job. To publish again without a new commit: Actions → Quality gates → Run workflow (branch `main`); it also passes every check first.
 
 ## Live URLs (after deploy)
 
@@ -71,3 +73,4 @@ cd apps/admin_web && ./scripts/serve-local.sh
 - Mock `seed.json` is copied into both apps at build time from `shared/mock/`.
 - Mobile APKs are separate artifacts; not hosted on GitHub Pages.
 - Old workflow `deploy-admin-web.yml` replaced by combined deploy.
+- Old workflow `deploy-github-pages.yml` (a separate deploy in parallel with the checks) replaced by the `deploy` job of `quality.yml` on 15.12.2026.

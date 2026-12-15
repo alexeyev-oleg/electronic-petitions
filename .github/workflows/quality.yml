@@ -4,10 +4,18 @@ on:
   pull_request:
   push:
     branches: [main, master]
+  # Manual run: goes through every check and only then deploys (from main only).
+  workflow_dispatch:
+
+# Read-only by default; the deploy job raises its own permissions.
+permissions:
+  contents: read
 
 concurrency:
   group: quality-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push cancels the older run on a branch or pull request, but never on main:
+  # cancelling a run there could tear down a deployment to Pages that is already going.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   js-syntax:
@@ -119,3 +127,46 @@ jobs:
           name: playwright-report
           path: tests/e2e-web/playwright-report
           retention-days: 7
+
+  # The site goes out only after every check above is green, and it is built from the
+  # same commit that was checked (every job of one run checks out the same GITHUB_SHA).
+  # The emulator smoke test (stage 7.5) will not be among the needs.
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: [js-syntax, pages-smoke, flutter-analyze, e2e-web]
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # Separate from the run-level group: a deployment in progress is never cancelled,
+    # a newer one waits for it.
+    concurrency:
+      group: pages-gesher-web
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare combined site
+        run: |
+          chmod +x scripts/prepare-github-pages.sh
+          scripts/prepare-github-pages.sh
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/gh-pages
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
