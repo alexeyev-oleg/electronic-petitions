@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Browser, expect, test } from '@playwright/test';
 import { findJargon, portalExclude, report, visibleText, webExclude } from './content-helpers';
-import { LOCALES, PAGES, openPage } from './helpers';
+import { LOCALES, PAGES, openPage, staffLocaleState } from './helpers';
 
 
 for (const locale of LOCALES) {
@@ -23,6 +23,9 @@ for (const locale of LOCALES) {
 }
 
 type StaffUser = { email: string; role: string };
+
+// The staff portal part below is the Russian check (the portal starts in Hebrew): open it in Russian.
+test.use({ storageState: staffLocaleState('ru') });
 
 // Roles are read at collection time so each role is its own test (same tree the site is built from).
 const SEED_STAFF: StaffUser[] = JSON.parse(

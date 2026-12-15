@@ -5,7 +5,7 @@ function complaintIdFromQuery() {
 function renderComplaintDetail(container, complaint) {
   const coords =
     complaint.latitude != null && complaint.longitude != null
-      ? `${complaint.latitude.toFixed(4)}, ${complaint.longitude.toFixed(4)}`
+      ? `<bdi dir="ltr">${complaint.latitude.toFixed(4)}, ${complaint.longitude.toFixed(4)}</bdi>`
       : '—';
 
   container.innerHTML = `
@@ -20,12 +20,12 @@ function renderComplaintDetail(container, complaint) {
     <p class="my-md">${loc(complaint.description)}</p>
 
     <dl class="meta-grid">
-      <div><dt>Номер</dt><dd>${complaint.id}</dd></div>
-      <div><dt>Адрес</dt><dd>${loc(complaint.locationLabel)}</dd></div>
-      <div><dt>Координаты</dt><dd>${coords}</dd></div>
-      ${loc(complaint.assignedOperatorLabel) ? `<div><dt>Оператор</dt><dd>${loc(complaint.assignedOperatorLabel)}</dd></div>` : ''}
-      ${loc(complaint.operatorNote) ? `<div><dt>Заметка оператора</dt><dd>${loc(complaint.operatorNote)}</dd></div>` : ''}
-      ${loc(complaint.resolutionNote) ? `<div><dt>Решение</dt><dd>${loc(complaint.resolutionNote)}</dd></div>` : ''}
+      <div><dt>${t('fieldNumber')}</dt><dd><bdi dir="ltr">${complaint.id}</bdi></dd></div>
+      <div><dt>${t('fieldAddress')}</dt><dd>${loc(complaint.locationLabel)}</dd></div>
+      <div><dt>${t('fieldCoordinates')}</dt><dd>${coords}</dd></div>
+      ${loc(complaint.assignedOperatorLabel) ? `<div><dt>${t('fieldOperator')}</dt><dd>${loc(complaint.assignedOperatorLabel)}</dd></div>` : ''}
+      ${loc(complaint.operatorNote) ? `<div><dt>${t('fieldOperatorNote')}</dt><dd>${loc(complaint.operatorNote)}</dd></div>` : ''}
+      ${loc(complaint.resolutionNote) ? `<div><dt>${t('fieldResolution')}</dt><dd>${loc(complaint.resolutionNote)}</dd></div>` : ''}
     </dl>
   `;
 }
@@ -33,11 +33,11 @@ function renderComplaintDetail(container, complaint) {
 function departmentSelectHtml(selectedId) {
   const options = DEPARTMENT_OPTIONS.map(
     (item) =>
-      `<option value="${item.id}" ${item.id === selectedId ? 'selected' : ''}>${item.label}</option>`,
+      `<option value="${item.id}" ${item.id === selectedId ? 'selected' : ''}>${t(item.labelKey)}</option>`,
   ).join('');
   return `
     <select id="complaint-department" class="input">
-      <option value="">Выберите отдел</option>
+      <option value="">${t('chooseDepartment')}</option>
       ${options}
     </select>
   `;
@@ -49,17 +49,17 @@ function renderComplaintActions(container, complaint, session) {
   if (canOperateComplaints(session.role) && complaint.status === 'triage') {
     parts.push(`
       <div>
-        <h2 class="mt-0">Назначение в отдел</h2>
+        <h2 class="mt-0">${t('assignTitle')}</h2>
         <div class="field">
-          <label for="complaint-department">Ответственный отдел</label>
+          <label for="complaint-department">${t('responsibleDepartment')}</label>
           ${departmentSelectHtml(complaint.department)}
         </div>
         <div class="field">
-          <label for="operator-note">Комментарий (необязательно)</label>
-          <textarea id="operator-note" rows="2" class="input">${complaint.operatorNote || ''}</textarea>
+          <label for="operator-note">${t('commentOptional')}</label>
+          <textarea id="operator-note" rows="2" class="input">${loc(complaint.operatorNote)}</textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn--primary" type="button" data-action="assign_department">Назначить и взять в работу</button>
+          <button class="btn btn--primary" type="button" data-action="assign_department">${t('btnAssign')}</button>
         </div>
       </div>
     `);
@@ -68,13 +68,13 @@ function renderComplaintActions(container, complaint, session) {
   if (canOperateComplaints(session.role) && complaint.status === 'in_progress') {
     parts.push(`
       <div>
-        <h2 class="mt-0">Закрытие жалобы</h2>
+        <h2 class="mt-0">${t('closeComplaintTitle')}</h2>
         <div class="field">
-          <label for="resolution-note">Описание решения</label>
-          <textarea id="resolution-note" rows="3" class="input">${complaint.resolutionNote || ''}</textarea>
+          <label for="resolution-note">${t('resolutionLabel')}</label>
+          <textarea id="resolution-note" rows="3" class="input">${loc(complaint.resolutionNote)}</textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn--primary" type="button" data-action="resolve">Отметить решённой</button>
+          <button class="btn btn--primary" type="button" data-action="resolve">${t('btnMarkResolved')}</button>
         </div>
       </div>
     `);
@@ -83,13 +83,13 @@ function renderComplaintActions(container, complaint, session) {
   if (canReopenComplaint(session.role) && ['in_progress', 'resolved'].includes(complaint.status)) {
     parts.push(`
       <div>
-        <h2 class="mt-0">Супервизия</h2>
+        <h2 class="mt-0">${t('supervisionTitle')}</h2>
         <div class="field">
-          <label for="reopen-note">Причина возврата (необязательно)</label>
+          <label for="reopen-note">${t('returnReasonLabel')}</label>
           <textarea id="reopen-note" rows="2" class="input"></textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn--secondary" type="button" data-action="return_to_triage">Вернуть на проверку</button>
+          <button class="btn btn--secondary" type="button" data-action="return_to_triage">${t('btnReturnForReview')}</button>
         </div>
       </div>
     `);
@@ -98,7 +98,7 @@ function renderComplaintActions(container, complaint, session) {
   if (parts.length === 0) {
     container.innerHTML = `
       <div class="banner banner--muted">
-        Для текущей роли и статуса жалобы действия недоступны.
+        ${t('noActionsComplaint')}
       </div>
     `;
     return;
@@ -124,23 +124,18 @@ async function handleComplaintAction(action, complaintId, session) {
 
   if (action === 'assign_department' && !department) {
     setMessageTone(messageEl, 'error');
-    messageEl.textContent = 'Выберите отдел для назначения.';
+    messageEl.textContent = t('errDepartment');
     return;
   }
 
   if (action === 'resolve' && !resolutionNote.trim()) {
     setMessageTone(messageEl, 'error');
-    messageEl.textContent = 'Укажите описание решения.';
+    messageEl.textContent = t('errResolution');
     return;
   }
 
-  const actionLabels = {
-    assign_department: 'назначить жалобу в отдел и взять в работу',
-    resolve: 'отметить жалобу решённой',
-    return_to_triage: 'вернуть жалобу на проверку',
-  };
-
-  const confirmed = await confirmStaffOtp(`Подтвердите действие: ${actionLabels[action]}.`);
+  const confirmKey = action === 'return_to_triage' ? 'confirm.return_complaint' : `confirm.${action}`;
+  const confirmed = await confirmStaffOtp(t('confirmPrefix', { action: t(confirmKey) }));
   if (!confirmed) {
     return;
   }
@@ -155,12 +150,12 @@ async function handleComplaintAction(action, complaintId, session) {
 
   if (!result.ok) {
     setMessageTone(messageEl, 'error');
-    messageEl.textContent = 'Не удалось выполнить действие.';
+    messageEl.textContent = t('actionFailed');
     return;
   }
 
   setMessageTone(messageEl, 'success');
-  messageEl.textContent = 'Действие сохранено.';
+  messageEl.textContent = t('actionSaved');
 
   document.getElementById('complaint-title').textContent = loc(result.complaint.title);
   renderComplaintDetail(document.getElementById('complaint-detail'), result.complaint);
@@ -179,22 +174,32 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
-  const complaint = GesherMockStore.findComplaintById(complaintId);
-  if (!complaint) {
-    document.getElementById('complaint-detail').innerHTML = '<p>Жалоба не найдена.</p>';
-    return;
-  }
-
   renderLogo(document.getElementById('sidebar-logo'), true);
-  document.getElementById('user-name').textContent = session.displayName;
-  document.getElementById('role-chip').textContent = roleLabel(session.role);
-  document.getElementById('complaint-title').textContent = loc(complaint.title);
-  document.getElementById('complaint-subtitle').textContent = `№ ${complaint.id}`;
-
+  GesherI18n.mountSwitcher(document.getElementById('locale-host'));
   document.getElementById('back-dashboard').href = pagePath('/dashboard.html');
   document.getElementById('sign-out-btn').addEventListener('click', signOutStaff);
   attachPrintButton('print-btn');
 
-  renderComplaintDetail(document.getElementById('complaint-detail'), complaint);
-  renderComplaintActions(document.getElementById('complaint-actions'), complaint, session);
+  // Drawn again when the language changes; what the user typed in the action fields is kept.
+  function draw() {
+    const complaint = GesherMockStore.findComplaintById(complaintId);
+    document.getElementById('user-name').textContent = loc(session.displayName);
+    document.getElementById('role-chip').textContent = roleLabel(session.role);
+    if (!complaint) {
+      document.getElementById('complaint-detail').innerHTML = `<p>${t('complaintNotFound')}</p>`;
+      return;
+    }
+    document.getElementById('complaint-title').textContent = loc(complaint.title);
+    document.getElementById('complaint-subtitle').innerHTML = `${t('colNumber')} <bdi dir="ltr">${complaint.id}</bdi>`;
+    renderComplaintDetail(document.getElementById('complaint-detail'), complaint);
+    GesherI18n.redrawKeepingFields(document.getElementById('complaint-actions'), () =>
+      renderComplaintActions(document.getElementById('complaint-actions'), complaint, session),
+    );
+  }
+
+  GesherI18n.onChange(() => {
+    document.getElementById('action-message').textContent = '';
+    draw();
+  });
+  draw();
 });

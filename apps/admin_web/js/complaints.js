@@ -1,23 +1,29 @@
 const COMPLAINT_FILTERS = [
-  { id: 'all', label: 'Все' },
-  { id: 'triage', label: 'Принятые' },
-  { id: 'in_progress', label: 'В работе' },
-  { id: 'resolved', label: 'Решённые' },
+  { id: 'all', labelKey: 'filterAll' },
+  { id: 'triage', labelKey: 'filterReceived' },
+  { id: 'in_progress', labelKey: 'filterInProgress' },
+  { id: 'resolved', labelKey: 'filterResolved' },
 ];
 
 const DEPARTMENT_OPTIONS = [
-  { id: 'sanitation', label: 'Санитарная служба' },
-  { id: 'lighting', label: 'Освещение и электросети' },
-  { id: 'roads', label: 'Дорожная служба' },
-  { id: 'parks', label: 'Парки и скверы' },
+  { id: 'sanitation', labelKey: 'deptSanitation' },
+  { id: 'lighting', labelKey: 'deptLighting' },
+  { id: 'roads', labelKey: 'deptRoads' },
+  { id: 'parks', labelKey: 'deptParks' },
 ];
 
 function departmentLabel(key) {
   if (!key) {
-    return 'Не назначено';
+    return t('deptNone');
   }
   const match = DEPARTMENT_OPTIONS.find((item) => item.id === key);
-  return match ? match.label : key;
+  return match ? t(match.labelKey) : key;
+}
+
+/** Department name in one given language (for notes stored in every language). */
+function departmentLabelIn(key, localeId) {
+  const match = DEPARTMENT_OPTIONS.find((item) => item.id === key);
+  return match ? text4(match.labelKey)[localeId] : key;
 }
 
 function filterComplaints(complaints, filterId) {
@@ -43,7 +49,7 @@ function renderComplaintFilters(container, activeFilter, onChange) {
   container.innerHTML = COMPLAINT_FILTERS.map(
     (filter) => `
       <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-filter="${filter.id}">${filter.id === activeFilter ? FILTER_CHECK_ICON : ''}
-        ${filter.label}
+        ${t(filter.labelKey)}
       </button>`,
   ).join('');
 
@@ -55,19 +61,19 @@ function renderComplaintFilters(container, activeFilter, onChange) {
 function renderComplaintsTable(container, complaints, options = {}) {
   const { clickable = true } = options;
   if (complaints.length === 0) {
-    container.innerHTML = '<p>Нет жалоб по выбранному фильтру.</p>';
+    container.innerHTML = `<p>${t('emptyComplaints')}</p>`;
     return;
   }
 
   container.innerHTML = `
-    ${tableScrollOpen('Жалобы')}<table class="table">
+    ${tableScrollOpen(t('tableComplaints'))}<table class="table">
       <thead>
         <tr>
-          <th>№</th>
-          <th>Жалоба</th>
-          <th>Статус</th>
-          <th>Отдел</th>
-          <th>Адрес</th>
+          <th>${t('colNumber')}</th>
+          <th>${t('colComplaint')}</th>
+          <th>${t('colStatus')}</th>
+          <th>${t('colDepartment')}</th>
+          <th>${t('colAddress')}</th>
         </tr>
       </thead>
       <tbody>
@@ -79,7 +85,7 @@ function renderComplaintsTable(container, complaints, options = {}) {
               : '';
             return `
           <tr ${attrs}>
-            <td>${item.id}</td>
+            <td><bdi dir="ltr">${item.id}</bdi></td>
             <td>
               <strong>${loc(item.title)}</strong><br>
               <span class="text-meta">${formatDate(item.submittedAt)}</span>
@@ -127,7 +133,7 @@ function applyComplaintAction({ complaintId, session, action, department, note }
         status: 'in_progress',
         department,
         assignedOperatorLabel: session.displayName,
-        operatorNote: note?.trim() || `Назначено в ${departmentLabel(department)}.`,
+        operatorNote: note?.trim() || text4('noteAssigned', { dept: (id) => departmentLabelIn(department, id) }),
       };
       break;
     case 'resolve':
@@ -157,7 +163,7 @@ function applyComplaintAction({ complaintId, session, action, department, note }
         department: null,
         assignedOperatorLabel: null,
         resolutionNote: null,
-        operatorNote: note?.trim() || 'Возвращено на проверку супервайзером.',
+        operatorNote: note?.trim() || text4('noteReturnedBySupervisor'),
       };
       break;
     default:

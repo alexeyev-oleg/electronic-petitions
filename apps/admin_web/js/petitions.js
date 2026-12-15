@@ -1,21 +1,21 @@
 const PETITION_FILTERS = [
-  { id: 'all', label: 'Все' },
-  { id: 'draft', label: 'Черновики' },
-  { id: 'moderation_review', label: 'На проверке' },
-  { id: 'published', label: 'Опубликованные' },
-  { id: 'municipal_review', label: 'Рассмотрение' },
-  { id: 'implemented', label: 'Реализованные' },
-  { id: 'rejected', label: 'Отклонённые' },
+  { id: 'all', labelKey: 'filterAll' },
+  { id: 'draft', labelKey: 'filterDrafts' },
+  { id: 'moderation_review', labelKey: 'filterModeration' },
+  { id: 'published', labelKey: 'filterPublished' },
+  { id: 'municipal_review', labelKey: 'filterMunicipal' },
+  { id: 'implemented', labelKey: 'filterImplemented' },
+  { id: 'rejected', labelKey: 'filterRejected' },
 ];
 
-const CATEGORY_LABELS = {
-  blagoustroystvo: 'Благоустройство',
-  transport: 'Транспорт',
-  ecology: 'Экология',
+const CATEGORY_KEYS = {
+  blagoustroystvo: 'catUrban',
+  transport: 'catTransport',
+  ecology: 'catEcology',
 };
 
 function categoryLabel(key) {
-  return CATEGORY_LABELS[key] || key;
+  return CATEGORY_KEYS[key] ? t(CATEGORY_KEYS[key]) : key;
 }
 
 function filterPetitions(petitions, filterId) {
@@ -41,7 +41,7 @@ function renderPetitionFilters(container, activeFilter, onChange) {
   container.innerHTML = PETITION_FILTERS.map(
     (filter) => `
       <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-filter="${filter.id}">${filter.id === activeFilter ? FILTER_CHECK_ICON : ''}
-        ${filter.label}
+        ${t(filter.labelKey)}
       </button>`,
   ).join('');
 
@@ -53,7 +53,7 @@ function renderPetitionFilters(container, activeFilter, onChange) {
 function renderPetitionsTable(container, petitions, options = {}) {
   const { clickable = true, selectedIndex = -1 } = options;
   if (petitions.length === 0) {
-    container.innerHTML = '<p>Нет инициатив по выбранному фильтру.</p>';
+    container.innerHTML = `<p>${t('emptyPetitions')}</p>`;
     return;
   }
 
@@ -61,11 +61,11 @@ function renderPetitionsTable(container, petitions, options = {}) {
     <div class="table-scroll"><table class="table" data-keyboard-table="petitions">
       <thead>
         <tr>
-          <th>№</th>
-          <th>Инициатива</th>
-          <th>Категория</th>
-          <th>Статус</th>
-          <th class="num">Подписи</th>
+          <th>${t('colNumber')}</th>
+          <th>${t('colInitiative')}</th>
+          <th>${t('colCategory')}</th>
+          <th>${t('colStatus')}</th>
+          <th class="num">${t('colSignatures')}</th>
         </tr>
       </thead>
       <tbody>
@@ -82,14 +82,14 @@ function renderPetitionsTable(container, petitions, options = {}) {
               : '';
             return `
           <tr ${attrs}>
-            <td>${item.id}</td>
+            <td><bdi dir="ltr">${item.id}</bdi></td>
             <td>
               <strong>${loc(item.title)}</strong><br>
               <span class="text-meta">${loc(item.summary)}</span>
             </td>
             <td>${categoryLabel(item.category)}</td>
             <td><span class="${statusChipClass(item.status)}">${formatStatus(item.status)}</span></td>
-            <td class="num"><bdi dir="ltr">${item.signatureCount} / ${item.signatureGoal}</bdi></td>
+            <td class="num"><bdi dir="ltr">${formatNumber(item.signatureCount)} / ${formatNumber(item.signatureGoal)}</bdi></td>
           </tr>`;
           })
           .join('')}
@@ -128,7 +128,7 @@ function applyPetitionAction({ petitionId, session, action, note }) {
       if (!canModerate(session.role)) {
         return { ok: false, error: 'forbidden' };
       }
-      patch = { status: 'rejected', rejectionReason: note || 'Отклонено модератором.' };
+      patch = { status: 'rejected', rejectionReason: note || text4('noteRejected') };
       break;
     case 'request_changes':
       if (!canModerate(session.role)) {

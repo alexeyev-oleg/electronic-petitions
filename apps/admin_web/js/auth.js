@@ -1,6 +1,8 @@
 async function initMockStore() {
   await GesherMockStore.loadSeed(assetPath('/mock/seed.json'));
   GesherMockStore.readData();
+  // The demo data holds the administrator's default language: matters only without a personal choice.
+  GesherI18n.refresh();
 }
 
 async function requireStaffSession() {
@@ -29,22 +31,22 @@ function signOutStaff() {
 }
 
 function roleLabel(role) {
-  const labels = {
-    moderator: 'Модератор',
-    operator: 'Оператор',
-    supervisor: 'Супервайзер',
-    municipality_staff: 'Сотрудник мэрии',
-    admin: 'Администратор',
+  const keys = {
+    moderator: 'roleModerator',
+    operator: 'roleOperator',
+    supervisor: 'roleSupervisor',
+    municipality_staff: 'roleStaff',
+    admin: 'roleAdmin',
   };
-  return labels[role] || role;
+  return keys[role] ? t(keys[role]) : role;
 }
 
 function modulesForRole(role) {
   const all = [
-    { id: 'petitions', label: 'Инициативы', roles: ['moderator', 'municipality_staff', 'admin', 'supervisor'] },
-    { id: 'complaints', label: 'Жалобы', roles: ['operator', 'supervisor', 'admin'] },
-    { id: 'enforcement', label: 'Нарушения', roles: ['supervisor', 'admin'] },
-    { id: 'admin', label: 'Администрирование', roles: ['admin'] },
+    { id: 'petitions', label: t('moduleInitiatives'), roles: ['moderator', 'municipality_staff', 'admin', 'supervisor'] },
+    { id: 'complaints', label: t('moduleComplaints'), roles: ['operator', 'supervisor', 'admin'] },
+    { id: 'enforcement', label: t('moduleViolations'), roles: ['supervisor', 'admin'] },
+    { id: 'admin', label: t('moduleAdmin'), roles: ['admin'] },
   ];
   return all.filter((item) => item.roles.includes(role));
 }

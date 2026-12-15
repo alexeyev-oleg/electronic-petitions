@@ -1,5 +1,5 @@
 {
-  "version": "1.8.1",
+  "version": "1.8.2",
   "locale": "ru",
   "brand": {
     "name": "G.E.S.H.E.R.",
@@ -15,7 +15,12 @@
       "email": "moderator@gesher.mock",
       "password": "staff123",
       "role": "moderator",
-      "displayName": "М. Модератор",
+      "displayName": {
+        "ru": "М. Модератор",
+        "en": "M. Moderator",
+        "he": "מ. מודרטור",
+        "ar": "م. المشرف"
+      },
       "badgeId": "MOD-101"
     },
     {
@@ -23,7 +28,12 @@
       "email": "operator@gesher.mock",
       "password": "staff123",
       "role": "operator",
-      "displayName": "О. Оператор",
+      "displayName": {
+        "ru": "О. Оператор",
+        "en": "O. Operator",
+        "he": "א. מוקדן/ית",
+        "ar": "ع. موظف/ة مركز الخدمة"
+      },
       "badgeId": "OPS-204"
     },
     {
@@ -31,7 +41,12 @@
       "email": "supervisor@gesher.mock",
       "password": "staff123",
       "role": "supervisor",
-      "displayName": "С. Супервайзер",
+      "displayName": {
+        "ru": "С. Супервайзер",
+        "en": "S. Supervisor",
+        "he": "ש. מנהל משמרת",
+        "ar": "م. مسؤول المناوبة"
+      },
       "badgeId": "SUP-310"
     },
     {
@@ -39,7 +54,12 @@
       "email": "staff@gesher.mock",
       "password": "staff123",
       "role": "municipality_staff",
-      "displayName": "А. Сотрудник мэрии",
+      "displayName": {
+        "ru": "А. Сотрудник мэрии",
+        "en": "A. City staff member",
+        "he": "ע. עובד עירייה",
+        "ar": "م. موظف البلدية"
+      },
       "badgeId": "MUN-415"
     },
     {
@@ -47,7 +67,12 @@
       "email": "admin@gesher.mock",
       "password": "staff123",
       "role": "admin",
-      "displayName": "А. Администратор",
+      "displayName": {
+        "ru": "А. Администратор",
+        "en": "A. Administrator",
+        "he": "מ. מנהל מערכת",
+        "ar": "م. مدير النظام"
+      },
       "badgeId": "ADM-001"
     }
   ],
@@ -204,7 +229,7 @@
       },
       "summary": {
         "ru": "Поставить надёжные велопарковки у библиотек, поликлиник и других общественных зданий.",
-        "en": "Put secure bike racks near libraries, clinics and other public buildings.",
+        "en": "Put safe bike racks near libraries, clinics and other public buildings.",
         "he": "להציב חניות אופניים בטוחות ליד ספריות, מרפאות ומבני ציבור אחרים.",
         "ar": "وضع مواقف آمنة للدراجات قرب المكتبات والعيادات والمباني العامة الأخرى."
       },
@@ -694,25 +719,40 @@
     "publicPetitionsEnabled": true,
     "requireOtpForStaffActions": true,
     "mockOtpHintVisible": true,
-    "defaultLocale": "ru"
+    "defaultLocale": "he"
   },
   "auditLog": [
     {
       "id": "audit-seed-1",
       "at": "2026-07-04T10:15:00.000Z",
       "actorId": "staff-moderator",
-      "actorName": "М. Модератор",
+      "actorName": {
+        "ru": "М. Модератор",
+        "en": "M. Moderator",
+        "he": "מ. מודרטור",
+        "ar": "م. المشرف"
+      },
       "role": "moderator",
       "entityType": "petition",
       "entityId": "p3",
       "action": "official_response",
-      "note": "Мэрия рассматривает инициативу в рамках плана благоустройства набережной."
+      "note": {
+        "ru": "Мэрия рассматривает инициативу в рамках плана благоустройства набережной.",
+        "en": "The municipality is reviewing the initiative as part of the promenade improvement plan.",
+        "he": "העירייה בוחנת את היוזמה במסגרת תוכנית שיפור הטיילת.",
+        "ar": "تدرس البلدية المبادرة ضمن خطة تحسين الكورنيش."
+      }
     },
     {
       "id": "audit-seed-2",
       "at": "2026-07-05T08:40:00.000Z",
       "actorId": "staff-operator",
-      "actorName": "О. Оператор",
+      "actorName": {
+        "ru": "О. Оператор",
+        "en": "O. Operator",
+        "he": "א. מוקדן/ית",
+        "ar": "ع. موظف/ة مركز الخدمة"
+      },
       "role": "operator",
       "entityType": "complaint",
       "entityId": "c2",
@@ -723,12 +763,22 @@
       "id": "audit-seed-3",
       "at": "2026-07-05T14:20:00.000Z",
       "actorId": "staff-supervisor",
-      "actorName": "С. Супервайзер",
+      "actorName": {
+        "ru": "С. Супервайзер",
+        "en": "S. Supervisor",
+        "he": "ש. מנהל משמרת",
+        "ar": "م. مسؤول المناوبة"
+      },
       "role": "supervisor",
       "entityType": "enforcement",
       "entityId": "e4",
       "action": "dispatch_task",
-      "note": "Полевая бригада назначена инспектором."
+      "note": {
+        "ru": "Полевая бригада назначена инспектором.",
+        "en": "The field team was assigned by the inspector.",
+        "he": "צוות שטח הוקצה על ידי הפקח.",
+        "ar": "عيّن المفتش فريقًا ميدانيًا."
+      }
     }
   ]
 }

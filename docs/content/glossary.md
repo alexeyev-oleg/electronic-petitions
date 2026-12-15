@@ -135,7 +135,7 @@ Developer words. The jargon scanner fails on any of them outside the allowed dem
 - Any language: mock, seed, beta, backend, KYC, OTP, snapshot, scaffold, stub, JSON, FCM,
   deep link, sensitive, secure, triage, dispatch, enforcement, SLA, APK, W1, W2, W3
 - Russian: мок, бета, бэкенд, сид, снимок, стаб, заглушка, сессия, триаж
-- Hebrew: בטא, מוק, סשן, טריאז׳, דיספאץ׳, בקאנד, סנאפשוט
+- Hebrew: בטא, מוק, סשן, טריאז׳, דיספאץ׳, בקאנד, סנאפשוט. Words with the stem מוקד (מוקד, מוקדן/ית: the city service centre and its staff) are allowed; the scanner skips a match that starts at that stem (`substringExceptions` in `tests/content/glossary.json`).
 - Arabic: بيتا, موك, باكند, باك إند
 - Russian, Hebrew and Arabic text: any Latin word not in "Names kept as is".
 

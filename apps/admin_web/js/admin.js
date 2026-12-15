@@ -1,70 +1,53 @@
 const ADMIN_SECTIONS = [
-  { id: 'staff', label: 'Сотрудники' },
-  { id: 'settings', label: 'Настройки' },
-  { id: 'audit', label: 'Журнал действий' },
+  { id: 'staff', labelKey: 'adminSectionStaff' },
+  { id: 'settings', labelKey: 'adminSectionSettings' },
+  { id: 'audit', labelKey: 'adminSectionAudit' },
 ];
 
 const AUDIT_ENTITY_FILTERS = [
-  { id: 'all', label: 'Все' },
-  { id: 'petition', label: 'Инициативы' },
-  { id: 'complaint', label: 'Жалобы' },
-  { id: 'enforcement', label: 'Нарушения' },
-  { id: 'system', label: 'Система' },
+  { id: 'all', labelKey: 'filterAll' },
+  { id: 'petition', labelKey: 'auditFilterPetitions' },
+  { id: 'complaint', labelKey: 'auditFilterComplaints' },
+  { id: 'enforcement', labelKey: 'auditFilterViolations' },
+  { id: 'system', labelKey: 'entitySystem' },
 ];
 
-const AUDIT_ACTION_LABELS = {
-  approve: 'Опубликовано',
-  reject: 'Отклонено',
-  request_changes: 'Возврат на доработку',
-  official_response: 'Официальный ответ',
-  assign_department: 'Назначен отдел',
-  resolve: 'Решено',
-  return_to_triage: 'Возврат на проверку',
-  dispatch_task: 'Назначен выезд',
-  resolve_geo: 'Адрес уточнён',
-  mark_invalid: 'Нарушение не подтвердилось',
-  merge_case: 'Объединено с другим сообщением',
-  validated_warning: 'Итог: предупреждение',
-  validated_fine: 'Итог: штраф',
-  validated_no_action: 'Итог: без мер',
-  reopen_to_triage: 'Повторная проверка',
-  settings_update: 'Обновление настроек',
-  reset_mock_data: 'Сброс демо-данных',
-    import_snapshot: 'Загрузка демо-данных из файла',
-    clear_audit_log: 'Очистка журнала действий',
+const ENTITY_TYPE_KEYS = {
+  petition: 'entityPetition',
+  complaint: 'entityComplaint',
+  enforcement: 'entityViolation',
+  system: 'entitySystem',
 };
 
-const ENTITY_TYPE_LABELS = {
-  petition: 'Инициатива',
-  complaint: 'Жалоба',
-  enforcement: 'Нарушение',
-  system: 'Система',
-};
+// What the administrator last looked at: kept when the language changes and the section is drawn again.
+const _adminView = { section: 'staff', auditFilter: 'all' };
 
 function canAdmin(role) {
   return role === 'admin';
 }
 
 function auditActionLabel(action) {
-  return AUDIT_ACTION_LABELS[action] || formatStatus(action);
+  const key = `audit.${action}`;
+  return t(key) !== key ? t(key) : formatStatus(action);
 }
 
 function entityTypeLabel(entityType) {
-  return ENTITY_TYPE_LABELS[entityType] || entityType;
+  return ENTITY_TYPE_KEYS[entityType] ? t(ENTITY_TYPE_KEYS[entityType]) : entityType;
 }
 
 function formatAuditTimestamp(iso) {
-  try {
-    return new Date(iso).toLocaleString('ru-RU', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  } catch {
-    return iso;
+  return formatDateTime(iso);
+}
+
+/** Entry comment: text of every language, or the department key written by the portal. */
+function auditNoteText(note) {
+  if (!note) {
+    return '—';
   }
+  if (typeof note === 'string' && DEPARTMENT_OPTIONS.some((item) => item.id === note)) {
+    return departmentLabel(note);
+  }
+  return loc(note);
 }
 
 function filterAuditEntries(entries, filterId) {
@@ -78,7 +61,7 @@ function renderAdminSectionNav(container, activeSection, onChange) {
   container.innerHTML = ADMIN_SECTIONS.map(
     (section) => `
       <button type="button" class="filter-chip ${section.id === activeSection ? 'is-active' : ''}" data-admin-section="${section.id}">${section.id === activeSection ? FILTER_CHECK_ICON : ''}
-        ${section.label}
+        ${t(section.labelKey)}
       </button>`,
   ).join('');
 
@@ -90,17 +73,17 @@ function renderAdminSectionNav(container, activeSection, onChange) {
 function renderStaffTable(container) {
   const users = GesherMockStore.getStaffUsers();
   container.innerHTML = `
-    <h2 class="mt-0">Сотрудники портала</h2>
+    <h2 class="mt-0">${t('staffTitle')}</h2>
     <p class="section-lead">
-      В демо-версии список сотрудников открыт только для просмотра.
+      ${t('staffLead')}
     </p>
-    ${tableScrollOpen('Сотрудники портала')}<table class="table">
+    ${tableScrollOpen(t('tableStaff'))}<table class="table">
       <thead>
         <tr>
-          <th>Имя</th>
-          <th>Email</th>
-          <th>Роль</th>
-          <th>Табельный номер</th>
+          <th>${t('colName')}</th>
+          <th>${t('colEmail')}</th>
+          <th>${t('colRole')}</th>
+          <th>${t('colStaffNumber')}</th>
         </tr>
       </thead>
       <tbody>
@@ -108,10 +91,10 @@ function renderStaffTable(container) {
           .map(
             (user) => `
           <tr>
-            <td><strong>${user.displayName}</strong></td>
-            <td>${user.email}</td>
+            <td><strong>${loc(user.displayName)}</strong></td>
+            <td><bdi dir="ltr">${user.email}</bdi></td>
             <td><span class="chip">${roleLabel(user.role)}</span></td>
-            <td>${user.badgeId}</td>
+            <td><bdi dir="ltr">${user.badgeId}</bdi></td>
           </tr>`,
           )
           .join('')}
@@ -136,43 +119,44 @@ function renderSettingsPanel(container, session) {
   const settings = GesherMockStore.getSettings();
 
   container.innerHTML = `
-    <h2 class="mt-0">Настройки портала</h2>
+    <h2 class="mt-0">${t('settingsTitle')}</h2>
     <form id="settings-form" class="settings-form">
       ${settingsToggleRow(
         'setting-maintenance',
-        'Режим обслуживания',
-        'Временно скрывает действия жителей на время технических работ.',
+        t('settingMaintenance'),
+        t('settingMaintenanceHint'),
         settings.maintenanceMode,
       )}
       ${settingsToggleRow(
         'setting-public-petitions',
-        'Публичные инициативы',
-        'Показывает опубликованные инициативы на сайте для жителей.',
+        t('settingPublic'),
+        t('settingPublicHint'),
         settings.publicPetitionsEnabled,
       )}
       ${settingsToggleRow(
         'setting-require-otp',
-        'Код подтверждения для действий сотрудников',
-        'Требует код подтверждения для модерации, жалоб и нарушений.',
+        t('settingRequireCode'),
+        t('settingRequireCodeHint'),
         settings.requireOtpForStaffActions,
       )}
       ${settingsToggleRow(
         'setting-otp-hint',
-        'Подсказка демо-кода',
-        'Показывает код 123456 в диалоге подтверждения.',
+        t('settingCodeHint'),
+        t('settingCodeHintText'),
         settings.mockOtpHintVisible,
       )}
       <div class="field">
-        <label for="setting-locale">Язык по умолчанию</label>
-        <select id="setting-locale" class="input input--narrow">
-          <option value="ru" ${settings.defaultLocale === 'ru' ? 'selected' : ''}>Русский</option>
-          <option value="he" ${settings.defaultLocale === 'he' ? 'selected' : ''}>עברית</option>
-          <option value="en" ${settings.defaultLocale === 'en' ? 'selected' : ''}>English</option>
-          <option value="ar" ${settings.defaultLocale === 'ar' ? 'selected' : ''}>العربية</option>
+        <label for="setting-locale">${t('settingLocale')}</label>
+        <select id="setting-locale" class="input input--narrow" aria-describedby="setting-locale-hint">
+          ${GesherI18n.LOCALES.map(
+            (item) =>
+              `<option value="${item.id}" lang="${item.id}" ${settings.defaultLocale === item.id ? 'selected' : ''}>${item.name}</option>`,
+          ).join('')}
         </select>
+        <p class="hint" id="setting-locale-hint">${t('settingLocaleHint')}</p>
       </div>
       <div class="action-bar">
-        <button class="btn btn--primary" type="submit">Сохранить настройки</button>
+        <button class="btn btn--primary" type="submit">${t('btnSaveSettings')}</button>
       </div>
       <p id="settings-message" class="form-message"></p>
     </form>
@@ -180,15 +164,14 @@ function renderSettingsPanel(container, session) {
     <hr / class="divider divider--xl">
 
     <section id="demo-data" class="demo-data" aria-labelledby="demo-data-title">
-    <h2 id="demo-data-title">Демо-данные</h2>
+    <h2 id="demo-data-title">${t('demoDataTitle')}</h2>
     <p class="section-lead">
-      Чтобы перенести демо-данные в другой браузер или в приложение, сохраните их в файл и загрузите этот файл там.
-      В приложении жителя: Профиль › Демо-режим. В приложении инспектора: Помощь › Демо-режим.
+      ${t('demoDataLead')}
     </p>
     <div class="action-bar">
-      <button class="btn btn--secondary" type="button" id="export-mock-btn">Сохранить демо-данные в файл</button>
+      <button class="btn btn--secondary" type="button" id="export-mock-btn">${t('btnExport')}</button>
       <label class="btn btn--secondary">
-        Загрузить демо-данные из файла
+        ${t('btnImport')}
         <input id="import-mock-file" type="file" accept="application/json,.json" hidden />
       </label>
     </div>
@@ -196,14 +179,13 @@ function renderSettingsPanel(container, session) {
 
     <hr / class="divider divider--xl">
 
-    <h2>Сброс демо-данных</h2>
+    <h2>${t('resetTitle')}</h2>
     <p class="section-lead">
-      Сброс вернёт инициативы, жалобы, сообщения о нарушениях и журнал действий к исходным демо-данным.
-      Вы останетесь в системе.
+      ${t('resetLead')}
     </p>
     <div class="action-bar">
-      <button class="btn btn--secondary" type="button" id="reset-mock-btn">Сбросить демо-данные</button>
-      <button class="btn btn--secondary" type="button" id="clear-audit-btn">Очистить журнал действий</button>
+      <button class="btn btn--secondary" type="button" id="reset-mock-btn">${t('btnReset')}</button>
+      <button class="btn btn--secondary" type="button" id="clear-audit-btn">${t('btnClearAudit')}</button>
     </div>
     <p id="danger-message" class="form-message"></p>
     </section>
@@ -244,7 +226,7 @@ function handleExportMock(root) {
   URL.revokeObjectURL(url);
 
   setMessageTone(messageEl, 'success');
-  messageEl.textContent = 'Демо-данные сохранены в файл.';
+  messageEl.textContent = t('exportDone');
 }
 
 async function handleImportMock(event, session, root) {
@@ -257,7 +239,7 @@ async function handleImportMock(event, session, root) {
     return;
   }
 
-  const confirmed = await confirmStaffOtp('Подтвердите загрузку демо-данных из файла. Текущие данные будут заменены.');
+  const confirmed = await confirmStaffOtp(t('confirmImport'));
   if (!confirmed) {
     input.value = '';
     return;
@@ -270,8 +252,8 @@ async function handleImportMock(event, session, root) {
       setMessageTone(messageEl, 'error');
       messageEl.textContent =
         result.error === 'version_mismatch'
-          ? `Файл сохранён в версии ${result.snapshotVersion}, текущая версия — ${result.currentVersion}. Сохраните демо-данные заново.`
-          : 'Не удалось загрузить демо-данные из файла.';
+          ? t('importVersionMismatch', { file: result.snapshotVersion, current: result.currentVersion })
+          : t('importFailed');
       input.value = '';
       return;
     }
@@ -287,10 +269,10 @@ async function handleImportMock(event, session, root) {
     });
 
     setMessageTone(messageEl, 'success');
-    messageEl.textContent = 'Демо-данные загружены из файла.';
+    messageEl.textContent = t('importDone');
   } catch {
     setMessageTone(messageEl, 'error');
-    messageEl.textContent = 'Не удалось прочитать файл.';
+    messageEl.textContent = t('importUnreadable');
   }
 
   input.value = '';
@@ -300,7 +282,7 @@ async function handleSaveSettings(session, root) {
   const messageEl = root.querySelector('#settings-message');
   messageEl.textContent = '';
 
-  const confirmed = await confirmStaffOtp('Подтвердите сохранение настроек портала.');
+  const confirmed = await confirmStaffOtp(t('confirmSaveSettings'));
   if (!confirmed) {
     return;
   }
@@ -321,19 +303,22 @@ async function handleSaveSettings(session, root) {
     entityType: 'system',
     entityId: 'portal-settings',
     action: 'settings_update',
-    note: JSON.stringify(patch),
+    note: text4('noteSettingsSaved'),
   });
 
-  setMessageTone(messageEl, 'success');
-  messageEl.textContent =
-    'Настройки сохранены. Названия статусов обновятся при следующем открытии раздела.';
+  // Without a personal choice the portal follows the default: switch at once (the section is drawn again,
+  // so the message is written into the new one, in the new language).
+  GesherI18n.refresh();
+  const savedEl = document.getElementById('settings-message') || messageEl;
+  setMessageTone(savedEl, 'success');
+  savedEl.textContent = t('settingsSaved');
 }
 
 async function handleResetMockData(session, root) {
   const messageEl = root.querySelector('#danger-message');
   messageEl.textContent = '';
 
-  const confirmed = await confirmStaffOtp('Подтвердите сброс демо-данных к исходным.');
+  const confirmed = await confirmStaffOtp(t('confirmReset'));
   if (!confirmed) {
     return;
   }
@@ -346,18 +331,18 @@ async function handleResetMockData(session, root) {
     entityType: 'system',
     entityId: 'mock-store',
     action: 'reset_mock_data',
-    note: 'Демо-данные сброшены к исходным',
+    note: text4('noteDemoReset'),
   });
 
   setMessageTone(messageEl, 'success');
-  messageEl.textContent = 'Демо-данные сброшены. Обновите открытые разделы, чтобы увидеть изменения.';
+  messageEl.textContent = t('resetDone');
 }
 
 async function handleClearAuditLog(session, root) {
   const messageEl = root.querySelector('#danger-message');
   messageEl.textContent = '';
 
-  const confirmed = await confirmStaffOtp('Подтвердите очистку журнала действий.');
+  const confirmed = await confirmStaffOtp(t('confirmClearAudit'));
   if (!confirmed) {
     return;
   }
@@ -374,7 +359,7 @@ async function handleClearAuditLog(session, root) {
   });
 
   setMessageTone(messageEl, 'success');
-  messageEl.textContent = 'Журнал действий очищен. В нём осталась только запись об очистке.';
+  messageEl.textContent = t('clearDone');
 
   const auditHost = root.closest('[data-admin-root]')?.querySelector('[data-admin-audit-host]');
   if (auditHost && auditHost._refreshAudit) {
@@ -386,7 +371,7 @@ function renderAuditFilters(container, activeFilter, onChange) {
   container.innerHTML = AUDIT_ENTITY_FILTERS.map(
     (filter) => `
       <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-audit-filter="${filter.id}">${filter.id === activeFilter ? FILTER_CHECK_ICON : ''}
-        ${filter.label}
+        ${t(filter.labelKey)}
       </button>`,
   ).join('');
 
@@ -397,19 +382,19 @@ function renderAuditFilters(container, activeFilter, onChange) {
 
 function renderAuditTable(container, entries) {
   if (entries.length === 0) {
-    container.innerHTML = '<p>В журнале пока нет записей. Они появятся после действий с инициативами, жалобами и сообщениями о нарушениях.</p>';
+    container.innerHTML = `<p>${t('emptyAudit')}</p>`;
     return;
   }
 
   container.innerHTML = `
-    ${tableScrollOpen('Журнал действий')}<table class="table table--compact">
+    ${tableScrollOpen(t('tableAudit'))}<table class="table table--compact">
       <thead>
         <tr>
-          <th>Время</th>
-          <th>Сотрудник</th>
-          <th>Объект</th>
-          <th>Действие</th>
-          <th>Комментарий</th>
+          <th>${t('colTime')}</th>
+          <th>${t('colStaffMember')}</th>
+          <th>${t('colObject')}</th>
+          <th>${t('colAction')}</th>
+          <th>${t('colComment')}</th>
         </tr>
       </thead>
       <tbody>
@@ -419,15 +404,15 @@ function renderAuditTable(container, entries) {
           <tr>
             <td class="nowrap">${formatAuditTimestamp(entry.at)}</td>
             <td>
-              <strong>${entry.actorName}</strong><br>
+              <strong>${loc(entry.actorName)}</strong><br>
               <span class="text-meta--sm">${roleLabel(entry.role)}</span>
             </td>
             <td>
               ${entityTypeLabel(entry.entityType)}<br>
-              <span class="text-meta--sm">${entry.entityId}</span>
+              <span class="text-meta--sm"><bdi dir="ltr">${entry.entityId}</bdi></span>
             </td>
             <td>${auditActionLabel(entry.action)}</td>
-            <td class="cell-note">${entry.note || '—'}</td>
+            <td class="cell-note">${auditNoteText(entry.note)}</td>
           </tr>`,
           )
           .join('')}
@@ -437,25 +422,24 @@ function renderAuditTable(container, entries) {
 }
 
 function renderAuditPanel(container) {
-  let activeFilter = 'all';
   const filtersHost = document.createElement('div');
   filtersHost.className = 'filter-row';
   const tableHost = document.createElement('div');
   tableHost.setAttribute('data-admin-audit-host', '');
 
   container.innerHTML = `
-    <h2 class="mt-0">Журнал действий</h2>
+    <h2 class="mt-0">${t('adminSectionAudit')}</h2>
     <p class="section-lead">
-      Здесь записаны важные действия сотрудников: проверка инициатив, работа с жалобами и сообщениями о нарушениях.
+      ${t('auditLead')}
     </p>
   `;
   container.appendChild(filtersHost);
   container.appendChild(tableHost);
 
   function refreshAudit() {
-    const items = filterAuditEntries(GesherMockStore.getAuditLog(), activeFilter);
-    renderAuditFilters(filtersHost, activeFilter, (filterId) => {
-      activeFilter = filterId;
+    const items = filterAuditEntries(GesherMockStore.getAuditLog(), _adminView.auditFilter);
+    renderAuditFilters(filtersHost, _adminView.auditFilter, (filterId) => {
+      _adminView.auditFilter = filterId;
       refreshAudit();
     });
     renderAuditTable(tableHost, items);
@@ -467,11 +451,10 @@ function renderAuditPanel(container) {
 
 function renderAdminModule(container, session) {
   if (!canAdmin(session.role)) {
-    container.innerHTML = '<p>Раздел администрирования доступен только администратору.</p>';
+    container.innerHTML = `<p>${t('adminOnly')}</p>`;
     return;
   }
 
-  let activeSection = 'staff';
   const navHost = document.createElement('div');
   navHost.className = 'filter-row';
   navHost.classList.add('mb-md');
@@ -484,17 +467,17 @@ function renderAdminModule(container, session) {
   container.appendChild(contentHost);
 
   function renderSection() {
-    renderAdminSectionNav(navHost, activeSection, (sectionId) => {
-      activeSection = sectionId;
+    renderAdminSectionNav(navHost, _adminView.section, (sectionId) => {
+      _adminView.section = sectionId;
       renderSection();
     });
 
-    if (activeSection === 'staff') {
+    if (_adminView.section === 'staff') {
       renderStaffTable(contentHost);
       return;
     }
 
-    if (activeSection === 'settings') {
+    if (_adminView.section === 'settings') {
       renderSettingsPanel(contentHost, session);
       return;
     }

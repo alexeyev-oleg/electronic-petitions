@@ -4,11 +4,14 @@
 // axe's own message (for color-contrast: both colours and the ratio); see docs/design/style.md.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { LOCALES, PAGES, openPage } from './helpers';
+import { LOCALES, PAGES, openPage, staffLocaleState } from './helpers';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const WIDTHS = [390, 1280] as const;
 const STAFF = '/staff';
+
+// The Russian portal views below open in Russian (the portal starts in Hebrew); he/ar: portal-i18n.spec.ts.
+test.use({ storageState: staffLocaleState('ru') });
 
 async function violations(page: Page): Promise<string[]> {
   await page.evaluate(() => document.fonts.ready);
@@ -36,7 +39,7 @@ for (const width of WIDTHS) {
   }
 }
 
-// The staff portal is Russian only (<html lang="ru">, no language switch in apps/admin_web).
+// Staff portal in Russian; Hebrew and Arabic views are checked in portal-i18n.spec.ts.
 async function signIn(page: Page) {
   await page.goto(`${STAFF}/index.html`, { waitUntil: 'networkidle' });
   await page.fill('#email', 'admin@gesher.mock');

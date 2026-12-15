@@ -55,6 +55,16 @@ Protected actions OTP: `123456` (petition moderation, W1.1+)
 - Staff directory, portal settings, audit log UI (admin role)
 - Guide: `docs/web/user-guides/admin-settings-audit.md`
 
+## Language (stage 6.4)
+
+- Four languages: עברית, العربية, English, Русский (switcher order). Switch in the top bar and on the sign-in page; the choice applies without a reload and is stored in `localStorage` key `gesher_staff_locale` (separate from the public site).
+- `<html lang>` and `dir` follow the language (he and ar: right to left); the page title is translated too.
+- No personal choice: the administrator's setting "Язык по умолчанию" (`settings.defaultLocale` of the demo data, `he` in the demo) decides. It no longer changes status names; they follow the interface language.
+- All strings live in one dictionary, `js/i18n.js` (`t(key)`, `text4(key)` for texts stored in every language, `loc()` for demo data, `formatDate` / `formatNumber` through `Intl`). Words follow `docs/content/glossary.md`. Static page texts use `data-i18n` attributes.
+- Texts written by the portal itself (default notes, audit entries) are stored in all four languages and shown in the reader's language; text typed by staff is shown as typed.
+- Hebrew and Arabic wording is machine-produced and must be read by native speakers before the pilot (backlog).
+- Tests: `tests/e2e-web/specs/portal-i18n.spec.ts`; other portal specs open the portal in Russian (`staffLocaleState('ru')`).
+
 ## GitHub Pages
 
 Combined deploy with public site. Staff portal path: `/staff/`.

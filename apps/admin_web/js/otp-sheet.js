@@ -4,17 +4,17 @@ function confirmStaffOtp(message) {
     backdrop.className = 'modal-backdrop';
     backdrop.innerHTML = `
       <form class="modal-card" id="otp-form">
-        <h3>Подтверждение действия</h3>
+        <h3>${t('otpTitle')}</h3>
         <p class="section-lead section-lead--sm">${message}</p>
-        <p class="otp-demo">Демо-код: <strong>${window.GESHER_CONFIG.mockOtp}</strong></p>
+        <p class="otp-demo">${t('otpDemo', { code: `<strong><bdi dir="ltr">${window.GESHER_CONFIG.mockOtp}</bdi></strong>` })}</p>
         <div class="field">
-          <label for="otp-input">Код подтверждения</label>
-          <input id="otp-input" inputmode="numeric" maxlength="6" required />
+          <label for="otp-input">${t('otpLabel')}</label>
+          <input id="otp-input" inputmode="numeric" maxlength="6" dir="ltr" required />
         </div>
         <p id="otp-error" class="form-message is-error"></p>
         <div class="action-bar">
-          <button class="btn btn--primary" type="submit">Подтвердить</button>
-          <button class="btn btn--secondary" type="button" id="otp-cancel">Отмена</button>
+          <button class="btn btn--primary" type="submit">${t('otpConfirm')}</button>
+          <button class="btn btn--secondary" type="button" id="otp-cancel">${t('otpCancel')}</button>
         </div>
       </form>
     `;
@@ -40,7 +40,7 @@ function confirmStaffOtp(message) {
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (input.value.trim() !== window.GESHER_CONFIG.mockOtp) {
-        errorEl.textContent = 'Неверный код подтверждения.';
+        errorEl.textContent = t('otpWrong');
         return;
       }
       close(true);

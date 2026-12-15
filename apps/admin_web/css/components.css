@@ -674,3 +674,18 @@
   max-width: 220px;
   word-break: break-word;
 }
+
+/* Language switch: top bar and login page. A real select, so it reads and works the same everywhere. */
+.locale-host {
+  display: flex;
+  align-items: center;
+}
+
+.locale-select {
+  width: auto;
+  min-width: 8.5rem;
+}
+
+.auth-hero > .locale-host {
+  align-self: flex-start;
+}

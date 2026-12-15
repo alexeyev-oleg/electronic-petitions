@@ -1,15 +1,19 @@
 document.addEventListener('DOMContentLoaded', async () => {
   renderLogo(document.getElementById('hero-logo'));
+  GesherI18n.mountSwitcher(document.getElementById('locale-host'));
 
   const form = document.getElementById('login-form');
   const errorEl = document.getElementById('login-error');
+  // An error written in one language is cleared when the language changes.
+  GesherI18n.onChange(() => {
+    errorEl.textContent = '';
+  });
 
   try {
     await initMockStore();
   } catch (error) {
     console.error(error);
-    errorEl.textContent =
-      'Не удалось загрузить демо-данные. Обновите страницу.';
+    errorEl.textContent = t('loginDataFailed');
     return;
   }
 
@@ -37,15 +41,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       const result = await signInStaff(email, password);
 
       if (!result.ok) {
-        errorEl.textContent = 'Неверный email или пароль.';
+        errorEl.textContent = t('loginBadCredentials');
         return;
       }
 
       window.location.href = pagePath('/dashboard.html');
     } catch (error) {
       console.error(error);
-      errorEl.textContent =
-        'Не удалось войти: демо-данные недоступны. Обновите страницу.';
+      errorEl.textContent = t('loginFailed');
     }
   });
 });

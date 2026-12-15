@@ -2,8 +2,12 @@
 // 48px fields with borderStrong, scrim under modals, no inline styles, no horizontal scroll.
 import { expect, test, type Page } from '@playwright/test';
 import { oddFontWeights, textContrastProblems } from './contrast-scan';
+import { staffLocaleState } from './helpers';
 
 const STAFF = '/staff';
+
+// These checks were written for the Russian portal: it is opened in Russian (the portal starts in Hebrew).
+test.use({ storageState: staffLocaleState('ru') });
 
 async function signIn(page: Page, email = 'admin@gesher.mock') {
   await page.goto(`${STAFF}/index.html`, { waitUntil: 'networkidle' });

@@ -59,6 +59,14 @@ Exit criteria:
 - print-friendly petition and complaint detail pages
 - keyboard navigation `j` / `k` / `Enter` on petition list (moderator roles)
 
+### Stage 6.4 Four languages (completed)
+- language switch (עברית, العربية, English, Русский) in the top bar and on the sign-in page; `gesher_staff_locale`; no reload
+- `lang` / `dir` / title follow the language, the layout is mirrored for he and ar
+- one dictionary `apps/admin_web/js/i18n.js`; demo data, dates and numbers in the chosen language
+- "Язык по умолчанию" setting: only for staff without a personal choice; no longer changes status names
+- seed 1.8.2: staff names and audit entries in four languages
+- layout, phone view and tabs stay as before: stage 6.5
+
 Exit criteria:
 - staff dashboard is usable for live laptop demo without extra explanation
 - export → mobile import path is visible from dashboard

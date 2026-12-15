@@ -61,6 +61,16 @@
     ],
     "en": []
   },
+  "substringExceptions": {
+    "rule": "Hebrew/Arabic terms match as substrings; a match that starts exactly where one of these stems starts is not a finding",
+    "he": [
+      {
+        "stem": "מוקד",
+        "reason": "The city service centre (מוקד, as in the 106 call centre) and its staff (מוקדן/מוקדנית) share the letters of the banned jargon root מוק (mock). The word is the real municipal term for the staff who receive resident reports."
+      }
+    ],
+    "ar": []
+  },
   "latinInNonEnglish": {
     "locales": [
       "ru",
@@ -127,11 +137,16 @@
       }
     ],
     "pages": [],
-    "portalSelectors": [],
+    "portalSelectors": [
+      {
+        "selector": "kbd",
+        "reason": "Keyboard keys (j, k, Enter) are shown as they are on the keyboard and are not translated. Lead's brief for stage 6.4."
+      }
+    ],
     "flutterKeys": {
       "resident": [],
       "inspector": []
     },
-    "note": "Empty on purpose: demo sections are written in plain words too (see glossary 'Demo'). Add an entry only with the lead's approval and a reason."
+    "note": "Empty on purpose: demo sections are written in plain words too (see glossary 'Demo'). Add an entry only with the lead's approval and a reason. The only portal entry: keyboard keys (stage 6.4)."
   }
 }

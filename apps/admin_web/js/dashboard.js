@@ -19,6 +19,8 @@ function renderSidebarNav(modules, activeId) {
 }
 
 let _session = null;
+// Filter chosen in each module: kept when the language changes and the list is drawn again.
+const _moduleFilters = { petitions: 'all', complaints: 'all', enforcement: 'all' };
 let _modules = [];
 let _activeModuleId = null;
 let _petitionNav = {
@@ -113,25 +115,31 @@ function showModule(moduleId) {
   // The block heading names what the block holds: queues for the three work modules,
   // the administration tab has its own sub-tabs (staff, settings, audit) with their headings.
   document.getElementById('module-heading').textContent =
-    module.id === 'admin' ? 'Администрирование' : 'Очередь по роли';
-  document.getElementById('page-subtitle').textContent = `Роль: ${roleLabel(_session.role)}`;
+    module.id === 'admin' ? t('moduleAdmin') : t('queueByRole');
+  document.getElementById('page-subtitle').textContent = t('roleSubtitle', { role: roleLabel(_session.role) });
 
   const keyboardHint = document.getElementById('keyboard-hint');
   if (keyboardHint) {
     const showKeys =
       module.id === 'petitions' && ['moderator', 'admin', 'supervisor'].includes(_session.role);
     keyboardHint.hidden = !showKeys;
+    keyboardHint.innerHTML = t('keyboardHint', {
+      j: '<kbd>j</kbd>',
+      k: '<kbd>k</kbd>',
+      enter: '<kbd>Enter</kbd>',
+    });
   }
 
   const table = document.getElementById('module-table');
   if (module.id === 'petitions') {
     const filtersHost = document.getElementById('module-filters');
-    let activeFilter = 'all';
+    let activeFilter = _moduleFilters[module.id];
 
     function renderList() {
       const items = filterPetitions(GesherMockStore.getPetitions(), activeFilter);
       renderPetitionFilters(filtersHost, activeFilter, (filterId) => {
         activeFilter = filterId;
+        _moduleFilters.petitions = filterId;
         _petitionNav.selectedIndex = 0;
         renderList();
       });
@@ -143,12 +151,13 @@ function showModule(moduleId) {
     renderList();
   } else if (module.id === 'complaints') {
     const filtersHost = document.getElementById('module-filters');
-    let activeFilter = 'all';
+    let activeFilter = _moduleFilters[module.id];
 
     function renderList() {
       const items = filterComplaints(GesherMockStore.getComplaints(), activeFilter);
       renderComplaintFilters(filtersHost, activeFilter, (filterId) => {
         activeFilter = filterId;
+        _moduleFilters.complaints = filterId;
         renderList();
       });
       renderComplaintsTable(table, items);
@@ -158,12 +167,13 @@ function showModule(moduleId) {
     renderList();
   } else if (module.id === 'enforcement') {
     const filtersHost = document.getElementById('module-filters');
-    let activeFilter = 'all';
+    let activeFilter = _moduleFilters[module.id];
 
     function renderList() {
       const items = filterEnforcement(GesherMockStore.getEnforcement(), activeFilter);
       renderEnforcementFilters(filtersHost, activeFilter, (filterId) => {
         activeFilter = filterId;
+        _moduleFilters.enforcement = filterId;
         renderList();
       });
       renderEnforcementTable(table, items);
@@ -176,29 +186,20 @@ function showModule(moduleId) {
     renderAdminModule(table, _session);
   } else {
     document.getElementById('module-filters').hidden = true;
-    table.innerHTML = '<p>Модуль не найден.</p>';
+    table.innerHTML = `<p>${t('moduleNotFound')}</p>`;
   }
 
   renderSidebarNav(_modules, module.id);
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
-  _session = await requireStaffSession();
-  if (!_session) {
-    return;
-  }
-
-  renderLogo(document.getElementById('sidebar-logo'), true);
-
-  document.getElementById('user-name').textContent = _session.displayName;
+function renderPage() {
+  document.getElementById('user-name').textContent = loc(_session.displayName);
   document.getElementById('role-chip').textContent = roleLabel(_session.role);
 
   const banner = document.getElementById('role-banner');
   banner.innerHTML = `
-    <strong>Добро пожаловать, ${_session.displayName}</strong>
-    <p class="mt-xs">
-      Демонстрационная версия: данные вымышлены и общие с приложениями жителя и инспектора.
-    </p>
+    <strong>${t('welcome', { name: loc(_session.displayName) })}</strong>
+    <p class="mt-xs">${t('demoBanner')}</p>
   `;
 
   renderQueueKpis(
@@ -209,12 +210,24 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   _modules = modulesForRole(_session.role);
   if (_modules.length === 0) {
-    document.getElementById('module-table').innerHTML =
-      '<p>Для этой роли модули пока не назначены.</p>';
+    document.getElementById('module-table').innerHTML = `<p>${t('noModules')}</p>`;
     return;
   }
 
-  showModule(_modules[0].id);
+  showModule(_activeModuleId || _modules[0].id);
+}
 
+document.addEventListener('DOMContentLoaded', async () => {
+  _session = await requireStaffSession();
+  if (!_session) {
+    return;
+  }
+
+  renderLogo(document.getElementById('sidebar-logo'), true);
+  GesherI18n.mountSwitcher(document.getElementById('locale-host'));
   document.getElementById('sign-out-btn').addEventListener('click', signOutStaff);
+
+  // The language can change at any moment: draw the page again, the open module and its filter stay.
+  GesherI18n.onChange(renderPage);
+  renderPage();
 });

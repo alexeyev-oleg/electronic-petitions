@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="he" dir="rtl" data-page-title="pageWorkbench">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>G.E.S.H.E.R. — Рабочее место</title>
+    <title>G.E.S.H.E.R.</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2B2B'/%3E%3Ctext x='18' y='42' fill='white' font-size='28' font-family='Arial' font-weight='700'%3EG%3C/text%3E%3Ccircle cx='44' cy='42' r='5' fill='%23C6643C'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="css/layout.css" />
   </head>
@@ -12,21 +12,22 @@
       <aside class="sidebar">
         <div>
           <div class="logo logo--inverse" id="sidebar-logo" aria-label="G.E.S.H.E.R."></div>
-          <p class="sidebar__subtitle">Портал сотрудников · демо-версия</p>
+          <p class="sidebar__subtitle" data-i18n="sidebarSubtitle"></p>
         </div>
 
-        <nav class="sidebar__nav" id="sidebar-nav" aria-label="Модули"></nav>
+        <nav class="sidebar__nav" id="sidebar-nav" data-i18n-attr="aria-label:navLabel"></nav>
 
-        <button class="btn btn--secondary" id="sign-out-btn" type="button">Выйти</button>
+        <button class="btn btn--secondary" id="sign-out-btn" type="button" data-i18n="signOut"></button>
       </aside>
 
       <div class="main">
         <header class="topbar">
           <div>
-            <h1 class="page-title" id="page-title">Рабочее место</h1>
+            <h1 class="page-title" id="page-title" data-i18n="pageWorkbench"></h1>
             <p id="page-subtitle" class="page-subtitle"></p>
           </div>
           <div class="topbar__meta">
+            <div class="locale-host" id="locale-host"></div>
             <span class="chip" id="role-chip"></span>
             <strong id="user-name"></strong>
           </div>
@@ -36,16 +37,13 @@
           <section class="banner" id="role-banner"></section>
 
           <section class="card card--pad">
-            <h2 class="mt-0">Очереди</h2>
+            <h2 class="mt-0" data-i18n="queuesHeading"></h2>
             <div id="kpi-panel"></div>
           </section>
 
           <section class="card card--pad">
-            <h2 class="mt-0" id="module-heading">Очередь по роли</h2>
-            <p class="keyboard-hint" id="keyboard-hint" hidden>
-              Горячие клавиши в списке инициатив: <kbd>j</kbd> / <kbd>k</kbd> — строка,
-              <kbd>Enter</kbd> — открыть
-            </p>
+            <h2 class="mt-0" id="module-heading" data-i18n="queueByRole"></h2>
+            <p class="keyboard-hint" id="keyboard-hint" hidden></p>
             <div class="filter-row" id="module-filters" hidden></div>
             <div id="module-table"></div>
           </section>
@@ -54,6 +52,7 @@
     </div>
 
     <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
     <script src="js/mock-store.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/status-map.js"></script>

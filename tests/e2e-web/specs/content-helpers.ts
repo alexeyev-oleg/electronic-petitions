@@ -13,6 +13,7 @@ import { Page } from '@playwright/test';
 
 export type Glossary = {
   terms: Record<'all' | 'ru' | 'he' | 'ar' | 'en', string[]>;
+  substringExceptions?: Record<string, { stem: string; reason: string }[]>;
   latinInNonEnglish: { locales: string[]; allow: string[] };
   scriptCheck: { allowProperNouns: string[] };
   allow: {
@@ -59,7 +60,13 @@ export function findJargon(rawText: string, locale: string): Hit[] {
   const hits: Hit[] = [];
   const terms = [...glossary.terms.all, ...(glossary.terms[locale as keyof Glossary['terms']] || [])];
   for (const term of terms) {
-    for (const m of text.matchAll(termRegex(term))) hits.push({ term, snippet: snippetAt(text, m.index ?? 0, m[0].length) });
+    const stems = (glossary.substringExceptions?.[locale] ?? []).map((e) => e.stem);
+    for (const m of text.matchAll(termRegex(term))) {
+      const at = m.index ?? 0;
+      // Hebrew/Arabic substring terms: a word that starts with an allowed stem is not jargon.
+      if (!LATIN.test(term) && !CYR.test(term) && stems.some((st) => text.startsWith(st, at))) continue;
+      hits.push({ term, snippet: snippetAt(text, at, m[0].length) });
+    }
   }
   if (glossary.latinInNonEnglish.locales.includes(locale)) {
     // Remove allowed tokens (longest first, case-sensitive, whole token).

@@ -17,6 +17,11 @@ Open points ("to be confirmed" in the statement; text lives in `apps/public_web/
 
 When a point is closed, replace the `fields` row by real text and delete the corresponding limitation; the page then shows no "to be confirmed" chips and the warning banner should be removed (`pending-notice` in `accessibility.js`) — the test `specs/accessibility.spec.ts` must be changed with it.
 
+## Staff portal
+
+1. **Hebrew and Arabic**: the portal wording (apps/admin_web/js/i18n.js) and the four-language demo data are machine-produced. Native speakers must read them before the pilot; change the glossary (`docs/content/glossary.md`) first, then the dictionary.
+2. **Accessibility statement**: the staff portal has none yet; it must be written in four languages, together with the checks in point 6 above.
+
 ## Privacy
 
 1. **QR code on the initiative page**: "Show QR code" loads the picture from an external service (`api.qrserver.com`, built in `apps/public_web/js/app-cta.js`), so the address of the initiative page is sent to a third party when the button is used. `privacy.html` does not mention it. Before launch either draw the QR code on the site itself (no external request), or name the service and what it receives in the privacy policy.

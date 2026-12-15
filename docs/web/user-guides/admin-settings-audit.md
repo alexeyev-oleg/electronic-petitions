@@ -18,9 +18,13 @@ Read-only list of mock staff users from `shared/mock/seed.json`.
 | Публичные инициативы | Gate for future public web (W2) |
 | OTP для действий | Staff action confirmation |
 | Подсказка mock OTP | Show `123456` in OTP dialog |
-| Локаль по умолчанию | `ru`, `he`, `en`, `ar` |
+| Язык по умолчанию | Language for a staff member who has not chosen their own (עברית, العربية, English, Русский; in the demo: עברית). A personal choice made with the language switch always wins. The setting does not change status names: they follow the interface language. |
 
 Save and dangerous actions require OTP **`123456`**.
+
+### Language
+
+The portal speaks Hebrew, Arabic, English and Russian (stage 6.4). The language switch is in the top bar and on the sign-in page, in this order: עברית, العربية, English, Русский. A choice applies at once, without a reload or sign-out, and is remembered in the browser (`gesher_staff_locale`, separate from the public site). Hebrew and Arabic read right to left, the whole page is mirrored. Without a personal choice the portal uses the **Язык по умолчанию** setting. Titles, descriptions and addresses of the demo data are shown in the chosen language; dates and numbers follow the language (Latin digits in Arabic).
 
 ### Audit log
 

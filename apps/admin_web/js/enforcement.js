@@ -1,18 +1,18 @@
 const ENFORCEMENT_FILTERS = [
-  { id: 'all', label: 'Все' },
-  { id: 'triage', label: 'Принятые' },
-  { id: 'review_required', label: 'Нужна проверка' },
-  { id: 'dispatch_task', label: 'Назначен выезд' },
-  { id: 'closed', label: 'Закрытые' },
+  { id: 'all', labelKey: 'filterAll' },
+  { id: 'triage', labelKey: 'filterReceived' },
+  { id: 'review_required', labelKey: 'filterNeedsReview' },
+  { id: 'dispatch_task', labelKey: 'filterVisitScheduled' },
+  { id: 'closed', labelKey: 'filterClosed' },
 ];
 
-const TRUST_LABELS = {
-  standard: 'Обычная',
-  low_geo_confidence: 'Низкая: место не совпадает',
+const TRUST_KEYS = {
+  standard: 'trustStandard',
+  low_geo_confidence: 'trustLowGeo',
 };
 
 function trustLabel(key) {
-  return TRUST_LABELS[key] || formatStatus(key);
+  return TRUST_KEYS[key] ? t(TRUST_KEYS[key]) : formatStatus(key);
 }
 
 function isEnforcementClosed(status) {
@@ -46,7 +46,7 @@ function renderEnforcementFilters(container, activeFilter, onChange) {
   container.innerHTML = ENFORCEMENT_FILTERS.map(
     (filter) => `
       <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-filter="${filter.id}">${filter.id === activeFilter ? FILTER_CHECK_ICON : ''}
-        ${filter.label}
+        ${t(filter.labelKey)}
       </button>`,
   ).join('');
 
@@ -58,19 +58,19 @@ function renderEnforcementFilters(container, activeFilter, onChange) {
 function renderEnforcementTable(container, reports, options = {}) {
   const { clickable = true } = options;
   if (reports.length === 0) {
-    container.innerHTML = '<p>Нет сообщений по выбранному фильтру.</p>';
+    container.innerHTML = `<p>${t('emptyViolations')}</p>`;
     return;
   }
 
   container.innerHTML = `
-    ${tableScrollOpen('Сообщения о нарушениях')}<table class="table">
+    ${tableScrollOpen(t('tableViolations'))}<table class="table">
       <thead>
         <tr>
-          <th>№</th>
-          <th>Сообщение</th>
-          <th>Статус</th>
-          <th>Надёжность</th>
-          <th>Адрес</th>
+          <th>${t('colNumber')}</th>
+          <th>${t('colReport')}</th>
+          <th>${t('colStatus')}</th>
+          <th>${t('colReliability')}</th>
+          <th>${t('colAddress')}</th>
         </tr>
       </thead>
       <tbody>
@@ -82,7 +82,7 @@ function renderEnforcementTable(container, reports, options = {}) {
               : '';
             return `
           <tr ${attrs}>
-            <td>${item.id}</td>
+            <td><bdi dir="ltr">${item.id}</bdi></td>
             <td>
               <strong>${loc(item.title)}</strong><br>
               <span class="text-meta">${formatDate(item.submittedAt)}</span>
@@ -130,7 +130,7 @@ function applyEnforcementAction({ reportId, session, action, note, mergedCaseId,
       }
       patch = {
         status: 'dispatch_task',
-        actionNote: note?.trim() || 'Супервайзер назначил выезд.',
+        actionNote: note?.trim() || text4('noteDispatched'),
       };
       break;
     case 'resolve_geo':
@@ -144,13 +144,13 @@ function applyEnforcementAction({ reportId, session, action, note, mergedCaseId,
         status: 'triage',
         geoMismatch: false,
         locationLabel: manualAddress.trim(),
-        oversightNote: note?.trim() || 'Адрес уточнён супервайзером.',
+        oversightNote: note?.trim() || text4('noteAddressCorrected'),
       };
       break;
     case 'mark_invalid':
       patch = {
         status: 'invalid',
-        actionNote: note?.trim() || 'Нарушение не подтвердилось.',
+        actionNote: note?.trim() || text4('noteNotConfirmed'),
       };
       break;
     case 'merge_case':
@@ -160,7 +160,7 @@ function applyEnforcementAction({ reportId, session, action, note, mergedCaseId,
       patch = {
         status: 'merged_with_existing_case',
         mergedCaseId: mergedCaseId.trim(),
-        actionNote: note?.trim() || `Объединено с делом ${mergedCaseId.trim()}.`,
+        actionNote: note?.trim() || text4('noteMerged', { id: mergedCaseId.trim() }),
       };
       break;
     case 'validated_warning':
@@ -171,7 +171,7 @@ function applyEnforcementAction({ reportId, session, action, note, mergedCaseId,
       }
       patch = {
         status: action,
-        actionNote: note?.trim() || 'Подтверждённый итог зафиксирован супервайзером.',
+        actionNote: note?.trim() || text4('noteOutcomeRecorded'),
       };
       break;
     case 'reopen_to_triage':
@@ -182,7 +182,7 @@ function applyEnforcementAction({ reportId, session, action, note, mergedCaseId,
         status: 'triage',
         geoMismatch: false,
         actionNote: null,
-        oversightNote: note?.trim() || 'Возвращено на проверку администратором.',
+        oversightNote: note?.trim() || text4('noteReopenedByAdmin'),
         mergedCaseId: null,
       };
       break;

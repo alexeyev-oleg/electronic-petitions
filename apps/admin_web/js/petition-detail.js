@@ -11,6 +11,11 @@ function signaturePercent(petition) {
 
 function renderPetitionDetail(container, petition) {
   const percent = signaturePercent(petition);
+  const signatures = t('signaturesOfGoal', {
+    count: `<bdi dir="ltr"><strong>${formatNumber(petition.signatureCount)}</strong></bdi>`,
+    goal: `<bdi dir="ltr">${formatNumber(petition.signatureGoal)}</bdi>`,
+    percent: `<bdi dir="ltr">${percent}%</bdi>`,
+  });
   container.innerHTML = `
     <div class="detail-head">
       <div>
@@ -23,15 +28,15 @@ function renderPetitionDetail(container, petition) {
     <p class="my-md">${loc(petition.summary)}</p>
 
     <div>
-      <bdi dir="ltr"><strong>${petition.signatureCount}</strong> / ${petition.signatureGoal}</bdi> подписей (<bdi dir="ltr">${percent}%</bdi>)
+      ${signatures}
       <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
     </div>
 
     <dl class="meta-grid">
-      <div><dt>Номер</dt><dd>${petition.id}</dd></div>
-      ${loc(petition.moderationNote) ? `<div><dt>Замечание модерации</dt><dd>${loc(petition.moderationNote)}</dd></div>` : ''}
-      ${loc(petition.rejectionReason) ? `<div><dt>Причина отклонения</dt><dd>${loc(petition.rejectionReason)}</dd></div>` : ''}
-      ${loc(petition.officialResponse) ? `<div><dt>Официальный ответ мэрии</dt><dd>${loc(petition.officialResponse)}</dd></div>` : ''}
+      <div><dt>${t('fieldNumber')}</dt><dd><bdi dir="ltr">${petition.id}</bdi></dd></div>
+      ${loc(petition.moderationNote) ? `<div><dt>${t('fieldModerationNote')}</dt><dd>${loc(petition.moderationNote)}</dd></div>` : ''}
+      ${loc(petition.rejectionReason) ? `<div><dt>${t('fieldRejectionReason')}</dt><dd>${loc(petition.rejectionReason)}</dd></div>` : ''}
+      ${loc(petition.officialResponse) ? `<div><dt>${t('fieldOfficialResponse')}</dt><dd>${loc(petition.officialResponse)}</dd></div>` : ''}
     </dl>
   `;
 }
@@ -42,15 +47,15 @@ function renderPetitionActions(container, petition, session) {
   if (canModerate(session.role) && ['draft', 'moderation_review'].includes(petition.status)) {
     parts.push(`
       <div>
-        <h2 class="mt-0">Модерация</h2>
+        <h2 class="mt-0">${t('moderationTitle')}</h2>
         <div class="field">
-          <label for="moderation-note">Комментарий (для доработки обязателен)</label>
-          <textarea id="moderation-note" rows="3" class="input">${petition.moderationNote || ''}</textarea>
+          <label for="moderation-note">${t('moderationNoteLabel')}</label>
+          <textarea id="moderation-note" rows="3" class="input">${loc(petition.moderationNote)}</textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn--primary" type="button" data-action="approve">Опубликовать</button>
-          <button class="btn btn--secondary" type="button" data-action="request_changes">Вернуть на доработку</button>
-          <button class="btn btn--secondary" type="button" data-action="reject">Отклонить</button>
+          <button class="btn btn--primary" type="button" data-action="approve">${t('btnPublish')}</button>
+          <button class="btn btn--secondary" type="button" data-action="request_changes">${t('btnRequestChanges')}</button>
+          <button class="btn btn--secondary" type="button" data-action="reject">${t('btnReject')}</button>
         </div>
       </div>
     `);
@@ -59,13 +64,13 @@ function renderPetitionActions(container, petition, session) {
   if (canPublishResponse(session.role) && petition.status === 'published') {
     parts.push(`
       <div>
-        <h2 class="mt-0">Официальный ответ мэрии</h2>
+        <h2 class="mt-0">${t('officialTitle')}</h2>
         <div class="field">
-          <label for="official-response">Текст ответа</label>
-          <textarea id="official-response" rows="4" class="input">${petition.officialResponse || ''}</textarea>
+          <label for="official-response">${t('responseLabel')}</label>
+          <textarea id="official-response" rows="4" class="input">${loc(petition.officialResponse)}</textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn--primary" type="button" data-action="official_response">Сохранить ответ</button>
+          <button class="btn btn--primary" type="button" data-action="official_response">${t('btnSaveResponse')}</button>
         </div>
       </div>
     `);
@@ -74,7 +79,7 @@ function renderPetitionActions(container, petition, session) {
   if (parts.length === 0) {
     container.innerHTML = `
       <div class="banner banner--muted">
-        Для текущей роли и статуса инициативы действия недоступны.
+        ${t('noActionsPetition')}
       </div>
     `;
     return;
@@ -99,24 +104,17 @@ async function handlePetitionAction(action, petitionId, session) {
 
   if (action === 'request_changes' && !note.trim()) {
     setMessageTone(messageEl, 'error');
-    messageEl.textContent = 'Укажите комментарий для доработки.';
+    messageEl.textContent = t('errChangesNote');
     return;
   }
 
   if (action === 'official_response' && !note.trim()) {
     setMessageTone(messageEl, 'error');
-    messageEl.textContent = 'Введите текст официального ответа.';
+    messageEl.textContent = t('errResponseText');
     return;
   }
 
-  const actionLabels = {
-    approve: 'опубликовать инициативу',
-    reject: 'отклонить инициативу',
-    request_changes: 'вернуть инициативу на доработку',
-    official_response: 'сохранить официальный ответ',
-  };
-
-  const confirmed = await confirmStaffOtp(`Подтвердите действие: ${actionLabels[action]}.`);
+  const confirmed = await confirmStaffOtp(t('confirmPrefix', { action: t(`confirm.${action}`) }));
   if (!confirmed) {
     return;
   }
@@ -130,12 +128,12 @@ async function handlePetitionAction(action, petitionId, session) {
 
   if (!result.ok) {
     setMessageTone(messageEl, 'error');
-    messageEl.textContent = 'Не удалось выполнить действие.';
+    messageEl.textContent = t('actionFailed');
     return;
   }
 
   setMessageTone(messageEl, 'success');
-  messageEl.textContent = 'Действие сохранено.';
+  messageEl.textContent = t('actionSaved');
 
   document.getElementById('petition-title').textContent = loc(result.petition.title);
   renderPetitionDetail(document.getElementById('petition-detail'), result.petition);
@@ -154,22 +152,32 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
-  const petition = GesherMockStore.findPetitionById(petitionId);
-  if (!petition) {
-    document.getElementById('petition-detail').innerHTML = '<p>Инициатива не найдена.</p>';
-    return;
-  }
-
   renderLogo(document.getElementById('sidebar-logo'), true);
-  document.getElementById('user-name').textContent = session.displayName;
-  document.getElementById('role-chip').textContent = roleLabel(session.role);
-  document.getElementById('petition-title').textContent = loc(petition.title);
-  document.getElementById('petition-subtitle').textContent = `№ ${petition.id}`;
-
+  GesherI18n.mountSwitcher(document.getElementById('locale-host'));
   document.getElementById('back-dashboard').href = pagePath('/dashboard.html');
   document.getElementById('sign-out-btn').addEventListener('click', signOutStaff);
   attachPrintButton('print-btn');
 
-  renderPetitionDetail(document.getElementById('petition-detail'), petition);
-  renderPetitionActions(document.getElementById('petition-actions'), petition, session);
+  // Drawn again when the language changes; what the user typed in the action fields is kept.
+  function draw() {
+    const petition = GesherMockStore.findPetitionById(petitionId);
+    document.getElementById('user-name').textContent = loc(session.displayName);
+    document.getElementById('role-chip').textContent = roleLabel(session.role);
+    if (!petition) {
+      document.getElementById('petition-detail').innerHTML = `<p>${t('petitionNotFound')}</p>`;
+      return;
+    }
+    document.getElementById('petition-title').textContent = loc(petition.title);
+    document.getElementById('petition-subtitle').innerHTML = `${t('colNumber')} <bdi dir="ltr">${petition.id}</bdi>`;
+    renderPetitionDetail(document.getElementById('petition-detail'), petition);
+    GesherI18n.redrawKeepingFields(document.getElementById('petition-actions'), () =>
+      renderPetitionActions(document.getElementById('petition-actions'), petition, session),
+    );
+  }
+
+  GesherI18n.onChange(() => {
+    document.getElementById('action-message').textContent = '';
+    draw();
+  });
+  draw();
 });

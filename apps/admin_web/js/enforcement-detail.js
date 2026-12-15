@@ -5,14 +5,14 @@ function enforcementIdFromQuery() {
 function renderEnforcementDetail(container, report) {
   const coords =
     report.latitude != null && report.longitude != null
-      ? `${report.latitude.toFixed(4)}, ${report.longitude.toFixed(4)}`
+      ? `<bdi dir="ltr">${report.latitude.toFixed(4)}, ${report.longitude.toFixed(4)}</bdi>`
       : '—';
 
   const geoBanner = report.geoMismatch
     ? `
       <div class="banner banner--warning">
-        <strong>Место съёмки не совпадает с адресом</strong>
-        <p class="mt-xs">Перед назначением выезда уточните адрес вручную.</p>
+        <strong>${t('geoTitle')}</strong>
+        <p class="mt-xs">${t('geoHint')}</p>
       </div>
     `
     : '';
@@ -30,16 +30,16 @@ function renderEnforcementDetail(container, report) {
     <p class="my-md">${loc(report.description)}</p>
 
     <dl class="meta-grid">
-      <div><dt>Номер</dt><dd>${report.id}</dd></div>
-      <div><dt>Адрес</dt><dd>${loc(report.locationLabel)}</dd></div>
-      <div><dt>Координаты</dt><dd>${coords}</dd></div>
-      ${report.mergedCaseId ? `<div><dt>Объединено с делом</dt><dd>${report.mergedCaseId}</dd></div>` : ''}
-      ${loc(report.actionNote) ? `<div><dt>Заметка по делу</dt><dd>${loc(report.actionNote)}</dd></div>` : ''}
-      ${loc(report.oversightNote) ? `<div><dt>Заметка супервайзера</dt><dd>${loc(report.oversightNote)}</dd></div>` : ''}
+      <div><dt>${t('fieldNumber')}</dt><dd><bdi dir="ltr">${report.id}</bdi></dd></div>
+      <div><dt>${t('fieldAddress')}</dt><dd>${loc(report.locationLabel)}</dd></div>
+      <div><dt>${t('fieldCoordinates')}</dt><dd>${coords}</dd></div>
+      ${report.mergedCaseId ? `<div><dt>${t('fieldMergedCase')}</dt><dd><bdi dir="ltr">${report.mergedCaseId}</bdi></dd></div>` : ''}
+      ${loc(report.actionNote) ? `<div><dt>${t('fieldCaseNote')}</dt><dd>${loc(report.actionNote)}</dd></div>` : ''}
+      ${loc(report.oversightNote) ? `<div><dt>${t('fieldSupervisorNote')}</dt><dd>${loc(report.oversightNote)}</dd></div>` : ''}
     </dl>
 
     <div class="banner banner--muted mt-md">
-      Фото и видео по этому сообщению доступны в приложении инспектора.
+      ${t('mediaNote')}
     </div>
   `;
 }
@@ -48,7 +48,7 @@ function renderEnforcementActions(container, report, session) {
   if (!canOverseeEnforcement(session.role)) {
     container.innerHTML = `
       <div class="banner banner--muted">
-        Модуль надзора доступен только супервайзеру и администратору.
+        ${t('oversightOnly')}
       </div>
     `;
     return;
@@ -60,35 +60,35 @@ function renderEnforcementActions(container, report, session) {
   if (!closed && ['triage', 'review_required'].includes(report.status)) {
     parts.push(`
       <div>
-        <h2 class="mt-0">Проверка и выезд</h2>
+        <h2 class="mt-0">${t('checkAndVisitTitle')}</h2>
         ${
           report.status === 'review_required'
             ? `
         <div class="field">
-          <label for="manual-address">Уточнённый адрес</label>
-          <input id="manual-address" type="text" placeholder="ул. Пример, 1" / class="input">
+          <label for="manual-address">${t('correctedAddressLabel')}</label>
+          <input id="manual-address" type="text" placeholder="${t('addressPlaceholder')}" class="input">
         </div>
         <div class="action-bar">
-          <button class="btn btn--secondary" type="button" data-action="resolve_geo">Уточнить адрес и вернуть на проверку</button>
+          <button class="btn btn--secondary" type="button" data-action="resolve_geo">${t('btnCorrectAddress')}</button>
         </div>
         <hr / class="divider">
         `
             : ''
         }
         <div class="field">
-          <label for="dispatch-note">Комментарий (необязательно)</label>
+          <label for="dispatch-note">${t('commentOptional')}</label>
           <textarea id="dispatch-note" rows="2" class="input"></textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn--primary" type="button" data-action="dispatch_task">Назначить выезд</button>
-          <button class="btn btn--secondary" type="button" data-action="mark_invalid">Нарушение не подтвердилось</button>
+          <button class="btn btn--primary" type="button" data-action="dispatch_task">${t('btnSchedule')}</button>
+          <button class="btn btn--secondary" type="button" data-action="mark_invalid">${t('btnNotConfirmed')}</button>
         </div>
         <div class="field mt-md">
-          <label for="merge-case-id">Номер существующего дела</label>
-          <input id="merge-case-id" type="text" placeholder="CASE-2024-001" / class="input">
+          <label for="merge-case-id">${t('caseNumberLabel')}</label>
+          <input id="merge-case-id" type="text" placeholder="CASE-2024-001" dir="ltr" class="input">
         </div>
         <div class="action-bar">
-          <button class="btn btn--secondary" type="button" data-action="merge_case">Объединить с делом</button>
+          <button class="btn btn--secondary" type="button" data-action="merge_case">${t('btnMergeCase')}</button>
         </div>
       </div>
     `);
@@ -97,15 +97,15 @@ function renderEnforcementActions(container, report, session) {
   if (!closed && report.status === 'dispatch_task') {
     parts.push(`
       <div>
-        <h2 class="mt-0">Подтверждённый итог</h2>
+        <h2 class="mt-0">${t('outcomeTitle')}</h2>
         <div class="field">
-          <label for="outcome-note">Комментарий (необязательно)</label>
+          <label for="outcome-note">${t('commentOptional')}</label>
           <textarea id="outcome-note" rows="2" class="input"></textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn--primary" type="button" data-action="validated_warning">Предупреждение</button>
-          <button class="btn btn--primary" type="button" data-action="validated_fine">Штраф</button>
-          <button class="btn btn--secondary" type="button" data-action="validated_no_action">Без мер</button>
+          <button class="btn btn--primary" type="button" data-action="validated_warning">${t('btnWarning')}</button>
+          <button class="btn btn--primary" type="button" data-action="validated_fine">${t('btnFine')}</button>
+          <button class="btn btn--secondary" type="button" data-action="validated_no_action">${t('btnNoMeasures')}</button>
         </div>
       </div>
     `);
@@ -114,13 +114,13 @@ function renderEnforcementActions(container, report, session) {
   if (closed && session.role === 'admin') {
     parts.push(`
       <div>
-        <h2 class="mt-0">Администрирование</h2>
+        <h2 class="mt-0">${t('adminTitle')}</h2>
         <div class="field">
-          <label for="reopen-note">Причина возврата (необязательно)</label>
+          <label for="reopen-note">${t('returnReasonLabel')}</label>
           <textarea id="reopen-note" rows="2" class="input"></textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn--secondary" type="button" data-action="reopen_to_triage">Вернуть на проверку</button>
+          <button class="btn btn--secondary" type="button" data-action="reopen_to_triage">${t('btnReturnForReview')}</button>
         </div>
       </div>
     `);
@@ -129,7 +129,7 @@ function renderEnforcementActions(container, report, session) {
   if (parts.length === 0) {
     container.innerHTML = `
       <div class="banner banner--muted">
-        Для текущего статуса сообщения действия недоступны.
+        ${t('noActionsViolation')}
       </div>
     `;
     return;
@@ -156,28 +156,17 @@ async function handleEnforcementAction(action, reportId, session) {
 
   if (action === 'resolve_geo' && !manualAddress.trim()) {
     setMessageTone(messageEl, 'error');
-    messageEl.textContent = 'Укажите уточнённый адрес.';
+    messageEl.textContent = t('errAddress');
     return;
   }
 
   if (action === 'merge_case' && !mergeCaseId.trim()) {
     setMessageTone(messageEl, 'error');
-    messageEl.textContent = 'Укажите номер существующего дела.';
+    messageEl.textContent = t('errCaseNumber');
     return;
   }
 
-  const actionLabels = {
-    dispatch_task: 'назначить выезд',
-    resolve_geo: 'уточнить адрес и вернуть на проверку',
-    mark_invalid: 'отметить, что нарушение не подтвердилось',
-    merge_case: 'объединить с существующим делом',
-    validated_warning: 'зафиксировать итог: предупреждение',
-    validated_fine: 'зафиксировать итог: штраф',
-    validated_no_action: 'зафиксировать итог: без мер',
-    reopen_to_triage: 'вернуть сообщение на проверку',
-  };
-
-  const confirmed = await confirmStaffOtp(`Подтвердите действие: ${actionLabels[action]}.`);
+  const confirmed = await confirmStaffOtp(t('confirmPrefix', { action: t(`confirm.${action}`) }));
   if (!confirmed) {
     return;
   }
@@ -198,12 +187,12 @@ async function handleEnforcementAction(action, reportId, session) {
 
   if (!result.ok) {
     setMessageTone(messageEl, 'error');
-    messageEl.textContent = 'Не удалось выполнить действие.';
+    messageEl.textContent = t('actionFailed');
     return;
   }
 
   setMessageTone(messageEl, 'success');
-  messageEl.textContent = 'Действие сохранено.';
+  messageEl.textContent = t('actionSaved');
 
   document.getElementById('enforcement-title').textContent = loc(result.report.title);
   renderEnforcementDetail(document.getElementById('enforcement-detail'), result.report);
@@ -222,21 +211,31 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
-  const report = GesherMockStore.findEnforcementById(reportId);
-  if (!report) {
-    document.getElementById('enforcement-detail').innerHTML = '<p>Сообщение не найдено.</p>';
-    return;
-  }
-
   renderLogo(document.getElementById('sidebar-logo'), true);
-  document.getElementById('user-name').textContent = session.displayName;
-  document.getElementById('role-chip').textContent = roleLabel(session.role);
-  document.getElementById('enforcement-title').textContent = loc(report.title);
-  document.getElementById('enforcement-subtitle').textContent = `№ ${report.id}`;
-
+  GesherI18n.mountSwitcher(document.getElementById('locale-host'));
   document.getElementById('back-dashboard').href = pagePath('/dashboard.html');
   document.getElementById('sign-out-btn').addEventListener('click', signOutStaff);
 
-  renderEnforcementDetail(document.getElementById('enforcement-detail'), report);
-  renderEnforcementActions(document.getElementById('enforcement-actions'), report, session);
+  // Drawn again when the language changes; what the user typed in the action fields is kept.
+  function draw() {
+    const report = GesherMockStore.findEnforcementById(reportId);
+    document.getElementById('user-name').textContent = loc(session.displayName);
+    document.getElementById('role-chip').textContent = roleLabel(session.role);
+    if (!report) {
+      document.getElementById('enforcement-detail').innerHTML = `<p>${t('reportNotFound')}</p>`;
+      return;
+    }
+    document.getElementById('enforcement-title').textContent = loc(report.title);
+    document.getElementById('enforcement-subtitle').innerHTML = `${t('colNumber')} <bdi dir="ltr">${report.id}</bdi>`;
+    renderEnforcementDetail(document.getElementById('enforcement-detail'), report);
+    GesherI18n.redrawKeepingFields(document.getElementById('enforcement-actions'), () =>
+      renderEnforcementActions(document.getElementById('enforcement-actions'), report, session),
+    );
+  }
+
+  GesherI18n.onChange(() => {
+    document.getElementById('action-message').textContent = '';
+    draw();
+  });
+  draw();
 });

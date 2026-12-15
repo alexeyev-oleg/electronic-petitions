@@ -96,3 +96,14 @@ export async function measureOverflow(page: Page) {
     return { overflow: de.scrollWidth - cw, scrollWidth: de.scrollWidth, clientWidth: cw, worst, worstAmount: Math.round(worstAmount) };
   });
 }
+
+export const STAFF_LOCALE_KEY = 'gesher_staff_locale';
+
+/** Browser state with the staff portal language already chosen (the portal opens in Hebrew without it). */
+export function staffLocaleState(locale: Locale) {
+  const port = Number(process.env.PORT || 4317);
+  return {
+    cookies: [],
+    origins: [{ origin: `http://127.0.0.1:${port}`, localStorage: [{ name: STAFF_LOCALE_KEY, value: locale }] }],
+  };
+}
