@@ -12,7 +12,7 @@ Protected actions require OTP **`123456`** in mock mode.
 ## Workflow
 
 1. Sign in as `moderator@gesher.mock` / `staff123`.
-2. Open **Инициативы** on the dashboard.
+2. Open **Инициативы** in the menu (or the tile «Инициатив на проверке» on **Обзор**).
 3. Use filters: Черновики, На модерации, Опубликованные, Отклонённые.
 4. Click a row to open petition detail.
 5. Apply moderation or official response action.

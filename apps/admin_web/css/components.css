@@ -459,9 +459,13 @@
 
 @media print {
   .sidebar,
+  .mobile-bar,
+  .nav-drawer,
+  .back-link,
   .topbar__meta,
   #petition-actions,
   #complaint-actions,
+  #enforcement-actions,
   #action-message,
   .btn,
   .action-bar,
@@ -688,4 +692,277 @@
 
 .auth-hero > .locale-host {
   align-self: flex-start;
+}
+
+/* ---- Stage 6.5: overview, list cards, photos, map link ---- */
+.content__view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--g-space-lg);
+  align-content: start;
+}
+
+.banner--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--g-space-sm);
+}
+
+.banner__text {
+  margin: 0;
+  flex: 1 1 20rem;
+}
+
+.link-button {
+  min-height: var(--g-size-touch-web);
+  padding: 0 var(--g-space-xs);
+  border: 0;
+  background: none;
+  color: var(--g-color-link);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* A queue tile is a link: the number is the number of rows of the list it opens. */
+.kpi-card--link {
+  position: relative;
+  color: inherit;
+}
+
+@media (min-width: 601px) {
+  .kpi-card--link {
+    display: block;
+  }
+}
+
+.kpi-card--link:hover {
+  border-color: var(--g-color-brand);
+}
+
+.kpi-card__arrow {
+  position: absolute;
+  inset-inline-end: var(--g-space-sm);
+  inset-block-end: var(--g-space-md);
+  width: 16px;
+  height: 16px;
+  color: var(--g-color-text-secondary);
+}
+
+html[dir="rtl"] .kpi-card__arrow,
+html[dir="rtl"] .back-link__icon,
+html[dir="rtl"] .map-link__icon {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 600px) {
+  .kpi-card__arrow {
+    position: static;
+    flex: none;
+    margin-inline-start: auto;
+  }
+}
+
+.filter-chip {
+  text-decoration: none;
+}
+
+.filter-chip__count {
+  font-weight: 600;
+}
+
+.recent-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-list li {
+  display: grid;
+  grid-template-columns: minmax(9rem, max-content) minmax(8rem, 14rem) minmax(0, 1fr);
+  gap: var(--g-space-md);
+  padding: var(--g-space-sm) 0;
+  border-bottom: var(--g-size-border-width) solid var(--g-color-border);
+}
+
+.recent-list__when {
+  color: var(--g-color-text-secondary);
+}
+
+/* Lists: a table on wide screens, cards on phones (the cards are links, nothing scrolls sideways). */
+.card-list {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: var(--g-space-sm);
+}
+
+.list-card {
+  display: grid;
+  gap: var(--g-space-xs);
+  padding: var(--g-space-md);
+  border: var(--g-size-border-width) solid var(--g-color-border);
+  border-radius: var(--g-radius-md);
+  background: var(--g-color-surface);
+  color: inherit;
+}
+
+.list-card:hover {
+  border-color: var(--g-color-border-strong);
+}
+
+.list-card__title {
+  font-size: var(--g-type-card-title-size);
+  line-height: var(--g-type-card-title-line);
+}
+
+.list-card__meta,
+.list-card__id {
+  color: var(--g-color-text-secondary);
+  font-size: var(--g-type-body-small-size);
+  line-height: var(--g-type-body-small-line);
+}
+
+/* The dot separator closes the previous part, so a wrapped line never starts with it. */
+.list-card__part:not(:last-child)::after {
+  content: '\00a0·' / '';
+}
+
+.list-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--g-space-sm);
+}
+
+@media (max-width: 960px) {
+  .list-table {
+    display: none;
+  }
+
+  .card-list {
+    display: grid;
+  }
+
+  .recent-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--g-space-xxs);
+  }
+
+  /* Card actions: full-width buttons, one under another. */
+  .action-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-bar .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--g-space-xxs);
+  margin-bottom: var(--g-space-xxs);
+  color: var(--g-color-link);
+  font-size: var(--g-type-body-small-size);
+  line-height: var(--g-type-body-small-line);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.back-link__icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.detail-layout--photo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  grid-template-areas:
+    "head photo"
+    "desc photo"
+    "meta photo";
+  column-gap: var(--g-space-lg);
+  grid-template-rows: auto auto 1fr;
+}
+
+.detail-layout--photo > .detail-head {
+  grid-area: head;
+}
+
+.detail-layout--photo > p {
+  grid-area: desc;
+}
+
+.detail-layout--photo > .meta-grid {
+  grid-area: meta;
+}
+
+.detail-layout--photo > .photo-block {
+  grid-area: photo;
+}
+
+@media (max-width: 960px) {
+  .detail-layout--photo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "photo"
+      "desc"
+      "meta";
+    grid-template-rows: none;
+  }
+}
+
+.photo-block__title {
+  margin: 0 0 var(--g-space-xs);
+  font-size: var(--g-type-card-title-size);
+  line-height: var(--g-type-card-title-line);
+}
+
+.photo-grid {
+  display: grid;
+  gap: var(--g-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--g-radius-md);
+  border: var(--g-size-border-width) solid var(--g-color-border);
+}
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--g-space-xxs);
+  margin-inline-start: var(--g-space-xs);
+  color: var(--g-color-link);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.map-link__icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+/* The arrow of a tile sits at the end of the label line: keep the text clear of it. */
+.kpi-card--link span {
+  padding-inline-end: var(--g-space-md);
 }

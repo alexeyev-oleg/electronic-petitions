@@ -107,3 +107,11 @@ export function staffLocaleState(locale: Locale) {
     origins: [{ origin: `http://127.0.0.1:${port}`, localStorage: [{ name: STAFF_LOCALE_KEY, value: locale }] }],
   };
 }
+
+/** Opens a section of the staff workspace by its address (the sidebar is not there on a phone). */
+export async function openPortalSection(page: Page, section: string) {
+  await page.evaluate((id) => {
+    window.location.hash = id;
+  }, section);
+  await page.waitForTimeout(200);
+}

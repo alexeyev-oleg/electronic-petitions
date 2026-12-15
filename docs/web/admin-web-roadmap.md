@@ -65,7 +65,15 @@ Exit criteria:
 - one dictionary `apps/admin_web/js/i18n.js`; demo data, dates and numbers in the chosen language
 - "Язык по умолчанию" setting: only for staff without a personal choice; no longer changes status names
 - seed 1.8.2: staff names and audit entries in four languages
-- layout, phone view and tabs stay as before: stage 6.5
+- seed 1.8.3 (stage 6.5): audit dates are after the filing dates of their objects (not later than 14.12.2026); the municipal response moved to `p7`
+- layout, phone view and tabs stay as before (done in stage 6.5, below)
+
+### Stage 6.5 Portal as in the mockup (completed)
+- new first page **Обзор**: welcome banner with «Скрыть», queue tiles that are links to a list with a filter, recent actions (administrator)
+- lists in tabs (Инициативы / Жалобы / Нарушения) at `dashboard.html#<section>[/<filter>]`; chips show the row count; no numbers in the menu; one counting function for tile, chip and table
+- cards: «Печать» on the violation card too, «Фото (N)», «Открыть на карте», «К списку …» link; the text «photos are in the inspector app» is removed (divergence 10)
+- phone (≤ 960 px): dark top bar, ☰ menu panel with focus trap, lists as cards, full-width card buttons
+- the demo counter «Требуют внимания» is gone (it has no list behind it); «Ждут выезда или проверки» is split into two tiles with their own filters
 
 Exit criteria:
 - staff dashboard is usable for live laptop demo without extra explanation

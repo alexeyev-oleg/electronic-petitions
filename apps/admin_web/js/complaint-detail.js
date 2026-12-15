@@ -9,6 +9,7 @@ function renderComplaintDetail(container, complaint) {
       : '—';
 
   container.innerHTML = `
+    <div class="detail-layout${itemPhotos(complaint).length ? ' detail-layout--photo' : ''}">
     <div class="detail-head">
       <div>
         <span class="${statusChipClass(complaint.status)}">${formatStatus(complaint.status)}</span>
@@ -21,12 +22,14 @@ function renderComplaintDetail(container, complaint) {
 
     <dl class="meta-grid">
       <div><dt>${t('fieldNumber')}</dt><dd><bdi dir="ltr">${complaint.id}</bdi></dd></div>
-      <div><dt>${t('fieldAddress')}</dt><dd>${loc(complaint.locationLabel)}</dd></div>
+      <div><dt>${t('fieldAddress')}</dt><dd>${loc(complaint.locationLabel)}${mapLinkHtml(complaint) ? ` ${mapLinkHtml(complaint)}` : ''}</dd></div>
       <div><dt>${t('fieldCoordinates')}</dt><dd>${coords}</dd></div>
       ${loc(complaint.assignedOperatorLabel) ? `<div><dt>${t('fieldOperator')}</dt><dd>${loc(complaint.assignedOperatorLabel)}</dd></div>` : ''}
       ${loc(complaint.operatorNote) ? `<div><dt>${t('fieldOperatorNote')}</dt><dd>${loc(complaint.operatorNote)}</dd></div>` : ''}
       ${loc(complaint.resolutionNote) ? `<div><dt>${t('fieldResolution')}</dt><dd>${loc(complaint.resolutionNote)}</dd></div>` : ''}
     </dl>
+    ${renderPhotoBlock(complaint)}
+    </div>
   `;
 }
 
@@ -176,12 +179,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   renderLogo(document.getElementById('sidebar-logo'), true);
   GesherI18n.mountSwitcher(document.getElementById('locale-host'));
-  document.getElementById('back-dashboard').href = pagePath('/dashboard.html');
   document.getElementById('sign-out-btn').addEventListener('click', signOutStaff);
   attachPrintButton('print-btn');
 
   // Drawn again when the language changes; what the user typed in the action fields is kept.
   function draw() {
+    const back = document.getElementById('back-link');
+    back.href = listHref('complaints', 'all');
+    document.getElementById('back-link-text').textContent = t('backToComplaints');
+    GesherShell.mount(session, { activeId: 'complaints', barTitle: () => t('barComplaint', { id: complaintId }) });
     const complaint = GesherMockStore.findComplaintById(complaintId);
     document.getElementById('user-name').textContent = loc(session.displayName);
     document.getElementById('role-chip').textContent = roleLabel(session.role);

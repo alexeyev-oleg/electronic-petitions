@@ -2,7 +2,7 @@
 // 48px fields with borderStrong, scrim under modals, no inline styles, no horizontal scroll.
 import { expect, test, type Page } from '@playwright/test';
 import { oddFontWeights, textContrastProblems } from './contrast-scan';
-import { staffLocaleState } from './helpers';
+import { openPortalSection, staffLocaleState } from './helpers';
 
 const STAFF = '/staff';
 
@@ -20,10 +20,11 @@ async function signIn(page: Page, email = 'admin@gesher.mock') {
 type Shot = { name: string; open: (page: Page) => Promise<void> };
 const SCREENS: Shot[] = [
   { name: 'login', open: async (p) => void (await p.goto(`${STAFF}/index.html`, { waitUntil: 'networkidle' })) },
-  { name: 'dashboard: initiatives', open: async () => {} },
-  { name: 'dashboard: complaints', open: async (p) => void (await p.click('[data-module="complaints"]')) },
-  { name: 'dashboard: enforcement', open: async (p) => void (await p.click('[data-module="enforcement"]')) },
-  { name: 'dashboard: admin', open: async (p) => void (await p.click('[data-module="admin"]')) },
+  { name: 'dashboard: overview', open: async () => {} },
+  { name: 'dashboard: initiatives', open: async (p) => openPortalSection(p, 'petitions') },
+  { name: 'dashboard: complaints', open: async (p) => openPortalSection(p, 'complaints') },
+  { name: 'dashboard: enforcement', open: async (p) => openPortalSection(p, 'enforcement') },
+  { name: 'dashboard: admin', open: async (p) => openPortalSection(p, 'admin') },
   { name: 'petition', open: async (p) => void (await p.goto(`${STAFF}/petition.html?id=p2`, { waitUntil: 'networkidle' })) },
   { name: 'complaint', open: async (p) => void (await p.goto(`${STAFF}/complaint.html?id=c1`, { waitUntil: 'networkidle' })) },
   { name: 'enforcement', open: async (p) => void (await p.goto(`${STAFF}/enforcement.html?id=e1`, { waitUntil: 'networkidle' })) },
@@ -67,6 +68,7 @@ for (const width of [1440, 390]) {
 
 test('status chips follow the meaning map; filters and fields follow style.md', async ({ page }) => {
   await signIn(page);
+  await openPortalSection(page, 'petitions');
   const r = await page.evaluate(() => {
     const chip = (label: string) => {
       const el = [...document.querySelectorAll<HTMLElement>('#module-table .chip')].find((c) => (c.textContent || '').trim() === label);
@@ -157,7 +159,7 @@ test('login: errorOnInverse on the dark panel', async ({ page }) => {
   expect(c.hint).toBe('rgb(201, 197, 192)');
 });
 
-test('dashboard counters: 4 + 3 columns on desktop, a list of rows on a phone, caption 14/20, no hint on a phone', async ({ browser }) => {
+test('overview counters: 4 + 3 columns on desktop, a list of rows on a phone, caption 14/20', async ({ browser }) => {
   const grid = async (width: number) => {
     const context = await browser.newContext({ viewport: { width, height: 900 } });
     const page = await context.newPage();
@@ -166,14 +168,12 @@ test('dashboard counters: 4 + 3 columns on desktop, a list of rows on a phone, c
       const cards = [...document.querySelectorAll('.kpi-card')].map((c) => c.getBoundingClientRect());
       const span = document.querySelector('.kpi-card span')!;
       const cs = getComputedStyle(span);
-      const hint = document.getElementById('keyboard-hint')!;
       return {
         n: cards.length,
         columns: new Set(cards.map((c) => Math.round(c.left))).size,
         rows: cards.map((c) => Math.round(c.top)).filter((t, i, a) => a.indexOf(t) === i).map((t) => cards.filter((c) => Math.round(c.top) === t).length),
         font: cs.fontSize,
         line: cs.lineHeight,
-        hintShown: getComputedStyle(hint).display !== 'none' && hint.getBoundingClientRect().height > 0,
       };
     });
     await context.close();
@@ -185,13 +185,11 @@ test('dashboard counters: 4 + 3 columns on desktop, a list of rows on a phone, c
   expect(wide.rows, 'no orphan: 4 + 3').toEqual([4, 3]);
   expect(wide.font).toBe('14px');
   expect(wide.line).toBe('20px');
-  expect(wide.hintShown, 'hint visible on desktop').toBe(true);
   const phone = await grid(390);
   expect(phone.columns, 'one column of rows').toBe(1);
-  expect(phone.hintShown, 'hint hidden on a phone').toBe(false);
 });
 
-test('dashboard counters on a phone: no dangling one- or two-letter word at the end of a caption line', async ({ browser }) => {
+test('overview counters on a phone: no dangling one- or two-letter word at the end of a caption line', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 900 } });
   const page = await context.newPage();
   await signIn(page);
@@ -231,7 +229,7 @@ test('dashboard counters on a phone: no dangling one- or two-letter word at the 
   for (const w of r.lastWords) expect(w.replace(/[^А-Яа-яЁё]/g, '').length, `line ends with "${w}"`).toBeGreaterThan(2);
 });
 
-test('dashboard counters on a phone: rows of a single list, number first, no overflow', async ({ browser }) => {
+test('overview counters on a phone: rows of a single list, number first, no overflow', async ({ browser }) => {
   for (const [lang, dir] of [['ru', 'ltr'], ['he', 'rtl']] as const) {
     const context = await browser.newContext({ viewport: { width: 390, height: 900 } });
     const page = await context.newPage();
@@ -274,6 +272,7 @@ test('dashboard counters on a phone: rows of a single list, number first, no ove
 
 test('table row: selected row is a fill, the ring only on keyboard focus; counts never wrap', async ({ page }) => {
   await signIn(page);
+  await openPortalSection(page, 'petitions');
   const r = await page.evaluate(() => {
     const row = document.querySelector<HTMLElement>('.table-row-link.is-focused')!;
     const cs = getComputedStyle(row);
@@ -301,8 +300,16 @@ test('table row: selected row is a fill, the ring only on keyboard focus; counts
   expect(ring.outline, 'ring on keyboard focus').toBe('solid');
 });
 
-test('keyboard hint: kbd is set in Rubik, not a system monospace', async ({ page }) => {
+test('keyboard hint: kbd is set in Rubik, not a system monospace; shown on the initiatives list of a wide screen only', async ({ page, browser }) => {
   await signIn(page);
+  await openPortalSection(page, 'petitions');
+  await expect(page.locator('#keyboard-hint')).toBeVisible();
+  const small = await browser.newContext({ viewport: { width: 390, height: 900 } });
+  const phone = await small.newPage();
+  await signIn(phone);
+  await openPortalSection(phone, 'petitions');
+  await expect(phone.locator('#keyboard-hint')).toBeHidden();
+  await small.close();
   await page.evaluate(() => document.fonts.ready);
   const fams = await page.evaluate(() => [...document.querySelectorAll('.keyboard-hint kbd')].map((k) => getComputedStyle(k).fontFamily));
   expect(fams.length).toBe(3);
@@ -312,8 +319,8 @@ test('keyboard hint: kbd is set in Rubik, not a system monospace', async ({ page
   }
 });
 
-test('neutral banner on the enforcement page', async ({ page }) => {
-  await signIn(page);
+test('neutral banner on the enforcement page (a role without oversight)', async ({ page }) => {
+  await signIn(page, 'moderator@gesher.mock');
   await page.goto(`${STAFF}/enforcement.html?id=e1`, { waitUntil: 'networkidle' });
   const b = await page.evaluate(() => {
     const el = document.querySelector('.banner--muted')!;

@@ -42,19 +42,6 @@ function enforcementDetailPath(id) {
   return pagePath(`/enforcement.html?id=${encodeURIComponent(id)}`);
 }
 
-function renderEnforcementFilters(container, activeFilter, onChange) {
-  container.innerHTML = ENFORCEMENT_FILTERS.map(
-    (filter) => `
-      <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-filter="${filter.id}">${filter.id === activeFilter ? FILTER_CHECK_ICON : ''}
-        ${t(filter.labelKey)}
-      </button>`,
-  ).join('');
-
-  container.querySelectorAll('[data-filter]').forEach((button) => {
-    button.addEventListener('click', () => onChange(button.getAttribute('data-filter')));
-  });
-}
-
 function renderEnforcementTable(container, reports, options = {}) {
   const { clickable = true } = options;
   if (reports.length === 0) {
@@ -63,7 +50,7 @@ function renderEnforcementTable(container, reports, options = {}) {
   }
 
   container.innerHTML = `
-    ${tableScrollOpen(t('tableViolations'))}<table class="table">
+    ${listTableOpen(t('tableViolations'))}<table class="table">
       <thead>
         <tr>
           <th>${t('colNumber')}</th>
@@ -95,6 +82,16 @@ function renderEnforcementTable(container, reports, options = {}) {
           .join('')}
       </tbody>
     </table></div>
+    ${renderCardList(
+      reports.map((item) => ({
+        href: enforcementDetailPath(item.id),
+        title: loc(item.title),
+        meta: [loc(item.locationLabel), trustLabel(item.trustLabel), formatDate(item.submittedAt)],
+        status: item.status,
+        id: item.id,
+      })),
+      t('tableViolations'),
+    )}
   `;
 
   if (clickable) {

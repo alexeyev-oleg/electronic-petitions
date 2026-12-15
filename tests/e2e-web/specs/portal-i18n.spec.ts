@@ -5,7 +5,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { Browser, expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { findForeignScript, findJargon, portalExclude, report, visibleText } from './content-helpers';
-import { STAFF_LOCALE_KEY, type Locale } from './helpers';
+import { openPortalSection, STAFF_LOCALE_KEY, type Locale } from './helpers';
 
 const STAFF = '/staff';
 
@@ -45,30 +45,32 @@ const click = (selector: string) => async (p: Page) => {
   await p.click(selector);
   await p.waitForTimeout(150);
 };
+const section = (id: string) => async (p: Page) => openPortalSection(p, id);
 
 /** Every page of the portal for the administrator (it sees all modules). */
 const ADMIN_VIEWS: View[] = [
-  { name: 'initiatives', open: async () => {} },
-  { name: 'complaints', open: click('[data-module="complaints"]') },
-  { name: 'violations', open: click('[data-module="enforcement"]') },
+  { name: 'overview', open: async () => {} },
+  { name: 'initiatives', open: section('petitions') },
+  { name: 'complaints', open: section('complaints') },
+  { name: 'violations', open: section('enforcement') },
   {
     name: 'administration: staff',
     open: async (p) => {
-      await p.click('[data-module="admin"]');
+      await openPortalSection(p, 'admin');
       await p.click('[data-admin-section="staff"]');
     },
   },
   {
     name: 'administration: settings',
     open: async (p) => {
-      await p.click('[data-module="admin"]');
+      await openPortalSection(p, 'admin');
       await p.click('[data-admin-section="settings"]');
     },
   },
   {
     name: 'administration: action log',
     open: async (p) => {
-      await p.click('[data-module="admin"]');
+      await openPortalSection(p, 'admin');
       await p.click('[data-admin-section="audit"]');
     },
   },
@@ -236,6 +238,7 @@ test.describe('default language setting', () => {
     await saveDefault(page, 'he');
     await page.click('[data-module="admin"]');
     await page.click('[data-module="petitions"]');
+    await expect(page.locator('#module-table .chip').first()).toBeVisible();
     const chips = await page.$$eval('#module-table .chip', (list) => list.map((c) => c.textContent?.trim()));
     expect(chips).toContain('Опубликовано');
     expect(chips).not.toContain('פורסם');

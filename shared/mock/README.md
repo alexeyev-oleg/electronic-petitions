@@ -68,7 +68,7 @@ to `apps/public_web/media` and `apps/admin_web/media`; the web copies of `seed.j
 
 Bump `version` in `seed.json` when schema or seed content changes.
 
-Where the version must match (all moved to 1.8.0 in stage 4.0, to 1.8.1 in stage 6.3, to 1.8.2 in stage 6.4): `shared/mock/seed.json`
+Where the version must match (all moved to 1.8.0 in stage 4.0, to 1.8.1 in stage 6.3, to 1.8.2 in stage 6.4, to 1.8.3 in stage 6.5): `shared/mock/seed.json`
 and its four copies (`apps/public_web/mock`, `apps/admin_web/mock`,
 `apps/resident_app/assets/mock`, `apps/inspector_app/assets/mock`);
 `shared/mock/mobile-release.json` (`seedVersion`); `kMockSeedVersion` in
@@ -87,6 +87,14 @@ Seed 1.8.2 (stage 6.4): the staff portal speaks four languages, so `staffUsers[]
 strings still work: the portal shows them as they are); `settings.defaultLocale` is `he` — the
 language for a staff member who has not chosen one (the choice itself lives in the browser,
 `gesher_staff_locale`).
+
+Seed 1.8.3 (stage 6.5): the dates of `auditLog` are after the filing date of their object and not later
+than 14.12.2026, the demo "today" (the date of the accessibility statements). The staff portal shows the
+log on the overview page, and the old July dates stood before the objects they describe. The official
+response `audit-seed-1` moved from `p3` (published, collecting signatures: no municipal answer in our
+statuses yet) to `p7` (in municipal review since 20.11.2026), and its text now speaks about the shade
+over the playground. `audit-seed-2` (complaint `c2`) is 16.11.2026, `audit-seed-3` (violation `e4`)
+17.11.2026. The resident and inspector apps do not show the log.
 
 After bump:
 

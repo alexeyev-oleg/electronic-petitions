@@ -113,18 +113,18 @@
       ar: 'بوابة الموظفين · نسخة تجريبية',
     },
     navLabel: { ru: 'Модули', en: 'Sections', he: 'מדורים', ar: 'الأقسام' },
-    backToWorkbench: {
-      ru: 'К рабочему месту',
-      en: 'Back to workspace',
-      he: 'חזרה לסביבת העבודה',
-      ar: 'العودة إلى مساحة العمل',
-    },
     print: { ru: 'Печать', en: 'Print', he: 'הדפסה', ar: 'طباعة' },
     printPetition: {
       ru: 'карточка инициативы',
       en: 'initiative card',
       he: 'כרטיס יוזמה',
       ar: 'بطاقة المبادرة',
+    },
+    printViolation: {
+      ru: 'карточка нарушения',
+      en: 'violation card',
+      he: 'כרטיס הפרה',
+      ar: 'بطاقة المخالفة',
     },
     printComplaint: {
       ru: 'карточка жалобы',
@@ -150,12 +150,6 @@
       ar: 'نسخة تجريبية: البيانات وهمية ومشتركة مع تطبيقي المقيم والمفتش.',
     },
     queuesHeading: { ru: 'Очереди', en: 'Queues', he: 'תורים', ar: 'قوائم الانتظار' },
-    queueByRole: {
-      ru: 'Очередь по роли',
-      en: 'Queue for your role',
-      he: 'התור לפי תפקיד',
-      ar: 'القائمة حسب الدور',
-    },
     noModules: {
       ru: 'Для этой роли модули пока не назначены.',
       en: 'No sections are assigned to this role yet.',
@@ -168,6 +162,159 @@
       en: 'Keyboard shortcuts in the initiatives list: {j} / {k} — row, {enter} — open',
       he: 'מקשי קיצור ברשימת היוזמות: {j} / {k} — שורה, {enter} — פתיחה',
       ar: 'اختصارات لوحة المفاتيح في قائمة المبادرات: {j} / {k} — صف، {enter} — فتح',
+    },
+
+
+    // ---- Stage 6.5: overview, tabs, phone menu, photos, map ----
+    navOverview: {
+      ru: 'Обзор',
+      en: 'Overview',
+      he: 'סקירה',
+      ar: 'نظرة عامة',
+    },
+    pageOverview: {
+      ru: 'Обзор',
+      en: 'Overview',
+      he: 'סקירה',
+      ar: 'نظرة عامة',
+    },
+    subtitlePetitions: {
+      ru: 'Инициативы жителей',
+      en: 'Residents’ initiatives',
+      he: 'יוזמות התושבים',
+      ar: 'مبادرات المقيمين',
+    },
+    subtitleComplaints: {
+      ru: 'Жалобы жителей',
+      en: 'Residents’ complaints',
+      he: 'תלונות התושבים',
+      ar: 'شكاوى المقيمين',
+    },
+    subtitleViolations: {
+      ru: 'Сообщения о нарушениях от жителей',
+      en: 'Violation reports from residents',
+      he: 'דיווחים על הפרות מהתושבים',
+      ar: 'بلاغات المخالفات من المقيمين',
+    },
+    subtitleAdmin: {
+      ru: 'Сотрудники, настройки и журнал действий',
+      en: 'Staff, settings and the action log',
+      he: 'עובדים, הגדרות ויומן פעולות',
+      ar: 'الموظفون والإعدادات وسجل الإجراءات',
+    },
+    hideBanner: {
+      ru: 'Скрыть',
+      en: 'Hide',
+      he: 'הסתר',
+      ar: 'إخفاء',
+    },
+    hideBannerLabel: {
+      ru: 'Скрыть приветствие',
+      en: 'Hide the welcome message',
+      he: 'הסתר את הודעת הפתיחה',
+      ar: 'إخفاء رسالة الترحيب',
+    },
+    recentActionsHeading: {
+      ru: 'Последние действия',
+      en: 'Recent actions',
+      he: 'פעולות אחרונות',
+      ar: 'آخر الإجراءات',
+    },
+    kpiAddressCheck: {
+      ru: 'Ждут проверки адреса',
+      en: 'Need an address check',
+      he: 'ממתינים לבדיקת כתובת',
+      ar: 'بانتظار مراجعة العنوان',
+    },
+    backToPetitions: {
+      ru: 'К списку инициатив',
+      en: 'Back to initiatives',
+      he: 'חזרה לרשימת היוזמות',
+      ar: 'العودة إلى قائمة المبادرات',
+    },
+    backToComplaints: {
+      ru: 'К списку жалоб',
+      en: 'Back to complaints',
+      he: 'חזרה לרשימת התלונות',
+      ar: 'العودة إلى قائمة الشكاوى',
+    },
+    backToViolations: {
+      ru: 'К списку нарушений',
+      en: 'Back to violations',
+      he: 'חזרה לרשימת ההפרות',
+      ar: 'العودة إلى قائمة المخالفات',
+    },
+    barPetition: {
+      ru: 'Инициатива {id}',
+      en: 'Initiative {id}',
+      he: 'יוזמה {id}',
+      ar: 'مبادرة {id}',
+    },
+    barComplaint: {
+      ru: 'Жалоба {id}',
+      en: 'Complaint {id}',
+      he: 'תלונה {id}',
+      ar: 'شكوى {id}',
+    },
+    barViolation: {
+      ru: 'Нарушение {id}',
+      en: 'Violation {id}',
+      he: 'הפרה {id}',
+      ar: 'مخالفة {id}',
+    },
+    menuButton: {
+      ru: 'Меню',
+      en: 'Menu',
+      he: 'תפריט',
+      ar: 'القائمة',
+    },
+    menuClose: {
+      ru: 'Закрыть меню',
+      en: 'Close the menu',
+      he: 'סגירת התפריט',
+      ar: 'إغلاق القائمة',
+    },
+    signedInAs: {
+      ru: '{name} · {role}',
+      en: '{name} · {role}',
+      he: '{name} · {role}',
+      ar: '{name} · {role}',
+    },
+    photosHeading: {
+      ru: 'Фото ({n})',
+      en: 'Photos ({n})',
+      he: 'תמונות ({n})',
+      ar: 'الصور ({n})',
+    },
+    opensInNewTab: {
+      ru: 'откроется в новой вкладке',
+      en: 'opens in a new tab',
+      he: 'נפתח בלשונית חדשה',
+      ar: 'يفتح في علامة تبويب جديدة',
+    },
+    'photoAlt.e1-sidewalk-parking': {
+      ru: 'Автомобиль стоит на тротуаре, пешеходу приходится идти по проезжей части',
+      en: 'A car is parked on the pavement, a pedestrian has to walk in the road',
+      he: 'מכונית חונה על המדרכה, הולך הרגל נאלץ ללכת בכביש',
+      ar: 'سيارة متوقفة على الرصيف، والمشاة مضطرون إلى السير في الشارع',
+    },
+    'photoAlt.c1-streetlight': {
+      ru: 'Вечерняя улица: два фонаря горят, а средний не светит',
+      en: 'An evening street: two lamps are lit, the middle one is dark',
+      he: 'רחוב בערב: שני פנסים דולקים והפנס האמצעי כבוי',
+      ar: 'شارع في المساء: مصباحان مضاءان والمصباح الأوسط مطفأ',
+    },
+    photoAltGeneric: {
+      ru: 'Фото к сообщению жителя',
+      en: 'A photo attached by the resident',
+      he: 'תמונה שצירף התושב',
+      ar: 'صورة أرفقها المقيم',
+    },
+    openOnMap: {
+      ru: 'Открыть на карте',
+      en: 'Open on the map',
+      he: 'פתיחה במפה',
+      ar: 'فتح على الخريطة',
     },
 
     // ---- Queue figures ----
@@ -192,12 +339,11 @@
       ar: 'بلاغات مخالفات جديدة',
     },
     kpiAwaitingVisit: {
-      ru: 'Ждут выезда или проверки',
-      en: 'Waiting for a visit or a check',
-      he: 'ממתינים לביקור או לבדיקה',
-      ar: 'بانتظار زيارة أو مراجعة',
+      ru: 'Ждут выезда',
+      en: 'Waiting for a visit',
+      he: 'ממתינים לביקור',
+      ar: 'بانتظار زيارة',
     },
-    kpiAttention: { ru: 'Требуют внимания', en: 'Need attention', he: 'דורשים תשומת לב', ar: 'تحتاج إلى اهتمام' },
     kpiDemoNote: { ru: 'Демонстрационные данные', en: 'Demo data', he: 'נתוני הדגמה', ar: 'بيانات تجريبية' },
 
     // ---- Roles ----
@@ -409,12 +555,6 @@
       en: 'Check the address by hand before scheduling a visit.',
       he: 'לפני קביעת ביקור יש לברר את הכתובת ידנית.',
       ar: 'قبل تحديد الزيارة، تحقق من العنوان يدويًا.',
-    },
-    mediaNote: {
-      ru: 'Фото и видео по этому сообщению доступны в приложении инспектора.',
-      en: 'Photos and videos for this report are in the inspector app.',
-      he: 'תמונות וסרטונים של דיווח זה זמינים באפליקציית הפקח.',
-      ar: 'صور ومقاطع فيديو هذا البلاغ متاحة في تطبيق المفتش.',
     },
     petitionNotFound: {
       ru: 'Инициатива не найдена.',

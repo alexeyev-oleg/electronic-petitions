@@ -21,6 +21,7 @@ When a point is closed, replace the `fields` row by real text and delete the cor
 
 1. **Hebrew and Arabic**: the portal wording (apps/admin_web/js/i18n.js) and the four-language demo data are machine-produced. Native speakers must read them before the pilot; change the glossary (`docs/content/glossary.md`) first, then the dictionary.
 2. **Accessibility statement**: the staff portal has none yet; it must be written in four languages, together with the checks in point 6 above.
+3. **Link «Открыть на карте» (Google Maps)**: on the complaint and violation cards the link opens `https://www.google.com/maps/search/?api=1&query=<lat>,<lon>` in a new tab. The coordinates of the report are passed to Google when the staff member presses it (nothing is loaded before). Say so in the staff privacy notice, or replace the link by the city's own map.
 
 ## Privacy
 

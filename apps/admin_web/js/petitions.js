@@ -37,19 +37,6 @@ function petitionDetailPath(id) {
   return pagePath(`/petition.html?id=${encodeURIComponent(id)}`);
 }
 
-function renderPetitionFilters(container, activeFilter, onChange) {
-  container.innerHTML = PETITION_FILTERS.map(
-    (filter) => `
-      <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-filter="${filter.id}">${filter.id === activeFilter ? FILTER_CHECK_ICON : ''}
-        ${t(filter.labelKey)}
-      </button>`,
-  ).join('');
-
-  container.querySelectorAll('[data-filter]').forEach((button) => {
-    button.addEventListener('click', () => onChange(button.getAttribute('data-filter')));
-  });
-}
-
 function renderPetitionsTable(container, petitions, options = {}) {
   const { clickable = true, selectedIndex = -1 } = options;
   if (petitions.length === 0) {
@@ -58,7 +45,7 @@ function renderPetitionsTable(container, petitions, options = {}) {
   }
 
   container.innerHTML = `
-    <div class="table-scroll"><table class="table" data-keyboard-table="petitions">
+    <div class="table-scroll list-table"><table class="table" data-keyboard-table="petitions">
       <thead>
         <tr>
           <th>${t('colNumber')}</th>
@@ -95,6 +82,16 @@ function renderPetitionsTable(container, petitions, options = {}) {
           .join('')}
       </tbody>
     </table></div>
+    ${renderCardList(
+      petitions.map((item) => ({
+        href: petitionDetailPath(item.id),
+        title: loc(item.title),
+        meta: [categoryLabel(item.category), `${t('colSignatures')}: <bdi dir="ltr">${formatNumber(item.signatureCount)} / ${formatNumber(item.signatureGoal)}</bdi>`],
+        status: item.status,
+        id: item.id,
+      })),
+      t('moduleInitiatives'),
+    )}
   `;
 
   if (clickable) {

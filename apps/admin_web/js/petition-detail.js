@@ -154,12 +154,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   renderLogo(document.getElementById('sidebar-logo'), true);
   GesherI18n.mountSwitcher(document.getElementById('locale-host'));
-  document.getElementById('back-dashboard').href = pagePath('/dashboard.html');
   document.getElementById('sign-out-btn').addEventListener('click', signOutStaff);
   attachPrintButton('print-btn');
 
   // Drawn again when the language changes; what the user typed in the action fields is kept.
   function draw() {
+    const back = document.getElementById('back-link');
+    back.href = listHref('petitions', 'all');
+    document.getElementById('back-link-text').textContent = t('backToPetitions');
+    GesherShell.mount(session, { activeId: 'petitions', barTitle: () => t('barPetition', { id: petitionId }) });
     const petition = GesherMockStore.findPetitionById(petitionId);
     document.getElementById('user-name').textContent = loc(session.displayName);
     document.getElementById('role-chip').textContent = roleLabel(session.role);

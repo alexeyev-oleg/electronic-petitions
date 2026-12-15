@@ -19,6 +19,7 @@ function renderEnforcementDetail(container, report) {
 
   container.innerHTML = `
     ${geoBanner}
+    <div class="detail-layout${itemPhotos(report).length ? ' detail-layout--photo' : ''}">
     <div class="detail-head">
       <div>
         <span class="${statusChipClass(report.status)}">${formatStatus(report.status)}</span>
@@ -31,15 +32,14 @@ function renderEnforcementDetail(container, report) {
 
     <dl class="meta-grid">
       <div><dt>${t('fieldNumber')}</dt><dd><bdi dir="ltr">${report.id}</bdi></dd></div>
-      <div><dt>${t('fieldAddress')}</dt><dd>${loc(report.locationLabel)}</dd></div>
+      <div><dt>${t('fieldAddress')}</dt><dd>${loc(report.locationLabel)}${mapLinkHtml(report) ? ` ${mapLinkHtml(report)}` : ''}</dd></div>
       <div><dt>${t('fieldCoordinates')}</dt><dd>${coords}</dd></div>
       ${report.mergedCaseId ? `<div><dt>${t('fieldMergedCase')}</dt><dd><bdi dir="ltr">${report.mergedCaseId}</bdi></dd></div>` : ''}
       ${loc(report.actionNote) ? `<div><dt>${t('fieldCaseNote')}</dt><dd>${loc(report.actionNote)}</dd></div>` : ''}
       ${loc(report.oversightNote) ? `<div><dt>${t('fieldSupervisorNote')}</dt><dd>${loc(report.oversightNote)}</dd></div>` : ''}
     </dl>
 
-    <div class="banner banner--muted mt-md">
-      ${t('mediaNote')}
+    ${renderPhotoBlock(report)}
     </div>
   `;
 }
@@ -213,11 +213,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   renderLogo(document.getElementById('sidebar-logo'), true);
   GesherI18n.mountSwitcher(document.getElementById('locale-host'));
-  document.getElementById('back-dashboard').href = pagePath('/dashboard.html');
   document.getElementById('sign-out-btn').addEventListener('click', signOutStaff);
+  attachPrintButton('print-btn');
 
   // Drawn again when the language changes; what the user typed in the action fields is kept.
   function draw() {
+    const back = document.getElementById('back-link');
+    back.href = listHref('enforcement', 'all');
+    document.getElementById('back-link-text').textContent = t('backToViolations');
+    GesherShell.mount(session, { activeId: 'enforcement', barTitle: () => t('barViolation', { id: reportId }) });
     const report = GesherMockStore.findEnforcementById(reportId);
     document.getElementById('user-name').textContent = loc(session.displayName);
     document.getElementById('role-chip').textContent = roleLabel(session.role);

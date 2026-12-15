@@ -65,6 +65,14 @@ Protected actions OTP: `123456` (petition moderation, W1.1+)
 - Hebrew and Arabic wording is machine-produced and must be read by native speakers before the pilot (backlog).
 - Tests: `tests/e2e-web/specs/portal-i18n.spec.ts`; other portal specs open the portal in Russian (`staffLocaleState('ru')`).
 
+## Layout (stage 6.5)
+
+- **Обзор** is the first page for every role (`dashboard.html#overview`): welcome banner with «Скрыть» (remembered per staff member), queue tiles (links to a list with a filter; the number = rows of that list), recent actions (administrator only).
+- Lists live at `dashboard.html#petitions|complaints|enforcement[/<filter>]`; filter chips show their row count. Counting is one function, `countListRows` (`js/ui.js`), shared by tiles, chips and tables. The menu shows no numbers.
+- Cards: «Печать» on all three, «К списку …» link, «Фото (N)» (complaints and violations with a photo), «Открыть на карте» (Google Maps, only with coordinates).
+- Phone (≤ 960 px): `js/shell.js` draws a dark top bar and the ☰ menu panel (modal: focus trap, Esc/✕, focus returns); lists become cards; card buttons are full width.
+- Guide: `docs/web/user-guides/portal-overview-phone.md`. Tests: `tests/e2e-web/specs/portal-shell.spec.ts`.
+
 ## GitHub Pages
 
 Combined deploy with public site. Staff portal path: `/staff/`.

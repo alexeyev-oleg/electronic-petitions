@@ -179,6 +179,131 @@ html[dir="rtl"] .sidebar__link-icon {
   gap: var(--g-space-lg);
 }
 
+/* Dark surfaces: the focus ring is light, the dark one would vanish. */
+:is(.mobile-bar, .nav-drawer__panel) :is(a, button, select, input):focus-visible {
+  outline-color: var(--g-color-on-inverse);
+}
+
+/* Phone top bar and the menu panel (js/shell.js); on wide screens the sidebar does their job. */
+.mobile-bar,
+.nav-drawer {
+  display: none;
+}
+
+.mobile-bar {
+  align-items: center;
+  gap: var(--g-space-md);
+  padding: var(--g-space-sm) var(--g-space-md);
+  background: var(--g-color-inverse);
+  color: var(--g-color-on-inverse);
+}
+
+.mobile-bar__mark {
+  min-width: var(--g-size-touch-web);
+}
+
+.mobile-bar__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  font-size: var(--g-type-card-title-size);
+  line-height: var(--g-type-card-title-line);
+  font-weight: var(--g-type-card-title-weight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-bar__menu,
+.nav-drawer__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--g-size-touch-web);
+  height: var(--g-size-touch-web);
+  padding: 0;
+  border: 0;
+  border-radius: var(--g-radius-md);
+  background: var(--g-color-on-inverse-line);
+  color: var(--g-color-on-inverse);
+  cursor: pointer;
+}
+
+.mobile-bar__menu svg,
+.nav-drawer__close svg {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.nav-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--g-color-scrim);
+}
+
+/* The panel opens at the start edge: the right in Hebrew and Arabic, the left in English and Russian. */
+.nav-drawer__panel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: min(86vw, 22rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-space-md);
+  padding: var(--g-space-md);
+  overflow-y: auto;
+  background: var(--g-color-inverse);
+  color: var(--g-color-on-inverse);
+}
+
+.nav-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--g-space-sm);
+}
+
+.nav-drawer__who {
+  margin: 0;
+  color: var(--g-color-on-inverse-muted);
+  font-size: var(--g-type-body-small-size);
+  line-height: var(--g-type-body-small-line);
+}
+
+@keyframes nav-drawer-in-ltr {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes nav-drawer-in-rtl {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[dir="ltr"] .nav-drawer__panel {
+    animation: nav-drawer-in-ltr 0.2s ease-out;
+  }
+
+  html[dir="rtl"] .nav-drawer__panel {
+    animation: nav-drawer-in-rtl 0.2s ease-out;
+  }
+}
+
+/* The page behind the open menu does not scroll. */
+body.is-menu-open {
+  overflow: hidden;
+}
+
 @media (max-width: 960px) {
   .auth-page,
   .app-shell,
@@ -186,9 +311,38 @@ html[dir="rtl"] .sidebar__link-icon {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* The bar keeps its own height; the page takes the rest of the screen. */
+  .app-shell {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  /* Phone: the sidebar gives way to the top bar and the menu panel. */
   .sidebar {
+    display: none;
+  }
+
+  .mobile-bar {
+    display: flex;
     position: sticky;
     top: 0;
     z-index: 2;
+  }
+
+  .nav-drawer:not([hidden]) {
+    display: block;
+  }
+
+  /* The workspace has its heading in the top bar; a card keeps its own heading and the print button. */
+  .topbar--list,
+  .topbar__meta > :not(.btn) {
+    display: none;
+  }
+
+  .topbar {
+    padding: var(--g-space-md);
+  }
+
+  .content {
+    padding: var(--g-space-md);
   }
 }

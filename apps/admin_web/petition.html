@@ -14,15 +14,14 @@
           <div class="logo logo--inverse" id="sidebar-logo" aria-label="G.E.S.H.E.R."></div>
           <p class="sidebar__subtitle" data-i18n="sidebarSubtitle"></p>
         </div>
-        <nav class="sidebar__nav">
-          <a class="sidebar__link sidebar__link--back" id="back-dashboard" href="#"><svg class="sidebar__link-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="backToWorkbench"></span></a>
-        </nav>
+        <nav class="sidebar__nav" id="sidebar-nav" data-i18n-attr="aria-label:navLabel"></nav>
         <button class="btn btn--secondary" id="sign-out-btn" type="button" data-i18n="signOut"></button>
       </aside>
 
       <div class="main">
         <header class="topbar">
           <div>
+            <a class="back-link" id="back-link" href="#"><svg class="back-link__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="back-link-text"></span></a>
             <h1 class="page-title" id="petition-title" data-i18n="pagePetition"></h1>
             <p id="petition-subtitle" class="page-subtitle"></p>
           </div>
@@ -49,6 +48,7 @@
     <script src="js/auth.js"></script>
     <script src="js/status-map.js"></script>
     <script src="js/ui.js"></script>
+    <script src="js/shell.js"></script>
     <script src="js/otp-sheet.js"></script>
     <script src="js/petitions.js"></script>
     <script src="js/petition-detail.js"></script>

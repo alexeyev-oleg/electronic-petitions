@@ -45,19 +45,6 @@ function complaintDetailPath(id) {
   return pagePath(`/complaint.html?id=${encodeURIComponent(id)}`);
 }
 
-function renderComplaintFilters(container, activeFilter, onChange) {
-  container.innerHTML = COMPLAINT_FILTERS.map(
-    (filter) => `
-      <button type="button" class="filter-chip ${filter.id === activeFilter ? 'is-active' : ''}" data-filter="${filter.id}">${filter.id === activeFilter ? FILTER_CHECK_ICON : ''}
-        ${t(filter.labelKey)}
-      </button>`,
-  ).join('');
-
-  container.querySelectorAll('[data-filter]').forEach((button) => {
-    button.addEventListener('click', () => onChange(button.getAttribute('data-filter')));
-  });
-}
-
 function renderComplaintsTable(container, complaints, options = {}) {
   const { clickable = true } = options;
   if (complaints.length === 0) {
@@ -66,7 +53,7 @@ function renderComplaintsTable(container, complaints, options = {}) {
   }
 
   container.innerHTML = `
-    ${tableScrollOpen(t('tableComplaints'))}<table class="table">
+    ${listTableOpen(t('tableComplaints'))}<table class="table">
       <thead>
         <tr>
           <th>${t('colNumber')}</th>
@@ -98,6 +85,16 @@ function renderComplaintsTable(container, complaints, options = {}) {
           .join('')}
       </tbody>
     </table></div>
+    ${renderCardList(
+      complaints.map((item) => ({
+        href: complaintDetailPath(item.id),
+        title: loc(item.title),
+        meta: [loc(item.locationLabel), departmentLabel(item.department), formatDate(item.submittedAt)],
+        status: item.status,
+        id: item.id,
+      })),
+      t('tableComplaints'),
+    )}
   `;
 
   if (clickable) {

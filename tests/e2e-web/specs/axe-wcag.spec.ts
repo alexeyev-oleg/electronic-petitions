@@ -4,7 +4,7 @@
 // axe's own message (for color-contrast: both colours and the ratio); see docs/design/style.md.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { LOCALES, PAGES, openPage, staffLocaleState } from './helpers';
+import { LOCALES, PAGES, openPage, openPortalSection, staffLocaleState } from './helpers';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const WIDTHS = [390, 1280] as const;
@@ -50,10 +50,11 @@ async function signIn(page: Page) {
 
 const PORTAL: { name: string; open: (p: Page) => Promise<void> }[] = [
   { name: 'login', open: async () => {} },
-  { name: 'queue: initiatives', open: async () => {} },
-  { name: 'queue: complaints', open: async (p) => void (await p.click('[data-module="complaints"]')) },
-  { name: 'queue: enforcement', open: async (p) => void (await p.click('[data-module="enforcement"]')) },
-  { name: 'admin tables', open: async (p) => void (await p.click('[data-module="admin"]')) },
+  { name: 'overview', open: async () => {} },
+  { name: 'queue: initiatives', open: async (p) => openPortalSection(p, 'petitions') },
+  { name: 'queue: complaints', open: async (p) => openPortalSection(p, 'complaints') },
+  { name: 'queue: enforcement', open: async (p) => openPortalSection(p, 'enforcement') },
+  { name: 'admin tables', open: async (p) => openPortalSection(p, 'admin') },
   { name: 'petition card', open: async (p) => void (await p.goto(`${STAFF}/petition.html?id=p2`, { waitUntil: 'networkidle' })) },
   { name: 'complaint card', open: async (p) => void (await p.goto(`${STAFF}/complaint.html?id=c1`, { waitUntil: 'networkidle' })) },
   { name: 'enforcement card', open: async (p) => void (await p.goto(`${STAFF}/enforcement.html?id=e1`, { waitUntil: 'networkidle' })) },

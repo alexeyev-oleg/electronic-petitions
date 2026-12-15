@@ -12,7 +12,7 @@ Protected actions require OTP **`123456`** in mock mode.
 ## Workflow
 
 1. Sign in as `operator@gesher.mock` / `staff123`.
-2. Open **Жалобы** on the dashboard.
+2. Open **Жалобы** in the menu (or a tile on **Обзор**).
 3. Use filters: Триаж, В работе, Решённые.
 4. Click a row to open complaint detail.
 5. Assign to a department or close with resolution note.
