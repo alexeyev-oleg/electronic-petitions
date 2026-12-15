@@ -77,7 +77,7 @@ class MockSeedData {
         }),
         status: 'triage',
         locationLabel: LocalizedText({
-          'ru': 'дорога Алленби, 8',
+          'ru': 'Дерех Алленби, 8',
           'en': '8 Allenby Rd',
           'he': 'דרך אלנבי 8',
           'ar': 'طريق ألنبي 8',
@@ -183,7 +183,7 @@ class MockSeedData {
           'ar': 'تركيب مظلات في المحطات الرئيسية التي ينتظر فيها الناس الحافلة تحت الشمس.',
         }),
         status: 'moderation_review',
-        signatureCount: 12,
+        signatureCount: 0,
         signatureGoal: 300,
         isOwnedByCurrentUser: true,
         attachments: [

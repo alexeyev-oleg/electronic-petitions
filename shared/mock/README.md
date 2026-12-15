@@ -68,13 +68,19 @@ to `apps/public_web/media` and `apps/admin_web/media`; the web copies of `seed.j
 
 Bump `version` in `seed.json` when schema or seed content changes.
 
-Where the version must match (all moved to 1.8.0 in stage 4.0): `shared/mock/seed.json`
+Where the version must match (all moved to 1.8.0 in stage 4.0, to 1.8.1 in stage 6.3): `shared/mock/seed.json`
 and its four copies (`apps/public_web/mock`, `apps/admin_web/mock`,
 `apps/resident_app/assets/mock`, `apps/inspector_app/assets/mock`);
 `shared/mock/mobile-release.json` (`seedVersion`); `kMockSeedVersion` in
 `apps/{resident,inspector}_app/lib/core/constants/app_build_info.dart` (generated from the
 release file by the build scripts); `EXPECTED_VERSION` in
 `tests/e2e-web/specs/content-seed.spec.ts`.
+
+Seed 1.8.1 (stage 6.3): `p2` (moderation) and `p6` (rejected) have `signatureCount` 0, because no
+collection took place for them (the collection opens only after publication; the count of `p2` in
+the resident fallback `mock_seed_data.dart` is 0 as well); Russian addresses of `e1`/`e4` read
+"Дерех Алленби, 8" and "Дерех Яфо, 102" (the road name is transliterated, "дорога" was a literal
+translation of the Hebrew "derech").
 
 After bump:
 

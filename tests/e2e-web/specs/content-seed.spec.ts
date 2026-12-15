@@ -13,7 +13,7 @@ const COPIES = [
   'apps/resident_app/assets/mock/seed.json',
   'apps/inspector_app/assets/mock/seed.json',
 ];
-const EXPECTED_VERSION = process.env.SEED_VERSION || '1.8.0';
+const EXPECTED_VERSION = process.env.SEED_VERSION || '1.8.1';
 
 test('seed copies are identical and on the expected version', () => {
   const src = process.env.SITE_SRC ? resolve(process.env.SITE_SRC) : ROOT;

@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.8.1",
   "locale": "ru",
   "brand": {
     "name": "G.E.S.H.E.R.",
@@ -123,7 +123,7 @@
       },
       "status": "moderation_review",
       "category": "transport",
-      "signatureCount": 12,
+      "signatureCount": 0,
       "signatureGoal": 300,
       "submittedAt": "2026-11-12T08:43:00Z",
       "isOwnedByCurrentUser": true,
@@ -305,7 +305,7 @@
       },
       "status": "rejected",
       "category": "transport",
-      "signatureCount": 41,
+      "signatureCount": 0,
       "signatureGoal": 300,
       "submittedAt": "2026-09-14T10:15:00Z",
       "isOwnedByCurrentUser": false,
@@ -517,7 +517,7 @@
       },
       "status": "triage",
       "locationLabel": {
-        "ru": "дорога Алленби, 8",
+        "ru": "Дерех Алленби, 8",
         "en": "8 Allenby Rd",
         "he": "דרך אלנבי 8",
         "ar": "طريق ألنبي 8"
@@ -608,7 +608,7 @@
       },
       "status": "dispatch_task",
       "locationLabel": {
-        "ru": "дорога Яфо, 102",
+        "ru": "Дерех Яфо, 102",
         "en": "102 Jaffa Rd",
         "he": "דרך יפו 102",
         "ar": "طريق يافا 102"

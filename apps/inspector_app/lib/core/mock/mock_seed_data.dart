@@ -21,7 +21,7 @@ class MockSeedData {
         }),
         status: 'triage',
         locationLabel: LocalizedText({
-          'ru': 'дорога Алленби, 8',
+          'ru': 'Дерех Алленби, 8',
           'en': '8 Allenby Rd',
           'he': 'דרך אלנבי 8',
           'ar': 'طريق ألنبي 8',
