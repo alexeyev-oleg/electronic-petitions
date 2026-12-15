@@ -19,6 +19,10 @@ The staff portal (`/staff/`) works in four languages (Hebrew first, ru/en/ar) si
 
 Jobs: `static-checks`, `pages-smoke`, `flutter` (matrix) → `flutter-tests`, `e2e-shards` (matrix) → `e2e-web`; `deploy` needs `static-checks`, `pages-smoke`, `flutter-tests` and `e2e-web`.
 
+Deploy retry (7.2c, 15.12.2026): if the first `deploy-pages` attempt fails (on run 49623870646 GitHub answered "artifact not found" 3 seconds after the upload), the job waits 45 seconds and tries once more; it is red only if both attempts fail. The failing branch has not been checked on a live run yet (the first push to `main` after this change shows only the normal branch: first attempt succeeds, the wait and the second attempt are skipped).
+
+Action versions (15.12.2026): all actions the workflow uses run on Node 24 except `subosito/flutter-action@v2`, whose Node version could not be confirmed from its release notes.
+
 Time limits (`timeout-minutes`, set 15.12.2026; GitHub's default is 360 minutes, so a hung shard would have held the deploy for six hours): static checks 10, Pages smoke 10, Flutter shard 25, Flutter aggregator 5, e2e shard 20, e2e aggregator 10, deploy 15. They are about three times the expected time of a job, estimated from local runs; to be checked against the first real run on GitHub.
 
 Triggers: pull requests, pushes to `main` / `master`, and a manual run (`workflow_dispatch`: Actions → Quality gates → Run workflow). A manual run goes through all checks and deploys only if it was started from `main`.
