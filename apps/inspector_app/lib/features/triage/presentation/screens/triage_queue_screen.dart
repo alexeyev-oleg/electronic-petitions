@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/screen_title.dart';
 import '../../../../core/widgets/app_list_item_card.dart';
 import '../../../../core/widgets/app_list_state_view.dart';
 import '../../application/triage_controller.dart';
@@ -19,7 +20,7 @@ class TriageQueueScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.triageQueueTitle),
+        title: ScreenTitle(l10n.triageQueueTitle),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,10 +37,11 @@ class TriageQueueScreen extends ConsumerWidget {
               style: Theme.of(context).textTheme.labelLarge,
             ),
           ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
+          Padding(
             padding: const EdgeInsets.symmetric(horizontal: DsSpacing.md),
-            child: Row(
+            child: Wrap(
+              spacing: DsSpacing.xs,
+              runSpacing: DsSpacing.xs,
               children: [
                 FilterChip(
                   label: Text(l10n.filterAll),
@@ -49,7 +51,6 @@ class TriageQueueScreen extends ConsumerWidget {
                       .read(triageControllerProvider)
                       .setStatusFilter(TriageStatusFilter.all),
                 ),
-                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterTriage),
                   selected:
@@ -58,7 +59,6 @@ class TriageQueueScreen extends ConsumerWidget {
                       .read(triageControllerProvider)
                       .setStatusFilter(TriageStatusFilter.triage),
                 ),
-                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterReviewRequired),
                   selected: controller.statusFilter ==
@@ -71,10 +71,11 @@ class TriageQueueScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: DsSpacing.xs),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
+          Padding(
             padding: const EdgeInsets.symmetric(horizontal: DsSpacing.md),
-            child: Row(
+            child: Wrap(
+              spacing: DsSpacing.xs,
+              runSpacing: DsSpacing.xs,
               children: [
                 FilterChip(
                   label: Text(l10n.filterTrustAll),
@@ -83,7 +84,6 @@ class TriageQueueScreen extends ConsumerWidget {
                       .read(triageControllerProvider)
                       .setTrustFilter(TriageTrustFilter.all),
                 ),
-                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterTrustStandard),
                   selected:
@@ -92,7 +92,6 @@ class TriageQueueScreen extends ConsumerWidget {
                       .read(triageControllerProvider)
                       .setTrustFilter(TriageTrustFilter.standard),
                 ),
-                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterTrustLowGeo),
                   selected: controller.trustFilter ==

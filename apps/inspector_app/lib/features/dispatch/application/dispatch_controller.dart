@@ -3,48 +3,52 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../triage/application/triage_controller.dart';
 import '../../triage/application/triage_report.dart';
-import '../../triage/application/triage_repository.dart';
 
-enum DispatchStatusFilter {
-  all,
-  assigned,
-  inField,
-  completed,
-}
+enum DispatchStatusFilter { all, assigned, inField, completed }
 
 final dispatchControllerProvider = ChangeNotifierProvider<DispatchController>(
-  (ref) => DispatchController(
-    repository: ref.watch(triageRepositoryProvider),
-  )..load(),
+  (ref) => DispatchController(triage: ref.read(triageControllerProvider)),
 );
 
+/// The field visits list. It has no data of its own: the reports are the ones
+/// of the triage controller, so an action taken on any screen (assign a visit,
+/// "not confirmed", merge) shows at once in the home numbers, the new reports
+/// list and this list. Only the chosen filter is kept here.
 class DispatchController extends ChangeNotifier {
-  DispatchController({
-    required TriageRepository repository,
-  }) : _repository = repository;
+  DispatchController({required TriageController triage}) : _triage = triage {
+    _triage.addListener(notifyListeners);
+  }
 
-  final TriageRepository _repository;
-
-  List<TriageReport> _reports = const [];
-  bool _isLoading = false;
-  bool _hasLoadError = false;
+  final TriageController _triage;
   DispatchStatusFilter _statusFilter = DispatchStatusFilter.all;
 
-  List<TriageReport> get reports => _reports;
-  bool get isLoading => _isLoading;
-  bool get hasLoadError => _hasLoadError;
+  List<TriageReport> get reports => _triage.reports;
+  bool get isLoading => _triage.isLoading;
+  bool get hasLoadError => _triage.hasLoadError;
   DispatchStatusFilter get statusFilter => _statusFilter;
 
-  List<TriageReport> get filteredReports {
+  List<TriageReport> get filteredReports =>
+      rowsFor(_triage.reports, _statusFilter);
+
+  /// Rows of the field visits list under a filter; the home screen counts
+  /// its numbers with this too.
+  static List<TriageReport> rowsFor(
+    List<TriageReport> reports,
+    DispatchStatusFilter statusFilter,
+  ) {
     return [
-      for (final report in _reports)
-        if (report.isDispatchQueueItem && _matchesStatus(report)) report,
+      for (final report in reports)
+        if (report.isDispatchQueueItem && _matchesStatus(report, statusFilter))
+          report,
     ];
   }
 
-  bool _matchesStatus(TriageReport report) {
+  static bool _matchesStatus(
+    TriageReport report,
+    DispatchStatusFilter statusFilter,
+  ) {
     final status = report.status.toLowerCase();
-    switch (_statusFilter) {
+    switch (statusFilter) {
       case DispatchStatusFilter.all:
         return true;
       case DispatchStatusFilter.assigned:
@@ -61,27 +65,20 @@ class DispatchController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> load() async {
-    _isLoading = true;
-    _hasLoadError = false;
-    notifyListeners();
-
-    try {
-      _reports = await _repository.fetchTriageReports();
-    } catch (_) {
-      _hasLoadError = true;
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
-  }
+  Future<void> load() => _triage.load();
 
   TriageReport? findById(String id) {
-    for (final item in _reports) {
+    for (final item in _triage.reports) {
       if (item.id == id) {
         return item;
       }
     }
     return null;
+  }
+
+  @override
+  void dispose() {
+    _triage.removeListener(notifyListeners);
+    super.dispose();
   }
 }

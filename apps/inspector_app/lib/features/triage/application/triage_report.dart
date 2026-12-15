@@ -54,6 +54,11 @@ class TriageReport {
         normalized.contains('validated');
   }
 
+  /// Belongs to the "New reports" queue: still waiting for a triage decision.
+  /// A report that went to a field visit or was closed ("not confirmed",
+  /// merged) has left the queue.
+  bool get isTriageQueueItem => canApplyTriageActions && !isDispatchQueueItem;
+
   bool get isClosed {
     final normalized = status.toLowerCase();
     return normalized.contains('invalid') ||

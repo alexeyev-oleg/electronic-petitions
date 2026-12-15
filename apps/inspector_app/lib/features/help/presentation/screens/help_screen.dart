@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/screen_title.dart';
 import '../../../../core/widgets/app_feature_tile.dart';
 import '../../../../core/widgets/app_version_line.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
@@ -27,7 +28,7 @@ class HelpScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.helpTitle),
+        title: ScreenTitle(l10n.helpTitle),
       ),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),

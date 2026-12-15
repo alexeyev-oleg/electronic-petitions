@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/screen_title.dart';
 import '../../../../core/widgets/app_list_item_card.dart';
 import '../../../../core/widgets/app_list_state_view.dart';
 import '../../application/dispatch_controller.dart';
@@ -19,7 +20,7 @@ class DispatchQueueScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.dispatchQueueTitle),
+        title: ScreenTitle(l10n.dispatchQueueTitle),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,10 +37,11 @@ class DispatchQueueScreen extends ConsumerWidget {
               style: Theme.of(context).textTheme.labelLarge,
             ),
           ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
+          Padding(
             padding: const EdgeInsets.symmetric(horizontal: DsSpacing.md),
-            child: Row(
+            child: Wrap(
+              spacing: DsSpacing.xs,
+              runSpacing: DsSpacing.xs,
               children: [
                 FilterChip(
                   label: Text(l10n.filterAll),
@@ -49,7 +51,6 @@ class DispatchQueueScreen extends ConsumerWidget {
                       .read(dispatchControllerProvider)
                       .setStatusFilter(DispatchStatusFilter.all),
                 ),
-                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterDispatchAssigned),
                   selected: controller.statusFilter ==
@@ -58,7 +59,6 @@ class DispatchQueueScreen extends ConsumerWidget {
                       .read(dispatchControllerProvider)
                       .setStatusFilter(DispatchStatusFilter.assigned),
                 ),
-                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterDispatchInField),
                   selected:
@@ -67,7 +67,6 @@ class DispatchQueueScreen extends ConsumerWidget {
                       .read(dispatchControllerProvider)
                       .setStatusFilter(DispatchStatusFilter.inField),
                 ),
-                const SizedBox(width: DsSpacing.xs),
                 FilterChip(
                   label: Text(l10n.filterDispatchCompleted),
                   selected: controller.statusFilter ==

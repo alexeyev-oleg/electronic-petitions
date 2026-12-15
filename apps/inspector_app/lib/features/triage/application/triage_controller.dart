@@ -48,16 +48,32 @@ class TriageController extends ChangeNotifier {
   TriageStatusFilter get statusFilter => _statusFilter;
   TriageTrustFilter get trustFilter => _trustFilter;
 
-  List<TriageReport> get filteredReports {
+  /// Rows of the queue under the chosen filters. The numbers on the home
+  /// screen are counted with [rowsFor] too, so a number always equals the
+  /// rows of the list (or filter) it stands for.
+  List<TriageReport> get filteredReports =>
+      rowsFor(_reports, _statusFilter, _trustFilter);
+
+  static List<TriageReport> rowsFor(
+    List<TriageReport> reports,
+    TriageStatusFilter statusFilter,
+    TriageTrustFilter trustFilter,
+  ) {
     return [
-      for (final report in _reports)
-        if (_matchesStatus(report) && _matchesTrust(report)) report,
+      for (final report in reports)
+        if (report.isTriageQueueItem &&
+            _matchesStatus(report, statusFilter) &&
+            _matchesTrust(report, trustFilter))
+          report,
     ];
   }
 
-  bool _matchesStatus(TriageReport report) {
+  static bool _matchesStatus(
+    TriageReport report,
+    TriageStatusFilter statusFilter,
+  ) {
     final status = report.status.toLowerCase();
-    switch (_statusFilter) {
+    switch (statusFilter) {
       case TriageStatusFilter.all:
         return true;
       case TriageStatusFilter.triage:
@@ -67,9 +83,12 @@ class TriageController extends ChangeNotifier {
     }
   }
 
-  bool _matchesTrust(TriageReport report) {
+  static bool _matchesTrust(
+    TriageReport report,
+    TriageTrustFilter trustFilter,
+  ) {
     final trust = report.trustLabel.toLowerCase();
-    switch (_trustFilter) {
+    switch (trustFilter) {
       case TriageTrustFilter.all:
         return true;
       case TriageTrustFilter.standard:

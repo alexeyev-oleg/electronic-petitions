@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/screen_title.dart';
 import '../../../../core/widgets/gesher_brand_mark.dart';
 import '../../application/auth_controller.dart';
 import '../../../../core/widgets/language_menu_button.dart';
@@ -63,7 +64,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.signIn),
+        title: ScreenTitle(l10n.signIn),
         actions: const [LanguageMenuButton()],
       ),
       body: Center(

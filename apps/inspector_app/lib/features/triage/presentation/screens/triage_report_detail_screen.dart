@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/screen_title.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_inspector_action_sheet.dart';
 import '../../../../core/widgets/app_media_gallery.dart';
@@ -37,14 +38,14 @@ class _TriageReportDetailScreenState
 
     if (report == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.triageQueueTitle)),
+        appBar: AppBar(title: ScreenTitle(l10n.triageQueueTitle)),
         body: Center(child: Text(l10n.triageReportNotFound)),
       );
     }
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.triageReportDetail),
+        title: ScreenTitle(l10n.triageReportDetail),
       ),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),

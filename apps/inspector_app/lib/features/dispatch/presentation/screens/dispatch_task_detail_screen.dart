@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/screen_title.dart';
 import '../../../../core/widgets/app_info_banner.dart';
 import '../../../../core/widgets/app_inspector_action_sheet.dart';
 import '../../../../core/widgets/app_media_gallery.dart';
@@ -39,14 +40,14 @@ class _DispatchTaskDetailScreenState extends ConsumerState<DispatchTaskDetailScr
 
     if (report == null || !report.isDispatchQueueItem) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.dispatchQueueTitle)),
+        appBar: AppBar(title: ScreenTitle(l10n.dispatchQueueTitle)),
         body: Center(child: Text(l10n.dispatchTaskNotFound)),
       );
     }
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.dispatchTaskDetail),
+        title: ScreenTitle(l10n.dispatchTaskDetail),
       ),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
@@ -168,11 +169,6 @@ class _DispatchTaskDetailScreenState extends ConsumerState<DispatchTaskDetailScr
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.actionFailedMessage)),
       );
-      return;
-    }
-
-    await ref.read(dispatchControllerProvider).load();
-    if (!mounted) {
       return;
     }
 

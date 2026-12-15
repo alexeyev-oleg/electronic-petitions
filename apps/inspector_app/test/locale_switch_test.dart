@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inspector_app/app/app.dart';
 import 'package:inspector_app/app/localization/app_localizations.dart';
+import 'package:inspector_app/core/widgets/screen_title.dart';
 import 'package:inspector_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:inspector_app/shared/providers/shared_preferences_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -54,6 +55,7 @@ void _setDevice(WidgetTester tester, List<Locale> locales) {
 
 String _appBarTitle(WidgetTester tester) {
   final title = tester.widget<AppBar>(find.byType(AppBar)).title;
+  if (title is ScreenTitle) return title.text;
   return title is Text ? (title.data ?? '') : '';
 }
 

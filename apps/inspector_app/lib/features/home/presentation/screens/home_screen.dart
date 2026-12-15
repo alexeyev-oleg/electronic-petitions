@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/screen_title.dart';
 import '../../../../core/widgets/app_brand_header.dart';
 import '../../../../core/widgets/app_feature_tile.dart';
 import '../../../../core/widgets/app_glyph_badge.dart';
@@ -37,7 +38,7 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.inspectorHomeTitle, maxLines: 1),
+        title: ScreenTitle(l10n.inspectorHomeTitle),
         actions: [
           const LanguageMenuButton(),
           IconButton(
@@ -100,7 +101,7 @@ class HomeScreen extends ConsumerWidget {
           const SizedBox(height: DsSpacing.sm),
           AppFeatureTile(
             title: l10n.openDispatchQueueAction,
-            subtitle: '${l10n.dispatchQueueTitle} · ${stats.dispatchActive}',
+            subtitle: '${l10n.dispatchQueueTitle} · ${stats.dispatchTotal}',
             icon: Icons.directions_walk_outlined,
             onTap: () => context.push('/dispatch'),
           ),
