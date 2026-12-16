@@ -1,0 +1,95 @@
+// Counts the rows of a list as a person on a phone can reach them.
+//
+// A test on a screen 2400 dp high draws every row at once, so a row that cannot be scrolled to, or
+// that a panel covers, still "exists". Here the list is dragged from the top to the bottom on the
+// screen the test has set (a phone height), as a finger does, and a row counts only when, at some scroll position, it
+// is mostly on the screen and a tap at the centre of its visible part lands on that row.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+class RowsOnScreen {
+  RowsOnScreen(this.reachable, this.present);
+
+  /// Titles of the rows that could be tapped.
+  final Set<String> reachable;
+
+  /// Titles of the rows that were built at some scroll position, tappable or not.
+  final Set<String> present;
+}
+
+bool _isWithin(RenderObject target, RenderObject ancestor) {
+  for (RenderObject? o = target; o != null; o = o.parent) {
+    if (identical(o, ancestor)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/// [rows] finds one widget per row (for example `find.byType(Card)`); the title of a row is the first
+/// text inside it. The nearest vertical Scrollable above the rows is scrolled.
+Future<RowsOnScreen> rowsOnScreen(WidgetTester tester, Finder rows) async {
+  final reachable = <String>{};
+  final present = <String>{};
+  if (rows.evaluate().isEmpty) {
+    return RowsOnScreen(reachable, present);
+  }
+  final screen =
+      Offset.zero & (tester.view.physicalSize / tester.view.devicePixelRatio);
+  final scrollables = find.ancestor(
+    of: rows.first,
+    matching: find.byType(Scrollable),
+  );
+  final scrollable = tester.state<ScrollableState>(scrollables.first);
+  final position = scrollable.position;
+
+  Future<void> look() async {
+    for (final element in rows.evaluate().toList()) {
+      final box = element.renderObject! as RenderBox;
+      final rect = box.localToGlobal(Offset.zero) & box.size;
+      final title = tester
+          .widget<Text>(
+            find
+                .descendant(
+                  of: find.byWidget(element.widget),
+                  matching: find.byType(Text),
+                )
+                .first,
+          )
+          .data!;
+      present.add(title);
+      final visible = rect.intersect(screen);
+      if (visible.isEmpty || visible.height < rect.height * 0.6) {
+        continue;
+      }
+      final hit = tester.hitTestOnBinding(visible.center);
+      if (hit.path.any(
+        (entry) =>
+            entry.target is RenderObject &&
+            _isWithin(entry.target as RenderObject, box),
+      )) {
+        reachable.add(title);
+      }
+    }
+  }
+
+  // Back to the top with the program (a person scrolls up by hand too), then down the way a finger
+  // does it: by dragging. A list that does not scroll (a list with physics that forbid it) does not
+  // move under a drag, and the rows below the screen stay out of reach.
+  position.jumpTo(position.minScrollExtent);
+  await tester.pump();
+  final list = scrollables.first;
+  while (true) {
+    await look();
+    if (position.pixels >= position.maxScrollExtent - 0.5) {
+      break;
+    }
+    final before = position.pixels;
+    await tester.drag(list, Offset(0, -position.viewportDimension * 0.5));
+    await tester.pump();
+    if ((position.pixels - before).abs() < 0.5) {
+      break; // the list did not move: nothing more can be reached
+    }
+  }
+  return RowsOnScreen(reachable, present);
+}

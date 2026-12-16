@@ -75,8 +75,16 @@ class TestApp {
   }
 }
 
-Future<TestApp> startApp(WidgetTester tester, String code) async {
-  tester.view.physicalSize = const Size(360 * 3, 2400 * 3);
+/// [height] is the screen height in dp (360 dp wide). The default is tall enough for a whole list, so
+/// nothing needs scrolling; pass a phone height to see what a real screen shows.
+/// [boundary] puts a RepaintBoundary with this key around the app, for tests that read pixels.
+Future<TestApp> startApp(
+  WidgetTester tester,
+  String code, {
+  double height = 2400,
+  GlobalKey? boundary,
+}) async {
+  tester.view.physicalSize = Size(360 * 3, height * 3);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({});
@@ -115,24 +123,26 @@ Future<TestApp> startApp(WidgetTester tester, String code) async {
       ),
     ],
   );
-  await tester.pumpWidget(
-    UncontrolledProviderScope(
-      container: container,
-      child: MaterialApp.router(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.build(arabicText: code == 'ar'),
-        locale: Locale(code),
-        supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        routerConfig: router,
-      ),
+  Widget app = UncontrolledProviderScope(
+    container: container,
+    child: MaterialApp.router(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.build(arabicText: code == 'ar'),
+      locale: Locale(code),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      routerConfig: router,
     ),
   );
+  if (boundary != null) {
+    app = RepaintBoundary(key: boundary, child: app);
+  }
+  await tester.pumpWidget(app);
   await settle(tester);
   return TestApp(tester, AppLocalizations(Locale(code)), router, container);
 }

@@ -21,9 +21,13 @@ import 'package:inspector_app/features/triage/application/triage_controller.dart
 import 'package:inspector_app/features/triage/presentation/screens/triage_queue_screen.dart';
 import 'package:inspector_app/shared/providers/shared_preferences_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'support/count_rows.dart';
 import 'support/queues_ready.dart';
 
 const _locales = ['ru', 'en', 'he', 'ar'];
+
+/// A phone: the lists are counted on a screen this high, with scrolling.
+const _phoneHeight = 640.0;
 
 Future<ProviderContainer> _container(WidgetTester tester) async {
   SharedPreferences.setMockInitialValues({});
@@ -116,9 +120,11 @@ Future<void> _pump(
   WidgetTester tester,
   ProviderContainer container,
   String code,
-  Widget Function() home,
-) async {
-  tester.view.physicalSize = const Size(360 * 3, 2400 * 3);
+  Widget Function() home, {
+  // Tiles need the whole home screen; the lists are counted on a phone-high screen.
+  double height = 2400,
+}) async {
+  tester.view.physicalSize = Size(360 * 3, height * 3);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -179,7 +185,13 @@ Future<void> _expectHomeMatchesLists(
   );
 
   // the new reports list: the count above it is its rows, for every filter
-  await _pump(tester, c, code, () => const TriageQueueScreen());
+  await _pump(
+    tester,
+    c,
+    code,
+    () => const TriageQueueScreen(),
+    height: _phoneHeight,
+  );
   final triage = c.read(triageControllerProvider);
   for (final status in TriageStatusFilter.values) {
     for (final trust in TriageTrustFilter.values) {
@@ -196,18 +208,26 @@ Future<void> _expectHomeMatchesLists(
         findsOneWidget,
         reason: '$status $trust',
       );
+      final shown = await rowsOnScreen(tester, find.byType(Card));
       expect(
-        find.byType(Card),
-        findsNWidgets(rows),
-        reason: 'rows of $status $trust',
+        shown.reachable.length,
+        rows,
+        reason: 'rows of $status $trust that can be reached on a phone',
       );
+      expect(shown.present, shown.reachable, reason: 'every row can be tapped');
     }
   }
   triage.setStatusFilter(TriageStatusFilter.all);
   triage.setTrustFilter(TriageTrustFilter.all);
   expect(triage.filteredReports.length, stats.triageOpen);
 
-  await _pump(tester, c, code, () => const DispatchQueueScreen());
+  await _pump(
+    tester,
+    c,
+    code,
+    () => const DispatchQueueScreen(),
+    height: _phoneHeight,
+  );
   final dispatch = c.read(dispatchControllerProvider);
   for (final filter in DispatchStatusFilter.values) {
     dispatch.setStatusFilter(filter);
@@ -218,11 +238,13 @@ Future<void> _expectHomeMatchesLists(
       findsOneWidget,
       reason: '$filter',
     );
+    final shown = await rowsOnScreen(tester, find.byType(Card));
     expect(
-      find.byType(Card),
-      findsNWidgets(rows),
-      reason: 'rows of $filter',
+      shown.reachable.length,
+      rows,
+      reason: 'rows of $filter that can be reached on a phone',
     );
+    expect(shown.present, shown.reachable, reason: 'every row can be tapped');
   }
   // every filter chip carries the number of rows under it
   for (final filter in DispatchStatusFilter.values) {
