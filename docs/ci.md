@@ -11,6 +11,7 @@ GitHub Actions: `.github/workflows/quality.yml`
 | **Static checks** (`static-checks`, until 15.12.2026 called "JS syntax") | `node --check` on public web, admin web, and `shared/mock/mock-store.js`, then the style checks below |
 | **Pages smoke** | `scripts/prepare-github-pages.sh` + required artifact checks |
 | **Style checks** (in Static checks) | `generate-design-tokens.py --check`, `sync-brand-fonts.sh --check`, `check-web-style.sh`, `check-app-style.sh` (apps: colour literals, `Colors.*`, numeric radii, `FontWeight.wNNN`, arrows in strings) |
+| **Copies check** (in Static checks, since stage 7.3b.2) | `check-copies.sh`: the shared files that live in several places are equal to their source (list below) |
 | **Flutter format, analyze and test** (`flutter` matrix + `flutter-tests`) | `dart format --output=none --set-exit-if-changed lib test` (since stage 7.3b.1; after `flutter pub get`, see "Formatting" below), `flutter analyze --fatal-infos --fatal-warnings` and `flutter test` for `resident_app` and `inspector_app`; the tests include `test/a11y_guidelines_test.dart` (text contrast, 48 dp tap targets, tap labels on the main screens in ru/en/he/ar). The resident app's 620 tests run in 2 shards (315 + 305 on 15.12.2026; `package:test` gives each shard a contiguous slice of every file, so the split is even by test count; measured locally: 501 s whole, 225 s and 271 s per shard) (`flutter test --total-shards 2 --shard-index N`, 2 runners), the inspector app's in one; analyze runs once per app. `flutter-tests` is the single check that is red unless every shard succeeded |
 | **Web e2e and axe** (`e2e-shards` + `e2e-web`) | The full Playwright suite (all specs, 1333 tests on 15.12.2026: axe-core WCAG on all public pages and the staff portal, text contrast, content, layout, behaviour) in 4 shards (`--shard=N/4`, 4 runners, 3 workers each). Each shard uploads a blob report; `e2e-web` merges them into one HTML report (artifact `playwright-report`) and is red unless every shard succeeded. The Chromium download is cached by the Playwright version. Local run: `cd tests/e2e-web && npx playwright test` |
 | **Deploy to GitHub Pages** (`deploy`) | Runs last, only after all four checks above are green (`needs`), only on a push to `main` or a manual run from `main`; never on a pull request. Builds `dist/gh-pages` from the same commit that was checked and publishes it. Details: `docs/web/deploy-github-pages.md` |
@@ -37,11 +38,31 @@ Both Flutter apps are checked with `dart format --output=none --set-exit-if-chan
 
 Format all of the folder, not single files: the check covers every `.dart` file in `lib` and `test`. Until stage 7.3b.0 about 90 files were not formatted; they were formatted in one mechanical commit (listed in `.git-blame-ignore-revs`, so `git blame` skips it; GitHub reads this file itself; locally run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once per clone).
 
+## Copies (stage 7.3b.2)
+
+Each app is built and published on its own, so shared files are kept as copies; the scripts `sync-mobile-seed.sh`, `sync-shared-content.sh`, `sync-brand-fonts.sh` and `prepare-github-pages.sh` make them. Until stage 7.3b.2 nothing checked that a copy had not been edited by hand or forgotten after a change of the source. `scripts/check-copies.sh` (step "Copies equal their source" of Static checks) compares them byte for byte and prints the pair that differs, source first:
+
+```
+DIFFER:         shared/mock/seed.json  !=  apps/public_web/mock/seed.json
+```
+
+Other messages: `MISSING COPY` / `MISSING SOURCE` (a file is absent) and `EXTRA` (a copy folder has a file the source does not have). What is checked:
+
+- `shared/mock/seed.json` against the copy in `apps/admin_web/mock`, `apps/public_web/mock`, `apps/resident_app/assets/mock`, `apps/inspector_app/assets/mock`;
+- the folder `shared/mock/media` against `apps/admin_web/media`, `apps/public_web/media`, and the `assets/mock/media` of both apps; the only file a copy may have on top is `hero-haifa.webp` in `apps/public_web/media` (a picture of the public site; it is named in the script, there is no "public web may have more" rule);
+- `shared/mock/mock-store.js` against `apps/admin_web/js/mock-store.js`;
+- `shared/content/faq.json` against the copies in `apps/public_web/content` and `apps/resident_app/assets/content`;
+- `apps/public_web/js/status-map.js` against `apps/admin_web/js/status-map.js`;
+- 11 Dart files that the two Flutter apps share (`design_tokens`, `seed_version_provider`, `localized_text`, `bidi`, `date_format`, `app_brand_header`, `app_info_banner`, `app_status_chip`, `app_version_line`, `demo_ribbon`, `screen_title`; resident app is the source) and the two test helpers `count_rows.dart` and `glyph_pixels.dart`.
+
+The brand fonts (`sync-brand-fonts.sh --check`) and the token files (`generate-design-tokens.py --check`, which includes both `design-tokens.css`) have their own checks. The list of Dart files is explicit: a new shared file must be added to `check-copies.sh`, and a file that is meant to differ in the two apps from now on must be taken off it. Run it locally with `scripts/check-copies.sh`; `COPIES_ROOT=<dir>` points it at another tree (for mutation tests).
+
 ## Local commands
 
 ```bash
 ./scripts/ci-check-js.sh
 ./scripts/ci-smoke-pages.sh
+./scripts/check-copies.sh
 
 cd apps/resident_app && flutter pub get && dart format --output=none --set-exit-if-changed lib test && flutter analyze
 cd apps/inspector_app && flutter pub get && dart format --output=none --set-exit-if-changed lib test && flutter analyze

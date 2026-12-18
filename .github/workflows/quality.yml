@@ -54,6 +54,9 @@ jobs:
       - name: App style rules
         run: scripts/check-app-style.sh
 
+      - name: Copies equal their source
+        run: scripts/check-copies.sh
+
   pages-smoke:
     name: Pages smoke
     runs-on: ubuntu-latest
