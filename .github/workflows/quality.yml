@@ -97,6 +97,16 @@ jobs:
         working-directory: apps/${{ matrix.app }}
         run: flutter pub get
 
+      # Formatting is checked once per app, after "Resolve dependencies" and never before: dart format
+      # reads the language version of the package from .dart_tool/package_config.json, and without it
+      # it formats in an older style and gives another result. The SDK is already here (it comes with
+      # Flutter), so the check adds only a few seconds. A red check lists the files; fix them with
+      # `dart format lib test` in the app folder.
+      - name: Check formatting
+        if: matrix.shard == 1
+        working-directory: apps/${{ matrix.app }}
+        run: dart format --output=none --set-exit-if-changed lib test
+
       # Analysis does not depend on the shard: run it once per app.
       - name: Analyze
         if: matrix.shard == 1

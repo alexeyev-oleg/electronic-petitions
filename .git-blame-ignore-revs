@@ -1,0 +1,6 @@
+# Commits that only reformat code. `git blame` skips them when this file is set as the ignore list;
+# GitHub reads this file by itself. Locally, once per clone:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+#
+# Stage 7.3b.0 (dart format of lib and test of both Flutter apps):
+a39f1a8b56c77e51434f57c0a51056f4cb214394
