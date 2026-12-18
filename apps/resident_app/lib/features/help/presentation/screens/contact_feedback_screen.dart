@@ -135,8 +135,9 @@ class _ContactFeedbackScreenState extends State<ContactFeedbackScreen> {
             const SizedBox(height: DsSpacing.sm),
             Text(
               l10n.contactSuccess,
-              style: Theme.of(context).textTheme.titleSmall
-                  ?.copyWith(color: Theme.of(context).colorScheme.primary),
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+              ),
             ),
           ],
           const SizedBox(height: DsSpacing.md),

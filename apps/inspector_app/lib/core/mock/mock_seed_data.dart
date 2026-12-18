@@ -13,8 +13,10 @@ class MockSeedData {
           'ar': 'سيارة متوقفة على الرصيف',
         }),
         description: LocalizedText({
-          'ru': 'Автомобиль стоит на тротуаре, пешеходам приходится выходить на дорогу.',
-          'en': 'A car is blocking the sidewalk and pedestrians have to step onto the road.',
+          'ru':
+              'Автомобиль стоит на тротуаре, пешеходам приходится выходить на дорогу.',
+          'en':
+              'A car is blocking the sidewalk and pedestrians have to step onto the road.',
           'he': 'רכב חוסם את המדרכה והולכי הרגל נאלצים לרדת לכביש.',
           'ar': 'سيارة تسد الرصيف ويضطر المشاة إلى النزول إلى الشارع.',
         }),

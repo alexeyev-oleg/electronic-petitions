@@ -7,10 +7,7 @@ import '../../app/theme/design_tokens.dart';
 import '../models/media_attachment.dart';
 
 class AppMediaGallery extends StatelessWidget {
-  const AppMediaGallery({
-    super.key,
-    required this.attachments,
-  });
+  const AppMediaGallery({super.key, required this.attachments});
 
   final List<MediaAttachment> attachments;
 

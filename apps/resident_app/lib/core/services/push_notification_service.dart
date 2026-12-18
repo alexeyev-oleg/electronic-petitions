@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final pushNotificationServiceProvider =
     ChangeNotifierProvider<MockPushNotificationService>(
-  (_) => MockPushNotificationService(),
-);
+      (_) => MockPushNotificationService(),
+    );
 
 abstract class PushNotificationService {
   Future<void> initialize();

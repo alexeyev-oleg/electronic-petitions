@@ -7,10 +7,7 @@ class NotificationPreferences {
   final bool emailEnabled;
   final bool pushEnabled;
 
-  NotificationPreferences copyWith({
-    bool? emailEnabled,
-    bool? pushEnabled,
-  }) {
+  NotificationPreferences copyWith({bool? emailEnabled, bool? pushEnabled}) {
     return NotificationPreferences(
       emailEnabled: emailEnabled ?? this.emailEnabled,
       pushEnabled: pushEnabled ?? this.pushEnabled,

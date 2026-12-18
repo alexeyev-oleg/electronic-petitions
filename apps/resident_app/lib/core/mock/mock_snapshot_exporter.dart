@@ -11,8 +11,12 @@ class MockSnapshotExporter {
   }) async {
     final version = await SharedSeedBridge.seedVersion();
     final data = <String, dynamic>{
-      'petitions': (await store.readPetitions()).map((item) => item.toJson()).toList(),
-      'complaints': (await store.readComplaints()).map((item) => item.toJson()).toList(),
+      'petitions': (await store.readPetitions())
+          .map((item) => item.toJson())
+          .toList(),
+      'complaints': (await store.readComplaints())
+          .map((item) => item.toJson())
+          .toList(),
       'enforcement': (await store.readEnforcementReports())
           .map((item) => item.toJson())
           .toList(),

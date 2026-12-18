@@ -21,9 +21,7 @@ class DispatchQueueScreen extends ConsumerWidget {
     final reports = controller.filteredReports;
 
     return Scaffold(
-      appBar: AppBar(
-        title: ScreenTitle(l10n.dispatchQueueTitle),
-      ),
+      appBar: AppBar(title: ScreenTitle(l10n.dispatchQueueTitle)),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

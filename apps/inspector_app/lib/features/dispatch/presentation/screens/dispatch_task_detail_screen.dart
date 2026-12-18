@@ -16,10 +16,7 @@ import '../../../../core/utils/bidi.dart';
 import '../../../../core/utils/date_format.dart';
 
 class DispatchTaskDetailScreen extends ConsumerStatefulWidget {
-  const DispatchTaskDetailScreen({
-    super.key,
-    required this.taskId,
-  });
+  const DispatchTaskDetailScreen({super.key, required this.taskId});
 
   final String taskId;
 
@@ -28,7 +25,8 @@ class DispatchTaskDetailScreen extends ConsumerStatefulWidget {
       _DispatchTaskDetailScreenState();
 }
 
-class _DispatchTaskDetailScreenState extends ConsumerState<DispatchTaskDetailScreen> {
+class _DispatchTaskDetailScreenState
+    extends ConsumerState<DispatchTaskDetailScreen> {
   var _isApplying = false;
 
   @override
@@ -36,7 +34,8 @@ class _DispatchTaskDetailScreenState extends ConsumerState<DispatchTaskDetailScr
     final l10n = AppLocalizations.of(context);
     ref.watch(dispatchControllerProvider);
     ref.watch(triageControllerProvider);
-    final report = ref.read(dispatchControllerProvider).findById(widget.taskId) ??
+    final report =
+        ref.read(dispatchControllerProvider).findById(widget.taskId) ??
         ref.read(triageControllerProvider).findById(widget.taskId);
 
     if (report == null || !report.isDispatchQueueItem) {
@@ -47,9 +46,7 @@ class _DispatchTaskDetailScreenState extends ConsumerState<DispatchTaskDetailScr
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: ScreenTitle(l10n.dispatchTaskDetail),
-      ),
+      appBar: AppBar(title: ScreenTitle(l10n.dispatchTaskDetail)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
@@ -83,9 +80,13 @@ class _DispatchTaskDetailScreenState extends ConsumerState<DispatchTaskDetailScr
             longitude: report.longitude,
           ),
           const SizedBox(height: DsSpacing.sm),
-          Text('${l10n.trustLevelLabel}: ${l10n.trustValue(report.trustLabel)}'),
+          Text(
+            '${l10n.trustLevelLabel}: ${l10n.trustValue(report.trustLabel)}',
+          ),
           const SizedBox(height: DsSpacing.sm),
-          Text('${l10n.submittedAtLabel}: ${formatShortDate(report.submittedAt, Localizations.localeOf(context).languageCode)}'),
+          Text(
+            '${l10n.submittedAtLabel}: ${formatShortDate(report.submittedAt, Localizations.localeOf(context).languageCode)}',
+          ),
           if (report.actionNote != null && report.actionNote!.isNotEmpty) ...[
             const SizedBox(height: DsSpacing.sm),
             Text('${l10n.actionNoteLabel}: ${report.actionNote!.of(context)}'),
@@ -93,7 +94,9 @@ class _DispatchTaskDetailScreenState extends ConsumerState<DispatchTaskDetailScr
           if (report.oversightNote != null &&
               report.oversightNote!.isNotEmpty) ...[
             const SizedBox(height: DsSpacing.sm),
-            Text('${l10n.oversightNoteLabel}: ${report.oversightNote!.of(context)}'),
+            Text(
+              '${l10n.oversightNoteLabel}: ${report.oversightNote!.of(context)}',
+            ),
           ],
           if (report.geoMismatch) ...[
             const SizedBox(height: DsSpacing.md),
@@ -163,24 +166,23 @@ class _DispatchTaskDetailScreenState extends ConsumerState<DispatchTaskDetailScr
     }
 
     setState(() => _isApplying = true);
-    final updated = await ref.read(triageControllerProvider).applyAction(
-          reportId: widget.taskId,
-          action: action,
-        );
+    final updated = await ref
+        .read(triageControllerProvider)
+        .applyAction(reportId: widget.taskId, action: action);
     if (!mounted) {
       return;
     }
     setState(() => _isApplying = false);
 
     if (updated == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.actionFailedMessage)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.actionFailedMessage)));
       return;
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.actionAppliedNotice)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.actionAppliedNotice)));
   }
 }

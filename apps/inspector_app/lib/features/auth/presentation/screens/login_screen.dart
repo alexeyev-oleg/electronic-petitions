@@ -17,12 +17,8 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  final _emailController = TextEditingController(
-    text: 'inspector@haifa.mock',
-  );
-  final _passwordController = TextEditingController(
-    text: 'inspector123',
-  );
+  final _emailController = TextEditingController(text: 'inspector@haifa.mock');
+  final _passwordController = TextEditingController(text: 'inspector123');
 
   @override
   void dispose() {
@@ -33,7 +29,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context);
-    final success = await ref.read(authControllerProvider.notifier).signIn(
+    final success = await ref
+        .read(authControllerProvider.notifier)
+        .signIn(
           email: _emailController.text.trim(),
           password: _passwordController.text,
         );
@@ -52,9 +50,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ? l10n.invalidCredentials
         : l10n.unknownError;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -89,17 +87,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 TextField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  decoration: InputDecoration(
-                    labelText: l10n.emailLabel,
-                  ),
+                  decoration: InputDecoration(labelText: l10n.emailLabel),
                 ),
                 const SizedBox(height: DsSpacing.sm),
                 TextField(
                   controller: _passwordController,
                   obscureText: true,
-                  decoration: InputDecoration(
-                    labelText: l10n.passwordLabel,
-                  ),
+                  decoration: InputDecoration(labelText: l10n.passwordLabel),
                 ),
                 const SizedBox(height: DsSpacing.md),
                 FilledButton(

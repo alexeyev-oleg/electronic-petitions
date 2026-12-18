@@ -30,9 +30,7 @@ class MockInspectorAuthRepository implements InspectorAuthRepository {
       return null;
     }
 
-    return InspectorUser.fromJson(
-      jsonDecode(raw) as Map<String, dynamic>,
-    );
+    return InspectorUser.fromJson(jsonDecode(raw) as Map<String, dynamic>);
   }
 
   @override

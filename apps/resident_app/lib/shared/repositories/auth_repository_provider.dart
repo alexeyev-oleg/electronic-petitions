@@ -16,7 +16,6 @@ final secureStorageProvider = Provider<FlutterSecureStorage>(
 );
 
 final authRepositoryProvider = Provider<AuthRepository>(
-  (ref) => SecureStorageAuthRepository(
-    storage: ref.watch(secureStorageProvider),
-  ),
+  (ref) =>
+      SecureStorageAuthRepository(storage: ref.watch(secureStorageProvider)),
 );

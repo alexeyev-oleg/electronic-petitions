@@ -1,11 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-enum AppFlavor {
-  mock,
-  dev,
-  staging,
-  prod,
-}
+enum AppFlavor { mock, dev, staging, prod }
 
 class AppEnvironment {
   const AppEnvironment({

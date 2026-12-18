@@ -13,15 +13,14 @@ final enforcementRepositoryProvider = Provider<EnforcementRepository>(
 
 final enforcementControllerProvider =
     ChangeNotifierProvider<EnforcementController>(
-  (ref) => EnforcementController(
-    repository: ref.watch(enforcementRepositoryProvider),
-  )..load(),
-);
+      (ref) => EnforcementController(
+        repository: ref.watch(enforcementRepositoryProvider),
+      )..load(),
+    );
 
 class EnforcementController extends ChangeNotifier {
-  EnforcementController({
-    required EnforcementRepository repository,
-  }) : _repository = repository;
+  EnforcementController({required EnforcementRepository repository})
+    : _repository = repository;
 
   final EnforcementRepository _repository;
 

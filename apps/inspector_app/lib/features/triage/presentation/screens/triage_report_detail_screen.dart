@@ -15,10 +15,7 @@ import '../../../../core/utils/bidi.dart';
 import '../../../../core/utils/date_format.dart';
 
 class TriageReportDetailScreen extends ConsumerStatefulWidget {
-  const TriageReportDetailScreen({
-    super.key,
-    required this.reportId,
-  });
+  const TriageReportDetailScreen({super.key, required this.reportId});
 
   final String reportId;
 
@@ -45,9 +42,7 @@ class _TriageReportDetailScreenState
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: ScreenTitle(l10n.triageReportDetail),
-      ),
+      appBar: AppBar(title: ScreenTitle(l10n.triageReportDetail)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
@@ -81,9 +76,13 @@ class _TriageReportDetailScreenState
             longitude: report.longitude,
           ),
           const SizedBox(height: DsSpacing.sm),
-          Text('${l10n.trustLevelLabel}: ${l10n.trustValue(report.trustLabel)}'),
+          Text(
+            '${l10n.trustLevelLabel}: ${l10n.trustValue(report.trustLabel)}',
+          ),
           const SizedBox(height: DsSpacing.sm),
-          Text('${l10n.submittedAtLabel}: ${formatShortDate(report.submittedAt, Localizations.localeOf(context).languageCode)}'),
+          Text(
+            '${l10n.submittedAtLabel}: ${formatShortDate(report.submittedAt, Localizations.localeOf(context).languageCode)}',
+          ),
           if (report.actionNote != null && report.actionNote!.isNotEmpty) ...[
             const SizedBox(height: DsSpacing.sm),
             Text('${l10n.actionNoteLabel}: ${report.actionNote!.of(context)}'),
@@ -106,25 +105,19 @@ class _TriageReportDetailScreenState
               OutlinedButton(
                 onPressed: _isApplying
                     ? null
-                    : () => _runAction(
-                          InspectorTriageAction.markInvalid,
-                        ),
+                    : () => _runAction(InspectorTriageAction.markInvalid),
                 child: Text(l10n.markInvalidAction),
               ),
               const SizedBox(height: DsSpacing.sm),
               OutlinedButton(
-                onPressed: _isApplying
-                    ? null
-                    : () => _mergeCase(context, l10n),
+                onPressed: _isApplying ? null : () => _mergeCase(context, l10n),
                 child: Text(l10n.mergeCaseAction),
               ),
               const SizedBox(height: DsSpacing.sm),
               FilledButton(
                 onPressed: _isApplying
                     ? null
-                    : () => _runAction(
-                          InspectorTriageAction.dispatchTask,
-                        ),
+                    : () => _runAction(InspectorTriageAction.dispatchTask),
                 child: Text(l10n.dispatchTaskAction),
               ),
             ],
@@ -138,27 +131,21 @@ class _TriageReportDetailScreenState
               OutlinedButton(
                 onPressed: _isApplying
                     ? null
-                    : () => _runAction(
-                          InspectorTriageAction.validateWarning,
-                        ),
+                    : () => _runAction(InspectorTriageAction.validateWarning),
                 child: Text(l10n.validateWarningAction),
               ),
               const SizedBox(height: DsSpacing.sm),
               OutlinedButton(
                 onPressed: _isApplying
                     ? null
-                    : () => _runAction(
-                          InspectorTriageAction.validateFine,
-                        ),
+                    : () => _runAction(InspectorTriageAction.validateFine),
                 child: Text(l10n.validateFineAction),
               ),
               const SizedBox(height: DsSpacing.sm),
               OutlinedButton(
                 onPressed: _isApplying
                     ? null
-                    : () => _runAction(
-                          InspectorTriageAction.validateNoAction,
-                        ),
+                    : () => _runAction(InspectorTriageAction.validateNoAction),
                 child: Text(l10n.validateNoActionAction),
               ),
             ],
@@ -199,7 +186,9 @@ class _TriageReportDetailScreenState
     }
 
     setState(() => _isApplying = true);
-    final updated = await ref.read(triageControllerProvider).applyAction(
+    final updated = await ref
+        .read(triageControllerProvider)
+        .applyAction(
           reportId: widget.reportId,
           action: action,
           actionNote: actionNote,
@@ -210,15 +199,15 @@ class _TriageReportDetailScreenState
     setState(() => _isApplying = false);
 
     if (updated == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.actionFailedMessage)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.actionFailedMessage)));
       return;
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.actionAppliedNotice)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.actionAppliedNotice)));
   }
 }
 

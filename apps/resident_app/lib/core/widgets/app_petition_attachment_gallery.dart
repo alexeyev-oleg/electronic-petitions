@@ -7,10 +7,7 @@ import '../models/petition_attachment.dart';
 import '../../app/theme/design_tokens.dart';
 
 class AppPetitionAttachmentGallery extends StatelessWidget {
-  const AppPetitionAttachmentGallery({
-    super.key,
-    required this.attachments,
-  });
+  const AppPetitionAttachmentGallery({super.key, required this.attachments});
 
   final List<PetitionAttachment> attachments;
 
@@ -21,10 +18,12 @@ class AppPetitionAttachmentGallery extends StatelessWidget {
     }
 
     final l10n = AppLocalizations.of(context);
-    final photos =
-        attachments.where((item) => item.kind == PetitionAttachmentKind.photo);
-    final documents =
-        attachments.where((item) => item.kind != PetitionAttachmentKind.photo);
+    final photos = attachments.where(
+      (item) => item.kind == PetitionAttachmentKind.photo,
+    );
+    final documents = attachments.where(
+      (item) => item.kind != PetitionAttachmentKind.photo,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

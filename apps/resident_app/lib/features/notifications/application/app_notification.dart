@@ -52,7 +52,8 @@ class AppNotification {
       title: LocalizedText.fromJson(json['title']),
       body: LocalizedText.fromJson(json['body']),
       // Legacy (seed < 1.7.0) records had only a relative label.
-      createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ??
+      createdAt:
+          DateTime.tryParse(json['createdAt'] as String? ?? '') ??
           DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
       isRead: json['isRead'] as bool? ?? false,
       deepLink: json['deepLink'] as String?,

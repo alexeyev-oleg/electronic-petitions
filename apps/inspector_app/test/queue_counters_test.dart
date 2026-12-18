@@ -179,10 +179,7 @@ Future<void> _expectHomeMatchesLists(
     ),
     findsOneWidget,
   );
-  expect(
-    find.text(l10n.newReportsWaiting(stats.triageOpen)),
-    findsOneWidget,
-  );
+  expect(find.text(l10n.newReportsWaiting(stats.triageOpen)), findsOneWidget);
 
   // the new reports list: the count above it is its rows, for every filter
   await _pump(

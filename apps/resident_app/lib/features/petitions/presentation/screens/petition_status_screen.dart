@@ -218,8 +218,9 @@ class _StepRow extends StatelessWidget {
                     if (date != null)
                       Text(
                         ltrIsolate(date),
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(color: DsColors.textSecondary),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: DsColors.textSecondary,
+                        ),
                       ),
                   ],
                 ),

@@ -20,8 +20,9 @@ class GesherBrandMark extends StatelessWidget {
   Widget build(BuildContext context) {
     final fg = inverted ? DsColors.onInverse : DsColors.text;
     final accent = inverted ? DsColors.brandOnInverse : DsColors.brand;
-    final subtitleColor =
-        inverted ? DsColors.onInverseMuted : DsColors.textSecondary;
+    final subtitleColor = inverted
+        ? DsColors.onInverseMuted
+        : DsColors.textSecondary;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -34,11 +35,7 @@ class GesherBrandMark extends StatelessWidget {
             borderRadius: BorderRadius.circular(size * 0.22),
           ),
           alignment: Alignment.center,
-          child: _LogoGlyph(
-            size: size * 0.52,
-            foreground: fg,
-            accent: accent,
-          ),
+          child: _LogoGlyph(size: size * 0.52, foreground: fg, accent: accent),
         ),
         if (showWordmark) ...[
           SizedBox(height: size * 0.2),
@@ -47,10 +44,9 @@ class GesherBrandMark extends StatelessWidget {
             // Brand wordmark is always LTR, even in he/ar.
             textDirection: TextDirection.ltr,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: fg,
-                  letterSpacing: 2,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(color: fg, letterSpacing: 2),
           ),
         ],
         if (tagline != null && tagline!.isNotEmpty) ...[
@@ -58,9 +54,9 @@ class GesherBrandMark extends StatelessWidget {
           Text(
             tagline!,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: subtitleColor,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: subtitleColor),
           ),
         ],
       ],

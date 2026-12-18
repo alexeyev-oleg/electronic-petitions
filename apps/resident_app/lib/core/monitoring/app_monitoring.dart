@@ -21,9 +21,10 @@ class AppMonitoring {
         : const NoOpCrashReportingService();
 
     await _crashReporting!.initialize();
-    await _analytics!.logEvent(name: 'app_start', parameters: {
-      'flavor': environment.flavor.name,
-    });
+    await _analytics!.logEvent(
+      name: 'app_start',
+      parameters: {'flavor': environment.flavor.name},
+    );
   }
 
   static Future<void> recordError(
@@ -31,11 +32,7 @@ class AppMonitoring {
     StackTrace stackTrace, {
     String? reason,
   }) async {
-    await _crashReporting?.recordError(
-      error,
-      stackTrace,
-      reason: reason,
-    );
+    await _crashReporting?.recordError(error, stackTrace, reason: reason);
   }
 }
 

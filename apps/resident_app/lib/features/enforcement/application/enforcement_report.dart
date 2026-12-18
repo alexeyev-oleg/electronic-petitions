@@ -43,8 +43,9 @@ class EnforcementReport {
       'trustLabel': trustLabel,
       'latitude': latitude,
       'longitude': longitude,
-      'mediaAttachments':
-          mediaAttachments.map((item) => item.toJson()).toList(),
+      'mediaAttachments': mediaAttachments
+          .map((item) => item.toJson())
+          .toList(),
       if (submittedAt != null)
         'submittedAt': submittedAt!.toUtc().toIso8601String(),
     };

@@ -8,15 +8,12 @@ import '../../../shared/repositories/auth_repository_provider.dart';
 import '../../../shared/repositories/secure_storage_auth_repository.dart';
 
 final authControllerProvider = ChangeNotifierProvider<AuthController>((ref) {
-  return AuthController(
-    repository: ref.watch(authRepositoryProvider),
-  );
+  return AuthController(repository: ref.watch(authRepositoryProvider));
 });
 
 class AuthController extends ChangeNotifier {
-  AuthController({
-    required AuthRepository repository,
-  }) : _repository = repository;
+  AuthController({required AuthRepository repository})
+    : _repository = repository;
 
   final AuthRepository _repository;
 
@@ -47,19 +44,13 @@ class AuthController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> signIn({
-    required String email,
-    required String password,
-  }) async {
+  Future<void> signIn({required String email, required String password}) async {
     await _runAuthAction(
       () => _repository.signIn(email: email, password: password),
     );
   }
 
-  Future<void> signUp({
-    required String email,
-    required String password,
-  }) async {
+  Future<void> signUp({required String email, required String password}) async {
     await _runAuthAction(
       () => _repository.signUp(email: email, password: password),
     );
@@ -119,9 +110,7 @@ class AuthController extends ChangeNotifier {
 
   Future<bool> confirmSensitiveAction({required String otpCode}) async {
     return _runFlowAction(() async {
-      _currentUser = await _repository.confirmSensitiveAction(
-        otpCode: otpCode,
-      );
+      _currentUser = await _repository.confirmSensitiveAction(otpCode: otpCode);
       _flowMessage = 'sensitive_action_confirmed';
     });
   }
@@ -132,9 +121,7 @@ class AuthController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _runAuthAction(
-    Future<AppUser> Function() action,
-  ) async {
+  Future<void> _runAuthAction(Future<AppUser> Function() action) async {
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();

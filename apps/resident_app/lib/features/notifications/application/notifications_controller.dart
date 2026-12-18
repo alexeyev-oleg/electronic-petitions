@@ -12,15 +12,14 @@ final notificationsRepositoryProvider = Provider<NotificationsRepository>(
 
 final notificationsControllerProvider =
     ChangeNotifierProvider<NotificationsController>(
-  (ref) => NotificationsController(
-    repository: ref.watch(notificationsRepositoryProvider),
-  )..load(),
-);
+      (ref) => NotificationsController(
+        repository: ref.watch(notificationsRepositoryProvider),
+      )..load(),
+    );
 
 class NotificationsController extends ChangeNotifier {
-  NotificationsController({
-    required NotificationsRepository repository,
-  }) : _repository = repository;
+  NotificationsController({required NotificationsRepository repository})
+    : _repository = repository;
 
   final NotificationsRepository _repository;
 

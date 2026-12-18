@@ -1,4 +1,1 @@
-enum SessionTier {
-  beta,
-  secure,
-}
+enum SessionTier { beta, secure }

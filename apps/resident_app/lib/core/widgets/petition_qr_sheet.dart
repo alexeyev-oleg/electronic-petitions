@@ -40,8 +40,8 @@ abstract final class PetitionQrSheet {
                   title,
                   textAlign: TextAlign.center,
                   style: Theme.of(sheetContext).textTheme.bodyMedium?.copyWith(
-                        color: DsColors.textSecondary,
-                      ),
+                    color: DsColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: DsSpacing.lg),
                 DecoratedBox(

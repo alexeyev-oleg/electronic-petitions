@@ -537,7 +537,10 @@ void main() {
       await _settle(tester);
       final field = tester.widget<TextField>(list);
       expect(field.controller?.text, isEmpty);
-      expect(p.container.read(petitionsControllerProvider).searchQuery, isEmpty);
+      expect(
+        p.container.read(petitionsControllerProvider).searchQuery,
+        isEmpty,
+      );
       expect(field.focusNode?.hasFocus, isTrue);
     });
   });

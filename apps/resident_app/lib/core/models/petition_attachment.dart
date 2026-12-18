@@ -2,12 +2,7 @@ import 'localized_text.dart';
 
 const petitionMaxAttachments = 5;
 
-enum PetitionAttachmentKind {
-  photo,
-  pdf,
-  doc,
-  excel,
-}
+enum PetitionAttachmentKind { photo, pdf, doc, excel }
 
 class PetitionAttachment {
   const PetitionAttachment({

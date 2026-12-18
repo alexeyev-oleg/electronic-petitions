@@ -83,8 +83,8 @@ class LocalizedText {
 
   @override
   int get hashCode => Object.hashAll(
-        values.entries.map((entry) => Object.hash(entry.key, entry.value)),
-      );
+    values.entries.map((entry) => Object.hash(entry.key, entry.value)),
+  );
 
   @override
   String toString() => resolve('en');

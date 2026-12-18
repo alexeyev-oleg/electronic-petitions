@@ -16,8 +16,9 @@ class AppSensitiveActionSheet {
     required String message,
   }) async {
     final l10n = AppLocalizations.of(context);
-    final showDemoHint =
-        ProviderScope.containerOf(context).read(demoHintsVisibleProvider);
+    final showDemoHint = ProviderScope.containerOf(
+      context,
+    ).read(demoHintsVisibleProvider);
     final otpController = TextEditingController();
     final formKey = GlobalKey<FormState>();
     var isSubmitting = false;
@@ -31,7 +32,8 @@ class AppSensitiveActionSheet {
             left: DsSpacing.md,
             right: DsSpacing.md,
             top: DsSpacing.md,
-            bottom: MediaQuery.of(sheetContext).viewInsets.bottom + DsSpacing.md,
+            bottom:
+                MediaQuery.of(sheetContext).viewInsets.bottom + DsSpacing.md,
           ),
           child: StatefulBuilder(
             builder: (context, setState) {
@@ -41,10 +43,7 @@ class AppSensitiveActionSheet {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      title,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
+                    Text(title, style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: DsSpacing.sm),
                     Text(message),
                     if (showDemoHint) ...[
@@ -91,7 +90,9 @@ class AppSensitiveActionSheet {
                                 SnackBar(
                                   content: Text(
                                     _errorMessageForCode(
-                                      ref.read(authControllerProvider).errorMessage,
+                                      ref
+                                          .read(authControllerProvider)
+                                          .errorMessage,
                                       l10n,
                                     ),
                                   ),

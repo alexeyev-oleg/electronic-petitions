@@ -16,12 +16,7 @@ class MediaPickerService {
   Future<List<MediaAttachment>> pickPhotosFromGallery() async {
     final files = await _picker.pickMultiImage(imageQuality: 85);
     return files
-        .map(
-          (file) => MediaAttachment(
-            path: file.path,
-            kind: MediaKind.photo,
-          ),
-        )
+        .map((file) => MediaAttachment(path: file.path, kind: MediaKind.photo))
         .where((item) => item.path.isNotEmpty)
         .toList();
   }
@@ -67,9 +62,6 @@ class MediaPickerService {
       return null;
     }
 
-    return MediaAttachment(
-      path: file.path,
-      kind: MediaKind.video,
-    );
+    return MediaAttachment(path: file.path, kind: MediaKind.video);
   }
 }

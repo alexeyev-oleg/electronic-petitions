@@ -28,7 +28,9 @@ class MockComplaintsRepository implements ComplaintsRepository {
       id: MockIdHelper.nextId('c', items.map((item) => item.id)),
       title: LocalizedText.user(title.trim()),
       description: LocalizedText.user(description.trim()),
-      status: mediaAttachments.isNotEmpty ? 'submitted_with_media' : 'submitted',
+      status: mediaAttachments.isNotEmpty
+          ? 'submitted_with_media'
+          : 'submitted',
       locationLabel: LocalizedText.user(locationLabel.trim()),
       latitude: latitude,
       longitude: longitude,

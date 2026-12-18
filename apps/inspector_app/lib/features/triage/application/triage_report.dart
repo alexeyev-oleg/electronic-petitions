@@ -27,6 +27,7 @@ class TriageReport {
   final DateTime submittedAt;
   final double? latitude;
   final double? longitude;
+
   /// Asset path of the report photo (demo data: `assets/mock/media/e1-….png`), null when the report has none.
   final String? coverImage;
   final LocalizedText? actionNote;
@@ -87,8 +88,9 @@ class TriageReport {
       longitude: longitude,
       coverImage: coverImage,
       // Notes typed by the inspector are stored as user text (one language).
-      actionNote:
-          actionNote != null ? LocalizedText.user(actionNote) : this.actionNote,
+      actionNote: actionNote != null
+          ? LocalizedText.user(actionNote)
+          : this.actionNote,
       oversightNote: oversightNote != null
           ? LocalizedText.user(oversightNote)
           : this.oversightNote,

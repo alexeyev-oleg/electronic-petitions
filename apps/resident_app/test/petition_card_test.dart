@@ -756,13 +756,19 @@ void main() {
       expect(find.byIcon(Icons.check_circle), findsNothing);
       expect(find.textContaining('Подана'), findsNothing);
       // The number and the creation date instead (seed p4: 15.11.2026).
-      expect(find.textContaining(_l('ru').draftCreatedOn('15.11.2026')), findsOneWidget);
+      expect(
+        find.textContaining(_l('ru').draftCreatedOn('15.11.2026')),
+        findsOneWidget,
+      );
     });
     testWidgets('draft card: "Черновик от <date>" instead of "Подана"', (
       tester,
     ) async {
       await _pumpCard(tester, draft, checks: _Checks.none);
-      expect(find.textContaining(_l('ru').draftCreatedOn('15.11.2026')), findsOneWidget);
+      expect(
+        find.textContaining(_l('ru').draftCreatedOn('15.11.2026')),
+        findsOneWidget,
+      );
       expect(find.textContaining('Подана'), findsNothing);
     });
     testWidgets('step semantics: "Шаг 2 из 5, Модерация, пройден <date>"', (

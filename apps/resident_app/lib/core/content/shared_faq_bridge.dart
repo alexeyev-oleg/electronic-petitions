@@ -5,10 +5,7 @@ import 'package:flutter/services.dart';
 import '../utils/bidi.dart';
 
 class FaqEntry {
-  const FaqEntry({
-    required this.question,
-    required this.answer,
-  });
+  const FaqEntry({required this.question, required this.answer});
 
   final String question;
   final String answer;
@@ -30,9 +27,9 @@ class SharedFaqBridge {
         })
         .map((item) {
           final text = item['text'] as Map<String, dynamic>;
-          final block = (text[languageCode] ??
-              text['en'] ??
-              text['ru']) as Map<String, dynamic>;
+          final block =
+              (text[languageCode] ?? text['en'] ?? text['ru'])
+                  as Map<String, dynamic>;
           return FaqEntry(
             question: isolateBrand(block['question'] as String, languageCode),
             answer: isolateBrand(block['answer'] as String, languageCode),

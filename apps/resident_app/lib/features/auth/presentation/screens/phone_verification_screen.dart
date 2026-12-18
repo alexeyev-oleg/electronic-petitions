@@ -187,8 +187,9 @@ class _PhoneVerificationScreenState
   void _showError() {
     final code = ref.read(authControllerProvider).errorMessage;
     final l10n = AppLocalizations.of(context);
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(_messageForCode(code, l10n))));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(_messageForCode(code, l10n))));
   }
 
   String _messageForCode(String? code, AppLocalizations l10n) {

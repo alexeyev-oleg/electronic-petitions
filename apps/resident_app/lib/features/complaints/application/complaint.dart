@@ -40,8 +40,9 @@ class Complaint {
       'latitude': latitude,
       'longitude': longitude,
       'geoMismatch': geoMismatch,
-      'mediaAttachments':
-          mediaAttachments.map((item) => item.toJson()).toList(),
+      'mediaAttachments': mediaAttachments
+          .map((item) => item.toJson())
+          .toList(),
       if (submittedAt != null)
         'submittedAt': submittedAt!.toUtc().toIso8601String(),
     };

@@ -71,11 +71,11 @@ class _DemoModeSectionState extends ConsumerState<DemoModeSection> {
         _importSuccess = false;
         _importMessage =
             importResult.error == MockSnapshotImportError.versionMismatch
-                ? l10n.demoVersionMismatch(
-                    importResult.snapshotVersion ?? '?',
-                    importResult.currentVersion ?? '?',
-                  )
-                : l10n.demoLoadFailed;
+            ? l10n.demoVersionMismatch(
+                importResult.snapshotVersion ?? '?',
+                importResult.currentVersion ?? '?',
+              )
+            : l10n.demoLoadFailed;
       });
       return;
     }

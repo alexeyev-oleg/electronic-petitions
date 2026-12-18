@@ -22,9 +22,7 @@ class MockCrashReportingService implements CrashReportingService {
     StackTrace stackTrace, {
     String? reason,
   }) async {
-    debugPrint(
-      'crash_reporting: ${reason ?? 'error'} -> $error',
-    );
+    debugPrint('crash_reporting: ${reason ?? 'error'} -> $error');
   }
 }
 

@@ -17,10 +17,13 @@ class MockSeedData {
           'ar': 'عمود إنارة لا يعمل',
         }),
         description: LocalizedText({
-          'ru': 'Фонарь на углу не горит уже неделю, ночью тротуар совсем тёмный.',
-          'en': 'The light on the corner has been out for a week; the sidewalk is completely dark at night.',
+          'ru':
+              'Фонарь на углу не горит уже неделю, ночью тротуар совсем тёмный.',
+          'en':
+              'The light on the corner has been out for a week; the sidewalk is completely dark at night.',
           'he': 'הפנס בפינה לא דולק כבר שבוע, והמדרכה חשוכה לגמרי בלילה.',
-          'ar': 'الإنارة عند الزاوية معطلة منذ أسبوع، والرصيف مظلم تمامًا ليلًا.',
+          'ar':
+              'الإنارة عند الزاوية معطلة منذ أسبوع، والرصيف مظلم تمامًا ليلًا.',
         }),
         status: 'triage',
         locationLabel: LocalizedText({
@@ -42,7 +45,8 @@ class MockSeedData {
         }),
         description: LocalizedText({
           'ru': 'Бак у входа в парк переполнен, мусор лежит рядом.',
-          'en': 'The bin at the park entrance is full and rubbish is piling up next to it.',
+          'en':
+              'The bin at the park entrance is full and rubbish is piling up next to it.',
           'he': 'הפח בכניסה לגן מלא והאשפה נערמת לידו.',
           'ar': 'الحاوية عند مدخل الحديقة ممتلئة والنفايات متراكمة بجانبها.',
         }),
@@ -70,8 +74,10 @@ class MockSeedData {
           'ar': 'سيارة متوقفة على الرصيف',
         }),
         description: LocalizedText({
-          'ru': 'Автомобиль стоит на тротуаре, пешеходам приходится выходить на дорогу.',
-          'en': 'A car is blocking the sidewalk and pedestrians have to step onto the road.',
+          'ru':
+              'Автомобиль стоит на тротуаре, пешеходам приходится выходить на дорогу.',
+          'en':
+              'A car is blocking the sidewalk and pedestrians have to step onto the road.',
           'he': 'רכב חוסם את המדרכה והולכי הרגל נאלצים לרדת לכביש.',
           'ar': 'سيارة تسد الرصيف ويضطر المشاة إلى النزول إلى الشارع.',
         }),
@@ -151,10 +157,14 @@ class MockSeedData {
           'ar': 'إنارة الحديقة في الحي',
         }),
         summary: LocalizedText({
-          'ru': 'Жители просят добавить фонари вдоль дорожек: вечером в парке темно и небезопасно.',
-          'en': 'Residents ask for more lamps along the paths: the park is dark and unsafe in the evening.',
-          'he': 'התושבים מבקשים להוסיף פנסים לאורך השבילים: בערב הגן חשוך ולא בטוח.',
-          'ar': 'يطلب السكان إضافة أعمدة إنارة على طول الممرات، فالحديقة مظلمة وغير آمنة مساءً.',
+          'ru':
+              'Жители просят добавить фонари вдоль дорожек: вечером в парке темно и небезопасно.',
+          'en':
+              'Residents ask for more lamps along the paths: the park is dark and unsafe in the evening.',
+          'he':
+              'התושבים מבקשים להוסיף פנסים לאורך השבילים: בערב הגן חשוך ולא בטוח.',
+          'ar':
+              'يطلب السكان إضافة أعمدة إنارة على طول الممرات، فالحديقة مظلمة وغير آمنة مساءً.',
         }),
         status: 'published',
         signatureCount: 128,
@@ -164,7 +174,9 @@ class MockSeedData {
           PetitionAttachment(
             path: 'mock://petitions/p1/site-photo.jpg',
             kind: PetitionAttachmentKind.photo,
-            displayName: LocalizedText({LocalizedText.userKey: 'site-photo.jpg'}),
+            displayName: LocalizedText({
+              LocalizedText.userKey: 'site-photo.jpg',
+            }),
           ),
         ],
       ),
@@ -177,10 +189,13 @@ class MockSeedData {
           'ar': 'مظلات في محطات الحافلات',
         }),
         summary: LocalizedText({
-          'ru': 'Установить навесы на главных остановках, где люди ждут автобус под открытым солнцем.',
-          'en': 'Install shades at the main stops where people wait for the bus in full sun.',
+          'ru':
+              'Установить навесы на главных остановках, где люди ждут автобус под открытым солнцем.',
+          'en':
+              'Install shades at the main stops where people wait for the bus in full sun.',
           'he': 'להתקין סככות צל בתחנות המרכזיות שבהן ממתינים לאוטובוס בשמש.',
-          'ar': 'تركيب مظلات في المحطات الرئيسية التي ينتظر فيها الناس الحافلة تحت الشمس.',
+          'ar':
+              'تركيب مظلات في المحطات الرئيسية التي ينتظر فيها الناس الحافلة تحت الشمس.',
         }),
         status: 'moderation_review',
         signatureCount: 0,
@@ -190,17 +205,23 @@ class MockSeedData {
           PetitionAttachment(
             path: 'mock://petitions/p2/stop-layout.jpg',
             kind: PetitionAttachmentKind.photo,
-            displayName: LocalizedText({LocalizedText.userKey: 'stop-layout.jpg'}),
+            displayName: LocalizedText({
+              LocalizedText.userKey: 'stop-layout.jpg',
+            }),
           ),
           PetitionAttachment(
             path: 'mock://petitions/p2/cost-estimate.pdf',
             kind: PetitionAttachmentKind.pdf,
-            displayName: LocalizedText({LocalizedText.userKey: 'cost-estimate.pdf'}),
+            displayName: LocalizedText({
+              LocalizedText.userKey: 'cost-estimate.pdf',
+            }),
           ),
           PetitionAttachment(
             path: 'mock://petitions/p2/community-letter.docx',
             kind: PetitionAttachmentKind.doc,
-            displayName: LocalizedText({LocalizedText.userKey: 'community-letter.docx'}),
+            displayName: LocalizedText({
+              LocalizedText.userKey: 'community-letter.docx',
+            }),
           ),
         ],
       ),
@@ -213,10 +234,14 @@ class MockSeedData {
           'ar': 'إصلاح بلاط الكورنيش',
         }),
         summary: LocalizedText({
-          'ru': 'Заменить разбитую плитку, чтобы по набережной было удобно идти с коляской и на инвалидном кресле.',
-          'en': 'Replace broken paving so the promenade is easy to use with a stroller or a wheelchair.',
-          'he': 'להחליף אריחים שבורים כדי שיהיה נוח לעבור בטיילת עם עגלה או כיסא גלגלים.',
-          'ar': 'استبدال البلاط المكسور ليسهل السير في الكورنيش بعربة أطفال أو كرسي متحرك.',
+          'ru':
+              'Заменить разбитую плитку, чтобы по набережной было удобно идти с коляской и на инвалидном кресле.',
+          'en':
+              'Replace broken paving so the promenade is easy to use with a stroller or a wheelchair.',
+          'he':
+              'להחליף אריחים שבורים כדי שיהיה נוח לעבור בטיילת עם עגלה או כיסא גלגלים.',
+          'ar':
+              'استبدال البلاط المكسور ليسهل السير في الكورنيش بعربة أطفال أو كرسي متحرك.',
         }),
         status: 'published',
         signatureCount: 64,
@@ -237,8 +262,10 @@ class MockSeedData {
           'ar': 'رد البلدية',
         }),
         body: LocalizedText({
-          'ru': 'Инициатива «Ремонт плитки на набережной» получила ответ мэрии.',
-          'en': 'The initiative “Repair the promenade paving” received a response from the municipality.',
+          'ru':
+              'Инициатива «Ремонт плитки на набережной» получила ответ мэрии.',
+          'en':
+              'The initiative “Repair the promenade paving” received a response from the municipality.',
           'he': 'היוזמה „שיפוץ הריצוף בטיילת“ קיבלה תגובה מהעירייה.',
           'ar': 'تلقّت مبادرة «إصلاح بلاط الكورنيش» ردًا من البلدية.',
         }),
@@ -255,8 +282,10 @@ class MockSeedData {
           'ar': 'الشكوى قيد المعالجة',
         }),
         body: LocalizedText({
-          'ru': 'Жалоба «Переполнен мусорный бак» передана в санитарную службу.',
-          'en': 'Your complaint “Overflowing rubbish bin” was sent to the sanitation department.',
+          'ru':
+              'Жалоба «Переполнен мусорный бак» передана в санитарную службу.',
+          'en':
+              'Your complaint “Overflowing rubbish bin” was sent to the sanitation department.',
           'he': 'התלונה „פח אשפה עולה על גדותיו“ הועברה למחלקת התברואה.',
           'ar': 'أُحيلت شكوى «حاوية نفايات ممتلئة» إلى قسم النظافة.',
         }),
@@ -273,8 +302,10 @@ class MockSeedData {
           'ar': 'تم تحديد زيارة ميدانية',
         }),
         body: LocalizedText({
-          'ru': 'По сообщению «Торговля без разрешения на тротуаре» назначен выезд инспектора.',
-          'en': 'An inspector visit was scheduled for your report “Unlicensed stall on the sidewalk”.',
+          'ru':
+              'По сообщению «Торговля без разрешения на тротуаре» назначен выезд инспектора.',
+          'en':
+              'An inspector visit was scheduled for your report “Unlicensed stall on the sidewalk”.',
           'he': 'נקבע ביקור פקח בעקבות הדיווח „דוכן ללא רישיון על המדרכה“.',
           'ar': 'تم تحديد زيارة مفتش بخصوص بلاغ «كشك بدون ترخيص على الرصيف».',
         }),

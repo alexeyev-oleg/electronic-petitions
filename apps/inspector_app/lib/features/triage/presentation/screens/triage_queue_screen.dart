@@ -19,9 +19,7 @@ class TriageQueueScreen extends ConsumerWidget {
     final reports = controller.filteredReports;
 
     return Scaffold(
-      appBar: AppBar(
-        title: ScreenTitle(l10n.triageQueueTitle),
-      ),
+      appBar: AppBar(title: ScreenTitle(l10n.triageQueueTitle)),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -45,8 +43,7 @@ class TriageQueueScreen extends ConsumerWidget {
               children: [
                 FilterChip(
                   label: Text(l10n.filterAll),
-                  selected:
-                      controller.statusFilter == TriageStatusFilter.all,
+                  selected: controller.statusFilter == TriageStatusFilter.all,
                   onSelected: (_) => ref
                       .read(triageControllerProvider)
                       .setStatusFilter(TriageStatusFilter.all),
@@ -61,7 +58,8 @@ class TriageQueueScreen extends ConsumerWidget {
                 ),
                 FilterChip(
                   label: Text(l10n.filterReviewRequired),
-                  selected: controller.statusFilter ==
+                  selected:
+                      controller.statusFilter ==
                       TriageStatusFilter.reviewRequired,
                   onSelected: (_) => ref
                       .read(triageControllerProvider)
@@ -94,7 +92,8 @@ class TriageQueueScreen extends ConsumerWidget {
                 ),
                 FilterChip(
                   label: Text(l10n.filterTrustLowGeo),
-                  selected: controller.trustFilter ==
+                  selected:
+                      controller.trustFilter ==
                       TriageTrustFilter.lowGeoConfidence,
                   onSelected: (_) => ref
                       .read(triageControllerProvider)

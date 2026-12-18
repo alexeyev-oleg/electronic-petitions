@@ -4,11 +4,7 @@ import '../../features/notifications/application/app_notification.dart';
 import 'mock_local_store.dart';
 import 'shared_seed_bridge.dart';
 
-enum MockSnapshotImportError {
-  invalidJson,
-  invalidFormat,
-  versionMismatch,
-}
+enum MockSnapshotImportError { invalidJson, invalidFormat, versionMismatch }
 
 class MockSnapshotImportResult {
   const MockSnapshotImportResult._({
@@ -34,13 +30,12 @@ class MockSnapshotImportResult {
   factory MockSnapshotImportResult.versionMismatch({
     required String snapshotVersion,
     required String currentVersion,
-  }) =>
-      MockSnapshotImportResult._(
-        ok: false,
-        error: MockSnapshotImportError.versionMismatch,
-        snapshotVersion: snapshotVersion,
-        currentVersion: currentVersion,
-      );
+  }) => MockSnapshotImportResult._(
+    ok: false,
+    error: MockSnapshotImportError.versionMismatch,
+    snapshotVersion: snapshotVersion,
+    currentVersion: currentVersion,
+  );
 }
 
 /// Snapshots are compatible within the same major.minor seed version (1.7.x).
@@ -63,11 +58,15 @@ class MockSnapshotImporter {
     try {
       root = jsonDecode(jsonText) as Map<String, dynamic>;
     } catch (_) {
-      return MockSnapshotImportResult.failure(MockSnapshotImportError.invalidJson);
+      return MockSnapshotImportResult.failure(
+        MockSnapshotImportError.invalidJson,
+      );
     }
 
     if (root['format'] != 'gesher_mock_snapshot') {
-      return MockSnapshotImportResult.failure(MockSnapshotImportError.invalidFormat);
+      return MockSnapshotImportResult.failure(
+        MockSnapshotImportError.invalidFormat,
+      );
     }
 
     final assetVersion = await SharedSeedBridge.seedVersion();

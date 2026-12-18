@@ -35,10 +35,12 @@ const _minContrast = 4.5;
 const _locales = ['ru', 'en', 'he', 'ar'];
 final _boundaryKey = GlobalKey();
 
-String _signedLabel(String code) => AppLocalizations(Locale(code)).petitionSupportedLabel;
+String _signedLabel(String code) =>
+    AppLocalizations(Locale(code)).petitionSupportedLabel;
 
 double _luminance(Color c) {
-  double ch(double v) => v <= 0.03928 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+  double ch(double v) =>
+      v <= 0.03928 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
   return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b);
 }
 
@@ -47,13 +49,21 @@ double _contrast(Color a, Color b) {
   return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
 }
 
-String _hex(Color c) => '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';
+String _hex(Color c) =>
+    '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';
 
 /// [logicalWidth]: the filter row is a lazy horizontal list; at phone width only the first
 /// chips are built, so the filter test uses a wider view to get all four (colours do not
 /// depend on width). [logicalHeight]: the initiative card (cover, texts, signatures) is
 /// taller than a phone screen, and the measured block must be inside the captured frame.
-Future<void> _pump(WidgetTester tester, Widget screen, String locale, {SharedPreferences? prefs, double logicalWidth = 360, double logicalHeight = 780}) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Widget screen,
+  String locale, {
+  SharedPreferences? prefs,
+  double logicalWidth = 360,
+  double logicalHeight = 780,
+}) async {
   tester.view.physicalSize = Size(logicalWidth * 3, logicalHeight * 3);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
@@ -89,12 +99,24 @@ Future<void> _pump(WidgetTester tester, Widget screen, String locale, {SharedPre
 /// so pumpAndSettle alone would never return. Wait (bounded) until the spinner is gone.
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 100; i++) {
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
     await tester.pump(const Duration(milliseconds: 50));
-    if (i > 3 && find.byType(CircularProgressIndicator).evaluate().isEmpty) break;
+    if (i > 3 && find.byType(CircularProgressIndicator).evaluate().isEmpty) {
+      break;
+    }
   }
-  expect(find.byType(CircularProgressIndicator), findsNothing, reason: 'mock data loaded');
-  await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 10));
+  expect(
+    find.byType(CircularProgressIndicator),
+    findsNothing,
+    reason: 'mock data loaded',
+  );
+  await tester.pumpAndSettle(
+    const Duration(milliseconds: 100),
+    EnginePhase.sendSemanticsUpdate,
+    const Duration(seconds: 10),
+  );
 }
 
 const _scale = 3.0;
@@ -106,7 +128,12 @@ class _Frame {
 
   Color _px(int x, int y) {
     final i = (y * width + x) * 4;
-    return Color.fromARGB(255, bytes.getUint8(i), bytes.getUint8(i + 1), bytes.getUint8(i + 2));
+    return Color.fromARGB(
+      255,
+      bytes.getUint8(i),
+      bytes.getUint8(i + 1),
+      bytes.getUint8(i + 2),
+    );
   }
 
   /// Pixel at a logical position.
@@ -116,8 +143,16 @@ class _Frame {
   Color strongestInk(Rect r, Color background) {
     var best = background;
     var bestRatio = 1.0;
-    for (var y = (r.top * _scale).ceil(); y < (r.bottom * _scale).floor(); y++) {
-      for (var x = (r.left * _scale).ceil(); x < (r.right * _scale).floor(); x++) {
+    for (
+      var y = (r.top * _scale).ceil();
+      y < (r.bottom * _scale).floor();
+      y++
+    ) {
+      for (
+        var x = (r.left * _scale).ceil();
+        x < (r.right * _scale).floor();
+        x++
+      ) {
         final c = _px(x, y);
         final ratio = _contrast(c, background);
         if (ratio > bestRatio) {
@@ -131,7 +166,9 @@ class _Frame {
 }
 
 Future<_Frame> _capture(WidgetTester tester) async {
-  final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(_boundaryKey));
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(_boundaryKey),
+  );
   final frame = await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: _scale);
     final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
@@ -149,21 +186,38 @@ class _Measurement {
   final Color background;
   double get ratio => _contrast(label, background);
   @override
-  String toString() => '$name: label ${_hex(label)} on ${_hex(background)} = ${ratio.toStringAsFixed(2)}:1';
+  String toString() =>
+      '$name: label ${_hex(label)} on ${_hex(background)} = ${ratio.toStringAsFixed(2)}:1';
 }
 
 /// Background = just past the label's trailing edge; label = strongest ink inside the label box.
-_Measurement _measure(WidgetTester tester, _Frame frame, Finder chip, String name) {
+_Measurement _measure(
+  WidgetTester tester,
+  _Frame frame,
+  Finder chip,
+  String name,
+) {
   final chipRect = tester.getRect(chip);
   final text = find.descendant(of: chip, matching: find.byType(RichText)).first;
   final textRect = tester.getRect(text);
   final rtl = Directionality.of(tester.element(chip)) == TextDirection.rtl;
   // 2 logical px past the label's trailing edge: inside the chip's label padding,
   // never outside the visual pill (the hit-test rect can be larger than the pill).
-  final pad = Offset(rtl ? textRect.left - 2 : textRect.right + 2, textRect.center.dy);
-  expect(chipRect.contains(pad), isTrue, reason: '$name: background sample inside chip');
+  final pad = Offset(
+    rtl ? textRect.left - 2 : textRect.right + 2,
+    textRect.center.dy,
+  );
+  expect(
+    chipRect.contains(pad),
+    isTrue,
+    reason: '$name: background sample inside chip',
+  );
   final background = frame.at(pad);
-  return _Measurement(name, frame.strongestInk(textRect, background), background);
+  return _Measurement(
+    name,
+    frame.strongestInk(textRect, background),
+    background,
+  );
 }
 
 void _expectReadable(List<_Measurement> ms) {
@@ -179,20 +233,46 @@ void main() {
 
   for (final locale in _locales) {
     group('petitions filters ($locale)', () {
-      testWidgets('selected and unselected filter chips have readable labels', (tester) async {
-        await _pump(tester, const PetitionsListScreen(), locale, logicalWidth: 800);
+      testWidgets('selected and unselected filter chips have readable labels', (
+        tester,
+      ) async {
+        await _pump(
+          tester,
+          const PetitionsListScreen(),
+          locale,
+          logicalWidth: 800,
+        );
         final chips = find.byType(FilterChip);
-        expect(chips, findsNWidgets(5), reason: 'All / Published / In review / Draft / Supported');
+        expect(
+          chips,
+          findsNWidgets(5),
+          reason: 'All / Published / In review / Draft / Supported',
+        );
 
         var frame = await _capture(tester);
         final measured = <_Measurement>[];
         for (var i = 0; i < 4; i++) {
           final chip = chips.at(i);
           final w = tester.widget<FilterChip>(chip);
-          expect(find.descendant(of: chip, matching: find.byType(RichText)), findsWidgets, reason: 'label text present');
-          measured.add(_measure(tester, frame, chip, 'filter #$i ${w.selected ? 'selected' : 'unselected'}'));
+          expect(
+            find.descendant(of: chip, matching: find.byType(RichText)),
+            findsWidgets,
+            reason: 'label text present',
+          );
+          measured.add(
+            _measure(
+              tester,
+              frame,
+              chip,
+              'filter #$i ${w.selected ? 'selected' : 'unselected'}',
+            ),
+          );
         }
-        expect(measured.where((m) => m.name.contains(' selected')).length, 1, reason: 'one filter selected by default');
+        expect(
+          measured.where((m) => m.name.contains(' selected')).length,
+          1,
+          reason: 'one filter selected by default',
+        );
 
         // Select another filter and measure again: both states on every position.
         await tester.tap(chips.at(1));
@@ -200,53 +280,111 @@ void main() {
         frame = await _capture(tester);
         for (var i = 0; i < 4; i++) {
           final w = tester.widget<FilterChip>(chips.at(i));
-          measured.add(_measure(tester, frame, chips.at(i), 'after tap: filter #$i ${w.selected ? 'selected' : 'unselected'}'));
+          measured.add(
+            _measure(
+              tester,
+              frame,
+              chips.at(i),
+              'after tap: filter #$i ${w.selected ? 'selected' : 'unselected'}',
+            ),
+          );
         }
         // ignore: avoid_print
         print('[$locale]\n  ${measured.join('\n  ')}');
         _expectReadable(measured);
 
         // Selected and unselected must still look different.
-        final sel = measured.firstWhere((m) => m.name.contains(' selected')).background;
-        final unsel = measured.firstWhere((m) => m.name.contains('unselected')).background;
-        expect(sel, isNot(equals(unsel)), reason: 'selected chip background differs from unselected');
+        final sel = measured
+            .firstWhere((m) => m.name.contains(' selected'))
+            .background;
+        final unsel = measured
+            .firstWhere((m) => m.name.contains('unselected'))
+            .background;
+        expect(
+          sel,
+          isNot(equals(unsel)),
+          reason: 'selected chip background differs from unselected',
+        );
       });
     });
 
-    testWidgets('petition detail: "supported" block and status chip readable ($locale)', (tester) async {
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
-      await _pump(tester, const PetitionDetailScreen(petitionId: 'p1'), locale, prefs: prefs, logicalHeight: 1400);
-      // Detail has no spinner: wait until the seed is actually written to the mock store.
-      for (var i = 0; i < 100 && prefs.getString('mock_petitions_v2') == null; i++) {
-        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
-        await tester.pump(const Duration(milliseconds: 50));
-      }
-      expect(prefs.getString('mock_petitions_v2'), isNotNull, reason: 'mock petitions seeded');
-      // Mark p1 (published) as signed in the mock store (same as a completed signature) and reload.
-      final stored = jsonDecode(prefs.getString('mock_petitions_v2')!) as List<dynamic>;
-      for (final p in stored.cast<Map<String, dynamic>>()) {
-        if (p['id'] == 'p1') p['signedByCurrentUser'] = true;
-      }
-      await prefs.setString('mock_petitions_v2', jsonEncode(stored));
-      ProviderScope.containerOf(tester.element(find.byType(PetitionDetailScreen))).invalidate(petitionsControllerProvider);
-      for (var i = 0; i < 100 && find.byType(PetitionNoticeBlock).evaluate().isEmpty; i++) {
-        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
-        await tester.pump(const Duration(milliseconds: 50));
-      }
-      await _settle(tester);
+    testWidgets(
+      'petition detail: "supported" block and status chip readable ($locale)',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        final prefs = await SharedPreferences.getInstance();
+        await _pump(
+          tester,
+          const PetitionDetailScreen(petitionId: 'p1'),
+          locale,
+          prefs: prefs,
+          logicalHeight: 1400,
+        );
+        // Detail has no spinner: wait until the seed is actually written to the mock store.
+        for (
+          var i = 0;
+          i < 100 && prefs.getString('mock_petitions_v2') == null;
+          i++
+        ) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(
+          prefs.getString('mock_petitions_v2'),
+          isNotNull,
+          reason: 'mock petitions seeded',
+        );
+        // Mark p1 (published) as signed in the mock store (same as a completed signature) and reload.
+        final stored =
+            jsonDecode(prefs.getString('mock_petitions_v2')!) as List<dynamic>;
+        for (final p in stored.cast<Map<String, dynamic>>()) {
+          if (p['id'] == 'p1') p['signedByCurrentUser'] = true;
+        }
+        await prefs.setString('mock_petitions_v2', jsonEncode(stored));
+        ProviderScope.containerOf(
+          tester.element(find.byType(PetitionDetailScreen)),
+        ).invalidate(petitionsControllerProvider);
+        for (
+          var i = 0;
+          i < 100 && find.byType(PetitionNoticeBlock).evaluate().isEmpty;
+          i++
+        ) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        await _settle(tester);
 
-      final statusChip = find.descendant(of: find.byType(AppStatusChip), matching: find.byType(Chip));
-      final signedChip = find.ancestor(of: find.text(_signedLabel(locale)), matching: find.byType(PetitionNoticeBlock));
-      expect(statusChip, findsOneWidget, reason: 'status chip');
-      expect(signedChip, findsOneWidget, reason: '"supported" block with its localized label');
-      final frame = await _capture(tester);
-      final signed = _measure(tester, frame, signedChip, 'supported block');
-      final status = _measure(tester, frame, statusChip, 'status chip (published)');
-      // ignore: avoid_print
-      print('[$locale detail]\n  $signed\n  $status');
-      // Status chips now follow the unified palette (dark fg on a light tint, >= 4.5:1).
-      _expectReadable([signed, status]);
-    });
+        final statusChip = find.descendant(
+          of: find.byType(AppStatusChip),
+          matching: find.byType(Chip),
+        );
+        final signedChip = find.ancestor(
+          of: find.text(_signedLabel(locale)),
+          matching: find.byType(PetitionNoticeBlock),
+        );
+        expect(statusChip, findsOneWidget, reason: 'status chip');
+        expect(
+          signedChip,
+          findsOneWidget,
+          reason: '"supported" block with its localized label',
+        );
+        final frame = await _capture(tester);
+        final signed = _measure(tester, frame, signedChip, 'supported block');
+        final status = _measure(
+          tester,
+          frame,
+          statusChip,
+          'status chip (published)',
+        );
+        // ignore: avoid_print
+        print('[$locale detail]\n  $signed\n  $status');
+        // Status chips now follow the unified palette (dark fg on a light tint, >= 4.5:1).
+        _expectReadable([signed, status]);
+      },
+    );
   }
 }

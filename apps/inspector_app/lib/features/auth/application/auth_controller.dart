@@ -7,15 +7,12 @@ import 'inspector_auth_repository.dart';
 import 'mock_inspector_auth_repository.dart';
 
 final authControllerProvider = ChangeNotifierProvider<AuthController>((ref) {
-  return AuthController(
-    repository: ref.watch(inspectorAuthRepositoryProvider),
-  );
+  return AuthController(repository: ref.watch(inspectorAuthRepositoryProvider));
 });
 
 class AuthController extends ChangeNotifier {
-  AuthController({
-    required InspectorAuthRepository repository,
-  }) : _repository = repository;
+  AuthController({required InspectorAuthRepository repository})
+    : _repository = repository;
 
   final InspectorAuthRepository _repository;
 
@@ -45,19 +42,13 @@ class AuthController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> signIn({
-    required String email,
-    required String password,
-  }) async {
+  Future<bool> signIn({required String email, required String password}) async {
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();
 
     try {
-      _currentUser = await _repository.signIn(
-        email: email,
-        password: password,
-      );
+      _currentUser = await _repository.signIn(email: email, password: password);
       return true;
     } on InspectorAuthException catch (error) {
       _errorMessage = error.code;

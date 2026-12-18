@@ -85,8 +85,7 @@ class AppUser {
     if (value is! String) {
       return IdentityLevel.betaBasic;
     }
-    return IdentityLevel.values.asNameMap()[value] ??
-        IdentityLevel.betaBasic;
+    return IdentityLevel.values.asNameMap()[value] ?? IdentityLevel.betaBasic;
   }
 
   static KycStatus _kycStatusFromJson(Object? value) {

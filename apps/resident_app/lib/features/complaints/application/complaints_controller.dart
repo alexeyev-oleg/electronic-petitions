@@ -11,16 +11,16 @@ final complaintsRepositoryProvider = Provider<ComplaintsRepository>(
   (ref) => MockComplaintsRepository(ref.watch(mockLocalStoreProvider)),
 );
 
-final complaintsControllerProvider = ChangeNotifierProvider<ComplaintsController>(
-  (ref) => ComplaintsController(
-    repository: ref.watch(complaintsRepositoryProvider),
-  )..load(),
-);
+final complaintsControllerProvider =
+    ChangeNotifierProvider<ComplaintsController>(
+      (ref) => ComplaintsController(
+        repository: ref.watch(complaintsRepositoryProvider),
+      )..load(),
+    );
 
 class ComplaintsController extends ChangeNotifier {
-  ComplaintsController({
-    required ComplaintsRepository repository,
-  }) : _repository = repository;
+  ComplaintsController({required ComplaintsRepository repository})
+    : _repository = repository;
 
   final ComplaintsRepository _repository;
 

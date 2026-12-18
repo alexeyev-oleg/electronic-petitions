@@ -42,16 +42,12 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
     final auth = ref.watch(authControllerProvider);
 
     if (auth.isLoading && !auth.isAuthenticated) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     if (auth.isAuthenticated) {
       // The router sends a signed-in user to /home; show nothing in between.
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     return Scaffold(
@@ -64,9 +60,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  AppBrandHeader(
-                    subtitle: l10n.brandTagline,
-                  ),
+                  AppBrandHeader(subtitle: l10n.brandTagline),
                   const SizedBox(height: DsSpacing.lg),
                   AppSectionCard(
                     child: Form(

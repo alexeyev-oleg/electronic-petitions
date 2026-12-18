@@ -228,10 +228,10 @@ class AppTheme {
   }
 
   static TextTheme _withArabicLineHeight(TextTheme t) => t.copyWith(
-        bodyLarge: t.bodyLarge?.copyWith(height: DsFont.arabicLineHeight),
-        bodyMedium: t.bodyMedium?.copyWith(height: DsFont.arabicLineHeight),
-        bodySmall: t.bodySmall?.copyWith(height: DsFont.arabicLineHeight),
-      );
+    bodyLarge: t.bodyLarge?.copyWith(height: DsFont.arabicLineHeight),
+    bodyMedium: t.bodyMedium?.copyWith(height: DsFont.arabicLineHeight),
+    bodySmall: t.bodySmall?.copyWith(height: DsFont.arabicLineHeight),
+  );
 
   /// Text scale from docs/design/style.md (column "Flutter TextTheme").
   static final TextTheme _textTheme = TextTheme(

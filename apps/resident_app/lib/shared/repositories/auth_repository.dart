@@ -3,15 +3,9 @@ import '../models/app_user.dart';
 abstract class AuthRepository {
   Future<AppUser?> getCurrentUser();
 
-  Future<AppUser> signIn({
-    required String email,
-    required String password,
-  });
+  Future<AppUser> signIn({required String email, required String password});
 
-  Future<AppUser> signUp({
-    required String email,
-    required String password,
-  });
+  Future<AppUser> signUp({required String email, required String password});
 
   Future<void> signOut();
 
@@ -24,9 +18,7 @@ abstract class AuthRepository {
 
   Future<AppUser> startKycSession();
 
-  Future<AppUser> submitMockKyc({
-    required String documentNumber,
-  });
+  Future<AppUser> submitMockKyc({required String documentNumber});
 
   Future<AppUser> confirmSensitiveAction({required String otpCode});
 

@@ -151,9 +151,9 @@ void main() {
   });
 
   group('shared demo data (shared/mock/seed.json)', () {
-    final seed = jsonDecode(
-      File('../../shared/mock/seed.json').readAsStringSync(),
-    ) as Map<String, dynamic>;
+    final seed =
+        jsonDecode(File('../../shared/mock/seed.json').readAsStringSync())
+            as Map<String, dynamic>;
     final petitions = [
       for (final item in seed['petitions'] as List<dynamic>)
         Petition.fromJson(item as Map<String, dynamic>),

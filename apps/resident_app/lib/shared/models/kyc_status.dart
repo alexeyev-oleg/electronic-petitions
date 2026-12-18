@@ -1,7 +1,1 @@
-enum KycStatus {
-  notStarted,
-  pending,
-  approved,
-  manualReview,
-  rejected,
-}
+enum KycStatus { notStarted, pending, approved, manualReview, rejected }

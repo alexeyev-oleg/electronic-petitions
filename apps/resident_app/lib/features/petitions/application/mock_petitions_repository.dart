@@ -39,7 +39,10 @@ class MockPetitionsRepository implements PetitionsRepository {
     await _store.savePetitions(
       old == null
           ? [created, ...items]
-          : [for (final item in items) if (item.id == old.id) created else item],
+          : [
+              for (final item in items)
+                if (item.id == old.id) created else item,
+            ],
     );
     return created;
   }

@@ -9,9 +9,7 @@ import '../core/services/push_notification_service.dart';
 import '../features/profile/application/preferences_controller.dart';
 import '../shared/repositories/preferences_repository_provider.dart';
 
-Future<void> runResidentApp({
-  required AppEnvironment environment,
-}) async {
+Future<void> runResidentApp({required AppEnvironment environment}) async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppMonitoring.initialize(environment);
   final preferences = await SharedPreferences.getInstance();

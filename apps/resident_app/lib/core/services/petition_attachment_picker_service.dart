@@ -9,15 +9,14 @@ import '../models/localized_text.dart';
 
 final petitionAttachmentPickerServiceProvider =
     Provider<PetitionAttachmentPickerService>(
-  (ref) => PetitionAttachmentPickerService(
-    mediaPicker: ref.watch(mediaPickerServiceProvider),
-  ),
-);
+      (ref) => PetitionAttachmentPickerService(
+        mediaPicker: ref.watch(mediaPickerServiceProvider),
+      ),
+    );
 
 class PetitionAttachmentPickerService {
-  PetitionAttachmentPickerService({
-    required MediaPickerService mediaPicker,
-  }) : _mediaPicker = mediaPicker;
+  PetitionAttachmentPickerService({required MediaPickerService mediaPicker})
+    : _mediaPicker = mediaPicker;
 
   final MediaPickerService _mediaPicker;
 

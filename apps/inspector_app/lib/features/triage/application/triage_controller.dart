@@ -7,32 +7,22 @@ import 'mock_triage_repository.dart';
 import 'triage_report.dart';
 import 'triage_repository.dart';
 
-enum TriageStatusFilter {
-  all,
-  triage,
-  reviewRequired,
-}
+enum TriageStatusFilter { all, triage, reviewRequired }
 
-enum TriageTrustFilter {
-  all,
-  standard,
-  lowGeoConfidence,
-}
+enum TriageTrustFilter { all, standard, lowGeoConfidence }
 
 final triageRepositoryProvider = Provider<TriageRepository>(
   (ref) => MockTriageRepository(ref.watch(mockLocalStoreProvider)),
 );
 
 final triageControllerProvider = ChangeNotifierProvider<TriageController>(
-  (ref) => TriageController(
-    repository: ref.watch(triageRepositoryProvider),
-  )..load(),
+  (ref) =>
+      TriageController(repository: ref.watch(triageRepositoryProvider))..load(),
 );
 
 class TriageController extends ChangeNotifier {
-  TriageController({
-    required TriageRepository repository,
-  }) : _repository = repository;
+  TriageController({required TriageRepository repository})
+    : _repository = repository;
 
   final TriageRepository _repository;
 

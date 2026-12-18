@@ -17,13 +17,11 @@ final localeControllerProvider = ChangeNotifierProvider<LocaleController>(
 
 /// App language: saved choice → device language (if supported) → English.
 class LocaleController extends ChangeNotifier {
-  LocaleController(
-    this._preferences, {
-    required List<Locale> deviceLocales,
-  }) : _locale = resolveInitialLocale(
-          savedCode: _preferences.getString(inspectorLocaleKey),
-          deviceLocales: deviceLocales,
-        );
+  LocaleController(this._preferences, {required List<Locale> deviceLocales})
+    : _locale = resolveInitialLocale(
+        savedCode: _preferences.getString(inspectorLocaleKey),
+        deviceLocales: deviceLocales,
+      );
 
   final SharedPreferences _preferences;
   Locale _locale;
@@ -44,8 +42,7 @@ class LocaleController extends ChangeNotifier {
     }
     for (final device in deviceLocales) {
       // Android reports Hebrew as the legacy code "iw".
-      final code =
-          device.languageCode == 'iw' ? 'he' : device.languageCode;
+      final code = device.languageCode == 'iw' ? 'he' : device.languageCode;
       if (_isSupported(code)) {
         return Locale(code);
       }

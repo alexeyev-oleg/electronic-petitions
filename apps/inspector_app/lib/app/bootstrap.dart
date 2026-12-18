@@ -6,9 +6,7 @@ import 'app.dart';
 import 'environment/app_environment.dart';
 import '../shared/providers/shared_preferences_provider.dart';
 
-Future<void> runInspectorApp({
-  required AppEnvironment environment,
-}) async {
+Future<void> runInspectorApp({required AppEnvironment environment}) async {
   WidgetsFlutterBinding.ensureInitialized();
   final preferences = await SharedPreferences.getInstance();
 

@@ -26,11 +26,8 @@ class InspectorQueueStats {
   final int dispatchCompleted;
 
   factory InspectorQueueStats.fromReports(List<TriageReport> reports) {
-    int triage(TriageTrustFilter trust) => TriageController.rowsFor(
-      reports,
-      TriageStatusFilter.all,
-      trust,
-    ).length;
+    int triage(TriageTrustFilter trust) =>
+        TriageController.rowsFor(reports, TriageStatusFilter.all, trust).length;
     int dispatch(DispatchStatusFilter filter) =>
         DispatchController.rowsFor(reports, filter).length;
 

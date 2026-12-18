@@ -103,8 +103,9 @@ class _PendingNotice extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: DsStatus.review.fg),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: DsStatus.review.fg),
             ),
           ),
         ],

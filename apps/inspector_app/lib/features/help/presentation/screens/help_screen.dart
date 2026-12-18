@@ -27,17 +27,12 @@ class HelpScreen extends ConsumerWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: ScreenTitle(l10n.helpTitle),
-      ),
+      appBar: AppBar(title: ScreenTitle(l10n.helpTitle)),
       body: ListView(
         padding: const EdgeInsets.all(DsSpacing.md),
         children: [
           Center(
-            child: GesherBrandMark(
-              size: 64,
-              tagline: l10n.inspectorAppBadge,
-            ),
+            child: GesherBrandMark(size: 64, tagline: l10n.inspectorAppBadge),
           ),
           const SizedBox(height: DsSpacing.md),
           if (ref.watch(appEnvironmentProvider).usesMockApi) ...[

@@ -167,8 +167,7 @@ class _HomeTiles extends ConsumerWidget {
         id: 'assigned',
         label: l10n.kpiDispatchAssigned,
         value: stats.dispatchAssigned,
-        onTap: () =>
-            _openDispatch(context, ref, DispatchStatusFilter.assigned),
+        onTap: () => _openDispatch(context, ref, DispatchStatusFilter.assigned),
       ),
       _HomeTile(
         id: 'completed',

@@ -50,7 +50,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-      await tester.tap(find.text('open'));
+        await tester.tap(find.text('open'));
         await tester.pumpAndSettle();
         expect(
           find.text(l10n.otpInvalid),

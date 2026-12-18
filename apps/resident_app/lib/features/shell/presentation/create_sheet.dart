@@ -41,9 +41,18 @@ class CreateSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final entries = {
-      CreateKind.petition: (l10n.createSheetPetition, l10n.createSheetPetitionHint),
-      CreateKind.complaint: (l10n.createSheetComplaint, l10n.createSheetComplaintHint),
-      CreateKind.violation: (l10n.createSheetViolation, l10n.createSheetViolationHint),
+      CreateKind.petition: (
+        l10n.createSheetPetition,
+        l10n.createSheetPetitionHint,
+      ),
+      CreateKind.complaint: (
+        l10n.createSheetComplaint,
+        l10n.createSheetComplaintHint,
+      ),
+      CreateKind.violation: (
+        l10n.createSheetViolation,
+        l10n.createSheetViolationHint,
+      ),
     };
     return SafeArea(
       child: Padding(

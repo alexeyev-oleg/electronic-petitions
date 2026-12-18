@@ -38,10 +38,7 @@ class AppListStateView extends StatelessWidget {
             children: [
               Text(l10n.loadErrorMessage, textAlign: TextAlign.center),
               const SizedBox(height: DsSpacing.md),
-              FilledButton(
-                onPressed: onRetry,
-                child: Text(l10n.retryAction),
-              ),
+              FilledButton(onPressed: onRetry, child: Text(l10n.retryAction)),
             ],
           ),
         ),

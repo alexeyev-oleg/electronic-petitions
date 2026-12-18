@@ -15,22 +15,10 @@ final appRouterProvider = Provider<GoRouter>(
   (_) => GoRouter(
     initialLocation: '/',
     routes: [
-      GoRoute(
-        path: '/',
-        builder: (context, state) => const SplashScreen(),
-      ),
-      GoRoute(
-        path: '/login',
-        builder: (context, state) => const LoginScreen(),
-      ),
-      GoRoute(
-        path: '/home',
-        builder: (context, state) => const HomeScreen(),
-      ),
-      GoRoute(
-        path: '/help',
-        builder: (context, state) => const HelpScreen(),
-      ),
+      GoRoute(path: '/', builder: (context, state) => const SplashScreen()),
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      GoRoute(path: '/home', builder: (context, state) => const HomeScreen()),
+      GoRoute(path: '/help', builder: (context, state) => const HelpScreen()),
       GoRoute(
         path: '/help/accessibility',
         builder: (context, state) => const AccessibilityStatementScreen(),
@@ -51,9 +39,8 @@ final appRouterProvider = Provider<GoRouter>(
       ),
       GoRoute(
         path: '/dispatch/:taskId',
-        builder: (context, state) => DispatchTaskDetailScreen(
-          taskId: state.pathParameters['taskId']!,
-        ),
+        builder: (context, state) =>
+            DispatchTaskDetailScreen(taskId: state.pathParameters['taskId']!),
       ),
     ],
   ),

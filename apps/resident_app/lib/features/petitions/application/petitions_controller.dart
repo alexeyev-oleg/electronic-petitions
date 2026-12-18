@@ -25,15 +25,16 @@ final petitionsSearchFocusRequestProvider = StateProvider<bool>((ref) => false);
 List<Petition> recommendPetitions(List<Petition> petitions, {int limit = 5}) {
   double share(Petition p) =>
       p.signatureGoal <= 0 ? 0 : p.signatureCount / p.signatureGoal;
-  final published = [
-    for (final petition in petitions)
-      if (petition.status.toLowerCase().trim() == 'published') petition,
-  ]..sort((a, b) {
-      final byShare = share(b).compareTo(share(a));
-      return byShare != 0
-          ? byShare
-          : b.signatureCount.compareTo(a.signatureCount);
-    });
+  final published =
+      [
+        for (final petition in petitions)
+          if (petition.status.toLowerCase().trim() == 'published') petition,
+      ]..sort((a, b) {
+        final byShare = share(b).compareTo(share(a));
+        return byShare != 0
+            ? byShare
+            : b.signatureCount.compareTo(a.signatureCount);
+      });
   return published.take(limit).toList();
 }
 
@@ -42,15 +43,14 @@ final petitionsRepositoryProvider = Provider<PetitionsRepository>(
 );
 
 final petitionsControllerProvider = ChangeNotifierProvider<PetitionsController>(
-  (ref) => PetitionsController(
-    repository: ref.watch(petitionsRepositoryProvider),
-  )..load(),
+  (ref) =>
+      PetitionsController(repository: ref.watch(petitionsRepositoryProvider))
+        ..load(),
 );
 
 class PetitionsController extends ChangeNotifier {
-  PetitionsController({
-    required PetitionsRepository repository,
-  }) : _repository = repository;
+  PetitionsController({required PetitionsRepository repository})
+    : _repository = repository;
 
   final PetitionsRepository _repository;
 

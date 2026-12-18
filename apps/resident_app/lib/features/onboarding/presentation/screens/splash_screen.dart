@@ -63,9 +63,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                   tagline: l10n.brandTagline,
                 ),
                 const SizedBox(height: DsSpacing.xl),
-                const CircularProgressIndicator(
-                  color: DsColors.onInverse,
-                ),
+                const CircularProgressIndicator(color: DsColors.onInverse),
               ],
             ),
           ),

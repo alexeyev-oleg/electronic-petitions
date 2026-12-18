@@ -22,8 +22,9 @@ class GesherBrandMark extends StatelessWidget {
   Widget build(BuildContext context) {
     final fg = inverted ? DsColors.onInverse : DsColors.text;
     final accent = inverted ? DsColors.brandOnInverse : DsColors.brand;
-    final subtitleColor =
-        inverted ? DsColors.onInverseMuted : DsColors.textSecondary;
+    final subtitleColor = inverted
+        ? DsColors.onInverseMuted
+        : DsColors.textSecondary;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -36,11 +37,7 @@ class GesherBrandMark extends StatelessWidget {
             borderRadius: BorderRadius.circular(size * 0.22),
           ),
           alignment: Alignment.center,
-          child: _LogoGlyph(
-            size: size * 0.52,
-            foreground: fg,
-            accent: accent,
-          ),
+          child: _LogoGlyph(size: size * 0.52, foreground: fg, accent: accent),
         ),
         if (showWordmark) ...[
           SizedBox(height: size * 0.2),
@@ -49,10 +46,9 @@ class GesherBrandMark extends StatelessWidget {
             // Brand wordmark is always LTR, even in he/ar.
             textDirection: TextDirection.ltr,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: fg,
-                  letterSpacing: 2,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(color: fg, letterSpacing: 2),
           ),
         ],
         if (badge != null && badge!.isNotEmpty) ...[
@@ -61,10 +57,10 @@ class GesherBrandMark extends StatelessWidget {
             badge!,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  // text, not a graphic: brand (3.55:1) is too light, link gives 5.50:1 on bg
-                  color: inverted ? DsColors.brandOnInverse : DsColors.link,
-                  letterSpacing: 0.6,
-                ),
+              // text, not a graphic: brand (3.55:1) is too light, link gives 5.50:1 on bg
+              color: inverted ? DsColors.brandOnInverse : DsColors.link,
+              letterSpacing: 0.6,
+            ),
           ),
         ],
         if (tagline != null && tagline!.isNotEmpty) ...[
@@ -72,9 +68,9 @@ class GesherBrandMark extends StatelessWidget {
           Text(
             tagline!,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: subtitleColor,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: subtitleColor),
           ),
         ],
       ],

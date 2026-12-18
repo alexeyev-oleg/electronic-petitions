@@ -22,7 +22,9 @@ class ResidentApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'G.E.S.H.E.R.',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.build(arabicText: preferences.locale.languageCode == 'ar'),
+      theme: AppTheme.build(
+        arabicText: preferences.locale.languageCode == 'ar',
+      ),
       routerConfig: router,
       locale: preferences.locale,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -42,8 +44,8 @@ class ResidentApp extends ConsumerWidget {
         }
 
         final locale = preferences.locale;
-        final textDirection = locale.languageCode == 'he' ||
-                locale.languageCode == 'ar'
+        final textDirection =
+            locale.languageCode == 'he' || locale.languageCode == 'ar'
             ? TextDirection.rtl
             : TextDirection.ltr;
 

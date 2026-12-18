@@ -6,7 +6,6 @@
 /// Display only: never store or submit the wrapped string.
 String ltrIsolate(String value) => '\u2066$value\u2069';
 
-
 const _brand = 'G.E.S.H.E.R.';
 
 /// In he/ar the brand inside a sentence must stay LTR, or its final dot (and

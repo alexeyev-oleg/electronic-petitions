@@ -28,9 +28,8 @@ class LanguageMenuButton extends ConsumerWidget {
       icon: const Icon(Icons.language),
       tooltip: l10n.languageLabel,
       initialValue: current,
-      onSelected: (code) => ref
-          .read(localeControllerProvider.notifier)
-          .setLocale(Locale(code)),
+      onSelected: (code) =>
+          ref.read(localeControllerProvider.notifier).setLocale(Locale(code)),
       itemBuilder: (context) => [
         for (final locale in AppLocalizations.supportedLocales)
           CheckedPopupMenuItem<String>(
@@ -38,8 +37,7 @@ class LanguageMenuButton extends ConsumerWidget {
             value: locale.languageCode,
             checked: locale.languageCode == current,
             child: Text(
-              _nativeLanguageNames[locale.languageCode] ??
-                  locale.languageCode,
+              _nativeLanguageNames[locale.languageCode] ?? locale.languageCode,
             ),
           ),
       ],
