@@ -6,6 +6,17 @@ Initiatives from `apps/public_web/mock/seed.json` with status **`published`** (c
 
 Drafts and initiatives on moderation are hidden from the public catalog.
 
+## Numbers on the home page
+
+Four numbers sit at the top of the home page. They are counted on every page load from the demo data the site serves (`mock/seed.json`); the seed holds no ready-made block of statistics. Fixed on 18.12.2026 (stage 7.3b.3c); `tests/e2e-web/specs/content-stats.spec.ts` counts them again from the seed by these definitions.
+
+| Label (ru) | Definition |
+|------------|------------|
+| Инициатив подано | The number of initiatives in any status except `draft` (a draft has not been submitted). |
+| На проверке | The number of initiatives in status `moderation_review`. |
+| Реализовано | The number of initiatives in status `implemented`. |
+| Подписей жителей | The sum of `signatureCount` of the initiatives in status `published` or `implemented`. Rejected initiatives and those not yet published are not counted, and neither are the signatures of initiatives in status `municipal_review` (under review by the municipality): this is the current behaviour; it is decided to count them; the change is a separate step. |
+
 ## Pages
 
 | Page | URL |

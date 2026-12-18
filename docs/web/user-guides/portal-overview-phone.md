@@ -19,6 +19,29 @@ Every role opens **Обзор** after signing in. It is the first item of the me
 
 - **Последние действия**: the 5 newest records of the action log for the sections of the role. Shown only to the role that reads the log (the administrator, `RECENT_ACTIONS_ROLES` in `js/dashboard.js`); other roles see no such block.
 
+## What each filter shows
+
+A filter shows the records whose status is in its list; the status names are those of `docs/content/glossary.md` (rows 76–93). The numbers on the tiles and on the chips follow the same lists. Fixed on 18.12.2026 (stage 7.3b.3c) as the intended behaviour; `tests/e2e-web/specs/portal-counts-seed.spec.ts` counts the demo data by exactly these lists.
+
+| Section | Filter | Statuses |
+|---------|--------|----------|
+| every list | Все | every record of the list, in any status |
+| Инициативы | Черновики | `draft` |
+| Инициативы | На проверке | `moderation_review` |
+| Инициативы | Опубликованные | `published` |
+| Инициативы | Рассмотрение | `municipal_review` |
+| Инициативы | Реализованные | `implemented` |
+| Инициативы | Отклонённые | `rejected` |
+| Жалобы | Принятые | `triage` |
+| Жалобы | В работе | `in_progress` |
+| Жалобы | Решённые | `resolved` |
+| Нарушения | Принятые | `triage` |
+| Нарушения | Нужна проверка | `review_required` |
+| Нарушения | Назначен выезд | `dispatch_task` only. `field_in_progress` is not in it: the inspector is already on site, nobody waits for a visit any more. The tile «Ждут выезда» is the same list |
+| Нарушения | Закрытые | the final statuses, listed one by one: `validated`, `validated_warning`, `validated_fine`, `validated_no_action`, `invalid`, `merged`, `merged_with_existing_case` (glossary rows 88–93) |
+
+A record in `field_in_progress` is therefore in «Все» only. The names of the filters are the ones on the screen; older texts called them «На модерации», «Триаж», «Проверка гео» and «В поле» (corrected 18.12.2026).
+
 ## Lists (Инициативы, Жалобы, Нарушения)
 
 A list page has a title with a subtitle, the filter chips and the table. Each chip shows its number (rows under that filter). The address holds the section and the filter (`dashboard.html#enforcement/review_required`), so the back button, a bookmark and a tile link work. The menu has no numbers: a menu item opens the filter «Все».

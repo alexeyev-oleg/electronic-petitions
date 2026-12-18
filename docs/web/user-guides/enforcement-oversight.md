@@ -13,7 +13,7 @@ Protected actions require OTP **`123456`** in mock mode.
 
 1. Sign in as `supervisor@gesher.mock` / `staff123`.
 2. Open **Нарушения** in the menu (or a tile on **Обзор**). A card has «Печать», «Фото (N)» and «Открыть на карте»; see `portal-overview-phone.md`.
-3. Use filters: Триаж, Проверка гео, В поле, Закрытые.
+3. Use filters: Все, Принятые, Нужна проверка, Назначен выезд, Закрытые (what each one shows: `portal-overview-phone.md`, «What each filter shows»).
 4. Click a row to open enforcement detail.
 5. Apply oversight action and confirm with OTP.
 
