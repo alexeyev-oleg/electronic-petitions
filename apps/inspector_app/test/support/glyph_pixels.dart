@@ -1,5 +1,8 @@
 // Looks at the pixels of an icon, not at the widget tree.
 //
+// A COPY: the same file lives in apps/inspector_app/test/support and apps/resident_app/test/support.
+// Keep the two byte for byte equal (a change goes into both).
+//
 // The tree can say "one icon, mirrored once" while the arrow on the screen points the wrong way.
 // This helper paints the screen into an image, cuts out the rectangle of the icon and tells which
 // way a chevron ">" points: its tip is the part of the glyph that is farthest along the arrow.

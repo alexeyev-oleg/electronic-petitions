@@ -8,7 +8,9 @@
 //   (docs/mobile/user-guides/inspector-triage.md, "Open the Triage Queue"; statuses: docs/content/glossary.md).
 // - "Location not confirmed" is the part of the queue whose reliability is `low_geo_confidence`
 //   (docs/content/glossary.md, "Report reliability values"; docs/mobile/user-guides/inspector-triage.md).
-// - Field visits: Assigned = `dispatch_task`, On site = `field_in_progress`, Completed = `validated_*`
+// - Field visits: Assigned = `dispatch_task`, On site = `field_in_progress`, Completed = the three outcomes
+//   `validated_warning`, `validated_fine`, `validated_no_action` (the bare `validated` of the glossary is a
+//   general status, not an outcome)
 //   (docs/mobile/user-guides/inspector-dispatch.md); "All" is their sum.
 // - Titles of the rows are the localized titles of the seed.
 // Rows are counted on a phone-high screen with scrolling and a tap check (support/count_rows.dart).
@@ -57,6 +59,13 @@ Set<String> _titles(Iterable<_Report> rows, String code) => {
 
 const _locales = ['ru', 'en', 'he', 'ar'];
 
+/// Outcomes of a field visit (docs/content/glossary.md; the docs of the visits list only these).
+const _outcomes = {
+  'validated_warning',
+  'validated_fine',
+  'validated_no_action',
+};
+
 void main() {
   final seed = _seed();
 
@@ -77,7 +86,7 @@ void main() {
     expect(seed.where((r) => _inQueue(r) && _lowGeo(r)).length, 1);
     expect(seed.where((r) => r.status == 'dispatch_task').length, 1);
     expect(seed.where((r) => r.status == 'field_in_progress').length, 0);
-    expect(seed.where((r) => r.status.startsWith('validated')).length, 0);
+    expect(seed.where((r) => _outcomes.contains(r.status)).length, 0);
   });
 
   for (final code in _locales) {
@@ -96,7 +105,7 @@ void main() {
       );
       expect(
         app.tile('completed'),
-        seed.where((r) => r.status.startsWith('validated')).length,
+        seed.where((r) => _outcomes.contains(r.status)).length,
       );
       final queue = seed.where(_inQueue).length;
       expect(find.text(app.l10n.newReportsWaiting(queue)), findsOneWidget);
@@ -159,13 +168,13 @@ void main() {
           DispatchStatusFilter.all: (_Report r) =>
               r.status == 'dispatch_task' ||
               r.status == 'field_in_progress' ||
-              r.status.startsWith('validated'),
+              _outcomes.contains(r.status),
           DispatchStatusFilter.assigned: (_Report r) =>
               r.status == 'dispatch_task',
           DispatchStatusFilter.inField: (_Report r) =>
               r.status == 'field_in_progress',
           DispatchStatusFilter.completed: (_Report r) =>
-              r.status.startsWith('validated'),
+              _outcomes.contains(r.status),
         };
         for (final f in visits.entries) {
           dispatch.setStatusFilter(f.key);
