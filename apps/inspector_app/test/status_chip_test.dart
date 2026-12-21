@@ -3,8 +3,7 @@
 // an unknown key falls back to neutral, and AppStatusChip really uses those colours.
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inspector_app/app/localization/app_localizations.dart';
 import 'package:inspector_app/app/theme/app_theme.dart';
@@ -84,9 +83,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: const [
             AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
           ],
           home: Scaffold(
             body: Column(

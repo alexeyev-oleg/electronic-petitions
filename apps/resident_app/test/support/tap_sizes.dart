@@ -10,7 +10,7 @@
 // sight looks small. Open the screen on a tall view (nothing to scroll vertically) and call this with
 // [scrollStrips] true: it drags every horizontal strip (chips, recommendations) to its end and back and
 // takes, for each label, the biggest size seen. A target counts as small only if it is small every time.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 

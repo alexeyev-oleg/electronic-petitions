@@ -3,8 +3,7 @@
 // - a photo that cannot be drawn (the demo SVG) becomes a neutral placeholder tile,
 //   never a blank gap and never a file name;
 // - Arabic running text gets the 1.7 line height, headings keep the scale.
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:resident_app/app/localization/app_localizations.dart';
 import 'package:resident_app/app/theme/app_theme.dart';
@@ -50,9 +49,7 @@ void main() {
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: const [
               AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
             ],
             home: const Scaffold(
               body: AppPetitionAttachmentGallery(

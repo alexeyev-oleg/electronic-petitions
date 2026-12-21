@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Title of a screen in the app bar. A long title wraps onto a second line
 /// and is never cut with an ellipsis; the text itself is not shortened.

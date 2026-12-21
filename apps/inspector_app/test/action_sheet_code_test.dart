@@ -1,8 +1,7 @@
 // Stage 6.2: a wrong confirmation code is shown inside the sheet, under the field
 // (errorText), in all four languages. A snackbar used to be shown under the sheet and
 // could not be seen. The sheet stays open; a right code closes it with "confirmed".
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inspector_app/features/triage/application/inspector_triage_action.dart';
@@ -27,9 +26,7 @@ void main() {
               supportedLocales: AppLocalizations.supportedLocales,
               localizationsDelegates: const [
                 AppLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
               ],
               home: Builder(
                 builder: (context) => Scaffold(

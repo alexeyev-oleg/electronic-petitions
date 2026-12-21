@@ -1,7 +1,7 @@
 // Stage 6.6: the home screen of the inspector app follows the mockup. Four tiles of one width
 // (2 x 2); each opens its own list with the filter it counts, and the number on the tile is the
 // number of cards drawn in that list. The two link rows state their numbers in correct language.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inspector_app/app/localization/app_localizations.dart';
 import 'package:inspector_app/features/dispatch/application/dispatch_controller.dart';

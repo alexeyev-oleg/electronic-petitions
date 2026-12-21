@@ -5,8 +5,7 @@
 // - Arabic running text gets the 1.7 line height, headings keep the scale, and
 //   app.dart really passes it by locale;
 // - the status chip on a detail screen sits at the start edge (left in LTR, right in RTL).
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inspector_app/app/localization/app_localizations.dart';
@@ -31,9 +30,7 @@ Widget _app(ProviderContainer container, String code, Widget home) =>
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: const [
           AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
         ],
         home: home,
       ),

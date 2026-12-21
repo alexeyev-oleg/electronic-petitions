@@ -4,7 +4,7 @@
 // (stage 7.3a2; helper and its own tests: support/glyph_pixels.dart, and in the inspector app
 // glyph_pixels_test.dart). Places: the tiles of Help and Settings, the notification rows, the link
 // "More about the status" of an initiative and the choice fields of the creation wizard.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:resident_app/app/localization/app_localizations.dart';
 

@@ -1,6 +1,6 @@
 // The pixel helper itself: it has to tell a chevron to the right from one to the left, and to
 // refuse a glyph that is not a chevron, before any test relies on it.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/glyph_pixels.dart';

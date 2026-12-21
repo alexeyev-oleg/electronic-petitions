@@ -1,7 +1,7 @@
 // Stage 4.1b v3: the "go" chevron of AppFeatureTile follows the reading direction
 // (points left in Hebrew and Arabic). It used to be swapped by hand on top of the
 // icon's own mirroring and so flipped twice.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inspector_app/core/widgets/app_feature_tile.dart';
 

@@ -1,9 +1,8 @@
 // Stage 6.1: the accessibility statement inside the resident app. It opens from the
 // Settings menu, shows every section and the "to be confirmed" chips in all four
 // languages at 360 dp without overflow, and every text exists in every language.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -49,9 +48,7 @@ Future<void> _pump(
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: const [
           AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
         ],
         routerConfig: GoRouter(
           routes: [

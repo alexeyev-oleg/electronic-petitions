@@ -2,8 +2,7 @@
 // in all four languages: text contrast (textContrastGuideline, measured on the rendered
 // frame), tap target size (androidTapTargetGuideline, 48 x 48 dp) and tap target labels
 // (labeledTapTargetGuideline). A failing screen is a real finding: do not weaken the check.
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -100,9 +99,7 @@ void main() {
               supportedLocales: AppLocalizations.supportedLocales,
               localizationsDelegates: const [
                 AppLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
               ],
               routerConfig: GoRouter(
                 routes: [

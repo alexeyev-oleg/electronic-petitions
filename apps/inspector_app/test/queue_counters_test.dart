@@ -2,8 +2,7 @@
 // (or filter) it stands for, and the count above each list equals its rows.
 // A report sent to a field visit or closed as "not confirmed" leaves the new reports
 // queue: it is counted nowhere in it and shown nowhere in it.
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -137,9 +136,7 @@ Future<void> _pump(
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: const [
           AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
         ],
         routerConfig: GoRouter(
           routes: [GoRoute(path: '/', builder: (_, __) => home())],

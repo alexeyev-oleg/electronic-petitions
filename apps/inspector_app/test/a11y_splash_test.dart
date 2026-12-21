@@ -2,8 +2,7 @@
 // accessibility guidelines as the other screens: text contrast, 48 dp tap targets, tap labels, in
 // four languages. The older a11y_guidelines_test.dart covers the eight other screens; the splash is
 // a separate file because it moves on by itself after 0.9 s. A failing screen is a real finding.
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -52,9 +51,7 @@ void main() {
               supportedLocales: AppLocalizations.supportedLocales,
               localizationsDelegates: const [
                 AppLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
               ],
               routerConfig: router,
             ),

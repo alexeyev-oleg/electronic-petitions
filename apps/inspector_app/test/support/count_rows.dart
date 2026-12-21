@@ -7,7 +7,7 @@
 // that a panel covers, still "exists". Here the list is dragged from the top to the bottom on the
 // screen the test has set (a phone height), as a finger does, and a row counts only when, at some scroll position, it
 // is mostly on the screen and a tap at the centre of its visible part lands on that row.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class RowsOnScreen {

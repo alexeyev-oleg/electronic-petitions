@@ -8,7 +8,7 @@
 // Deliberately uses only the public app surface (InspectorApp, LoginScreen,
 // AppLocalizations, the SharedPreferences key) so the same file also runs
 // against older revisions and fails there instead of not compiling.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inspector_app/app/app.dart';

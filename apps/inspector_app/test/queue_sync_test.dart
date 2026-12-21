@@ -2,8 +2,7 @@
 // report card, also when the field visits list was opened BEFORE the action (v1 kept a second
 // copy of the data in the visits list and showed 1 row while the home screen said 2).
 // The test goes through the screens: it counts the cards drawn in the lists.
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -130,9 +129,7 @@ Future<_App> _start(WidgetTester tester, String code) async {
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: const [
           AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
         ],
         routerConfig: router,
       ),

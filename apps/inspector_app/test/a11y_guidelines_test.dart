@@ -6,8 +6,7 @@
 // (support/tap_sizes.dart): Flutter's guideline skips a target that touches the edge of the screen or
 // of a scrollable, ours does not (docs/ci.md). A test that finds the router's error page instead of
 // the screen fails with a clear message.
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -125,9 +124,7 @@ void main() {
               supportedLocales: AppLocalizations.supportedLocales,
               localizationsDelegates: const [
                 AppLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
               ],
               routerConfig: GoRouter(
                 routes: [

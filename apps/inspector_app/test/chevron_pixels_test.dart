@@ -2,7 +2,7 @@
 // right in Russian and English, left in Hebrew and Arabic, and it sits at the end edge of its card.
 // The widget tree cannot tell: an icon that is "mirrored once" in the tree can still be painted
 // the wrong way (stage 7.3a1; helper and its own tests: support/glyph_pixels.dart, glyph_pixels_test.dart).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inspector_app/core/widgets/app_feature_tile.dart';
 

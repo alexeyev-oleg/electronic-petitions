@@ -9,7 +9,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inspector_app/core/widgets/report_photo.dart';
 import 'package:inspector_app/core/widgets/route_button.dart';

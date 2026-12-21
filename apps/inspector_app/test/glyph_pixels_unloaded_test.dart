@@ -1,7 +1,7 @@
 // Without the icon font every icon is a plain block. The pixel helper must say so in plain words,
 // not return a direction. A separate file: fonts are loaded for the whole test process, and the
 // other pixel tests load them.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/glyph_pixels.dart';
