@@ -539,11 +539,15 @@ html[dir="rtl"] .back-link__icon {
   border: var(--g-size-border-width) solid var(--g-color-border);
   border-radius: var(--g-radius-md);
   background: var(--g-color-surface);
-  padding: var(--g-space-md) var(--g-space-lg);
+  padding: 0 var(--g-space-lg);
 }
 
 .faq-item summary {
   position: relative;
+  /* The whole question line is the tap target: the card padding sits inside the summary. */
+  min-height: var(--g-size-touch-web);
+  box-sizing: border-box;
+  padding-block: var(--g-space-md);
   padding-inline-end: var(--g-space-xl);
   cursor: pointer;
   font-weight: 600;
@@ -557,7 +561,7 @@ html[dir="rtl"] .back-link__icon {
   content: "";
   position: absolute;
   inset-inline-end: var(--g-space-xxs);
-  top: 0.3em;
+  top: calc(var(--g-space-md) + 0.3em);
   width: 9px;
   height: 9px;
   border-right: 2px solid var(--g-color-brand);
@@ -566,7 +570,7 @@ html[dir="rtl"] .back-link__icon {
 }
 
 .faq-item[open] summary::after {
-  top: 0.55em;
+  top: calc(var(--g-space-md) + 0.55em);
   transform: rotate(-135deg);
 }
 
@@ -575,7 +579,7 @@ html[dir="rtl"] .back-link__icon {
 }
 
 .faq-item p {
-  margin: var(--g-space-sm) 0 0;
+  margin: 0 0 var(--g-space-md);
   color: var(--g-color-text-secondary);
 }
 
@@ -885,6 +889,7 @@ html[dir="rtl"] .hero-card__image img {
 .home-link {
   display: inline-flex;
   align-items: center;
+  min-height: var(--g-size-touch-web);
   gap: var(--g-space-xxs);
   color: var(--g-color-link);
   font-size: var(--g-type-body-small-size);

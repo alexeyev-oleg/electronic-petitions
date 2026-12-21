@@ -17,6 +17,7 @@ import 'package:resident_app/shared/repositories/preferences_repository_provider
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/app_harness.dart' show testLocales;
+import 'support/tap_sizes.dart';
 
 void main() {
   for (final code in testLocales) {
@@ -65,6 +66,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
         await tester.pump(const Duration(milliseconds: 200));
         expect(find.byType(SplashScreen), findsOneWidget);
+        expectNoErrorPage(tester, 'splash ($code)');
 
         final problems = <String>[];
         for (final entry in {

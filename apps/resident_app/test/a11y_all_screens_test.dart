@@ -19,8 +19,8 @@
 // ancestor (a full-width row or card of a list): see _isAtBoundary and the lines before it in
 // flutter_test/lib/src/accessibility.dart, Flutter 3.47.2 (the gap taken as "touching" is 0.001).
 // So buttons at the edge of the screen (for example in the app bar) and rows that fill the whole width
-// of a list are not measured by the tap size part of this test. Stage 7.3b.4 closes this with its own
-// measurement that has no such exception.
+// of a list are not measured by that guideline. Since stage 7.3b.4 this test also measures every tap
+// target itself (support/tap_sizes.dart), with no exception for the edge, on a tall view.
 import 'dart:convert';
 import 'dart:io';
 
@@ -34,6 +34,7 @@ import 'package:resident_app/features/enforcement/application/enforcement_report
 import 'package:resident_app/features/shell/presentation/create_sheet.dart';
 
 import 'support/app_harness.dart';
+import 'support/tap_sizes.dart';
 
 class _Case {
   _Case(
@@ -434,6 +435,7 @@ void main() {
           }
           await c.act?.call(tester, l);
           _expectReady(tester, c, l, code);
+          expectNoErrorPage(tester, '${c.name} ($code)');
 
           // All three guidelines are evaluated, so one failure does not hide the others.
           final problems = <String>[];
@@ -448,6 +450,17 @@ void main() {
             }
           }
           expect(problems, isEmpty);
+
+          // Own measurement without the edge exception (see support/tap_sizes.dart): the same screen
+          // on a tall view, so that nothing is cut off by scrolling; horizontal strips are scrolled.
+          tester.view.physicalSize = const Size(411 * 3, 3000 * 3);
+          await tester.pump(const Duration(milliseconds: 300));
+          final small = await smallTapTargets(tester);
+          expect(
+            small,
+            isEmpty,
+            reason: '${c.name} ($code): tap targets under 48 dp, edge included',
+          );
         } finally {
           semantics.dispose(); // must be released inside the test body
         }

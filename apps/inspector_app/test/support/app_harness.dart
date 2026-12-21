@@ -18,6 +18,7 @@ import 'package:inspector_app/features/triage/presentation/screens/triage_queue_
 import 'package:inspector_app/features/triage/presentation/screens/triage_report_detail_screen.dart';
 import 'package:inspector_app/shared/providers/shared_preferences_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'tap_sizes.dart';
 import 'queues_ready.dart';
 
 const testLocales = ['ru', 'en', 'he', 'ar'];
@@ -29,6 +30,7 @@ Future<void> settle(WidgetTester tester) async {
     );
     await tester.pump(const Duration(milliseconds: 200));
   }
+  expectNoErrorPage(tester, 'settle');
 }
 
 class TestApp {

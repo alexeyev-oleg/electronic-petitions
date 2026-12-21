@@ -18,6 +18,7 @@ import 'package:resident_app/shared/repositories/mock_auth_repository.dart';
 import 'package:resident_app/shared/repositories/preferences_repository_provider.dart';
 import 'package:resident_app/shared/repositories/secure_storage_auth_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'tap_sizes.dart';
 
 const testLocales = ['ru', 'en', 'he', 'ar'];
 
@@ -34,6 +35,7 @@ Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 5; i++) {
     await tester.pump(const Duration(milliseconds: 300));
   }
+  expectNoErrorPage(tester, 'settle');
 }
 
 /// Loads the four lists of the demo data (the screens do it themselves when they open; here all of

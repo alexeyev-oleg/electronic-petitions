@@ -96,7 +96,7 @@ for f in \
 done
 
 # Test helpers copied between the apps.
-for f in count_rows.dart glyph_pixels.dart; do
+for f in count_rows.dart glyph_pixels.dart tap_sizes.dart; do
   same "apps/resident_app/test/support/$f" "apps/inspector_app/test/support/$f"
 done
 

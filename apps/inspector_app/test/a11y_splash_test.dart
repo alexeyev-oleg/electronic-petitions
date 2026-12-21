@@ -13,6 +13,8 @@ import 'package:inspector_app/features/onboarding/presentation/screens/splash_sc
 import 'package:inspector_app/shared/providers/shared_preferences_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/tap_sizes.dart';
+
 void main() {
   for (final code in const ['ru', 'en', 'he', 'ar']) {
     testWidgets('splash ($code): contrast, tap size, tap labels', (
@@ -62,6 +64,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
         await tester.pump(const Duration(milliseconds: 200));
         expect(find.byType(SplashScreen), findsOneWidget);
+        expectNoErrorPage(tester, 'splash ($code)');
 
         final problems = <String>[];
         for (final entry in {

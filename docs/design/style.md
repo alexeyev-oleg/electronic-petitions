@@ -122,6 +122,10 @@ Shadow: `sm` `0 2px 8px rgba(43,43,43,.06)` (cards) · `md` `0 8px 24px rgba(43,
 Touch targets: at least 44 × 44 px on the web and 48 × 48 dp in the apps, including chips,
 filters and icon buttons. Regular buttons and inputs are 48 high; small buttons 44.
 
+The 44 px on the web is our own rule (token `--g-size-touch-web`), stricter than WCAG 2.5.8 (AA, 24 px) and
+equal to WCAG 2.5.5 (AAA). It applies to every control, footer and menu links and the question line of an
+FAQ item included. The only exception is a link inside a sentence. Tests: `docs/ci.md`, "Tap target size".
+
 ## Components
 
 - **Primary button:** `action` fill, `onAction` text, radius `md`; pressed `actionPressed`.

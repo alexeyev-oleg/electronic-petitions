@@ -332,7 +332,15 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 0;
+}
+
+/* Footer links are separate list items, so each one is a full tap target. */
+.site-footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--g-size-touch-web);
+  min-height: var(--g-size-touch-web);
 }
 
 .site-footer a:hover {
