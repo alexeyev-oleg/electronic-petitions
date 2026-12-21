@@ -15,7 +15,7 @@ Four numbers sit at the top of the home page. They are counted on every page loa
 | Инициатив подано | The number of initiatives in any status except `draft` (a draft has not been submitted). |
 | На проверке | The number of initiatives in status `moderation_review`. |
 | Реализовано | The number of initiatives in status `implemented`. |
-| Подписей жителей | The sum of `signatureCount` of the initiatives in status `published` or `implemented`. Rejected initiatives and those not yet published are not counted, and neither are the signatures of initiatives in status `municipal_review` (under review by the municipality): this is the current behaviour; it is decided to count them; the change is a separate step. |
+| Подписей жителей | The sum of `signatureCount` of the initiatives where signatures were really collected: the same condition as the signature block on the initiative card (`hadSignatureCollection`, see "Signature block and bar" below). Counted: `published`, `municipal_review`, `implemented`, and `rejected` **after publication**. Not counted: `draft`, `moderation_review`, and `rejected` on moderation. "Rejected after publication" is read from the data: the `statusHistory` of the initiative has an entry with status `published` or `municipal_review` (the latter only follows publication). An initiative rejected on moderation (p6: its history is `moderation_review`, then `rejected`) has no such entry and is not counted; a rejected initiative whose history is empty is not counted either. On the demo data: 128 (p1) + 64 (p3) + 512 (p5) + 318 (p7, under municipal review) = 1022. The number equals the sum of the numbers a resident sees in the signature blocks of the cards. (Until stage 7.3c it was 704: `municipal_review` was left out.) |
 
 ## Pages
 
@@ -40,7 +40,7 @@ Four numbers sit at the top of the home page. They are counted on every page loa
 - Data line as in the app: **number · submission date · district**; while signatures are collected also "N days left" / "Last day to sign" / "Signature collection has ended" (from `collectUntil`).
 - **Status scale** — the same five steps as in the app: Submission · Moderation · Signature collection · Review · Answer, with the date each step was entered (from `statusHistory`). Implemented closes the scale as success, rejected as danger (at step 2 if rejected on moderation, at step 5 otherwise). The rules live in one module, `apps/public_web/js/petition-timeline.js`, a port of `petition_timeline.dart`; change both together.
 - The municipality's text sits under **Official municipality response** for implemented ones and under **Reason for rejection** (as in the app) for rejected ones, on the card and in the list.
-- **Signature block and bar** (card and list) only where collection really took place (`hadSignatureCollection`: published, municipal review, implemented, rejected after publication). Rejected on moderation (p6) shows no numbers.
+- **Signature block and bar** (card and list) only where collection really took place (`hadSignatureCollection`: published, municipal review, implemented, rejected after publication). Rejected on moderation (p6) shows no numbers. "Rejected after publication" means that the initiative's `statusHistory` has an entry `published` or `municipal_review`.
 
 ## Signing and registration
 

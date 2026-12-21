@@ -4,14 +4,26 @@
 //   Initiatives submitted = every initiative except `draft`
 //   Under review          = `moderation_review`
 //   Implemented           = `implemented`
-//   Resident signatures   = sum of signatureCount over `published` + `implemented`
-//                           (`municipal_review` is not counted: the current behaviour, see the docs)
+//   Resident signatures   = sum of signatureCount over the initiatives where signatures were really
+//                           collected: `published`, `municipal_review`, `implemented`, and `rejected`
+//                           after publication (its statusHistory has `published`, or `municipal_review`
+//                           which only follows publication). `rejected` on moderation (p6) is not counted.
+//                           The same condition as the signature block on the card (hadSignatureCollection).
 // The numbers on the current demo data are stated outright as well (DEMO_NUMBERS), so that the
 // test cannot pass on an empty seed.
 import { expect, test } from '@playwright/test';
 import { LOCALES, openPage } from './helpers';
 
-type Petition = { id: string; status: string; signatureCount?: number };
+type Petition = { id: string; status: string; signatureCount?: number; statusHistory?: { status: string }[] };
+
+// Written out here on purpose, not imported from the site code: the test must not agree with the code by construction.
+const COLLECTING = ['published', 'municipal_review', 'implemented'];
+const PUBLISHED_IN_HISTORY = ['published', 'municipal_review'];
+function hadCollection(p: Petition): boolean {
+  if (COLLECTING.includes(p.status)) return true;
+  if (p.status === 'rejected') return (p.statusHistory || []).some((h) => PUBLISHED_IN_HISTORY.includes(h.status));
+  return false;
+}
 
 function expected(petitions: Petition[]) {
   const count = (s: string) => petitions.filter((p) => p.status === s).length;
@@ -19,13 +31,11 @@ function expected(petitions: Petition[]) {
     petitions.filter((p) => p.status !== 'draft').length,
     count('moderation_review'),
     count('implemented'),
-    petitions
-      .filter((p) => p.status === 'published' || p.status === 'implemented')
-      .reduce((sum, p) => sum + (Number(p.signatureCount) || 0), 0),
+    petitions.filter(hadCollection).reduce((sum, p) => sum + (Number(p.signatureCount) || 0), 0),
   ];
 }
 
-const DEMO_NUMBERS = [6, 1, 1, 704]; // seed 1.8.3: 6 not drafts; p2; p5; 128 + 64 + 512
+const DEMO_NUMBERS = [6, 1, 1, 1022]; // seed 1.8.3: 6 not drafts; p2; p5; 128 (p1) + 64 (p3) + 512 (p5) + 318 (p7 under municipal review); p6 rejected on moderation: 0
 
 test('the definitions give the stated numbers on the demo data', async ({ request }) => {
   const seed = await (await request.get('/mock/seed.json')).json();

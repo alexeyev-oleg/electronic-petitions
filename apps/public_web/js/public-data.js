@@ -16,7 +16,9 @@ function arePublicInitiativesEnabled(settings) {
 /**
  * Public numbers are computed from the seed, never stored (stage 2.2):
  * initiatives — everything except drafts; under review — moderation_review;
- * implemented — implemented; votes — signatures on published + implemented.
+ * implemented — implemented; votes — the signatures of every initiative where signatures were really
+ * collected (hadSignatureCollection in petition-timeline.js: published, municipal review, implemented,
+ * rejected after publication), the same condition as the signature block on the card.
  */
 function computePublicStats(petitions) {
   const items = petitions || [];
@@ -26,7 +28,7 @@ function computePublicStats(petitions) {
     underReview: count('moderation_review'),
     implemented: count('implemented'),
     citizenVotes: items
-      .filter((item) => item.status === 'published' || item.status === 'implemented')
+      .filter(hadSignatureCollection)
       .reduce((sum, item) => sum + (Number(item.signatureCount) || 0), 0),
   };
 }
