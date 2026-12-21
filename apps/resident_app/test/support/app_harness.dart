@@ -16,6 +16,7 @@ import 'package:resident_app/features/petitions/application/petitions_controller
 import 'package:resident_app/shared/repositories/auth_repository_provider.dart';
 import 'package:resident_app/shared/repositories/mock_auth_repository.dart';
 import 'package:resident_app/shared/repositories/preferences_repository_provider.dart';
+import 'package:resident_app/shared/repositories/secure_storage_auth_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const testLocales = ['ru', 'en', 'he', 'ar'];
@@ -74,8 +75,8 @@ class ResidentApp {
   final ProviderContainer container;
   final AuthController auth;
 
-  Future<void> open(String path) async {
-    router.go(path);
+  Future<void> open(String path, {Object? extra}) async {
+    router.go(path, extra: extra);
     await settle(tester);
   }
 }
@@ -83,7 +84,7 @@ class ResidentApp {
 /// [height] is the screen height in dp ([width] dp wide). The default is a phone (360 x 640); pass a
 /// tall one to draw a whole list at once. [boundary] puts a RepaintBoundary with this key around the
 /// app, for tests that read pixels. [overrides] replace providers (the default is none: real
-/// repositories on the demo data).
+/// repositories on the demo data). [verified] passes the phone and identity checks of the signed-in resident (the sign button needs both). [signedIn] false opens the app before sign-in (onboarding, login).
 Future<ResidentApp> startResident(
   WidgetTester tester,
   String code, {
@@ -92,6 +93,8 @@ Future<ResidentApp> startResident(
   double height = 640,
   GlobalKey? boundary,
   List<Override> overrides = const [],
+  bool signedIn = true,
+  bool verified = false,
 }) async {
   tester.view.physicalSize = Size(width * 3, height * 3);
   tester.view.devicePixelRatio = 3;
@@ -111,7 +114,16 @@ Future<ResidentApp> startResident(
   final auth = container.read(authControllerProvider);
   await tester.runAsync(() async {
     await auth.ensureInitialized();
-    await auth.signIn(email: 'resident@haifa.mock', password: 'x');
+    if (signedIn) {
+      await auth.signIn(email: 'resident@haifa.mock', password: 'x');
+      if (verified) {
+        await auth.verifyPhoneOtp(
+          phoneNumber: '+972501234567',
+          otpCode: SecureStorageAuthRepository.mockOtpCode,
+        );
+        await auth.submitMockKyc(documentNumber: '12345678');
+      }
+    }
   });
   final router = buildAppRouter(auth: auth, initialLocation: route);
   addTearDown(router.dispose);
